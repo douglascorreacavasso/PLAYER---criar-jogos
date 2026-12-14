@@ -1,0 +1,8 @@
+'use strict';
+const C=require('../web/engines/camera.js'),S=require('../web/engines/similarity.js'),M=require('../web/engines/motion.js'),assert=require('node:assert/strict');let n=0;const ok=x=>{assert.ok(x);n++;};
+const w=48,h=32,base=new Uint8ClampedArray(w*h*4);let seed=17;for(let i=0;i<base.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;base.set([seed>>>24,(seed>>>16)&255,(seed>>>8)&255,255],i);}
+function shifted(dx,dy){const out=new Uint8ClampedArray(base.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let sx=x-dx,sy=y-dy;if(sx>=0&&sx<w&&sy>=0&&sy<h)out.set(base.subarray((sy*w+sx)*4,(sy*w+sx)*4+4),(y*w+x)*4);}return out;}
+for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){if(!dx&&!dy)continue;const a=shifted(dx,dy),r=C.estimate(base,a,w,h);ok(r.accepted);ok(r.dx===dx&&r.dy===dy);ok(M.compare(C.compensate(base,a,w,h,r),a,w,h).fraction===0);}
+ok(!C.estimate(base,base,w,h).accepted);ok(!C.estimate(new Uint8Array(base.length),new Uint8Array(base.length),w,h).accepted);
+const moved=shifted(2,-1);for(let y=12;y<16;y++)for(let x=12;x<16;x++)moved.set([255,255,255,255],(y*w+x)*4);const r=C.estimate(base,moved,w,h);ok(r.accepted&&r.dx===2&&r.dy===-1);ok(M.compare(C.compensate(base,moved,w,h,r),moved,w,h).regions.length>0);
+const same=S.compare(base,base,w,h);ok(same.similarity===1&&same.mae===0&&same.edgeMAE===0);const black=new Uint8Array(base.length),white=new Uint8Array(base.length).fill(255),different=S.compare(black,white,w,h);ok(different.similarity===0&&different.changedFraction===1);ok(different.heat.length===base.length);ok(S.compare(base,moved,w,h).similarity<1);console.log(n+' verificações câmera/comparação aprovadas');
