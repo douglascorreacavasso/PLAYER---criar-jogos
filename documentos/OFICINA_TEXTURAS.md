@@ -11,3 +11,6 @@ Relevo por amostragem triplanar da altura procedural da receita ativa da oficina
 
 ## Pincéis inteligentes — 14/12/2026
 Sete carimbos procedurais por clique: cor (N1), elevação/rachadura (N4), ferrugem/umidade/poeira (N6), musgo (N7). Raio, intensidade, dureza e cor; até 128 marcas por receita. Marcas afetam canais coerentes, são serializadas, desfeitas/refeitas junto ao rascunho e preservadas nas cópias e exportações. Normal recalculada a partir do height alterado. Não é pintura livre contínua, não é pintura 3D, nem simulação físico-química. Exportações grandes são síncronas e podem demorar. Teste desktop pendente. Teste reproduzível: node PROGRAMA_V1/tests/pinceis.test.js.
+
+## Materiais por face no editor geométrico
+Receitas independentes da oficina aplicáveis à face selecionada ou à malha toda. Até 64 receitas por malha; paleta deduplicada. Estado JSON e baú incluem atribuições; undo/redo preserva materiais. Subdivisão herda a receita de cada triângulo, extrusão/inset herdam para novas faces, corte replica a atribuição e soldagem elimina faces removidas. Primitivas e exemplos novos reiniciam materiais com possibilidade de desfazer. A prévia é cor amostrada no centro da face, não mapeamento de textura integral nem PBR. OBJ/GLB ainda não exportam materiais por face; JSON preserva receitas. Teste desktop pendente.
