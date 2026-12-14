@@ -37,6 +37,23 @@ function smooth(m,factor=.25){checked(m);if(!Number.isFinite(factor)||factor<0||
  const o=copy(m);o.v=m.v.map((p,i)=>{if(border.has(i)||!near[i].size)return [...p];let a=[0,0,0];for(const j of near[i])a=add(a,m.v[j]);return add(scale(p,1-factor),scale(a,factor/near[i].size));});return checked(o);}
 function uv(m){checked(m);return m.f.map(([a,b,c])=>{const n=cross(sub(m.v[b],m.v[a]),sub(m.v[c],m.v[a])).map(Math.abs),axis=n.indexOf(Math.max(...n)),axes=[0,1,2].filter(i=>i!==axis);return [a,b,c].map(i=>axes.map(j=>m.v[i][j]*.5+.5));});}
 function obj(m){checked(m);const u=uv(m),n=normals(m),s=['# PLAYER mesh / UV projetado por face'];for(const p of m.v)s.push('v '+p.join(' '));for(const f of u)for(const t of f)s.push('vt '+t.join(' '));for(const p of n)s.push('vn '+p.join(' '));m.f.forEach((f,i)=>s.push('f '+f.map((j,k)=>(j+1)+'/'+(i*3+k+1)+'/'+(j+1)).join(' ')));return s.join('\n')+'\n';}
-const api={MAX,primitive,normals,inspect,subdivide,move,extrude,displace,smooth,uv,obj,copy};
+
+function edgeList(m){checked(m);const es=new Map();m.f.forEach((f,i)=>f.forEach((a,j)=>{const b=f[(j+1)%3],k=key(a,b);if(!es.has(k))es.set(k,{a:Math.min(a,b),b:Math.max(a,b),faces:[]});es.get(k).faces.push(i);}));return [...es.values()];}
+function splitEdge(m,a,b,t=.5){const e=edgeList(m).find(e=>e.a===Math.min(a,b)&&e.b===Math.max(a,b));if(!e||!Number.isFinite(t)||t<=.01||t>=.99||m.v.length>=MAX)throw Error('Corte inválido');const o={v:copy(m.v),f:[]},mid=o.v.push(m.v[a].map((x,i)=>x*(1-t)+m.v[b][i]*t))-1,affected=new Set(e.faces);m.f.forEach((f,i)=>{if(!affected.has(i)){o.f.push([...f]);return;}for(let j=0;j<3;j++){const x=f[j],y=f[(j+1)%3],z=f[(j+2)%3];if(key(x,y)===key(a,b)){o.f.push([x,mid,z],[mid,y,z]);break;}}});return checked(o);}
+function insetFace(m,i,t=.25){checked(m);if(!Number.isInteger(i)||i<0||i>=m.f.length||!Number.isFinite(t)||t<=.01||t>=.9||m.v.length+3>MAX)throw Error('Inset inválido');const o=copy(m),f=m.f[i],center=scale(f.reduce((p,j)=>p.map((x,k)=>x+m.v[j][k]),[0,0,0]),1/3),inner=f.map(j=>o.v.push(m.v[j].map((x,k)=>x*(1-t)+center[k]*t))-1);o.f[i]=inner;for(let j=0;j<3;j++){const k=(j+1)%3;o.f.push([f[j],f[k],inner[k]],[f[j],inner[k],inner[j]]);}return checked(o);}
+const recipes=[
+['Bloco low-poly','cube',0,'Cor sólida, silhueta, câmera ampla; primitiva.'],
+['Objeto texturizado','cube',1,'UV0 e diffuse 256; extrusão e corte.'],
+['Arquitetura modular','cube',2,'UV1 e lightmap a produzir; inset.'],
+['Superfície normal-mapped','sphere',2,'Normais, suavização; silhueta preservada.'],
+['Objeto PBR','sphere',3,'Albedo, normal, roughness, metallic e AO.'],
+['Superfície detalhada','sphere',4,'Microtexturas, desgaste; câmera próxima.'],
+['Forma procedural','sphere',4,'Máscaras e blend; triplanar pendente.'],
+['Relevo geométrico','sphere',5,'Displacement real; luz lateral para inspeção.'],
+['Malha para reconstrução','sphere',5,'LOD e UV; fotogrametria pendente.'],
+['Malha para cinema','sphere',6,'High-poly; baking, GI e path tracing pendentes.']];
+function example(level){if(!Number.isInteger(level)||level<1||level>10)throw Error('Nível inválido');const r=recipes[level-1];let m=primitive(r[1]);for(let i=0;i<r[2];i++)m=subdivide(m,r[1]==='sphere');if(level>=8)m=displace(m,.09,8);return m;}
+
+const api={MAX,primitive,normals,inspect,subdivide,move,extrude,displace,smooth,uv,obj,copy,edgeList,splitEdge,insetFace,recipes,example};
 if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMesh=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

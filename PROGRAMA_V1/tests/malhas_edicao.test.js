@@ -1,0 +1,3 @@
+'use strict';const M=require('../web/malhas_core.js'),assert=require('node:assert/strict');let count=0;function ok(c){assert.ok(c);count++;}
+for(const k of ['plane','cube','sphere']){let m=M.primitive(k);for(let d=0;d<3;d++){const r=M.inspect(m);for(const e of M.edgeList(m).slice(0,20)){const s=M.splitEdge(m,e.a,e.b,.35),v=M.inspect(s);ok(v.ok);ok(v.vertices===r.vertices+1);ok(v.faces===r.faces+e.faces.length);ok(v.closed===r.closed);}const n=M.inspect(M.insetFace(m,0));ok(n.ok);ok(n.faces===r.faces+6);ok(n.closed===r.closed);m=M.subdivide(m,k==='sphere');}}
+for(let i=1;i<=10;i++){const m=M.example(i);ok(M.inspect(m).ok);ok(m.f.length<=M.MAX*2);ok(M.recipes[i-1].length===4);}console.log(count+' verificações novas aprovadas');
