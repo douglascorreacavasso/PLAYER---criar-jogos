@@ -102,17 +102,17 @@ class Tratador(BaseHTTPRequestHandler):
             for f in sorted(os.listdir(PROJETOS)):
                 if f.endswith(".json"):
                     d = ler_json(os.path.join(PROJETOS, f), {})
-                    lista.append({"nome": d.get("nome", f[:-5]),
+                    lista.append({"id": f[:-5], "nome": d.get("nome", f[:-5]),
                                   "salvo_em": d.get("salvo_em", "")})
             return self._json({"ok": True, "projetos": lista})
 
         if rota in ("/api/player/projeto/ler",):
-            nome = nome_seguro(b.get("nome"))
+            nome = nome_seguro(b.get("nome") or b.get("id"))
             return self._json({"ok": True, "projeto": ler_json(os.path.join(PROJETOS, nome + ".json"), {})})
 
         if rota in ("/api/player/projeto/salvar", "/api/salvar"):
-            nome = nome_seguro(b.get("nome"))
             projeto = b.get("projeto") or b.get("dados") or {}
+            nome = nome_seguro(b.get("nome") or projeto.get("nome"))
             projeto["nome"] = nome
             projeto["salvo_em"] = time.strftime("%Y-%m-%d %H:%M:%S")
             gravar_json(os.path.join(PROJETOS, nome + ".json"), projeto)
@@ -120,13 +120,14 @@ class Tratador(BaseHTTPRequestHandler):
 
         if rota == "/api/estado/gravar":
             est = ler_json(ESTADO, {})
-            est[b.get("chave") or "geral"] = b.get("valor")
+            est[b.get("chave") or b.get("slot") or "geral"] = b.get("valor", b.get("estado"))
             gravar_json(ESTADO, est)
             return self._json({"ok": True})
 
         if rota == "/api/estado/ler":
             est = ler_json(ESTADO, {})
-            return self._json({"ok": True, "valor": est.get(b.get("chave") or "geral")})
+            valor = est.get(b.get("chave") or b.get("slot") or "geral")
+            return self._json({"ok": True, "valor": valor, "estado": valor})
 
         if rota == "/api/gep":
             with open(GEP, "a", encoding="utf-8") as f:

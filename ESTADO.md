@@ -11,6 +11,7 @@
 - **Relatórios:** `C:\Users\Douglas\Downloads\RELATORIOS_SAIDA_CLAUDE_douglas.cavasso` (pastas com a data e o nome do projeto).
 
 ### Histórico (mais novo em cima)
+- 14/12: núcleo e bancada N1–N10 em `PROGRAMA_V1/web/graficos_core.js` e `graficos_mesa.js`; documentação em `documentos/QUALIDADE_GRAFICA_N1_N10.md`. 203 asserções de núcleo; execução gráfica pendente.
 - 22/11: caminhos das fichas do executor atualizados para `E:\PROJETOS\...` depois da reorganização do E: de 21/11.
 - 21/11: levantamento da lista de domingo (`21NOV_levantamento_lista_domingo\HISTORICO_DESTA_CONVERSA.md`).
 
