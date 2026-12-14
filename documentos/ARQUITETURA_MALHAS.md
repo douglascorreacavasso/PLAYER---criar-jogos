@@ -21,3 +21,6 @@ O script usa a API bpy para importar geometria, gerar Smart UV, criar material P
 
 ## Próximas prioridades
 M03–M05 mapas reais de imagem/altura e seamless; M07–M08 BRDF; M09–M16 materiais e microgeometria; M19–M20 scan e baking; M21–M27 física/iluminação/reflexos; M28 orçamento de VRAM e streaming; expansão M29/M30 com comparações reais e testes de GPU. Não confundir perfis registrados com capacidades certificadas.
+
+## Rodada 2 — edição de arestas e atlas
+Seleção de arestas, movimento XYZ dos extremos, corte compartilhado pelas faces incidentes, soldagem com teste de link e proteção de fronteiras/leques. N2 libera corte; N3 soldagem e atlas UV. Atlas usa uma célula por triângulo, com margem; não é unwrap otimizado nem lightmap baked. Diagnóstico de leques desconectados detecta pinças. Não garante ausência de auto-interseção ou inversão geométrica. Testes: node PROGRAMA_V1/tests/malhas_arestas.test.js e malhas.test.js. Prévia e operação de mouse ainda não testadas no desktop.
