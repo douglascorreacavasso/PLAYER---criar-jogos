@@ -1,0 +1,5 @@
+# PLAYER — Laboratório multimotor de superfícies
+
+Quatro motores especializados novos, independentes e orquestrados: layers (mistura linear/altura), weather (ferrugem, umidade, poeira e musgo multicanal por máscara), erosion (redistribuição térmica periódica conservativa de altura), validation (dimensões, opacidade, faixa, normais unitárias aproximadas e diferenças nas bordas). surface_pipeline orquestra a geração de sete mapas RGBA e recalcula normais após erosão. Interface: Laboratório multimotor de superfícies. Base: receita ativa da oficina, camada secundária selecionável, saída 64–512 px. Exporta PNG individual e JSON de receita/diagnóstico. Salva a configuração do último processamento no projeto. A saída ainda não é aplicada automaticamente ao motor de jogo ou ao editor de malhas, nem substitui o fluxo anterior de receitas. Erosão não é hidráulica; envelhecimento não é modelo químico; AO é aproximada; validação não certifica qualidade visual. Teste desktop e desempenho de 512 px pendentes. Sem dependências externas.
+
+Teste: node PROGRAMA_V1/tests/superficie_motores.test.js.
