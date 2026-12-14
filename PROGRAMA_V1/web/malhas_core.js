@@ -38,8 +38,6 @@ function smooth(m,factor=.25){checked(m);if(!Number.isFinite(factor)||factor<0||
 function uv(m){checked(m);return m.f.map(([a,b,c])=>{const n=cross(sub(m.v[b],m.v[a]),sub(m.v[c],m.v[a])).map(Math.abs),axis=n.indexOf(Math.max(...n)),axes=[0,1,2].filter(i=>i!==axis);return [a,b,c].map(i=>axes.map(j=>m.v[i][j]*.5+.5));});}
 function obj(m){checked(m);const u=uv(m),n=normals(m),s=['# PLAYER mesh / UV projetado por face'];for(const p of m.v)s.push('v '+p.join(' '));for(const f of u)for(const t of f)s.push('vt '+t.join(' '));for(const p of n)s.push('vn '+p.join(' '));m.f.forEach((f,i)=>s.push('f '+f.map((j,k)=>(j+1)+'/'+(i*3+k+1)+'/'+(j+1)).join(' ')));return s.join('\n')+'\n';}
 
-function edgeList(m){checked(m);const es=new Map();m.f.forEach((f,i)=>f.forEach((a,j)=>{const b=f[(j+1)%3],k=key(a,b);if(!es.has(k))es.set(k,{a:Math.min(a,b),b:Math.max(a,b),faces:[]});es.get(k).faces.push(i);}));return [...es.values()];}
-function splitEdge(m,a,b,t=.5){const e=edgeList(m).find(e=>e.a===Math.min(a,b)&&e.b===Math.max(a,b));if(!e||!Number.isFinite(t)||t<=.01||t>=.99||m.v.length>=MAX)throw Error('Corte inválido');const o={v:copy(m.v),f:[]},mid=o.v.push(m.v[a].map((x,i)=>x*(1-t)+m.v[b][i]*t))-1,affected=new Set(e.faces);m.f.forEach((f,i)=>{if(!affected.has(i)){o.f.push([...f]);return;}for(let j=0;j<3;j++){const x=f[j],y=f[(j+1)%3],z=f[(j+2)%3];if(key(x,y)===key(a,b)){o.f.push([x,mid,z],[mid,y,z]);break;}}});return checked(o);}
 function insetFace(m,i,t=.25){checked(m);if(!Number.isInteger(i)||i<0||i>=m.f.length||!Number.isFinite(t)||t<=.01||t>=.9||m.v.length+3>MAX)throw Error('Inset inválido');const o=copy(m),f=m.f[i],center=scale(f.reduce((p,j)=>p.map((x,k)=>x+m.v[j][k]),[0,0,0]),1/3),inner=f.map(j=>o.v.push(m.v[j].map((x,k)=>x*(1-t)+center[k]*t))-1);o.f[i]=inner;for(let j=0;j<3;j++){const k=(j+1)%3;o.f.push([f[j],f[k],inner[k]],[f[j],inner[k],inner[j]]);}return checked(o);}
 const recipes=[
 ['Bloco low-poly','cube',0,'Cor sólida, silhueta, câmera ampla; primitiva.'],
@@ -64,6 +62,17 @@ function collapseEdge(m,a,b){const e=validEdge(m,a,b),es=edgeList(m),na=new Set(
 function atlasUV(m,padding=.08){checked(m);if(!Number.isFinite(padding)||padding<.01||padding>.25)throw Error('Margem UV inválida');const n=Math.ceil(Math.sqrt(m.f.length)),raw=uv(m);return raw.map((tri,i)=>{const x=i%n,y=Math.floor(i/n),min=[Math.min(...tri.map(p=>p[0])),Math.min(...tri.map(p=>p[1]))],max=[Math.max(...tri.map(p=>p[0])),Math.max(...tri.map(p=>p[1]))],d=Math.max(max[0]-min[0],max[1]-min[1]);if(!(d>0))throw Error('UV degenerado');return tri.map(p=>[(x+padding+(p[0]-min[0])/d*(1-2*padding))/n,(y+padding+(p[1]-min[1])/d*(1-2*padding))/n]);});}
 function objAtlas(m){checked(m);const u=atlasUV(m),n=normals(m),s=['# PLAYER / atlas UV por triangulo'];for(const p of m.v)s.push('v '+p.join(' '));for(const f of u)for(const t of f)s.push('vt '+t.join(' '));for(const p of n)s.push('vn '+p.join(' '));m.f.forEach((f,i)=>s.push('f '+f.map((j,k)=>(j+1)+'/'+(i*3+k+1)+'/'+(j+1)).join(' ')));return s.join('\n')+'\n';}
 
-const api={edgeList,moveEdge,splitEdge,collapseEdge,atlasUV,vertexFans,objAtlas,MAX,primitive,normals,inspect,subdivide,move,extrude,displace,smooth,uv,obj,copy,edgeList,splitEdge,insetFace,recipes,example};
+
+function displaceHeight(m,sample,amount=.1,repeat=1){
+ checked(m);if(typeof sample!=='function'||!Number.isFinite(amount)||Math.abs(amount)>.3||!Number.isFinite(repeat)||repeat<.25||repeat>8)throw Error('Parâmetros do mapa inválidos');
+ const n=normals(m),o=copy(m);
+ o.v=m.v.map((p,i)=>{const w=n[i].map(Math.abs),sum=w.reduce((a,b)=>a+b,0);if(sum<1e-9)throw Error('Normal inválida');
+ const h=(w[0]*sample(p[1]*repeat*.5+.5,p[2]*repeat*.5+.5)+w[1]*sample(p[0]*repeat*.5+.5,p[2]*repeat*.5+.5)+w[2]*sample(p[0]*repeat*.5+.5,p[1]*repeat*.5+.5))/sum;
+ if(!Number.isFinite(h)||h<0||h>1)throw Error('Altura fora de 0–1');return add(p,scale(n[i],amount*(h-.5)));});
+ checked(o);for(let i=0;i<m.f.length;i++){const [a,b,c]=m.f[i],old=cross(sub(m.v[b],m.v[a]),sub(m.v[c],m.v[a])),next=cross(sub(o.v[b],o.v[a]),sub(o.v[c],o.v[a]));if(old.reduce((s,x,j)=>s+x*next[j],0)<=0)throw Error('Deslocamento inverteria uma face; reduza a amplitude');}
+ return o;
+}
+
+const api={displaceHeight,edgeList,moveEdge,splitEdge,collapseEdge,atlasUV,vertexFans,objAtlas,MAX,primitive,normals,inspect,subdivide,move,extrude,displace,smooth,uv,obj,copy,insetFace,recipes,example};
 if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMesh=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
