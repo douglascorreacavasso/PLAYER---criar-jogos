@@ -1,0 +1,4 @@
+Origem: https://github.com/FyroxEngine/Fyrox
+Licença: MIT
+Baixado em: 17/11/2026 18:54 (zip do GitHub, sem executar nada)
+3D and 2D game engine written in Rust

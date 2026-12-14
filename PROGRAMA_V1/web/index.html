@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYER</title>
+<style>
+  :root{--fundo:#12141a;--painel:#1b1e26;--texto:#e8eaf0;--fraco:#8b93a7;--linha:#2a2e3a;--acento:#5b8cff}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
+  header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--painel);border-bottom:1px solid var(--linha)}
+  header b{font-size:17px;letter-spacing:.5px}
+  header input{flex:1 1 180px;min-width:120px;background:#0f1116;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 10px}
+  button{background:#232735;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 12px;cursor:pointer}
+  button:hover{border-color:var(--acento)}
+  #estado-salvo{color:var(--fraco);font-size:12px;min-width:90px}
+  main{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:12px}
+  @media (max-width:760px){main{grid-template-columns:1fr}}
+  nav{display:flex;flex-direction:column;gap:6px}
+  nav button{text-align:left}
+  #palco{background:#0f1116;border:1px solid var(--linha);border-radius:12px;min-height:420px;padding:14px;position:relative}
+  #teste{background:#0f1116;border:1px solid var(--linha);border-radius:12px;margin:0 12px 12px;padding:12px}
+  #teste-area{min-height:120px}
+  #toasts{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:50}
+  .toast{background:#242a38;border:1px solid var(--linha);border-radius:10px;padding:9px 13px;font-size:13px}
+  .toast.erro{border-color:#a33}
+  .toast.sai{opacity:0;transition:opacity .5s}
+  #erros{display:none}
+</style>
+</head>
+<body>
+<header>
+  <b>PLAYER</b>
+  <input id="nome-projeto" placeholder="nome do projeto">
+  <button id="bt-inicio">Inicio</button>
+  <button id="bt-manual">Manual</button>
+  <button id="bt-aulas">Aulas</button>
+  <button id="bt-tutorial">Tutorial</button>
+  <button id="bt-salvar">Salvar</button>
+  <button id="bt-testar">Testar</button>
+  <span id="estado-salvo"></span>
+</header>
+<main>
+  <nav>
+    <button id="mesa-criar">Criar</button>
+    <button id="mesa-editar">Editar</button>
+    <button id="mesa-blocos">Blocos</button>
+    <button id="mesa-rabisco">Rabisco</button>
+  </nav>
+  <section id="palco"></section>
+</main>
+<section id="teste" hidden>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+    <strong>Teste</strong>
+    <button id="teste-reiniciar">Reiniciar</button>
+    <button id="teste-pausa">Pausa</button>
+    <button id="teste-fechar">Fechar</button>
+  </div>
+  <div id="teste-area"></div>
+</section>
+<div id="toasts"></div>
+<div id="erros"></div>
+<script>
+  window.__erros = [];
+  window.addEventListener('error', function (e) {
+    window.__erros.push((e.message || 'erro') + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0));
+    document.getElementById('erros').textContent = window.__erros.join(' | ');
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__erros.push('promise: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+    document.getElementById('erros').textContent = window.__erros.join(' | ');
+  });
+</script>
+<script src="app.js"></script>
+<script src="generos.js"></script>
+<script src="padrao.js"></script>
+<script src="motor.js"></script>
+<script src="mesas_criar.js"></script>
+<script src="mesas_editar.js"></script>
+<script src="hud.js"></script>
+<script src="imagem.js"></script>
+<script src="gif.js"></script>
+<script src="blocos_run.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>

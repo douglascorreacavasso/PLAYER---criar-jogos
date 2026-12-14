@@ -1,0 +1,4 @@
+Origem: https://github.com/RaspberryPiFoundation/blockly
+Licença: Apache-2.0
+Baixado em: 17/11/2026 18:54 (zip do GitHub, sem executar nada)
+The web-based visual programming editor.

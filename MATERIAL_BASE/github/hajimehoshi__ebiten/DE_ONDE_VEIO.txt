@@ -1,0 +1,4 @@
+Origem: https://github.com/hajimehoshi/ebiten
+Licença: Apache-2.0
+Baixado em: 17/11/2026 18:54 (zip do GitHub, sem executar nada)
+A dead simple 2D game engine for Go
