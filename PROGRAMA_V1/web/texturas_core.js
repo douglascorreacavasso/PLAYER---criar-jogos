@@ -8,6 +8,20 @@ function normalizeBrush(o){if(!o||!Object.prototype.hasOwnProperty.call(brushes,
 return {kind:o.kind,u:clamp(o.u),v:clamp(o.v),radius:clamp(o.radius,.01,.35),strength:clamp(o.strength),hardness:clamp(o.hardness),color:typeof o.color==='string'&&/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#ffffff'};}
 function strokes(o){return Array.isArray(o)?o.slice(0,128).map(normalizeBrush).filter(Boolean):[];}
 function stamp(p,o){const b=normalizeBrush(o);if(!b||p.level<brushes[b.kind])throw Error('Pincel indisponível ou inválido');if((p.strokes||[]).length>=128)throw Error('Limite de 128 marcas por receita');return normalize({...p,strokes:[...(p.strokes||[]),b]});}
+function strokePath(p,points,settings){
+ const base=normalize(p);if(!Array.isArray(points)||!points.length||points.length>8192)throw Error('Traçado inválido');
+ const brush=normalizeBrush({...settings,u:0,v:0});if(!brush||base.level<brushes[brush.kind])throw Error('Pincel indisponível ou inválido');
+ if(points.some(q=>!Array.isArray(q)||q.length!==2||!q.every(Number.isFinite)))throw Error('Ponto inválido');
+ const path=points.map(q=>q.map(x=>clamp(x))),marks=[];const step=Math.max(.005,brush.radius*.45),room=128-base.strokes.length;
+ if(room<=0)throw Error('Limite de 128 marcas por receita');
+ function mark(q){if(marks.length>=room)return false;marks.push({...brush,u:q[0],v:q[1]});return true;}
+ mark(path[0]);let carry=0,limited=false;
+ outer:for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(!len)continue;
+ let d=step-carry;for(;d<=len+1e-10;d+=step){if(!mark([a[0]+dx*Math.min(1,d/len),a[1]+dy*Math.min(1,d/len)])){limited=true;break outer;}}carry=Math.max(0,len-(d-step));}
+ const end=path[path.length-1],last=marks[marks.length-1];if(!limited&&Math.hypot(end[0]-last.u,end[1]-last.v)>step*.5&&!mark(end))limited=true;
+ return {recipe:normalize({...base,strokes:[...base.strokes,...marks]}),added:marks.length,limited};
+}
+
 function applyBrushes(p,u,v,s){if(!p.strokes?.length)return s;
 for(const b of p.strokes){if(p.level<brushes[b.kind])continue;let dx=Math.abs(u-b.u),dy=Math.abs(v-b.v);dx=Math.min(dx,1-dx);dy=Math.min(dy,1-dy);const d=Math.hypot(dx,dy)/b.radius;if(d>=1)continue;const a=b.strength*(b.hardness>=.999?1:1-smooth(clamp((d-b.hardness)/(1-b.hardness))));
 const tint=(c,t=a)=>{s.color=s.color.map((x,i)=>mix(x,c[i],t));};
@@ -46,5 +60,5 @@ function cellKey(x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0)th
 function setCell(f,x,y,recipe){const k=cellKey(x,y),ch=f?.mapa?.[y]?.[x];if(!tileKinds.includes(ch))throw Error('Selecione uma célula de chão, parede ou plataforma');const cells={...(f.texturasCells||{})};if(recipe===null)delete cells[k];else cells[k]={ch,recipe:normalize(recipe)};return cells;}
 function resolveTile(f,ch,x,y){if(!tileKinds.includes(ch))return null;const q=f?.texturasCells?.[x+':'+y];return q?.ch===ch&&q.recipe?q.recipe:f?.texturasTiles?.[ch]||null;}
 
-const api={brushes,stamp,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
+const api={brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

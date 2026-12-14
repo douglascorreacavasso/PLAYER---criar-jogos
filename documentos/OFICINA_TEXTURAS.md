@@ -14,3 +14,6 @@ Sete carimbos procedurais por clique: cor (N1), elevação/rachadura (N4), ferru
 
 ## Materiais por face no editor geométrico
 Receitas independentes da oficina aplicáveis à face selecionada ou à malha toda. Até 64 receitas por malha; paleta deduplicada. Estado JSON e baú incluem atribuições; undo/redo preserva materiais. Subdivisão herda a receita de cada triângulo, extrusão/inset herdam para novas faces, corte replica a atribuição e soldagem elimina faces removidas. Primitivas e exemplos novos reiniciam materiais com possibilidade de desfazer. A prévia é cor amostrada no centro da face, não mapeamento de textura integral nem PBR. OBJ/GLB ainda não exportam materiais por face; JSON preserva receitas. Teste desktop pendente.
+
+## Traçado por arraste
+Pincéis por pointer events (mouse/caneta/toque), interpolação espaçada proporcional ao raio e uma operação de desfazer por gesto. A prévia é recalculada ao soltar, não durante o arraste. Limite de 128 marcas por receita mantido; traços longos são truncados com aviso. Cancelamento descarta o gesto ainda não aplicado. Testes de núcleo, regressões e sintaxe executados; validação de interação no desktop pendente.
