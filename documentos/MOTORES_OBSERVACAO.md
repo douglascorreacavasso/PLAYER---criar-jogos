@@ -1,0 +1,5 @@
+# PLAYER — Motores de observação de jogos
+
+Motion: diferença RGB e componentes conectados em quadros reduzidos; Tracking: associação gulosa por proximidade e área de regiões alteradas, corte em mudanças globais; Behavior: hipóteses descritivas de deslocamento, alternância horizontal e quase imobilidade; Observation: orquestra até 120 quadros e gera registro JSON. Mesa Mimetismo — rastreamento de vídeo importa gravações locais próprias/autorizadas, incluindo arquivos do GRAVA-TELA, com intervalo e início escolhidos. Não integra diretamente OTA/OCROTA nem realiza reconstrução automática de regras. A tela mostra caixas e trajetórias sobre fundo neutro, não overlay na gravação. Resolução de análise 96×54; limiar RGB 28, mínimo de 4 pixels, limite de mudança global 48%. A associação não é identificação semântica e pode separar região anterior e posterior do mesmo objeto. Câmera, oclusão e cortes podem produzir erros. Não há entrada automatizada no jogo nem leitura de memória. Testes sintéticos e sintaxe JS executados; decodificação e UI desktop pendentes.
+
+Teste reproduzível: node PROGRAMA_V1/tests/observacao.test.js.
