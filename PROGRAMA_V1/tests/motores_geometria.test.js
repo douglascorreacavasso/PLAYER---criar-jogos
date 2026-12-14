@@ -1,0 +1,10 @@
+'use strict';
+const M=require('../web/malhas_core.js'),F=require('../web/materiais_faces.js'),S=require('../web/engines/sculpt.js'),T=require('../web/engines/topology.js'),C=require('../web/engines/collision.js'),L=require('../web/engines/lod.js'),assert=require('node:assert/strict');
+let n=0;const ok=x=>{assert.ok(x);n++;};
+for(const kind of ['plane','cube','sphere']){let m=M.primitive(kind);for(let k=0;k<2;k++)m=M.subdivide(m,kind==='sphere');const old=JSON.stringify(m),t=T.report(M,m);ok(t.ok);ok(t.components.length===1);ok(t.area>0);ok(t.minQuality>0&&t.minQuality<=1);ok(t.euler===(kind==='plane'?1:2));const box=C.bounds(M,m);ok(box.min.every((v,i)=>v<=box.max[i]));ok(C.overlap(box,box));
+for(const mode of ['inflate','carve','smooth']){const a=S.apply(M,m,{vertex:0,radius:.8,strength:.04,mode,lockBoundary:false});ok(M.inspect(a.mesh).ok);ok(JSON.stringify(a.mesh.f)===JSON.stringify(m.f));ok(JSON.stringify(m)===old);ok(a.mesh.v.every((v,i)=>Math.hypot(...m.v[i].map((x,j)=>x-m.v[0][j]))<.8||v.every((x,j)=>x===m.v[i][j])));}
+const s=F.assign(F.state(m.f.length),[0],{kind:'stone'},x=>x),l=L.reduce(M,F,m,s,{ratio:.8,maxSteps:5});ok(M.inspect(l.mesh).ok);ok(l.mesh.f.length<=m.f.length);ok(l.materials.faces.length===l.mesh.f.length);ok(l.materials.faces.includes(0));ok(JSON.stringify(m)===old);ok(l.steps<=5);}
+const cube=M.primitive('cube'),hit=C.ray(M,cube,[0,0,3],[0,0,-2]);ok(hit!==null&&Math.abs(hit.distance-2)<1e-9);ok(Math.abs(hit.point[2]-1)<1e-9);ok(C.ray(M,cube,[3,3,3],[0,0,-1])===null);ok(!C.overlap(C.bounds(M,cube),{min:[4,4,4],max:[5,5,5]}));
+const plane=M.primitive('plane');ok(S.apply(M,plane,{vertex:0,radius:5}).affected===0);
+let reject=0;for(const fn of [()=>S.apply(M,cube,{vertex:99}),()=>C.ray(M,cube,[0,0,0],[0,0,0]),()=>L.reduce(M,F,cube,F.state(cube.f.length),{ratio:0})]){try{fn()}catch(e){reject++;}}ok(reject===3);
+console.log(n+' verificações de motores geométricos aprovadas');

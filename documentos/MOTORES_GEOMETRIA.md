@@ -1,0 +1,5 @@
+# PLAYER — Motores geométricos especializados
+
+Quatro módulos independentes: Sculpt (escultura local por raio e normal, elevação, escavação e suavização; fronteiras bloqueadas por padrão, rejeição de faces degeneradas/invertidas), Topology (componentes por aresta, área, qualidade de triângulo, leques e Euler), Collision (AABB, sobreposição de caixas e interseção raio-triângulo; não física dinâmica), LOD (colapso conservador de arestas, evita misturar fronteiras de materiais, limita a 512 faces e 32 passos, pode não atingir meta). A interface do editor de malhas expõe escultura, relatório JSON, colisor AABB JSON e LOD JSON independente; não substitui a malha original. O teste de raio é disponível no núcleo, não na UI. Escultura usa distância euclidiana, não pincel geodésico. LOD não mede erro de silhueta nem garante ausência de auto-interseção. Nenhum desses motores é certificação de colisão em runtime. Testes de núcleo e sintaxe JS executados, desktop não verificado.
+
+Teste: node PROGRAMA_V1/tests/motores_geometria.test.js.
