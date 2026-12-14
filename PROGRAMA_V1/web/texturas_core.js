@@ -20,5 +20,11 @@ function estimate(size,maps,mips=true){if(!Number.isInteger(size)||size<1||!Numb
 function canvas(p,size=128,map='albedo'){const c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d');ctx.putImageData(new ImageData(render(p,size,map),size,size),0,0);return c;}
 const cache=new Map();function tile(recipe){if(!recipe)return null;const p=normalize(recipe),k=JSON.stringify(p);if(!cache.has(k)){if(cache.size>=24)cache.delete(cache.keys().next().value);cache.set(k,canvas(p,128));}return cache.get(k);}
 function drawTile(ctx,recipe,x,y,w,h){if(!recipe)return false;try{ctx.drawImage(tile(recipe),x,y,w,h);return true;}catch(e){return false;}}
-const api={kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
+
+const tileKinds=['#','B','='];
+function cellKey(x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0)throw Error('Coordenadas inválidas');return x+':'+y;}
+function setCell(f,x,y,recipe){const k=cellKey(x,y),ch=f?.mapa?.[y]?.[x];if(!tileKinds.includes(ch))throw Error('Selecione uma célula de chão, parede ou plataforma');const cells={...(f.texturasCells||{})};if(recipe===null)delete cells[k];else cells[k]={ch,recipe:normalize(recipe)};return cells;}
+function resolveTile(f,ch,x,y){if(!tileKinds.includes(ch))return null;const q=f?.texturasCells?.[x+':'+y];return q?.ch===ch&&q.recipe?q.recipe:f?.texturasTiles?.[ch]||null;}
+
+const api={setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

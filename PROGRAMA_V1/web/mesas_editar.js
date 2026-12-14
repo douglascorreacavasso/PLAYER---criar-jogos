@@ -202,7 +202,7 @@
     for (let y = 0; y < m.length; y++) for (let x = 0; x < m[y].length; x++) { const ch = m[y][x]; if (ch === '.') continue;
       if ('EV'.includes(ch)) { cx.fillStyle = cores[ch]; cx.beginPath(); cx.ellipse(x * T + T / 2, y * T + T * 0.6, T * 0.42, T * 0.36, 0, 0, 7); cx.fill(); }
       else if (ch === 'P') Motor.desenharGato(cx, x * T + 2, y * T, T - 4, T, 1, 'parado', 0, App.p.corJogador);
-      else if (!window.PlayerTexture || !window.PlayerTexture.drawTile(cx,fase().texturasTiles?.[ch],x*T,y*T,T,ch==='='?T*.28:T)) Motor.desenharLadrilho(cx, ch, x * T, y * T, T, cores, 0); }
+      else if (!window.PlayerTexture || !window.PlayerTexture.drawTile(cx,window.PlayerTexture.resolveTile(fase(),ch,x,y),x*T,y*T,T,ch==='='?T*.28:T)) Motor.desenharLadrilho(cx, ch, x * T, y * T, T, cores, 0); }
     if (App.config.grade2d) { cx.strokeStyle = 'rgba(160,200,255,.08)'; for (let x = 0; x <= m[0].length; x++) { cx.beginPath(); cx.moveTo(x * T + .5, 0); cx.lineTo(x * T + .5, m.length * T); cx.stroke(); } for (let y = 0; y <= m.length; y++) { cx.beginPath(); cx.moveTo(0, y * T + .5); cx.lineTo(cv.width, y * T + .5); cx.stroke(); } }
     cx.restore();
     // a primeira linha da tela é a "faixa de cima" para a bandeira; o clique desconta essa linha
