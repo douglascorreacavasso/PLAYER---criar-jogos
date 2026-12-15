@@ -114,3 +114,6 @@ Mesa exporta HTML local com motores do próprio PLAYER, fase 2D selecionada (spr
 
 ### Regressão de exportação
 Teste do HTML gerado com fontes reais: 24 verificações de montagem/estrutura e 12 verificações de execução em DOM/Canvas mínimo, incluindo vitória 2D e 3D, reinício, pausa e parada. Não se trata de navegador real. Sete baterias adicionais: 173 mundo 3D, 320 contato sólido, 12 solidez 2D, 19 jogabilidade, 26 componentes, 582 mimetismo, 13 texturas localizadas. Inventário da árvore: 77 scripts, nenhum ausente ou duplicado, dependências críticas em ordem. Não declarar execução global dos 33+ testes sem executar o gate em Node nativo.
+
+### CI proposto e configurado
+Workflow PLAYER quality gate executa testes Python/Node em Linux e Windows a cada push na main, PR ou acionamento manual, com permissões de leitura e limite de 20 minutos. A03: configuração criada, aprovação efetiva depende do resultado das execuções no GitHub Actions; não declarar verde antes de consultar resultados. Nenhum instalador ou teste de GPU produzido nesta rodada.
