@@ -1,0 +1,901 @@
+{
+  "schema": "player.architecture.plan/1",
+  "status": "proposed",
+  "baseline": {
+    "player": "88ec6358f58f03d46d453425d4f29a3a9bbbb920",
+    "studio": "0771467ae66462a76f3c0275908558b4f194f89d"
+  },
+  "packages": [
+    {
+      "id": "P01",
+      "priority": "P0",
+      "name": "Governança e portabilidade",
+      "depends": [],
+      "acceptance": "CI nos dois sistemas; zero falhas bloqueadoras; acervo preservado",
+      "tasks": [
+        {
+          "id": "P01.01",
+          "title": "inventário de capacidades por versão",
+          "status": "planned"
+        },
+        {
+          "id": "P01.02",
+          "title": "separar acervo de pesquisa do produto via manifesto e checkout seletivo",
+          "status": "planned"
+        },
+        {
+          "id": "P01.03",
+          "title": "corrigir CI Windows e Linux",
+          "status": "planned"
+        },
+        {
+          "id": "P01.04",
+          "title": "auditoria de licenças/SBOM e dependências fixadas",
+          "status": "planned"
+        },
+        {
+          "id": "P01.05",
+          "title": "testes E2E reais e artefatos de evidência",
+          "status": "planned"
+        },
+        {
+          "id": "P01.06",
+          "title": "release gate, rollback e histórico",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "priority": "P0",
+      "name": "Contrato canônico do projeto",
+      "depends": [
+        "P01"
+      ],
+      "acceptance": "abrir, migrar, editar, desfazer, salvar e reabrir sem perdas silenciosas",
+      "tasks": [
+        {
+          "id": "P02.01",
+          "title": "schema versionado e migrations PLAYER/Studio",
+          "status": "planned"
+        },
+        {
+          "id": "P02.02",
+          "title": "UUIDs, cenas, entidades, componentes e referências estáveis",
+          "status": "planned"
+        },
+        {
+          "id": "P02.03",
+          "title": "sistema de unidades, eixos, pivôs e tempo",
+          "status": "planned"
+        },
+        {
+          "id": "P02.04",
+          "title": "comandos atômicos, undo/redo e revisão otimista",
+          "status": "planned"
+        },
+        {
+          "id": "P02.05",
+          "title": "assets externos com hash, dependências e licença",
+          "status": "planned"
+        },
+        {
+          "id": "P02.06",
+          "title": "recovery e round-trip com campos desconhecidos preservados",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "priority": "P0",
+      "name": "Editor profissional compartilhado",
+      "depends": [
+        "P02"
+      ],
+      "acceptance": "uma seleção e uma transação atualizam todas as bancadas; runtime não altera original",
+      "tasks": [
+        {
+          "id": "P03.01",
+          "title": "docking, layouts persistentes e atalhos",
+          "status": "planned"
+        },
+        {
+          "id": "P03.02",
+          "title": "hierarquia e inspector multi-seleção",
+          "status": "planned"
+        },
+        {
+          "id": "P03.03",
+          "title": "viewport 2D/3D com picking, gizmos e snapping",
+          "status": "planned"
+        },
+        {
+          "id": "P03.04",
+          "title": "navegação, câmera, isolamento e overlays",
+          "status": "planned"
+        },
+        {
+          "id": "P03.05",
+          "title": "asset browser, busca, dependências e prefabs vinculados",
+          "status": "planned"
+        },
+        {
+          "id": "P03.06",
+          "title": "timeline, consola, play/pause/step e estado autoral isolado",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "priority": "P0",
+      "name": "Backends e compilador de projetos",
+      "depends": [
+        "P02"
+      ],
+      "acceptance": "mesma cena de referência abre e joga em backend leve e Godot; reimport validado",
+      "tasks": [
+        {
+          "id": "P04.01",
+          "title": "IR tipada e catálogo de capacidades",
+          "status": "planned"
+        },
+        {
+          "id": "P04.02",
+          "title": "adaptador legado PLAYER",
+          "status": "planned"
+        },
+        {
+          "id": "P04.03",
+          "title": "adaptador Studio Games com relatório de perdas",
+          "status": "planned"
+        },
+        {
+          "id": "P04.04",
+          "title": "spike Godot instalado e export real",
+          "status": "planned"
+        },
+        {
+          "id": "P04.05",
+          "title": "API de backend com negociação de recursos e diagnósticos",
+          "status": "planned"
+        },
+        {
+          "id": "P04.06",
+          "title": "comparação semântica e política de downgrade explícito",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "priority": "P1",
+      "name": "Mundos e fases",
+      "depends": [
+        "P03",
+        "P04"
+      ],
+      "acceptance": "campanha de três cenas com inventário persistente, sem duplicação de recursos",
+      "tasks": [
+        {
+          "id": "P05.01",
+          "title": "1D e tilemaps 2D com layers",
+          "status": "planned"
+        },
+        {
+          "id": "P05.02",
+          "title": "2.5D/isométrico com ordenação e alturas",
+          "status": "planned"
+        },
+        {
+          "id": "P05.03",
+          "title": "3D e voxel com terreno e entidades",
+          "status": "planned"
+        },
+        {
+          "id": "P05.04",
+          "title": "campanhas, portais e streaming de regiões",
+          "status": "planned"
+        },
+        {
+          "id": "P05.05",
+          "title": "prefabs, variações, instâncias e edição de grupo",
+          "status": "planned"
+        },
+        {
+          "id": "P05.06",
+          "title": "procedural generation e testes de solução",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "priority": "P1",
+      "name": "Geometria e sólidos",
+      "depends": [
+        "P02",
+        "P04"
+      ],
+      "acceptance": "fixtures de contato, cavidade, cruzamento e rotação com triestado; sem falsear aprovação",
+      "tasks": [
+        {
+          "id": "P06.01",
+          "title": "malha indexada comum e UV/UV1",
+          "status": "planned"
+        },
+        {
+          "id": "P06.02",
+          "title": "topologia/manifold, espessura e cavidades",
+          "status": "planned"
+        },
+        {
+          "id": "P06.03",
+          "title": "BVH e narrow phase com CCD",
+          "status": "planned"
+        },
+        {
+          "id": "P06.04",
+          "title": "extrusão, chanfro, booleanas e retopologia",
+          "status": "planned"
+        },
+        {
+          "id": "P06.05",
+          "title": "LOD, baking high-low e erro geométrico",
+          "status": "planned"
+        },
+        {
+          "id": "P06.06",
+          "title": "colisores compostos e validação de trajeto",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "priority": "P1",
+      "name": "Física profissional",
+      "depends": [
+        "P04",
+        "P06"
+      ],
+      "acceptance": "cenários analíticos e testes de estabilidade em runtime real",
+      "tasks": [
+        {
+          "id": "P07.01",
+          "title": "solver 2D/3D e camadas de colisão",
+          "status": "planned"
+        },
+        {
+          "id": "P07.02",
+          "title": "massa, inércia, atrito e restituição",
+          "status": "planned"
+        },
+        {
+          "id": "P07.03",
+          "title": "juntas, engrenagens, polias e cabos",
+          "status": "planned"
+        },
+        {
+          "id": "P07.04",
+          "title": "controladores, veículos e plataformas móveis",
+          "status": "planned"
+        },
+        {
+          "id": "P07.05",
+          "title": "tecido, fluidos e destruição por módulos",
+          "status": "planned"
+        },
+        {
+          "id": "P07.06",
+          "title": "replay e stress de pilhas, CCD e repouso",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "priority": "P1",
+      "name": "Personagens e animação",
+      "depends": [
+        "P06",
+        "P07"
+      ],
+      "acceptance": "corpo importado caminha, manipula item e exporta skin/clipes reabertos",
+      "tasks": [
+        {
+          "id": "P08.01",
+          "title": "import GLB e esqueletos arbitrários",
+          "status": "planned"
+        },
+        {
+          "id": "P08.02",
+          "title": "auto-fit de rig, pesos e pintura por região",
+          "status": "planned"
+        },
+        {
+          "id": "P08.03",
+          "title": "IK/FK, limites, retargeting e DQ",
+          "status": "planned"
+        },
+        {
+          "id": "P08.04",
+          "title": "biblioteca de movimentos com proveniência e timeline",
+          "status": "planned"
+        },
+        {
+          "id": "P08.05",
+          "title": "blend tree, root motion e eventos",
+          "status": "planned"
+        },
+        {
+          "id": "P08.06",
+          "title": "face, mãos, roupas, equipamento e testes de deformação",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "priority": "P1",
+      "name": "NPC e IA de jogo",
+      "depends": [
+        "P07",
+        "P08"
+      ],
+      "acceptance": "NPC coleta item sem atravessar sólidos; alvo impossível retorna falha explícita",
+      "tasks": [
+        {
+          "id": "P09.01",
+          "title": "sensores de percepção, memória e estado",
+          "status": "planned"
+        },
+        {
+          "id": "P09.02",
+          "title": "NavMesh e navegação por dimensão/altura",
+          "status": "planned"
+        },
+        {
+          "id": "P09.03",
+          "title": "objetivos, pré-requisitos e ações declarativas",
+          "status": "planned"
+        },
+        {
+          "id": "P09.04",
+          "title": "árvores de comportamento, FSM e utilidade",
+          "status": "planned"
+        },
+        {
+          "id": "P09.05",
+          "title": "coordenação, reserva de itens, falhas e replanejamento",
+          "status": "planned"
+        },
+        {
+          "id": "P09.06",
+          "title": "debug visual, replay e testes de objetivos",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "priority": "P1",
+      "name": "Programação e regras",
+      "depends": [
+        "P03",
+        "P04"
+      ],
+      "acceptance": "mesma regra em UI, IR e runtime; erros localizados; nenhuma execução automática não autorizada",
+      "tasks": [
+        {
+          "id": "P10.01",
+          "title": "event sheets e comportamentos reutilizáveis",
+          "status": "planned"
+        },
+        {
+          "id": "P10.02",
+          "title": "grafo de nós tipado e validação de ciclos",
+          "status": "planned"
+        },
+        {
+          "id": "P10.03",
+          "title": "editor de código e completions por backend",
+          "status": "planned"
+        },
+        {
+          "id": "P10.04",
+          "title": "debugger, breakpoints e watch",
+          "status": "planned"
+        },
+        {
+          "id": "P10.05",
+          "title": "eventos, inventário, missões, saves e diálogos",
+          "status": "planned"
+        },
+        {
+          "id": "P10.06",
+          "title": "plugins versionados e sandbox de código importado",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "priority": "P1",
+      "name": "Arte, texturas e materiais",
+      "depends": [
+        "P04",
+        "P06"
+      ],
+      "acceptance": "mapas persistentes com hash, canais, resolução real e comparação em mesma geometria",
+      "tasks": [
+        {
+          "id": "P11.01",
+          "title": "unificar receitas PLAYER/Studio e mapas externos",
+          "status": "planned"
+        },
+        {
+          "id": "P11.02",
+          "title": "editor procedural por nós e pintura multicamada",
+          "status": "planned"
+        },
+        {
+          "id": "P11.03",
+          "title": "normal, height 16-bit, AO e baking",
+          "status": "planned"
+        },
+        {
+          "id": "P11.04",
+          "title": "biblioteca CC0/autorizada e geração 4K/8K em jobs",
+          "status": "planned"
+        },
+        {
+          "id": "P11.05",
+          "title": "UV, triplanar, UDIM, compressão e streaming",
+          "status": "planned"
+        },
+        {
+          "id": "P11.06",
+          "title": "conversão regional N1–N10 com preservação do original",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "priority": "P1",
+      "name": "Renderização e atmosfera",
+      "depends": [
+        "P04",
+        "P11"
+      ],
+      "acceptance": "provas visuais e métricas por nível; N9/N10 só promovidos com tecnologia ativa",
+      "tasks": [
+        {
+          "id": "P12.01",
+          "title": "viewport GPU com z-buffer, PBR e color space",
+          "status": "planned"
+        },
+        {
+          "id": "P12.02",
+          "title": "luzes e sombras reais por pixel",
+          "status": "planned"
+        },
+        {
+          "id": "P12.03",
+          "title": "reflexos, HDRI e IBL",
+          "status": "planned"
+        },
+        {
+          "id": "P12.04",
+          "title": "GI, volumetria, partículas e pós-processamento",
+          "status": "planned"
+        },
+        {
+          "id": "P12.05",
+          "title": "qualidade N1–N10 efetiva por região e backend",
+          "status": "planned"
+        },
+        {
+          "id": "P12.06",
+          "title": "render offline Blender e benchmark cena/câmera idênticas",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "priority": "P2",
+      "name": "Áudio, UI e cinematografia",
+      "depends": [
+        "P03",
+        "P10"
+      ],
+      "acceptance": "UI em várias resoluções e dispositivos; áudio sincronizado; legendas e opções acessíveis",
+      "tasks": [
+        {
+          "id": "P13.01",
+          "title": "sprite/font/atlas e editor responsivo HUD",
+          "status": "planned"
+        },
+        {
+          "id": "P13.02",
+          "title": "acessibilidade, input remapping e localização",
+          "status": "planned"
+        },
+        {
+          "id": "P13.03",
+          "title": "mixagem buses, efeitos e áudio espacial",
+          "status": "planned"
+        },
+        {
+          "id": "P13.04",
+          "title": "integração de recursos sonoros autorizados",
+          "status": "planned"
+        },
+        {
+          "id": "P13.05",
+          "title": "timeline cinematográfica, câmera e sequências",
+          "status": "planned"
+        },
+        {
+          "id": "P13.06",
+          "title": "eventos de UI, áudio e cutscenes reproduzíveis",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "priority": "P2",
+      "name": "Bibliotecas de gênero",
+      "depends": [
+        "P05",
+        "P07",
+        "P10"
+      ],
+      "acceptance": "cada uma das 32 famílias tem base editável, vitória/derrota, export e teste de gênero",
+      "tasks": [
+        {
+          "id": "P14.01",
+          "title": "arcade, ritmo e plataforma 1D/2D",
+          "status": "planned"
+        },
+        {
+          "id": "P14.02",
+          "title": "puzzles, engrenagens, cartas e tabuleiro",
+          "status": "planned"
+        },
+        {
+          "id": "P14.03",
+          "title": "corrida, nave, física e aventura",
+          "status": "planned"
+        },
+        {
+          "id": "P14.04",
+          "title": "RPG, metroidvania e sobrevivência",
+          "status": "planned"
+        },
+        {
+          "id": "P14.05",
+          "title": "economia, estratégia, sandbox e mundo aberto",
+          "status": "planned"
+        },
+        {
+          "id": "P14.06",
+          "title": "editor específico, dificuldades e modelos de referência",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "priority": "P2",
+      "name": "Mimetismo e IA de criação",
+      "depends": [
+        "P02",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "acceptance": "observação autorizada vira recurso editável; incertezas e licenças ficam rastreáveis",
+      "tasks": [
+        {
+          "id": "P15.01",
+          "title": "integração autorizada OTA/CROTA/VOTRA/GRAVA-TELA",
+          "status": "planned"
+        },
+        {
+          "id": "P15.02",
+          "title": "observação de ferramentas por tarefa e equivalência funcional",
+          "status": "planned"
+        },
+        {
+          "id": "P15.03",
+          "title": "segmentação, OCR, tracking e hipóteses de mecânica",
+          "status": "planned"
+        },
+        {
+          "id": "P15.04",
+          "title": "reconstrução inversa multi-imagem e referências de alta resolução",
+          "status": "planned"
+        },
+        {
+          "id": "P15.05",
+          "title": "comandos de IA com diff, plano, limites e confirmação",
+          "status": "planned"
+        },
+        {
+          "id": "P15.06",
+          "title": "memória de erros, conjunto de treino/validação e revisão humana",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "priority": "P2",
+      "name": "Arquivos profissionais e distribuição",
+      "depends": [
+        "P04",
+        "P08",
+        "P11",
+        "P14"
+      ],
+      "acceptance": "projeto e executável testados no host real; funções não mapeadas bloqueiam ou são aprovadas como perda",
+      "tasks": [
+        {
+          "id": "P16.01",
+          "title": "GLB/glTF 2.0, PNG/TIFF/EXR e áudio",
+          "status": "planned"
+        },
+        {
+          "id": "P16.02",
+          "title": "projeto Godot e builds nativas validados",
+          "status": "planned"
+        },
+        {
+          "id": "P16.03",
+          "title": "adaptador Unity Editor package + projeto editável",
+          "status": "planned"
+        },
+        {
+          "id": "P16.04",
+          "title": "adaptador Unreal plugin/import/cook/package",
+          "status": "planned"
+        },
+        {
+          "id": "P16.05",
+          "title": "HTML/Web, Windows, Linux, macOS e mobile",
+          "status": "planned"
+        },
+        {
+          "id": "P16.06",
+          "title": "manifesto build, hashes, licenças, símbolos e reabertura",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "priority": "P2",
+      "name": "Produção em equipe e performance",
+      "depends": [
+        "P02",
+        "P04",
+        "P12"
+      ],
+      "acceptance": "baseline em máquinas declaradas, relatórios p50/p95, memória e build reproduzível quando suportado",
+      "tasks": [
+        {
+          "id": "P17.01",
+          "title": "versionamento Git/LFS de assets e conflitos",
+          "status": "planned"
+        },
+        {
+          "id": "P17.02",
+          "title": "cache de importação e jobs canceláveis",
+          "status": "planned"
+        },
+        {
+          "id": "P17.03",
+          "title": "profiler CPU/GPU/VRAM e frame debugger",
+          "status": "planned"
+        },
+        {
+          "id": "P17.04",
+          "title": "testes replay, fuzz e carga com budgets",
+          "status": "planned"
+        },
+        {
+          "id": "P17.05",
+          "title": "multiplayer autoritativo e sincronização por módulo",
+          "status": "planned"
+        },
+        {
+          "id": "P17.06",
+          "title": "diagnóstico, logs, crash recovery e CI de build",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "priority": "P3",
+      "name": "Extensões avançadas",
+      "depends": [
+        "P14",
+        "P15",
+        "P16",
+        "P17"
+      ],
+      "acceptance": "nenhum destino anunciado antes de prova, permissões e teste específico",
+      "tasks": [
+        {
+          "id": "P18.01",
+          "title": "rede de plugins e SDK público",
+          "status": "planned"
+        },
+        {
+          "id": "P18.02",
+          "title": "VR/AR/XR e controles específicos",
+          "status": "planned"
+        },
+        {
+          "id": "P18.03",
+          "title": "backend adicionais por evidência e licença",
+          "status": "planned"
+        },
+        {
+          "id": "P18.04",
+          "title": "render profissional adicional e integração OpenUSD",
+          "status": "planned"
+        },
+        {
+          "id": "P18.05",
+          "title": "consoles somente com SDK/licença autorizados",
+          "status": "planned"
+        },
+        {
+          "id": "P18.06",
+          "title": "produção, documentação e certificação por plataforma",
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "crosswalk": [
+    {
+      "area": "Projeto/campanha",
+      "studio": "workspace.js: até 64 cenas, portais/tempo, undo/redo",
+      "player": "project_store.py: ID/revisão/backup; fases e mundo separados",
+      "decision": "unificar níveis e assets, sem perder storage PLAYER",
+      "packages": [
+        "P02",
+        "P05"
+      ]
+    },
+    {
+      "area": "Viewport/picking",
+      "studio": "renderer.js: WebGL, ray-triangle, profundidade e foco",
+      "player": "mundo3d.js: Canvas isométrico, ordenação de faces; malhas em outra mesa",
+      "decision": "adotar padrão de viewport Studio como ponte; backend GPU profissional",
+      "packages": [
+        "P03",
+        "P04"
+      ]
+    },
+    {
+      "area": "Gizmos/edição",
+      "studio": "transform.js, editor.js, manipulação XYZ e rotação/escala",
+      "player": "mesas 2D/3D e malha, campos e edição separada",
+      "decision": "seleção e comandos canônicos compartilhados",
+      "packages": [
+        "P03",
+        "P06"
+      ]
+    },
+    {
+      "area": "Geometria",
+      "studio": "mesh.js/solidity.js: malhas, sólidos, sweeps",
+      "player": "malhas_core + solid_guard + swept_surface + volume_guard",
+      "decision": "comparar corpus, compartilhar representação e relatório de indeterminação",
+      "packages": [
+        "P06"
+      ]
+    },
+    {
+      "area": "Física",
+      "studio": "runtime 120 Hz, terreno, bounds, sweeps; não solver geral",
+      "player": "world3d_core 60 Hz/AABB, 2D varredura; física de rig separada",
+      "decision": "solver profissional com unidade e invariantes",
+      "packages": [
+        "P07"
+      ]
+    },
+    {
+      "area": "Rig",
+      "studio": "rig.js: 17 ossos, bind OBJ, peso, IK, clipes",
+      "player": "rig, IK, dual quaternion, capsule_collision, pose_library e timeline",
+      "decision": "aproveitar rig/contato de ambos; integrar no mundo e GLB",
+      "packages": [
+        "P08"
+      ]
+    },
+    {
+      "area": "NPC",
+      "studio": "runtime: tarefa e movimento/pose ligados, A* horizontal",
+      "player": "npc_navigation, objectives, arena; runtime de blocos não consome rig",
+      "decision": "contrato objetivo→locomoção→ação→evento, NavMesh",
+      "packages": [
+        "P09"
+      ]
+    },
+    {
+      "area": "Materiais",
+      "studio": "texture-engine e renderer: mapas ativos, import sessão, auditoria; Blender",
+      "player": "texturas_core, camadas, erosão, pincéis, conversão regional, referência",
+      "decision": "material canônico, GPU, persistência de mapas e auditoria efetiva",
+      "packages": [
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "area": "Ambiente",
+      "studio": "WebGL, profundidade, point lights e partículas, sombra; bridge Blender",
+      "player": "scene_light/optics/HDR RGBE: prévias CPU, sonda 32×16",
+      "decision": "usar GPU/profundidade; HDRI/IBL real, reflexos e volumetria",
+      "packages": [
+        "P12"
+      ]
+    },
+    {
+      "area": "Biblioteca",
+      "studio": "10 modelos independentes + 30 cenários 3D documentados",
+      "player": "12 bases + 12 variantes, 32 famílias planejadas",
+      "decision": "adaptar corrida/isométrico e complementar caixas/mistério; manter bases",
+      "packages": [
+        "P14"
+      ]
+    },
+    {
+      "area": "Regras",
+      "studio": "regras declarativas/FSM, clipes",
+      "player": "blocos_run, parâmetros, mecânicas dedicadas",
+      "decision": "IR tipada, grafos, código, debugger e comportamento reutilizável",
+      "packages": [
+        "P10"
+      ]
+    },
+    {
+      "area": "Mimetismo",
+      "studio": "sem pipeline equivalente evidenciado nas fontes lidas",
+      "player": "captura, rastreio, recorte, física aparente, aprendizagem por descritor",
+      "decision": "preservar diferencial; integração real e avaliação supervisionada",
+      "packages": [
+        "P15"
+      ]
+    },
+    {
+      "area": "Arquivos",
+      "studio": "workspace JSON, .blend via ponte; export XODÓ parcial",
+      "player": "JSON, OBJ, GLB via adaptador Blender parcial, HTML jogável",
+      "decision": "manifesto neutro, assets, arquivos de projeto nativos e builds verificados",
+      "packages": [
+        "P16"
+      ]
+    },
+    {
+      "area": "QA/distribuição",
+      "studio": "CI atual sucesso; provas browser anteriores; Electron candidato",
+      "player": "CI Linux sucesso, Windows checkout falhou; Python/WebView candidato",
+      "decision": "corrigir acervo/caminhos, E2E, profiler, installer real",
+      "packages": [
+        "P01",
+        "P17"
+      ]
+    }
+  ]
+}

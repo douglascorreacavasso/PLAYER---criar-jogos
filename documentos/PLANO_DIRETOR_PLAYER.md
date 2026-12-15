@@ -120,3 +120,6 @@ Workflow PLAYER quality gate executa testes Python/Node em Linux e Windows a cad
 
 ## Biblioteca de gêneros e mecânicas — aplicação D01/D08
 Ver [BIBLIOTECA_JOGOS.md](BIBLIOTECA_JOGOS.md) e [MATRIZ_GENEROS.md](MATRIZ_GENEROS.md). Entrega inicial: 12 jogos-base originais, seis deles com três dificuldades; 24 configurações totais, 24 vitórias por controle automatizado (18 especializadas, seis nativas). 12 bases e 12 variantes adicionais em JSON no repositório. Exportação HTML montada para as 12 bases; ainda não executada no navegador completo. D01/D08 parciais: gêneros complexos e teste de integração profissional ainda pendentes.
+
+## Evolução de escopo — PLAYER Absolute
+Ver [arquitetura cruzada e 108 tarefas propostas](ARQUITETURA_PLAYER_ABSOLUTE.md) e [backlog machine-readable](PLAYER_ABSOLUTE_BACKLOG.json). Preserva o plano A–J. P0: diagnóstico real de CI Windows (caminhos longos de MATERIAL_BASE; Linux PASS). Gate de núcleo usa checkout seletivo de PROGRAMA_V1 e exemplos e longpaths no Windows; acervo permanece intacto. A execução do workflow alterado ainda precisa ser confirmada; checkout seletivo não é prova de distribuição completa. Arquitetura e novos pacotes são propostas, não mudanças de runtime.
