@@ -14,6 +14,8 @@ const data={
  hurt:[{t:0,a:{chest:[-20,0,0],head:[-15,0,0]}},{t:.5,a:{}}],
  defeat:[{t:0,a:{}},{t:1,a:{pelvis:[90,0,0]}}]
 };
+for(const id of ['walk','run','wave'])data[id].push({t:1,a:JSON.parse(JSON.stringify(data[id][0].a))});
+data.idle=[{t:0,a:{}},{t:.5,a:{chest:[2,0,0]}},{t:1,a:{}}];
 function sample(clip,t){if(!Array.isArray(clip)||!clip.length||clip.length>120||!Number.isFinite(t))throw Error('Clipe inválido');t=Math.max(0,Math.min(1,t));const a=clip.filter(k=>k.t<=t).pop()||clip[0],b=clip.find(k=>k.t>t)||clip[clip.length-1],f=a===b?0:(t-a.t)/(b.t-a.t),out={};for(const k of new Set([...Object.keys(a.a),...Object.keys(b.a)])){out[k]=(a.a[k]||[0,0,0]).map((v,i)=>v+((b.a[k]||[0,0,0])[i]-v)*f);}return out;}
 
 const api={data,sample};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerPoseLibrary=api;
