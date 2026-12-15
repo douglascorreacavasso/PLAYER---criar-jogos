@@ -8,4 +8,14 @@ const wall={...o('cubo',[0,1,2.5]),w:2,h:2,d:.2},w2={...world,objetos:[world.obj
 const bad={objetos:[...world.objetos,{...o('cubo',[0,-.3,0])}]};ok(!W.audit(bad).ok);ok(!W.audit({objetos:[world.objetos[0],world.objetos[1]]}).ok);
 const timed=W.create({...p,regras:{tempo:.1}});for(let i=0;i<10;i++)timed.step();ok(timed.state.fim?.motivo==='tempo');
 const fall=W.create({mundo3d:{objetos:[o('chao',[0,-.5,0]),o('inicio',[0,.5,0]),o('chegada',[0,.5,-2])]},regras:{vidas:1}});for(let i=0;i<250&&!fall.state.fim;i++)fall.step({dir:true});ok(fall.state.fim?.motivo==='vidas');
+
+// Play generated platform examples using only the ordinary player input.
+const seeds=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],unique=new Set();
+for(const seed of seeds){
+ const world=G.mundo3dPadrao(seed);unique.add(JSON.stringify(world));const g=W.create({mundo3d:world,regras:{vidas:1,meta:{tipo:'moedas',n:7}}}),targets=[{x:0,z:-6.1,walk:true},...g.world.objetos.filter(o=>o.t==='cubo')];let i=0,jumped=false;
+ for(let step=0;step<1800&&!g.state.fim;step++){const s=g.state,t=targets[i];if(!t)break;const x=(s.body.min[0]+s.body.max[0])/2,z=(s.body.min[2]+s.body.max[2])/2,dx=t.x-x,dz=t.z-z,near=Math.abs(dx)<.09&&Math.abs(dz)<.09;
+ if(t.walk&&near){i++;continue;}if(!t.walk&&near&&s.grounded&&jumped){i++;jumped=false;continue;}const input={dir:dx>.06,esq:dx<-.06,baixo:dz>.06,cima:dz<-.06};if(!t.walk&&!jumped&&s.grounded){input.pulo=true;jumped=true;}g.step(input);}
+ ok(g.state.fim?.venceu,'playable seed '+seed);ok(g.state.moedas===7,'all coins '+seed);ok(g.state.vidas===1,'no fall '+seed);
+}
+ok(unique.size===seeds.length,'different seeds generate distinct worlds');
 console.log(n+' verificações do mundo 3D aprovadas');
