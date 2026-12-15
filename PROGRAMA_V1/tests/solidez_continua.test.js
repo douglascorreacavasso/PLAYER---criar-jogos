@@ -8,4 +8,8 @@ ok(W.inspect(a,merge(wall,shift(wall,[4,1,0]))).ok);
 const left=merge(wall,shift(wall,[-3,0,0])),right=merge(wall,shift(wall,[3,0,0]));ok(!W.inspect(left,right).ok);
 ok(!W.inspect(left,right,{budget:1}).ok);
 const cube=M.primitive('cube');ok(W.inspect(cube,cube).ok);ok(S.inspect(M.move(cube,0,[.01,0,0])).ok);
+
+// Both endpoint triangles are valid, yet the moving vertex crosses the base.
+for(let i=1;i<=20;i++){const a={v:[[0,0,0],[1,0,0],[.4,-i*.001,0]],f:[[0,1,2]]},b={v:[[0,0,0],[1,0,0],[.4,.1,0]],f:[[0,1,2]]};ok(S.inspect(a).ok);ok(S.inspect(b).ok);const r=W.inspect(a,b);ok(!r.ok&&r.reason.includes('colapsar'));let blocked=false;try{S.transition(a,b);}catch(e){blocked=e.message.includes('solidez contínua')||e.message.includes('movimento grande demais');}ok(blocked);}
+const rotated={v:[[0,0,0],[0,1,0],[-1,0,0]],f:[[0,1,2]]},rest={v:[[0,0,0],[1,0,0],[0,1,0]],f:[[0,1,2]]};ok(W.inspect(rest,rotated).ok);ok(W.inspect(rest,shift(rest,[10,20,30])).ok);
 console.log(n+' verificações de varredura contínua aprovadas');
