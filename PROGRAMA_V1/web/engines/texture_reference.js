@@ -15,7 +15,7 @@ function learn(M,rgba,bank,{name,source,authorized=false,kind='stone'}={}){
  if(!authorized||typeof name!=='string'||!name.trim()||name.length>80||typeof source!=='string'||!source.trim()||source.length>200)throw Error('Informe nome, origem e autorização de uso');
  if(!Array.isArray(bank)||bank.length>64)throw Error('Banco de referências inválido ou cheio');
  const a=analyze(rgba),matches=bank.map(e=>({id:e.id,name:e.name,distance:compare(a.descriptor,e.descriptor)})).sort((a,b)=>a.distance-b.distance);
- const exact=bank.find(e=>e.recipe?.reference?.pyramid?.[32]===a.reference.pyramid[32]);if(exact)return {status:'referência idêntica',entry:exact,matches:matches.slice(0,3),bank};
+ const exact=bank.find(e=>(e.originalReference?.pyramid?.[32]||e.recipe?.reference?.pyramid?.[32])===a.reference.pyramid[32]);if(exact)return {status:'referência idêntica',entry:exact,matches:matches.slice(0,3),bank};
  if(bank.length>=64)throw Error('Limite de 64 referências por projeto');
  const entry={id:'ref-'+Date.now().toString(36)+'-'+(bank.length+1),name:name.trim(),source:source.trim(),descriptor:a.descriptor,recipe:M.normalize({...M.preset(kind,5),color:a.color,reference:a.reference,metal:0,rough:.7}),status:'observada; mapas físicos estimados'};
  return {status:matches[0]?.distance<.045?'semelhança possível; nova referência preservada':'referência desconhecida registrada',entry,matches:matches.slice(0,3),bank:[...bank,entry]};
