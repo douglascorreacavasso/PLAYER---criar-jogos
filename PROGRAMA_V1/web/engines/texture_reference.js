@@ -20,5 +20,6 @@ function learn(M,rgba,bank,{name,source,authorized=false,kind='stone'}={}){
  const entry={id:'ref-'+Date.now().toString(36)+'-'+(bank.length+1),name:name.trim(),source:source.trim(),descriptor:a.descriptor,recipe:M.normalize({...M.preset(kind,5),color:a.color,reference:a.reference,metal:0,rough:.7}),status:'observada; mapas físicos estimados'};
  return {status:matches[0]?.distance<.045?'semelhança possível; nova referência preservada':'referência desconhecida registrada',entry,matches:matches.slice(0,3),bank:[...bank,entry]};
 }
-const api={analyze,compare,learn};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTextureReference=api;
+function crop(rgba,w,h,rect){if(!Number.isInteger(w)||!Number.isInteger(h)||w<32||h<32||w*h>4194304||rgba.length!==w*h*4)throw Error('Imagem inválida');const {x,y,width,height}=rect||{};if(![x,y,width,height].every(Number.isInteger)||x<0||y<0||width<32||height<32||x+width>w||y+height>h)throw Error('Recorte deve ter ao menos 32×32 e ficar dentro da imagem');const out=new Uint8ClampedArray(4096);for(let j=0;j<32;j++)for(let i=0;i<32;i++){const sx=x+Math.min(width-1,Math.floor((i+.5)*width/32)),sy=y+Math.min(height-1,Math.floor((j+.5)*height/32)),k=(sy*w+sx)*4;out.set(rgba.slice(k,k+4),(j*32+i)*4);}return out;}
+const api={analyze,compare,learn,crop};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTextureReference=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -36,3 +36,6 @@ Motor Scene Light: ambiente independente do material, níveis ambientais, luz di
 
 ### Extensão 2D e orçamento de prévia
 Fases convencionais 2D usam luz ambiente/direcional/local e mapas iluminados em ladrilhos sólidos, além de névoa e partículas antes do HUD. Sem sombra geométrica em 2D. Mesa de iluminação permite prévia e aplicação na fase ou mundo. Exportação incorpora Scene Light somente quando necessário. Limite de 12 novas rasterizações por quadro, cache 192; fallback de aparência quando excedido. Conversão 3D sem ambiente prévio ativa ambiente mínimo para exibir o material. Referências de cena não medem propriedades físicas. 
+
+### Conexão com mimetismo
+Recortes de imagem local e cenas já registradas pelo próprio Mimetismo podem ser selecionados por arraste ou coordenadas, e registrados no banco por comparação. O motor reduz a região para 32×32, preserva a amostra em pirâmide e aceita novas referências que não conhece. Não há segmentação automática da cena inteira nem inferência óptica certificada; requer autorização e seleção da superfície. Teste `texture_mimetismo.test.js` valida recortes e integração de referência com conversão e iluminação.
