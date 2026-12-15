@@ -10,8 +10,9 @@ const native=[
  {id:'3d',nome:'Ilha de plataformas',dim:'3d',genre:'3d',desc:'Mundo de blocos, saltos, gravidade, moedas e chegada.'}
 ];
 function entries(M){return [...special.map(id=>({id,nome:M.defs[id].name,dim:M.defs[id].dim,genre:'mecanica',desc:M.defs[id].help})),...native];}
-function project(M,Generos,id){const e=entries(M).find(e=>e.id===id);if(!e)throw Error('Exemplo inexistente');const p={versao:1,id:Generos.novoId(),nome:e.nome,genero:e.genre,dimensao:e.dim,historia:e.desc,origem:'biblioteca_v2:'+id,exemploBase:id,tile:24,fases:[],faseAtual:0,cores:{},fisica:{},regras:{vidas:3,meta:{tipo:'chegada'}},hud:{},sons:{ligado:false},blocos:[],sprites:{}};
- if(e.genre==='mecanica')p.mechanics={type:id,config:M.copy(M.defs[id].defaults)};
+function project(M,Generos,id,difficulty='normal'){const e=entries(M).find(e=>e.id===id);if(!e)throw Error('Exemplo inexistente');const p={versao:1,id:Generos.novoId(),nome:e.nome,genero:e.genre,dimensao:e.dim,historia:e.desc,origem:'biblioteca_v2:'+id,exemploBase:id,tile:24,fases:[],faseAtual:0,cores:{},fisica:{},regras:{vidas:3,meta:{tipo:'chegada'}},hud:{},sons:{ligado:false},blocos:[],sprites:{}};
+ if(e.genre==='mecanica'){p.mechanics={type:id,config:M.variant(id,difficulty)};p.dificuldadeBase=difficulty;if(difficulty!=='normal')p.nome+=' — '+difficulty;}
+ else if(difficulty!=='normal')throw Error('Esta base utiliza a dificuldade padrão');
  else if(id==='3d'){p.mundo3d=Generos.mundo3dPadrao(9);p.regras.meta={tipo:'moedas',n:7};}
  else {p.fases=[{nome:'Fase 1',mapa:[...e.map],fundo:'#203448',fundo2:'#365d6c'}];p.regras=M.copy(e.rules);if(id==='nave')p.fisica.rolagem=80;if(id==='corredor')p.fisica.vel=190;}
  return p;}
