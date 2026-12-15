@@ -1,0 +1,9 @@
+'use strict';
+const M=require('../web/malhas_core.js'),S=require('../web/engines/solid_guard.js'),R=require('../web/engines/rig.js'),assert=require('node:assert/strict');let n=0;const ok=x=>{assert.ok(x);n++;};const cube=M.primitive('cube'),merge=(a,b)=>({v:[...a.v,...b.v],f:[...a.f,...b.f.map(f=>f.map(i=>i+a.v.length))]}),shift=(m,d,s=1)=>({v:m.v.map(v=>v.map((x,k)=>x*s+d[k])),f:m.f});
+ok(S.inspect(cube).ok);ok(S.inspect(M.primitive('plane')).ok);ok(S.inspect(merge(cube,shift(cube,[3,0,0]))).ok);ok(!S.inspect(merge(cube,shift(cube,[1,0,0]))).ok);ok(!S.inspect(merge(cube,shift(cube,[0,0,0],.2))).ok);ok(!S.inspect(merge(cube,cube)).ok);
+const a={v:[[0,0,0],[2,0,0],[0,2,0]],f:[[0,1,2]]},cross={v:[[.4,.4,-1],[.4,.4,1],[.4,1,0]],f:[[0,1,2]]};ok(!S.inspect(merge(a,cross)).ok);const overlap={v:[[.1,.1,0],[1,.1,0],[.1,1,0]],f:[[0,1,2]]};ok(!S.inspect(merge(a,overlap)).ok);ok(S.inspect(merge(a,shift(overlap,[0,0,.1]))).ok);
+const shared={v:[[0,0,0],[2,0,0],[0,2,0],[1,.2,0],[.2,1,0]],f:[[0,1,2],[0,3,4]]};ok(!S.inspect(shared).ok);
+const parts=merge(cube,shift(cube,[3,0,0])),before=JSON.stringify(parts);let rejected=false;try{M.move(parts,8,[-3,0,0]);}catch(e){rejected=true;}ok(rejected);ok(JSON.stringify(parts)===before);
+const j=R.fit(M,cube),w=R.bind(M,cube,j);ok(S.inspect(R.deformSolid(M,cube,j,w,{})).ok);
+for(const kind of ['plane','cube','sphere']){let m=M.primitive(kind);for(let i=0;i<3;i++){m=M.subdivide(m,kind==='sphere');ok(S.inspect(m).ok);ok(S.inspect(M.smooth(m,.05)).ok);}}
+ok(!S.inspect(merge(cube,shift(cube,[1,0,0])),{budget:1}).ok);console.log(n+' verificações de solidez aprovadas');
