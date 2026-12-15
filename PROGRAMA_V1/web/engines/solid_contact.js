@@ -11,9 +11,9 @@ function contact(a,b,delta){
  for(let k=0;k<3;k++){
   const d=delta[k];if(Math.abs(d)<=eps){if(a.max[k]<=b.min[k]+eps||a.min[k]>=b.max[k]-eps)return null;continue;}
   const t1=(b.min[k]-a.max[k])/d,t2=(b.max[k]-a.min[k])/d,lo=Math.min(t1,t2),hi=Math.max(t1,t2);
-  if(lo>enter+eps){enter=lo;axes=[k];}else if(Math.abs(lo-enter)<=eps)axes.push(k);exit=Math.min(exit,hi);
+  if(lo>enter){axes=lo-enter<=eps?[...axes,k]:[k];enter=lo;}else if(Math.abs(lo-enter)<=eps)axes.push(k);exit=Math.min(exit,hi);
  }
- if(enter>exit-eps||exit<=eps||enter< -eps||enter>1+eps||!axes.length)return null;
+ if(enter>=exit||exit<=0||enter< -eps||enter>1||!axes.length)return null;
  const normals=axes.map(k=>[0,1,2].map(j=>j===k?-Math.sign(delta[k]):0));
  return {time:Math.max(0,Math.min(1,enter)),axes,normals};
 }
