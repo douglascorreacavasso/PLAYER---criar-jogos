@@ -1,0 +1,9 @@
+'use strict';
+const E=require('../web/engines/game_export.js'),A=require('../web/engines/gameplay_audit.js'),W=require('../web/engines/world3d_core.js'),assert=require('node:assert/strict');let n=0;const ok=(v,m)=>{assert.ok(v,m);n++;};const fs=require('node:fs'),path=require('node:path'),deps={audit:A,world:W};
+const p={nome:'Jogo </script><script>ataque</script>',genero:'plataforma',dimensao:'2d',tile:24,faseAtual:1,fases:[{mapa:['PF']},{mapa:['P..F','####']}],regras:{vidas:3},history:'não exportar',sprites:{jogador:{quadros:{parado:['data:image/png;base64,AAAA']}}}};
+function build(p){const src=Object.fromEntries(E.required(p).map(n=>[n,fs.readFileSync(path.resolve(__dirname,'../web',n),'utf8')]));return E.build(p,src,deps);}
+const original=JSON.stringify(p),r=build(p);ok(r.mode==='2d');ok(r.project.fases.length===1&&r.project.fases[0].mapa[0]==='P..F');ok(r.project.faseAtual===0);ok(!r.project.history);ok(!r.html.includes('</script><script>ataque'));ok(JSON.parse(r.html.match(/id="player-data">([\s\S]*?)<\/script>/)[1]).nome===p.nome);ok(JSON.stringify(p)===original);ok(r.scripts.length===4);
+const o=W.object,q={nome:'3D',genero:'3d',dimensao:'3d',mundo3d:{objetos:[o('chao',[0,-.5,0]),o('inicio',[0,.5,2]),o('chegada',[0,.5,-2])]},rigStudio:{secret:true}},s=build(q);ok(s.mode==='3d');ok(!s.project.rigStudio);ok(s.scripts.length===3);ok(s.html.includes('Content-Security-Policy'));
+for(const p2 of [{...p,sprites:{jogador:{quadros:{parado:['https://example.org/a.png']}}}},{...p,fases:[{mapa:['...']}],faseAtual:0},{...q,mundo3d:{objetos:[]}}]){let reject=false;try{build(p2);}catch(e){reject=true;}ok(reject);}
+for(const result of [r,s])for(const m of result.html.matchAll(/<script>([\s\S]*?)<\/script>/g)){new Function(m[1]);ok(true);}
+console.log(n+' verificações de exportação HTML aprovadas');
