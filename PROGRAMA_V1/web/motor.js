@@ -206,46 +206,65 @@
     }
 
     // ---------------------------------------------------------------- física do jogador
+    // Varredura axial contínua contra os ladrilhos: não depende da posição final.
+    // A caixa encosta no primeiro plano de contato, sem cruzar paredes finas.
+    function sweepAxis(j, delta, axis, oneWay = true) {
+      if (!Number.isFinite(delta) || ![j.x,j.y,j.w,j.h].every(Number.isFinite) || j.w<=0 || j.h<=0) throw Error('Movimento sólido inválido');
+      if (!delta) return 0;
+      const eps=1e-7, pos=axis===0?j.x:j.y, size=axis===0?j.w:j.h,
+        other=axis===0?j.y:j.x, otherSize=axis===0?j.h:j.w;
+      let travel=delta;
+      const low=Math.min(pos,pos+delta), high=Math.max(pos+size,pos+delta+size);
+      const maxAxis=axis===0?g.w:g.h-1, minAxis=axis===0?-1:0;
+      const maxOther=axis===0?g.h-1:g.w, minOther=axis===0?0:-1;
+      const a0=Math.max(minAxis,Math.floor(low/T)), a1=Math.min(maxAxis,Math.floor(high/T));
+      const b0=Math.max(minOther,Math.floor(other/T)), b1=Math.min(maxOther,Math.floor((other+otherSize-eps)/T));
+      const consider=(a,ch)=>{
+        const start=a*T,end=start+T;
+        const platform=axis===1&&oneWay&&!topo&&!nave&&delta>0&&ch==='='&&pos+size<=start+eps;
+        if(!solido(ch)&&!platform)return;
+        if(!platform&&pos<end-eps&&pos+size>start+eps){travel=0;return;}
+        if(delta>0&&start>=pos+size-eps)travel=Math.min(travel,Math.max(0,start-(pos+size)));
+        if(delta<0&&end<=pos+eps)travel=Math.max(travel,Math.min(0,end-pos));
+      };
+      for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++)consider(a,axis===0?L(a,b):L(b,a));
+      // Bordas laterais são sólidas mesmo fora da altura do cenário (exceto nave).
+      if(axis===0&&!nave){if(delta<0)travel=Math.max(travel,Math.min(0,-j.x));else travel=Math.min(travel,Math.max(0,g.w*T-j.x-j.w));}
+      return travel;
+    }
     function moverEixo(j, dx, dy) {
-      const n = Math.max(1, F.subpassos | 0);
-      const sx = dx / n, sy = dy / n; let bateuX = false, bateuY = false;
-      for (let i = 0; i < n; i++) {
-        if (sx) {
-          const nx = j.x + sx;
-          if (!colide(nx, j.y, j.w, j.h)) j.x = nx;
-          else {
-            // degrau: sobe um pedacinho de bloco sozinho (evita travar em quina baixa)
-            let subiu = false;
-            if (!topo && !nave && j.chao && F.degrau > 0) {
-              for (let d = 1; d <= Math.round(F.degrau * T); d++) if (!colide(nx, j.y - d, j.w, j.h)) { j.x = nx; j.y -= d; subiu = true; break; }
-            }
-            if (topo && !subiu && F.folgaQuina > 0) { // escorrega na quina (mundo visto de cima)
-              for (let d = 1; d <= F.folgaQuina; d++) { if (!colide(nx, j.y - d, j.w, j.h)) { j.y -= d; j.x = nx; subiu = true; break; } if (!colide(nx, j.y + d, j.w, j.h)) { j.y += d; j.x = nx; subiu = true; break; } }
-            }
-            if (!subiu) { // encosta
-              const passo = Math.sign(sx); while (!colide(j.x + passo, j.y, j.w, j.h) && Math.abs(passo) > 0) { j.x += passo; if (Math.abs(j.x - nx) < 1) break; }
-              bateuX = true;
-            }
+      const n=Math.max(1,Math.min(64,F.subpassos|0)),sx=dx/n,sy=dy/n;
+      let bateuX=false,bateuY=false;
+      const clear=(d,wanted)=>Math.abs(d-wanted)<1e-7;
+      function tryOffset(axis,delta,offset) {
+        const other=1-axis, k=other===0?'x':'y',dest=axis===0?'x':'y';
+        if(!clear(sweepAxis(j,offset,other,false),offset))return false;
+        const shifted={...j,[k]:j[k]+offset};
+        if(!clear(sweepAxis(shifted,delta,axis),delta))return false;
+        j[k]=shifted[k];j[dest]+=delta;return true;
+      }
+      for(let i=0;i<n;i++){
+        if(sx){
+          const d=sweepAxis(j,sx,0);
+          if(clear(d,sx))j.x+=sx;
+          else{
+            let moved=false;
+            if(!topo&&!nave&&j.chao&&F.degrau>0)for(let k=1;k<=Math.min(T,Math.round(F.degrau*T));k++){if(tryOffset(0,sx,-k)){moved=true;break;}}
+            if(topo&&!moved&&F.folgaQuina>0)for(let k=1;k<=Math.min(T,F.folgaQuina);k++){if(tryOffset(0,sx,-k)||tryOffset(0,sx,k)){moved=true;break;}}
+            if(!moved){j.x+=d;bateuX=true;}
           }
         }
-        if (sy) {
-          const ny = j.y + sy, yAntes = j.y;
-          if (!colide(j.x, ny, j.w, j.h)) {
-            j.y = ny;
-            if (!topo && !nave && sy > 0) { const topoPlat = tocaUmaVia(j, yAntes); if (topoPlat !== null) { j.y = topoPlat - j.h; bateuY = true; } }
-          } else {
-            let desviou = false;
-            if (sy < 0 && F.folgaQuina > 0) { // bate a cabeça na quina: empurra de lado (perdão de quina)
-              for (let d = 1; d <= F.folgaQuina; d++) { if (!colide(j.x - d, ny, j.w, j.h)) { j.x -= d; j.y = ny; desviou = true; break; } if (!colide(j.x + d, ny, j.w, j.h)) { j.x += d; j.y = ny; desviou = true; break; } }
-            }
-            if (topo && !desviou && F.folgaQuina > 0) {
-              for (let d = 1; d <= F.folgaQuina; d++) { if (!colide(j.x - d, ny, j.w, j.h)) { j.x -= d; j.y = ny; desviou = true; break; } if (!colide(j.x + d, ny, j.w, j.h)) { j.x += d; j.y = ny; desviou = true; break; } }
-            }
-            if (!desviou) { const p = Math.sign(sy); let k = 0; while (!colide(j.x, j.y + p, j.w, j.h) && k++ < T) j.y += p; bateuY = true; }
+        if(sy){
+          const d=sweepAxis(j,sy,1);
+          if(clear(d,sy))j.y+=sy;
+          else{
+            let moved=false;
+            if((sy<0||topo)&&F.folgaQuina>0)for(let k=1;k<=Math.min(T,F.folgaQuina);k++){if(tryOffset(1,sy,-k)||tryOffset(1,sy,k)){moved=true;break;}}
+            if(!moved){j.y+=d;bateuY=true;}
           }
         }
       }
-      return { bateuX, bateuY };
+      return {bateuX,bateuY};
     }
 
     function atualizarJogador(dt) {
@@ -305,15 +324,15 @@
       const j = st.j;
       for (const e of st.inimigos) {
         if (!e.vivo) continue;
-        if (nave || e.tipo === 'V') { e.x += e.vx * dt; e.y = e.base + Math.sin(st.t * 2 + e.x * 0.02) * T * 0.8; }
+        if (nave || e.tipo === 'V') { const dx=e.vx*dt, moved=sweepAxis(e,dx,0,false);e.x+=moved;if(Math.abs(moved-dx)>1e-7)e.vx=-e.vx;const target=e.base+Math.sin(st.t*2+e.x*.02)*T*.8;e.y+=sweepAxis(e,target-e.y,1,false); }
         else if (topo) {
-          const nx = e.x + e.vx * dt; if (colide(nx, e.y, e.w, e.h)) e.vx = -e.vx; else e.x = nx;
+          const dx=e.vx*dt, moved=sweepAxis(e,dx,0);e.x+=moved;if(Math.abs(moved-dx)>1e-7)e.vx=-e.vx;
         } else {
           e.vy = Math.min(e.vy + F.gravidade * dt, 900);
           const nx = e.x + e.vx * dt;
           const frente = e.vx > 0 ? nx + e.w : nx; const borda = !solido(L(Math.floor(frente / T), Math.floor((e.y + e.h + 2) / T))) && L(Math.floor(frente / T), Math.floor((e.y + e.h + 2) / T)) !== '=';
-          if (colide(nx, e.y, e.w, e.h) || borda) e.vx = -e.vx; else e.x = nx;
-          const ny = e.y + e.vy * dt; if (colide(e.x, ny, e.w, e.h)) e.vy = 0; else e.y = ny;
+          if(borda)e.vx=-e.vx;else{const dx=e.vx*dt,moved=sweepAxis(e,dx,0);e.x+=moved;if(Math.abs(moved-dx)>1e-7)e.vx=-e.vx;}
+          const dy=e.vy*dt,movedY=sweepAxis(e,dy,1);e.y+=movedY;if(Math.abs(movedY-dy)>1e-7)e.vy=0;
         }
         // contato
         if (j.x < e.x + e.w && j.x + j.w > e.x && j.y < e.y + e.h && j.y + j.h > e.y) {

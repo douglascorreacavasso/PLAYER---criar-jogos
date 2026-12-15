@@ -5,3 +5,6 @@ A validação topológica anterior não detectava interseções. Solid Guard ver
 Teste: node PROGRAMA_V1/tests/solidez.test.js.
 
 Regressão encontrada: relevo 0,08 no cubo de 12.288 triângulos cruza faces junto à quina. O teste antigo esperava aceitação e foi alterado explicitamente para exigir rejeição e verificar que relevo 0,005 é válido. A superfície plana muito subdividida apresentava falso positivo por tolerância de corte de planos, corrigido com tolerância numérica separada. Exportações diretas de OBJ também passam pela validação. Histórico de pesos não é alterado por pintura bloqueada.
+
+## Motor de jogo 2D
+A colisão com ladrilhos usava apenas posições finais de subpassos e permissões de quina/degrau que podiam saltar obstáculos. A varredura axial agora limita o deslocamento ao primeiro contato; testa também os dois trajetos de desvios, mantém plataformas de mão única como exceção explícita e trata inimigos comuns/voadores contra as paredes. Não converte jogadores/inimigos entre si em corpos rígidos: contato de dano e coleta permanece mecânica de jogo. Não substitui física 3D. Teste: node PROGRAMA_V1/tests/solidez_2d.test.js.
