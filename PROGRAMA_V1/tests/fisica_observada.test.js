@@ -1,0 +1,7 @@
+'use strict';
+const P=require('../web/engines/physics_recognition.js'),M=require('../web/engines/mechanics_evidence.js'),assert=require('node:assert/strict');let n=0;const ok=v=>{assert.ok(v);n++;};
+for(let k=0;k<20;k++){const g=.8+k*.04,v=-g*.4,points=Array.from({length:11},(_,i)=>{const t=i*.08;return {time:3+t,center:[.2+.1*t,.5+v*t+.5*g*t*t]};});const f=P.fit(points);ok(f.candidate);ok(Math.abs(f.acceleration-g)<1e-8);ok(Math.abs(f.vy-v)<1e-8);ok(f.rmse<1e-8);ok(Math.abs(f.apex-.4)<1e-8);const cal=P.calibrate(f,480,{fixedCamera:true,verifiedObject:true});ok(Math.abs(cal.gravidade-g*480)<=.5);ok(Math.abs(cal.pulo+v*480)<=.5);ok(M.analyze(points).events.some(e=>e.type==='ápice aparente'));}
+const steady=Array.from({length:6},(_,i)=>({time:i*.1,center:[.4,.4]}));ok(!P.fit(steady).candidate);ok(P.fit(steady).r2===null);ok(M.analyze(steady).events.length===0);
+const reverse=[.1,.2,.3,.2,.1].map((x,i)=>({time:i*.1,center:[x,.5]}));ok(M.analyze(reverse).events.some(e=>e.type==='inversão horizontal aparente'));
+for(const fn of [()=>P.fit(steady.slice(0,3)),()=>P.fit(steady.map(p=>({...p,time:0}))),()=>P.calibrate(P.fit(steady),480,{fixedCamera:true,verifiedObject:true}),()=>M.analyze([])]){let rejected=false;try{fn()}catch(e){rejected=true}ok(rejected);}
+console.log(n+' verificações de física e mecânicas aprovadas');
