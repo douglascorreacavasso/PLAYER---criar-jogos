@@ -154,12 +154,13 @@
             h('div', { class: 'linha' },
               h('button', { class: 'bt forte', dica: 'Jogar|Abre o exemplo para jogar agora (F5 fecha).', onclick: () => App.testar(Generos.projetoExemplo(ex)) }, '▶ Jogar'),
               h('button', { class: 'bt', dica: 'Variação|Gera outra fase do mesmo jeito e abre para jogar.', onclick: () => App.testar(Generos.projetoExemplo(ex, 1 + Math.floor(Math.random() * 50))) }, '🎲 Variação'),
-              h('button', { class: 'bt', dica: 'Abrir como meu|Copia o exemplo para um projeto seu, que você pode mudar.', onclick: () => { const p = Generos.projetoExemplo(ex); p.id = Generos.novoId(); App.abrirProjeto(p); App.mudou(); } }, 'Abrir como meu'),
+              h('button', { class: 'bt', dica: 'Abrir como meu|Copia o exemplo para um projeto seu, que você pode mudar.', onclick: () => { const p = Generos.projetoExemplo(ex); p.id = Generos.novoId(); if(App.abrirProjeto(p)) App.mudou(); } }, 'Abrir como meu'),
               h('button', { class: 'bt', dica: 'Guardar no baú|Guarda o jeito deste jogo (tipo, regras, física) como itens no baú.', onclick: () => App.guardarJogoNoBau(Generos.projetoExemplo(ex), 'exemplo') }, '🧰')));
         })));
     },
   });
   function miniatura(cv, p) {
+    if(p.mechanics&&window.PlayerMechanicsView){PlayerMechanicsView.draw(cv,PlayerMechanics.create(p.mechanics.type,p.mechanics.config));return;}
     const cx = cv.getContext('2d'); cx.fillStyle = (p.fases[0] && p.fases[0].fundo) || '#26283b'; cx.fillRect(0, 0, cv.width, cv.height);
     if (p.genero === '3d') { cx.fillStyle = '#9fc5e8'; cx.font = '600 22px Segoe UI'; cx.fillText('3D', 120, 66); return; }
     const m = p.fases[0].mapa, T = Math.min(cv.width / Math.min(60, m[0].length), cv.height / m.length);

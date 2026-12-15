@@ -6,7 +6,7 @@ const native=[
  {id:'corredor',nome:'Corrida do bosque',dim:'2d',genre:'corredor',desc:'Corrida automática e obstáculo; sobreviver ao tempo.',map:['..............................','..............................','.P.......^..................F.','##############################'],rules:{vidas:3,tempo:2,meta:{tipo:'tempo'}}},
  {id:'aventura',nome:'Câmara da chave',dim:'2d',genre:'aventura',desc:'Chave necessária para atravessar a porta e alcançar a saída.',map:['############','#P.C.D...F.#','############'],rules:{vidas:3,meta:{tipo:'chegada'}}},
  {id:'labirinto',nome:'Caminhos cruzados',dim:'2d',genre:'labirinto',desc:'Percorrer corredores e escolher o caminho até a saída.',map:['#########','#P..#..F#','###.#.###','#.......#','#########'],rules:{vidas:3,meta:{tipo:'chegada'}}},
- {id:'nave',nome:'Patrulha estelar',dim:'2d',genre:'nave',desc:'Rolagem e disparos fictícios contra inimigo voador.',map:['########################','........................','..P........V.........F.','........................','########################'],rules:{vidas:3,meta:{tipo:'chegada'}}},
+ {id:'nave',nome:'Patrulha estelar',dim:'2d',genre:'nave',desc:'Rolagem e disparos fictícios contra inimigo voador.',map:['########################','........................','..P........V.........F..','........................','########################'],rules:{vidas:3,meta:{tipo:'chegada'}}},
  {id:'3d',nome:'Ilha de plataformas',dim:'3d',genre:'3d',desc:'Mundo de blocos, saltos, gravidade, moedas e chegada.'}
 ];
 function entries(M){return [...special.map(id=>({id,nome:M.defs[id].name,dim:M.defs[id].dim,genre:'mecanica',desc:M.defs[id].help})),...native];}

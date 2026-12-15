@@ -112,6 +112,7 @@
     if (!mesas[id]) return;
     const m = mesas[id];
     if (m.precisaProjeto) garantirProjeto();
+    if(projeto?.mechanics&&['m2d','m3d','pixel','validacao_jogabilidade'].includes(id)){toast('Este jogo usa mecânica especializada. Edite suas regras na mesa Editor de jogo-base.','aviso');return;}
     if (atual && mesas[atual] && mesas[atual].fechar) try { mesas[atual].fechar(); } catch (e) { console.warn(e); }
     let box = $('#mesa-' + id);
     if (!box) { box = h('section', { class: 'mesa', id: 'mesa-' + id }); $('#palco').append(box); m.montar(box); }
@@ -121,10 +122,10 @@
   }
 
   // ------------------------------------------------------------------ testar o jogo (janela por cima)
-  let jogoTeste = null;
+  let jogoTeste = null, projetoTeste = null;
   function testar(p) {
     p = p || projeto; if (!p) { toast('Abra ou crie um projeto primeiro.', 'aviso'); return; }
-    fecharTeste();
+    fecharTeste(); projetoTeste=clonar(p);
     const cap = $('#teste'); cap.hidden = false;
     const area = $('#teste-area'); area.innerHTML = '';
     $('#teste-titulo').textContent = 'Testando: ' + p.nome;
@@ -207,7 +208,7 @@
     $('#bt-tutorial').onclick = () => G.Padrao.refazerTutorial();
     $('#bt-manual').onclick = async () => { try { const r = await api('/api/player/manual', {}); toast('Manual aberto: ' + r.arquivo); } catch (e) { toast(e.message, 'erro'); } };
     $('#teste-fechar').onclick = fecharTeste;
-    $('#teste-reiniciar').onclick = () => testar();
+    $('#teste-reiniciar').onclick = () => testar(projetoTeste||projeto);
     $('#teste-pausa').onclick = () => { if (jogoTeste && jogoTeste.estado) jogoTeste.estado.pausa = !jogoTeste.estado.pausa; };
     addEventListener('resize', ajustarTeste);
     addEventListener('keydown', e => {
