@@ -36,7 +36,8 @@ case 'moss':tint([.15,.32,.08]);s.height=clamp(s.height+a*.12);s.rough=mix(s.rou
 } }
 s.ao=clamp(.55+.45*s.height);return s;}
 
-function normalize(o={}){const n=(k,d,a,b)=>typeof o[k]==='number'&&Number.isFinite(o[k])?clamp(o[k],a,b):d;return {schema:o.schema===2?2:1,detail:n('detail',.65,0,1),relief:n('relief',.6,0,1),strokes:strokes(o.strokes),kind:kinds.includes(o.kind)?o.kind:'stone',level:Math.round(n('level',5,1,10)),seed:Math.round(n('seed',42,0,2147483647)),cols:Math.round(n('cols',6,2,24)),rows:2*Math.round(n('rows',8,2,24)/2),joint:n('joint',.045,.005,.15),irregular:n('irregular',.25,0,1),wear:n('wear',.2,0,1),moss:n('moss',.15,0,1),wet:n('wet',.1,0,1),rough:n('rough',.7,.04,1),metal:n('metal',o.kind==='metal'?1:0,0,1),color:typeof o.color==='string'&&/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#85796b'};}
+function validReference(r){return r?.version===1&&[4,8,16,32].every(n=>typeof r.pyramid?.[n]==='string'&&r.pyramid[n].length===n*n*6&&/^[0-9a-f]+$/i.test(r.pyramid[n]));}
+function normalize(o={}){const n=(k,d,a,b)=>typeof o[k]==='number'&&Number.isFinite(o[k])?clamp(o[k],a,b):d;return {...(validReference(o.reference)?{reference:{version:1,pyramid:{...o.reference.pyramid}}}:{}),schema:o.schema===2?2:1,detail:n('detail',.65,0,1),relief:n('relief',.6,0,1),strokes:strokes(o.strokes),kind:kinds.includes(o.kind)?o.kind:'stone',level:Math.round(n('level',5,1,10)),seed:Math.round(n('seed',42,0,2147483647)),cols:Math.round(n('cols',6,2,24)),rows:2*Math.round(n('rows',8,2,24)/2),joint:n('joint',.045,.005,.15),irregular:n('irregular',.25,0,1),wear:n('wear',.2,0,1),moss:n('moss',.15,0,1),wet:n('wet',.1,0,1),rough:n('rough',.7,.04,1),metal:n('metal',o.kind==='metal'?1:0,0,1),color:typeof o.color==='string'&&/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#85796b'};}
 function hash(x,y,s){let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(s,1274126177);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;}
 function noise(u,v,n,s){const x=u*n,y=v*n,i=Math.floor(x),j=Math.floor(y),a=smooth(x-i),b=smooth(y-j);const at=(x,y)=>hash(mod(x,n),mod(y,n),s);return mix(mix(at(i,j),at(i+1,j),a),mix(at(i,j+1),at(i+1,j+1),a),b);}
 function legacySample(p,u,v){u=mod(u,1);v=mod(v,1);const n=noise(u,v,16,p.seed),fine=noise(u,v,64,p.seed+1),macro=noise(u,v,4,p.seed+2);let h=.5,shade=1,j=0;
@@ -119,7 +120,9 @@ function modernSample(p,u,v){
  result.ao=clamp(1-t.cavity*.32-Math.max(0,.5-result.height)*.18);
  return result;
 }
-function sample(p,u,v){return p.schema===2?modernSample(p,u,v):legacySample(p,u,v);}
+function refColor(r,u,v,n){const x=mod(u,1)*n-.5,y=mod(v,1)*n-.5,ix=Math.floor(x),iy=Math.floor(y),a=x-ix,b=y-iy;const at=(i,j,k)=>parseInt(r.pyramid[n].slice((mod(j,n)*n+mod(i,n))*6+k*2,(mod(j,n)*n+mod(i,n))*6+k*2+2),16)/255;return [0,1,2].map(k=>mix(mix(at(ix,iy,k),at(ix+1,iy,k),a),mix(at(ix,iy+1,k),at(ix+1,iy+1,k),a),b));}
+function referenceSample(p,u,v){u=mod(u,1);v=mod(v,1);const L=p.level,n=L===2?4:L===3?8:L===4?16:32,base=rgb(p.color),c=L===1?base:refColor(p.reference,u,v,n),lum=a=>a[0]*.2126+a[1]*.7152+a[2]*.0722,coarse=refColor(p.reference,u,v,4),contrast=lum(c)-lum(coarse);let height=L>=4?clamp(.5+contrast*.8*p.relief):.5; if(L>=6)height=clamp(height+(noise(u,v,96,p.seed+50)-.5)*.015*p.detail);return applyBrushes(p,u,v,{color:c,height,rough:p.rough,metal:p.metal,ao:1,mask:0});}
+function sample(p,u,v){if(p.reference)return referenceSample(p,u,v);return p.schema===2?modernSample(p,u,v):legacySample(p,u,v);}
 function mipmap(data,n,map='albedo'){
  if(!Number.isInteger(n)||n<2||n%2||data.length!==n*n*4)throw Error('Mapa inválido para mipmap');
  const size=n/2,out=new Uint8ClampedArray(size*size*4),linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4,srgb=x=>x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;
