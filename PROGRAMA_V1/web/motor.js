@@ -274,7 +274,7 @@
         const v = F.vel * 1.1;
         j.vx = (ent.dir - ent.esq) * v; j.vy = (ent.baixo - ent.cima) * v;
         moverEixo(j, j.vx * dt + (F.rolagem || 80) * dt, 0); moverEixo(j, 0, j.vy * dt);
-        j.x = Math.max(st.cam.x + 4, Math.min(j.x, st.cam.x + vistaW() - j.w - 4)); j.y = Math.max(0, Math.min(j.y, g.h * T - j.h));
+        const boundedX=Math.max(st.cam.x+4,Math.min(j.x,st.cam.x+vistaW()-j.w-4)),boundedY=Math.max(0,Math.min(j.y,g.h*T-j.h));j.x+=sweepAxis(j,boundedX-j.x,0,false);j.y+=sweepAxis(j,boundedY-j.y,1,false);
         if (colide(j.x, j.y, j.w, j.h)) dano('parede');
         j.tiroT -= dt;
         if ((ent.acao || ent.pulo) && j.tiroT <= 0) { st.tiros.push({ x: j.x + j.w, y: j.y + j.h / 2 - 2, vx: 520 }); j.tiroT = 0.22; som('tiro'); disparar('tiro'); }

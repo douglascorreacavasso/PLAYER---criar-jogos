@@ -8,3 +8,5 @@ Regressão encontrada: relevo 0,08 no cubo de 12.288 triângulos cruza faces jun
 
 ## Motor de jogo 2D
 A colisão com ladrilhos usava apenas posições finais de subpassos e permissões de quina/degrau que podiam saltar obstáculos. A varredura axial agora limita o deslocamento ao primeiro contato; testa também os dois trajetos de desvios, mantém plataformas de mão única como exceção explícita e trata inimigos comuns/voadores contra as paredes. Não converte jogadores/inimigos entre si em corpos rígidos: contato de dano e coleta permanece mecânica de jogo. Não substitui física 3D. Teste: node PROGRAMA_V1/tests/solidez_2d.test.js.
+
+Teste adicional reproduz duas peças fechadas inicialmente separadas, com uma delas vinculada ao antebraço: a rotação que a faz ocupar o volume da outra é rejeitada. Também foi removida a correção de posição da nave por atribuição direta de coordenadas; os limites de câmera passam pela varredura de sólidos.
