@@ -23,3 +23,7 @@ Causa: N2/N3 e N7–N10 tinham lógica essencialmente idêntica; prévia gráfic
 
 ### Emendas reais e iluminação de referência
 Teste bilateral de limites UV (não apenas u e u+1) detectou salto de altura/cor de até 0,196 no tecido com colunas ímpares. A trama revisada possui alternância contínua e contagem par de repetições. Testes em sete materiais, quatro níveis e quatro contagens de colunas, nos dois eixos. O comparador exibe albedo e prévia direcional CPU com normal derivada da altura, resposta Lambert para N1–N4, aproximação microfacet GGX/Schlick para N5+, rugosidade e metalicidade e AO aproximado; não é PBR integrado ao mundo, HDRI ou bake. Os níveis N9/N10 permanecem prévias procedurais. Teste texturas_emendas.test.js. A inspeção estética humana, resolução 4K/8K e reprodução no desktop completo continuam pendentes.
+
+### Evidência de geração — matriz real
+![Matriz V2](EVIDENCIAS/TEXTURAS_V2_N1_N10.png)
+Imagem PNG produzida diretamente com os pixels de PlayerTexture.preview, não por IA generativa: colunas N1 a N10; linhas pedra, tijolo, madeira, metal, concreto, ladrilho e tecido. Cada amostra 64×64, seed 42, preset V2, mesma direção de luz padrão. Não é screenshot do jogo, nem resolução de produção. Regressões reexecutadas: 2.904 texturas legadas, 389 pincéis, 53 traçado, 13 aplicação localizada, 137 materiais por face, 153 relevo, 789 multimotor. As baterias novas de matriz e emendas totalizam 68.324 verificações (incluindo assertivas por texel de normal reduzida). A seleção de material em V1 continua no gerador antigo até atualização explícita.
