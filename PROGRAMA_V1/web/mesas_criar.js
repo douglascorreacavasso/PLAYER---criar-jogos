@@ -147,6 +147,7 @@
     nome: 'Exemplos jogáveis', icone: '🕹', grupo: 'Começar', dica: 'Jogos prontos de vários tipos para jogar, copiar e fazer variações.',
     montar(box) {
       box.append(h('div', { class: 'cab' }, h('h2', {}, 'Exemplos jogáveis'), h('p', { class: 'fraco' }, 'Jogue, faça uma variação (fase nova com as mesmas regras) ou abra como projeto seu para mexer. O que você gostar vai para o baú.')),
+        h('button',{class:'bt forte',onclick:()=>App.ir('biblioteca_modelos')},'Abrir biblioteca ampliada: 1D, 2D e 3D'),
         h('div', { class: 'grade-cartoes', id: 'ex-lista' }, ...Generos.EXEMPLOS.map(ex => {
           const g = Generos.GENEROS[ex.genero]; const mini = h('canvas', { width: 280, height: 120, class: 'mini' });
           setTimeout(() => miniatura(mini, Generos.projetoExemplo(ex)), 30);

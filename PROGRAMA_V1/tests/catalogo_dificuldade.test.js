@@ -15,7 +15,7 @@ for(const type of Object.keys(M.defs))for(const difficulty of M.difficulties){
 for(let period=2;period<=8;period++)for(let gate=2;gate<=8;gate++){
  const c={...M.variant('linha'),period,gate,length:14,limit:100},g=M.create('linha',c);for(let i=0;i<100&&!g.state.fim;i++){const old=g.state.x;tap(g,'dir');if(g.state.x===gate&&old!==gate)ok(g.state.gateOpen);}ok(g.state.fim?.venceu);
 }
-for(let i=0;i<20;i++){const c={...M.variant('lancamento'),angle:10,power:100,shots:1},g=M.create('lancamento',c);tap(g,'acao');for(let j=0;j<600&&!g.state.fim;j++)g.step();ok(g.state.fim?.venceu===false);}
+for(let i=0;i<20;i++){const c={...M.variant('lancamento'),angle:10+i%5*5,power:100+Math.floor(i/5)*10,shots:1},g=M.create('lancamento',c);tap(g,'acao');for(let j=0;j<600&&!g.state.fim;j++)g.step();ok(g.state.fim?.venceu===false);}
 const blocked=M.create('caixas',M.variant('caixas'));tap(blocked,'baixo');const before=blocked.state.boxes.slice();tap(blocked,'baixo');ok(JSON.stringify(before)===JSON.stringify(blocked.state.boxes),'cannot push two boxes');
 const fake={novoId:()=>String(Math.random()),mundo3dPadrao:()=>({})};for(const type of Object.keys(M.defs)){const a=C.project(M,fake,type,'facil'),b=C.project(M,fake,type,'dificil');ok(a.dificuldadeBase==='facil'&&b.dificuldadeBase==='dificil');ok(JSON.stringify(a.mechanics.config)!==JSON.stringify(b.mechanics.config));}
 console.log(n+' verificações de dificuldade e estresse aprovadas; '+won+' vitórias nas variantes especializadas');

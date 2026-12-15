@@ -117,3 +117,6 @@ Teste do HTML gerado com fontes reais: 24 verificações de montagem/estrutura e
 
 ### CI proposto e configurado
 Workflow PLAYER quality gate executa testes Python/Node em Linux e Windows a cada push na main, PR ou acionamento manual, com permissões de leitura e limite de 20 minutos. A03: configuração criada, aprovação efetiva depende do resultado das execuções no GitHub Actions; não declarar verde antes de consultar resultados. Nenhum instalador ou teste de GPU produzido nesta rodada.
+
+## Biblioteca de gêneros e mecânicas — aplicação D01/D08
+Ver [BIBLIOTECA_JOGOS.md](BIBLIOTECA_JOGOS.md) e [MATRIZ_GENEROS.md](MATRIZ_GENEROS.md). Entrega inicial: 12 jogos-base originais, seis deles com três dificuldades; 24 configurações totais, 24 vitórias por controle automatizado (18 especializadas, seis nativas). 12 bases e 12 variantes adicionais em JSON no repositório. Exportação HTML montada para as 12 bases; ainda não executada no navegador completo. D01/D08 parciais: gêneros complexos e teste de integração profissional ainda pendentes.

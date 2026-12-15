@@ -1,0 +1,51 @@
+{
+  "versao": 1,
+  "id": "base-voo-dificil",
+  "nome": "Voo entre torres — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Espaço dá um impulso para cima; atravesse todas as aberturas sem tocar as torres.",
+  "origem": "biblioteca_v2:voo",
+  "exemploBase": "voo",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "voo",
+    "config": {
+      "gates": [
+        {
+          "x": 250,
+          "y": 230
+        },
+        {
+          "x": 440,
+          "y": 265
+        },
+        {
+          "x": 630,
+          "y": 220
+        }
+      ],
+      "gap": 120,
+      "speed": 145,
+      "gravity": 560,
+      "impulse": 235
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

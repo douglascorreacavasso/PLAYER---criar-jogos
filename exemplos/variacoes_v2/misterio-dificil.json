@@ -1,0 +1,46 @@
+{
+  "versao": 1,
+  "id": "base-misterio-dificil",
+  "nome": "Mistério do farol — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → escolhem pista, X investiga. Depois de ler todas, ↑ ↓ escolhem hipótese, Espaço confirma.",
+  "origem": "biblioteca_v2:misterio",
+  "exemploBase": "misterio",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "misterio",
+    "config": {
+      "clues": [
+        "A lanterna apagou antes da meia-noite.",
+        "O fusível estava rompido; não havia marcas de arrombamento.",
+        "O diário relata uma sobrecarga durante a tempestade.",
+        "O medidor registrou um pico de tensão."
+      ],
+      "choices": [
+        "Relógio atrasado",
+        "Falha elétrica",
+        "Porta trancada",
+        "Falta de combustível"
+      ],
+      "answer": 1
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

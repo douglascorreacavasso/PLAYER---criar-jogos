@@ -1,0 +1,42 @@
+{
+  "versao": 1,
+  "id": "base-linha-dificil",
+  "nome": "Trilha de pulsos — dificil",
+  "genero": "mecanica",
+  "dimensao": "1d",
+  "historia": "← → deslocam uma casa; X aguarda. O portão abre apenas em certos pulsos. Colete os pontos e chegue ao fim.",
+  "origem": "biblioteca_v2:linha",
+  "exemploBase": "linha",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "linha",
+    "config": {
+      "length": 20,
+      "coins": [
+        3,
+        10,
+        16
+      ],
+      "gate": 9,
+      "period": 5,
+      "limit": 50
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

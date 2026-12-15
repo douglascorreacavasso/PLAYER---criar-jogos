@@ -1,0 +1,49 @@
+{
+  "versao": 1,
+  "id": "base-lancamento-dificil",
+  "nome": "Alvos de estilingue — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → ângulo, ↑ ↓ força, X lança. Acerte os alvos com os disparos disponíveis.",
+  "origem": "biblioteca_v2:lancamento",
+  "exemploBase": "lancamento",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "lancamento",
+    "config": {
+      "targets": [
+        {
+          "x": 360,
+          "y": 340,
+          "r": 24
+        },
+        {
+          "x": 510,
+          "y": 340,
+          "r": 26
+        }
+      ],
+      "shots": 2,
+      "gravity": 240,
+      "angle": 45,
+      "power": 280
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

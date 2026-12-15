@@ -1,0 +1,42 @@
+{
+  "versao": 1,
+  "id": "base-caixas-facil",
+  "nome": "Depósito de caixas — facil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas movem. Empurre (não puxe) cada caixa até um alvo; caixas e paredes são sólidas.",
+  "origem": "biblioteca_v2:caixas",
+  "exemploBase": "caixas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "caixas",
+    "config": {
+      "map": [
+        "#######",
+        "#.....#",
+        "#.P...#",
+        "#.B.G.#",
+        "#.....#",
+        "#######"
+      ],
+      "limit": 100
+    }
+  },
+  "dificuldadeBase": "facil"
+}
