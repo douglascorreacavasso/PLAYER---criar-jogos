@@ -6,9 +6,9 @@ const overlaps=(a,b,e)=>a.min.every((v,k)=>v<=b.max[k]+e&&b.min[k]<=a.max[k]+e);
 function pair(a,b,shared,e){
  const n=unit(cross(sub(a[1],a[0]),sub(a[2],a[0]))),m=unit(cross(sub(b[1],b[0]),sub(b[2],b[0]))),da=a.map(p=>dot(sub(p,b[0]),m)),db=b.map(p=>dot(sub(p,a[0]),n));
  if(da.every(v=>v>e)||da.every(v=>v< -e)||db.every(v=>v>e)||db.every(v=>v< -e))return false;
- const axis=cross(n,m),l=len(axis);
- if(l<1e-8){
- if(db.some(v=>Math.abs(v)>e))return false;
+ const pe=Math.max(1e-14,e*1e-4),axis=cross(n,m),l=len(axis);
+ if(l<1e-12){
+ if(db.some(v=>Math.abs(v)>pe))return false;
  const k=n.map(Math.abs).indexOf(Math.max(...n.map(Math.abs))),pr=p=>p.filter((_,i)=>i!==k),A=a.map(pr),B=b.map(pr),S=shared.map(pr),orient=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]),sign=Math.sign(orient(...B));let poly=A;
  for(let i=0;i<3&&poly.length;i++){const p=B[i],q=B[(i+1)%3],next=[],tol=e*Math.hypot(q[0]-p[0],q[1]-p[1]);for(let j=0;j<poly.length;j++){const u=poly[j],v=poly[(j+1)%poly.length],x=sign*orient(p,q,u),y=sign*orient(p,q,v),inside=x>=-tol,other=y>=-tol;if(inside)next.push(u);if(inside!==other&&Math.abs(x-y)>1e-30)next.push(mix(u,v,Math.max(0,Math.min(1,x/(x-y)))));}poly=next;}
  if(!poly.length)return false;if(!S.length)return true;
@@ -16,7 +16,7 @@ function pair(a,b,shared,e){
  return poly.some(p=>distance(p)>e*8);
  }
  const u=axis.map(x=>x/l),origin=a[0];
- function interval(t,d){const ps=[];for(let i=0;i<3;i++){const j=(i+1)%3;if(Math.abs(d[i])<=e)ps.push(t[i]);if((d[i]>e&&d[j]<-e)||(d[i]<-e&&d[j]>e))ps.push(mix(t[i],t[j],d[i]/(d[i]-d[j])));}const v=ps.map(p=>dot(sub(p,origin),u));return v.length?[Math.min(...v),Math.max(...v)]:null;}
+ function interval(t,d){const ps=[];for(let i=0;i<3;i++){const j=(i+1)%3;if(Math.abs(d[i])<=pe)ps.push(t[i]);if((d[i]>pe&&d[j]<-pe)||(d[i]<-pe&&d[j]>pe))ps.push(mix(t[i],t[j],d[i]/(d[i]-d[j])));}const v=ps.map(p=>dot(sub(p,origin),u));return v.length?[Math.min(...v),Math.max(...v)]:null;}
  const x=interval(a,da),y=interval(b,db);if(!x||!y)return false;const lo=Math.max(x[0],y[0]),hi=Math.min(x[1],y[1]);if(lo>hi+e)return false;if(!shared.length)return true;const s=shared.map(p=>dot(sub(p,origin),u));return lo<Math.min(...s)-e*8||hi>Math.max(...s)+e*8;
 }
 function inspect(m,{budget=2500000}={}){

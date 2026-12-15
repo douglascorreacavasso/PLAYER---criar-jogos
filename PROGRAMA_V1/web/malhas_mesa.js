@@ -8,8 +8,8 @@
  function persist(){if(!App.p)return;App.p.malhaEditor=snapshot();App.mudou();}
  function apply(fn,nextKind=kind,op='same',arg=null){try{const next=M.assertSolid(fn()),mapped=F.remap(materials,mesh,next,op,arg);undo.push(snapshot());if(undo.length>12)undo.shift();redo=[];mesh=next;materials=mapped;kind=nextKind;sel=null;persist();draw();setStatus('Operação aplicada.');}catch(e){setStatus(e.message);}}
  function restore(s){M.assertSolid(s.mesh);mesh=s.mesh;materials=F.state(mesh.f.length,s.materials,window.PlayerTexture.normalize);profile=s.profile;kind=s.kind;sel=null;persist();draw();}
- function back(){if(undo.length){redo.push(snapshot());restore(undo.pop());}}
- function forward(){if(redo.length){undo.push(snapshot());restore(redo.pop());}}
+ function back(){if(undo.length){const next=undo[undo.length-1],current=snapshot();M.assertSolid(next.mesh);restore(next);undo.pop();redo.push(current);}}
+ function forward(){if(redo.length){const next=redo[redo.length-1],current=snapshot();M.assertSolid(next.mesh);restore(next);redo.pop();undo.push(current);}}
  function open(p){if(project!==p){project=p;undo=[];redo=[];sel=null;const s=p.malhaEditor;mesh=s&&M.inspect(s.mesh).ok?M.copy(s.mesh):M.primitive('cube');materials=F.state(mesh.f.length,s?.materials,window.PlayerTexture.normalize);kind=s&&s.kind||'cube';profile=s&&Number.isInteger(s.profile)&&s.profile>=1&&s.profile<=10?s.profile:5;}draw();}
  function projectPoints(cv){const a=yaw*Math.PI/180,b=pitch*Math.PI/180;let radius=1;for(const p of mesh.v)radius=Math.max(radius,Math.hypot(...p));const z=.36*Math.min(cv.width,cv.height)/radius;return mesh.v.map(([x,y,w])=>{let X=x*Math.cos(a)+w*Math.sin(a),Z=-x*Math.sin(a)+w*Math.cos(a),Y=y*Math.cos(b)-Z*Math.sin(b);return [cv.width/2+X*z,cv.height/2-Y*z,y*Math.sin(b)+Z*Math.cos(b)];});}
  let projected=[],paint=[],visibleEdges=[];

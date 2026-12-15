@@ -6,4 +6,4 @@ const shared={v:[[0,0,0],[2,0,0],[0,2,0],[1,.2,0],[.2,1,0]],f:[[0,1,2],[0,3,4]]}
 const parts=merge(cube,shift(cube,[3,0,0])),before=JSON.stringify(parts);let rejected=false;try{M.move(parts,8,[-3,0,0]);}catch(e){rejected=true;}ok(rejected);ok(JSON.stringify(parts)===before);
 const j=R.fit(M,cube),w=R.bind(M,cube,j);ok(S.inspect(R.deformSolid(M,cube,j,w,{})).ok);
 for(const kind of ['plane','cube','sphere']){let m=M.primitive(kind);for(let i=0;i<3;i++){m=M.subdivide(m,kind==='sphere');ok(S.inspect(m).ok);ok(S.inspect(M.smooth(m,.05)).ok);}}
-ok(!S.inspect(merge(cube,shift(cube,[1,0,0])),{budget:1}).ok);console.log(n+' verificações de solidez aprovadas');
+ok(!S.inspect(merge(cube,shift(cube,[1,0,0])),{budget:1}).ok);let dense=M.primitive('cube'),flat=M.primitive('plane');for(let i=0;i<5;i++){dense=M.subdivide(dense);flat=M.subdivide(flat);}ok(S.inspect(M.displace(flat,.08)).ok);const original=JSON.stringify(dense);let blocked=false;try{M.displace(dense,.08);}catch(e){blocked=e.message.includes('Bloqueio de solidez');}ok(blocked);ok(JSON.stringify(dense)===original);ok(S.inspect(M.displace(dense,.005)).ok);console.log(n+' verificações de solidez aprovadas');
