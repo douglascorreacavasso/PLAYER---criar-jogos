@@ -1,0 +1,5 @@
+'use strict';
+(function(){
+ const {h}=App;
+ App.mesa('integridade_projeto',{nome:'Projetos — integridade e recuperação',icone:'▤',grupo:'Projeto',precisaProjeto:true,dica:'Identidade, revisão, salvamento e recuperação do checkpoint anterior.',montar(el){this.box=el;el.append(h('h2',{},'Integridade do projeto'),h('p',{},'O nome pode mudar sem alterar o ID. Cada salvamento confirmado cria uma nova revisão; a anterior fica no checkpoint.'),h('p',{'data-project-integrity':''}),h('button',{onclick:async()=>{await App.salvar(false);this.abrir(App.p);}},'Salvar revisão'),h('button',{onclick:async()=>{await App.recuperarProjeto();this.abrir(App.p);}},'Recuperar checkpoint anterior'),h('p',{},'Os arquivos legados são preservados. A primeira gravação de um projeto antigo cria uma cópia versionada em dados/projetos/v2. Arquivos exportados ficam em SAIDA.'));},abrir(p){this.box.querySelector('[data-project-integrity]').textContent='ID: '+p.id+' · revisão: '+(p._rev??0)+' · nome: '+p.nome;}});
+})();

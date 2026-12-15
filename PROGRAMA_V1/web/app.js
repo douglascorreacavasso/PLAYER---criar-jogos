@@ -55,26 +55,32 @@
   async function salvarConfig() { aplicarConfig(); try { await api('/api/estado/gravar', { slot: 'config', estado: config }); } catch (e) { toast('Não gravei as configurações: ' + e.message, 'erro'); } }
 
   // ------------------------------------------------------------------ projeto aberto
-  let projeto = null, projetoReal = null, sujo = false;
+  let projeto = null, projetoReal = null;
   const emAula = () => !!(G.Padrao && G.Padrao.emAula());
+  const session=G.PlayerProjectSession.create(snapshot=>api('/api/player/projeto/salvar',{projeto:snapshot}),{onChange:p=>{if(projeto===p)atualizarTitulo();}});
+  const erroSalvar=e=>toast('Não consegui salvar: '+e.message,'erro');
   function agendarSalvar() {
-    sujo = true; atualizarTitulo();
-    if (!config.autosalvar || emAula()) return;
-    clearTimeout(agendarSalvar.t); agendarSalvar.t = setTimeout(() => salvar(true), agendarSalvar.intervalo || 2000);
+    if (!projeto || emAula()) { atualizarTitulo(); return; }
+    const p=projeto;session.mark(p);
+    if(config.autosalvar)session.schedule(p,agendarSalvar.intervalo||2000,erroSalvar);
   }
-  async function salvar(silencioso) {
-    if (!projeto) return;
-    if (emAula()) { if (!silencioso) toast('Modo aula: nada é gravado de verdade. Saia da aula para salvar.', 'aviso'); return; }
-    try {
-      projeto.alterado = new Date().toISOString();
-      await api('/api/player/projeto/salvar', { projeto });
-      sujo = false; atualizarTitulo(); if (!silencioso) toast('Projeto salvo.');
-    } catch (e) { toast('Não consegui salvar: ' + e.message, 'erro'); }
+  async function salvar(silencioso, alvo=projeto) {
+    if(!alvo)return false;
+    if(emAula()){if(!silencioso)toast('Modo aula: nada é gravado de verdade. Saia da aula para salvar.','aviso');return false;}
+    try{await session.save(alvo);if(!silencioso)toast('Projeto salvo: '+alvo.nome);return true;}catch(e){erroSalvar(e);return false;}
   }
   function abrirProjeto(p, mesa) {
-    projeto = p; sujo = false; atualizarTitulo();
-    for (const id in mesas) if (mesas[id].aoTrocarProjeto) try { mesas[id].aoTrocarProjeto(p); } catch (e) { console.warn(id, e); }
-    ir(mesa || mesaInicial(p));
+    if(!p||typeof p.id!=='string'||!p.id){toast('Projeto sem identidade válida.','erro');return false;}
+    const old=projeto;
+    if(old&&old!==p&&!emAula()&&session.isDirty(old)){
+      if(old.id===p.id){toast('Salve as alterações antes de reabrir este projeto.','aviso');return false;}
+      if(config.autosalvar)salvar(true,old);
+      else if(!session.pending(old)){if(!confirm('O projeto atual tem alterações não salvas. Descartar essas alterações?'))return false;session.discard(old);}
+      else {toast('Há gravação em andamento; aguarde a conclusão para trocar.','aviso');return false;}
+    }
+    projeto=p;atualizarTitulo();
+    for(const id in mesas)if(mesas[id].aoTrocarProjeto)try{mesas[id].aoTrocarProjeto(p);}catch(e){console.warn(id,e);}
+    ir(mesa||mesaInicial(p));return true;
   }
   function mesaInicial(p) { return p.genero === '3d' || p.dimensao === '3d' ? 'm3d' : p.dimensao === 'pixel' ? 'pixel' : 'm2d'; }
   async function abrirPorId(id, mesa) { try { const r = await api('/api/player/projeto/ler', { id }); abrirProjeto(r.projeto, mesa); } catch (e) { toast('Não abri o projeto: ' + e.message, 'erro'); } }
@@ -82,7 +88,7 @@
   function atualizarTitulo() {
     const n = $('#nome-projeto'); if (!n) return;
     n.value = projeto ? projeto.nome : ''; n.disabled = !projeto;
-    $('#estado-salvo').textContent = !projeto ? 'nenhum projeto aberto' : emAula() ? 'modo aula (dados de exemplo)' : sujo ? 'alterado…' : 'salvo';
+    $('#estado-salvo').textContent = !projeto ? 'nenhum projeto aberto' : emAula() ? 'modo aula (dados de exemplo)' : session.isDirty(projeto) ? 'alterado / não salvo…' : 'salvo';
   }
   function garantirProjeto() {
     if (projeto) return projeto;
@@ -180,7 +186,7 @@
   async function salvarArquivo(caminho, conteudo) {
     if (emAula()) { toast('Modo aula: o arquivo não foi gravado de verdade.', 'aviso'); return null; }
     const corpo = typeof conteudo === 'string' && conteudo.startsWith('data:') ? { caminho, base64: conteudo } : typeof conteudo === 'string' ? { caminho, texto: conteudo } : { caminho, base64: btoaBytes(conteudo) };
-    const r = await api('/api/salvar', corpo); toast('Salvo em ' + r.salvo); return r.salvo;
+    const r = await api('/api/exportar', corpo); toast('Salvo em ' + r.salvo); return r.salvo;
   }
   function btoaBytes(u8) { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s); }
   function nomeArquivo(s) { return String(s || 'jogo').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_\- ]/g, '').trim().replace(/\s+/g, '_').slice(0, 50) || 'jogo'; }
@@ -209,7 +215,7 @@
       else if (e.key === 'F1') { e.preventDefault(); G.Padrao.refazerTutorial(); }
       else if (e.ctrlKey && e.key.toLowerCase() === 's') { e.preventDefault(); salvar(false); }
     });
-    addEventListener('beforeunload', () => { if (sujo && !emAula()) navigator.sendBeacon && salvar(true); });
+    addEventListener('beforeunload', event => { if (session.hasDirty()) { event.preventDefault(); event.returnValue=''; } });
     ir('historia');
     if (G.PlayerPadrao) await G.PlayerPadrao.ligar();
   }
@@ -224,6 +230,7 @@
     _guardarReal() { projetoReal = projeto; }, _voltarReal() { const r = projetoReal; projetoReal = null; if (r) abrirProjeto(r); else { projeto = null; atualizarTitulo(); } },
     atualizarTitulo,
   };
+  App.recuperarProjeto = async function(){if(!projeto||emAula())return;if(session.isDirty(projeto)){toast('Salve ou descarte as alterações antes de recuperar.','aviso');return;}if(!confirm('Restaurar o checkpoint anterior? A versão atual será preservada como checkpoint.'))return;try{const p=projeto,r=await api('/api/player/projeto/recuperar',{id:p.id,rev:p._rev});if(projeto===p)abrirProjeto(r.projeto,atual);toast('Checkpoint recuperado.');}catch(e){erroSalvar(e);}};
   G.App = App;
   addEventListener('load', () => iniciar().catch(e => { console.error(e); toast('Erro ao iniciar: ' + e.message, 'erro'); }));
 })(window);

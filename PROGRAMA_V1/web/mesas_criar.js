@@ -55,7 +55,7 @@
     if (ultimaIdent.lista[0].id !== genero) App.api('/api/player/apontar_genero', { genero, certo: true, palavras: ultimaIdent.lista.find(r => r.id === genero).palavras, texto: ultimaIdent.texto.slice(0, 500) }).catch(() => {});
     const p = Generos.projetoDe(genero, ultimaIdent.regras, { historia: ultimaIdent.texto });
     if (ultimaIdent.regras.dimensao === 'pixel') p.dimensao = 'pixel';
-    App.abrirProjeto(p); App.mudou();
+    if(!App.abrirProjeto(p))return; App.mudou();
     toast('Projeto criado: ' + p.nome + '. Aperte F5 para testar.');
   }
   App.criarDeHistoria = (texto) => { $('#hist-texto') || App.ir('historia'); App.ir('historia'); $('#hist-texto').value = texto; return identificar(); };
@@ -139,7 +139,7 @@
     s.append(h('pre', { class: 'mapa-mini' }, mapa.join('\n')),
       faltas.length ? h('p', { class: 'aviso' }, 'Ajustei: ' + faltas.join('; ') + '.') : '',
       prova ? h('p', { class: prova.ok ? 'ok' : 'aviso' }, prova.ok ? '✓ O robô de teste conseguiu chegar ao fim.' : '⚠ O robô de teste não chegou ao fim (' + prova.motivo + '). Dá para corrigir na Mesa 2D.') : '',
-      h('button', { class: 'bt forte', id: 'rab-abrir', dica: 'Abrir na Mesa 2D|Abre a fase desenhada para editar e testar.', onclick: () => { App.abrirProjeto(p, 'm2d'); App.mudou(); } }, 'Abrir na Mesa 2D'));
+      h('button', { class: 'bt forte', id: 'rab-abrir', dica: 'Abrir na Mesa 2D|Abre a fase desenhada para editar e testar.', onclick: () => { if(App.abrirProjeto(p, 'm2d')) App.mudou(); } }, 'Abrir na Mesa 2D'));
   }
 
   // ================================================================== EXEMPLOS JOGÁVEIS
