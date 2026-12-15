@@ -1,0 +1,5 @@
+# PLAYER — Memória e fusão de componentes
+
+Dois motores independentes: Component Memory valida pacotes v1, captura fase 2D atual, sprites PNG e receita procedural, registra origem; Component Fusion gera plano sem mutar projeto, detecta conflitos, aplica explicitamente e desfaz somente se os campos afetados não mudaram. Interface reutiliza App.Bau.lista/adicionar, respeitando modo aula, e importa/exporta JSON. Fases novas são anexadas e selecionadas, receitas entram na biblioteca sem trocar rascunho, poses existentes são preservadas salvo opção explícita. Limite 4 MiB de texto por pacote, 100 fases no destino, 200 receitas na biblioteca, 32 quadros por pose. Não importa executáveis, scripts, física, regras globais ou 3D. Não garante equivalência da jogabilidade entre gêneros; as fases podem precisar de ajustes. Undo de uma fusão por sessão da mesa, bloqueado se campos afetados foram editados. Testes de núcleo e sintaxe executados; persistência real/desktop pendentes.
+
+Teste: node PROGRAMA_V1/tests/componentes.test.js.
