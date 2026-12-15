@@ -111,3 +111,6 @@ Servidor.py com hash Git fdf58d46fe932c6d52ae6cef71807023cad9db3b e project_stor
 
 ## 10. Exportação jogável independente — J05 inicial
 Mesa exporta HTML local com motores do próprio PLAYER, fase 2D selecionada (sprites locais, texturas, HUD, blocos, física e regras) ou mundo 3D de blocos. Valida estrutura e fontes, exclui dados de edição e históricos, rejeita sprites remotos, escapa JSON e título e limita tamanho. CSP impede rede no arquivo exportado; controles de iniciar/reiniciar, pausar e parar. Saída via API corrigida ou download. Teste de montagem com fontes reais do Git e sintaxe de scripts embutidos aprovado; ainda não se afirma execução visual do HTML exportado. Campanha multifase, rig no mundo, export Godot/GLB e instaladores permanecem pendentes.
+
+### Regressão de exportação
+Teste do HTML gerado com fontes reais: 24 verificações de montagem/estrutura e 12 verificações de execução em DOM/Canvas mínimo, incluindo vitória 2D e 3D, reinício, pausa e parada. Não se trata de navegador real. Sete baterias adicionais: 173 mundo 3D, 320 contato sólido, 12 solidez 2D, 19 jogabilidade, 26 componentes, 582 mimetismo, 13 texturas localizadas. Inventário da árvore: 77 scripts, nenhum ausente ou duplicado, dependências críticas em ordem. Não declarar execução global dos 33+ testes sem executar o gate em Node nativo.
