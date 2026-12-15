@@ -1,5 +1,6 @@
 'use strict';
 (function(G){
+const Swept=typeof module==='object'&&module.exports?require('./swept_surface.js'):G.PlayerSweptSurface;
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),unit=a=>a.map(v=>v/len(a)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 const box=ps=>({min:[0,1,2].map(k=>Math.min(...ps.map(p=>p[k]))),max:[0,1,2].map(k=>Math.max(...ps.map(p=>p[k])))});
 const overlaps=(a,b,e)=>a.min.every((v,k)=>v<=b.max[k]+e&&b.min[k]<=a.max[k]+e);
@@ -45,7 +46,8 @@ function transition(before,after,{maxSamples=16}={}){
  if(before.v.length!==after.v.length||before.f.length!==after.f.length||before.f.some((f,i)=>f.some((v,k)=>v!==after.f[i][k])))return assert(after);
  let travel=0,short=Infinity;for(let i=0;i<before.v.length;i++)travel=Math.max(travel,len(sub(before.v[i],after.v[i])));for(const f of before.f)for(let i=0;i<3;i++)short=Math.min(short,len(sub(before.v[f[i]],before.v[f[(i+1)%3]])));
  const steps=Math.max(1,Math.ceil(travel/Math.max(1e-9,short*.5)));if(steps>maxSamples)throw Error('Bloqueio de solidez: movimento grande demais; divida em etapas menores');
- for(let i=1;i<steps;i++)assert({v:before.v.map((p,k)=>mix(p,after.v[k],i/steps)),f:before.f});return assert(after);
+ assert(before);assert(after);const swept=Swept.inspect(before,after);if(!swept.ok)throw Error('Bloqueio de solidez contínua: '+swept.reason+(swept.faces?' (faces '+swept.faces.join(' e ')+')':''));
+ for(let i=1;i<steps;i++)assert({v:before.v.map((p,k)=>mix(p,after.v[k],i/steps)),f:before.f});return after;
 }
 const api={inspect,assert,transition};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerSolidGuard=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
