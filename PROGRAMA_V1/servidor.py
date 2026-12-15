@@ -8,6 +8,8 @@ registro de aprendizado (gep.jsonl). Sem dependencia externa.
 import json
 import os
 import time
+from pathlib import Path
+from project_store import ProjectStore, StoreError, LOCK, atomic_bytes, encode, MAX_BYTES
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +20,7 @@ ESTADO = os.path.join(DADOS, "estado.json")
 GEP = os.path.join(DADOS, "gep.jsonl")
 PESOS = os.path.join(DADOS, "pesos_genero.json")
 PORTA = 8899
+STORE = ProjectStore(PROJETOS, os.path.join(AQUI, 'SAIDA'))
 
 TIPO = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -39,10 +42,7 @@ def ler_json(caminho, padrao):
 
 
 def gravar_json(caminho, dados):
-    tmp = caminho + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(dados, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, caminho)
+    atomic_bytes(caminho, encode(dados))
 
 
 def nome_seguro(nome):
@@ -84,39 +84,42 @@ class Tratador(BaseHTTPRequestHandler):
         if caminho.startswith("/api/"):
             return self.do_POST()
         arquivo = os.path.normpath(os.path.join(WEB, caminho.lstrip("/")))
-        if not arquivo.startswith(WEB):
+        if not Path(arquivo).resolve().is_relative_to(Path(WEB).resolve()):
             return self.send_error(403)
         return self._arquivo(arquivo)
 
     def do_POST(self):
         rota = self.path.split("?")[0]
-        tamanho = int(self.headers.get("Content-Length") or 0)
-        corpo = self.rfile.read(tamanho) if tamanho else b"{}"
         try:
-            b = json.loads(corpo.decode("utf-8", "ignore") or "{}")
-        except ValueError:
-            b = {}
+            tamanho = int(self.headers.get("Content-Length") or 0)
+            if tamanho < 0 or tamanho > MAX_BYTES:
+                raise StoreError("Requisição acima de 64 MiB", 413)
+            corpo = self.rfile.read(tamanho) if tamanho else b"{}"
+            b = json.loads(corpo.decode("utf-8"))
+            if not isinstance(b, dict):
+                raise StoreError("Objeto JSON necessário")
+            with LOCK:
+                return self._dispatch(rota, b)
+        except StoreError as e:
+            return self._json({"ok": False, "erro": str(e)}, e.status)
+        except (ValueError, UnicodeError):
+            return self._json({"ok": False, "erro": "JSON ou tamanho inválido"}, 400)
+        except OSError:
+            return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
 
+    def _dispatch(self, rota, b):
         if rota == "/api/player/projetos":
-            lista = []
-            for f in sorted(os.listdir(PROJETOS)):
-                if f.endswith(".json"):
-                    d = ler_json(os.path.join(PROJETOS, f), {})
-                    lista.append({"id": f[:-5], "nome": d.get("nome", f[:-5]),
-                                  "salvo_em": d.get("salvo_em", "")})
-            return self._json({"ok": True, "projetos": lista})
-
-        if rota in ("/api/player/projeto/ler",):
-            nome = nome_seguro(b.get("nome") or b.get("id"))
-            return self._json({"ok": True, "projeto": ler_json(os.path.join(PROJETOS, nome + ".json"), {})})
-
+            return self._json({"ok": True, "projetos": STORE.list()})
+        if rota == "/api/player/projeto/ler":
+            return self._json({"ok": True, "projeto": STORE.read(b.get("id"))})
+        if rota == "/api/player/projeto/recuperar":
+            p = STORE.recover(b.get("id"), b.get("rev"))
+            return self._json({"ok": True, "projeto": p})
+        if rota == "/api/exportar" or (rota == "/api/salvar" and "caminho" in b):
+            return self._json({"ok": True, **STORE.export(b)})
         if rota in ("/api/player/projeto/salvar", "/api/salvar"):
-            projeto = b.get("projeto") or b.get("dados") or {}
-            nome = nome_seguro(b.get("nome") or projeto.get("nome"))
-            projeto["nome"] = nome
-            projeto["salvo_em"] = time.strftime("%Y-%m-%d %H:%M:%S")
-            gravar_json(os.path.join(PROJETOS, nome + ".json"), projeto)
-            return self._json({"ok": True, "nome": nome, "salvo_em": projeto["salvo_em"]})
+            p = STORE.save(b.get("projeto", b.get("dados")))
+            return self._json({"ok": True, "id": p["id"], "nome": p["nome"], "rev": p["_rev"], "salvo_em": p["salvo_em"]})
 
         if rota == "/api/estado/gravar":
             est = ler_json(ESTADO, {})
@@ -137,8 +140,11 @@ class Tratador(BaseHTTPRequestHandler):
 
         if rota == "/api/player/apontar_genero":
             pesos = ler_json(PESOS, {})
-            g = (b.get("genero") or "").strip().lower()
-            if g:
+            g = b.get("genero")
+            if not isinstance(g, str):
+                raise StoreError("Gênero inválido")
+            g = g.strip().lower()
+            if g and b.get("certo") is not False:
                 pesos[g] = int(pesos.get(g, 0)) + 1
                 gravar_json(PESOS, pesos)
             return self._json({"ok": True, "pesos": pesos})
