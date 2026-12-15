@@ -398,7 +398,8 @@
       cx.translate(Math.round(-st.cam.x + tr), Math.round(-st.cam.y));
       const x0 = Math.max(0, Math.floor(st.cam.x / T) - 1), x1 = Math.min(g.w, Math.ceil((st.cam.x + W) / T) + 1);
       const y0 = Math.max(0, Math.floor(st.cam.y / T) - 1), y1 = Math.min(g.h, Math.ceil((st.cam.y + H) / T) + 2);
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = g.l[y][x]; if (ch !== '.' && ch !== ' ') { const recipe=G.PlayerTexture?.resolveTile(fase,ch,x,y); if (!G.PlayerTexture || !G.PlayerTexture.drawTile(cx,recipe,x*T,y*T,T,ch==='='?T*.28:T)) desenharLadrilho(cx, ch, x * T, y * T, T, cores, st.t); } }
+      const lit=fase.appearance&&G.PlayerTexture&&G.PlayerSceneLight?G.PlayerSceneLight.tilePainter(G.PlayerTexture,fase.appearance,T):null;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = g.l[y][x]; if (ch !== '.' && ch !== ' ') { const recipe=G.PlayerTexture?.resolveTile(fase,ch,x,y),height=ch==='='?T*.28:T;if(lit&&'#B='.includes(ch)&&lit(cx,recipe,cores[ch],x*T,y*T,T,height))continue;if (!G.PlayerTexture || !G.PlayerTexture.drawTile(cx,recipe,x*T,y*T,T,height)) desenharLadrilho(cx, ch, x * T, y * T, T, cores, st.t); } }
       for (const e of st.inimigos) if (e.vivo) desenharSprite('inimigo', e.x, e.y, e.w, e.h, e.vx < 0 ? -1 : 1, 'andar', () => {
         cx.fillStyle = e.tipo === 'V' ? cores.V : cores.E; cx.beginPath(); cx.ellipse(e.x + e.w / 2, e.y + e.h * 0.6, e.w / 2, e.h * 0.42, 0, 0, 7); cx.fill();
         cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(e.x + e.w * 0.35, e.y + e.h * 0.5, e.w * 0.1, 0, 7); cx.arc(e.x + e.w * 0.65, e.y + e.h * 0.5, e.w * 0.1, 0, 7); cx.fill();
@@ -420,6 +421,7 @@
         cx.fillStyle = '#2b2135'; cx.fillText(f.texto, bx + 8, by + 17);
       }
       cx.restore();
+      if(fase.appearance&&G.PlayerSceneLight)G.PlayerSceneLight.atmosphere2D(cx,fase.appearance,st.t,W,H,T,st.cam);
       if (!op.semHud && G.Hud) G.Hud.desenhar(cx, W, H, st, P.hud || {}, R);
       if (st.fim && !op.semCartaz) {
         cx.fillStyle = 'rgba(20,16,30,.6)'; cx.fillRect(0, 0, W, H);

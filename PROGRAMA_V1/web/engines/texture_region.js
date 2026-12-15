@@ -16,6 +16,7 @@ function change(M,source,selection,level,{colors={},reference=null}={}){
  for(const i of new Set(selection.indices)){const o=source.objetos[i];if(!['chao','cubo'].includes(o.t))continue;result.objetos[i].material=copy(convert(o.material,'stone',o.cor));count++;}
  }else throw Error('Tipo de seleção inválido');
  if(!count)throw Error('Nenhuma superfície sólida selecionada');
+ if(selection.type==='3d'&&!source.appearance){result.appearance={level:Math.max(5,level)};warnings.push('Ambiente visual básico ativado para exibir os materiais 3D.');}
  if(inferred)warnings.push(inferred+' superfícies sem receita: estimativa a partir da cor, não reconstrução de detalhe real.');
  return {result,count,inferred,warnings,level,sourceUnchanged:true};
 }

@@ -1,14 +1,14 @@
 'use strict';
 (function(G){
-const copy=v=>JSON.parse(JSON.stringify(v)),scripts2D=['texturas_core.js','hud.js','blocos_run.js','motor.js'],scripts3D=['engines/solid_contact.js','engines/world3d_core.js','mundo3d.js'],lit3D=['texturas_core.js','engines/solid_contact.js','engines/world3d_core.js','engines/scene_light.js','mundo3d.js'];
+const copy=v=>JSON.parse(JSON.stringify(v)),scripts2D=['texturas_core.js','hud.js','blocos_run.js','motor.js'],scripts3D=['engines/solid_contact.js','engines/world3d_core.js','mundo3d.js'],lit2D=['texturas_core.js','engines/scene_light.js','hud.js','blocos_run.js','motor.js'],lit3D=['texturas_core.js','engines/solid_contact.js','engines/world3d_core.js','engines/scene_light.js','mundo3d.js'];
 const is3D=p=>p.genero==='3d'||p.dimensao==='3d';
-function required(p){return p.mechanics?['engines/mechanics_examples.js','mechanics_view.js']:[...(is3D(p)?(p.mundo3d?.appearance?lit3D:scripts3D):scripts2D)];}
+function required(p){return p.mechanics?['engines/mechanics_examples.js','mechanics_view.js']:[...(is3D(p)?(p.mundo3d?.appearance?lit3D:scripts3D):(p.fases?.[p.faseAtual||0]?.appearance?lit2D:scripts2D))];}
 function project(p,{audit,world,mechanics=G.PlayerMechanics}){
  if(!p||typeof p.nome!=='string'||!p.nome.trim())throw Error('Projeto inválido');
  const mode=p.mechanics?'mechanics':is3D(p)?'3d':'2d',warnings=[],q={nome:p.nome.slice(0,200),genero:mode==='3d'?'3d':p.genero,dimensao:mode==='3d'?'3d':p.dimensao,regras:copy(p.regras||{})};
  if(mode==='mechanics'){if(!mechanics)throw Error('Motor de mecânicas indisponível');q.mechanics={type:p.mechanics.type,config:mechanics.validate(p.mechanics.type,p.mechanics.config)};}
  else if(mode==='3d'){
-  const a=world.audit(p.mundo3d);if(!a.ok)throw Error(a.errors.join('; '));q.mundo3d=a.world;warnings.push('Prévia 3D de blocos: rig, NPCs complexos e materiais avançados não exportados.');
+  const a=world.audit(p.mundo3d);if(!a.ok)throw Error(a.errors.join('; '));q.mundo3d=a.world;warnings.push('Prévia 3D de blocos: rig e NPCs complexos não exportados; iluminação e materiais são aproximações.');
  }else{
   const a=audit.inspect(p,p.faseAtual||0);if(!a.ok)throw Error(a.errors.join('; '));warnings.push(...a.warnings);
   q.fases=[copy(p.fases[p.faseAtual||0])];q.faseAtual=0;q.tile=p.tile||24;
