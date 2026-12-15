@@ -90,3 +90,6 @@ Godot: https://docs.godotengine.org/en/stable/about/list_of_features.html e http
 Blender: https://docs.blender.org/manual/en/dev/addons/import_export/scene_gltf2.html
 glTF 2.0: https://registry.khronos.org/glTF/ ; validador: https://github.com/KhronosGroup/glTF-Validator
 Estas referências apoiam a escolha de formatos e integração; não significam que as ferramentas foram instaladas ou executadas.
+
+## 8. Primeira aplicação — mundo 3D mínimo
+C01–C06: núcleo e bancada registrados, formato legado preservado, validação de sólidos/início/chegada, movimentação 60 Hz, gravidade/pulo, sensores de moedas/chegada/inimigo, vidas/tempo, câmera isométrica, edição em rascunho e aplicação explícita, pausa e lifecycle. Novos exemplos gerados sem sobreposição. Teste `node PROGRAMA_V1/tests/world3d.test.js`: 100 seeds e casos de vitória, parede, pausa, pulo, tempo, queda e rejeição de mundo inválido. C07 parcial: exemplos novos válidos; mundo legado inválido exige correção explícita. C08 parcial: contrato ligado ao App, execução visual desktop ainda não verificada. Não integra rig, malhas arbitrárias, NPC, render avançado, exportação 3D ou física de contatos gerais. B01–B10 e A01–A08 permanecem pendentes.

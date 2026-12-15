@@ -124,7 +124,7 @@
     $('#teste-titulo').textContent = 'Testando: ' + p.nome;
     if (p.genero === '3d' || p.dimensao === '3d') {
       if (!G.Mundo3D) { toast('A mesa 3D ainda está carregando.', 'aviso'); return; }
-      jogoTeste = G.Mundo3D.jogar(area, clonar(p), { aoFim: r => { App.ultimoResultado = r; registrarJogada(p, r); } });
+      try { jogoTeste = G.Mundo3D.jogar(area, clonar(p), { aoFim: r => { App.ultimoResultado = r; registrarJogada(p, r); } }); App.jogo = jogoTeste; ajustarTeste(); if (config.controlesToque === 'sempre' || (config.controlesToque === 'auto' && matchMedia('(pointer:coarse)').matches)) area.append(controlesToque(() => jogoTeste)); } catch(e) { fecharTeste(); toast('Mundo 3D inválido: '+e.message,'erro'); }
       return;
     }
     const cv = h('canvas', { width: 960, height: 540, id: 'teste-canvas', tabindex: 0 }); area.append(cv);

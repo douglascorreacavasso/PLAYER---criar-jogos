@@ -190,7 +190,7 @@
       hud: Object.assign({ tema: 'suave', posicao: 'topo' }, g.hud),
       sons: { ligado: true, estilo: regras.dimensao === 'pixel' ? 'retro' : 'suave', musica: false, semente: semente % 1000 },
       corJogador: regras.corJogador || '', heroi: regras.heroi || 'gato',
-      blocos: [], sprites: {}, mundo3d: genero === '3d' ? mundo3dPadrao(semente) : null,
+      blocos: [], sprites: {}, mundo3d: genero === '3d' || regras.dimensao === '3d' ? mundo3dPadrao(semente) : null,
       origem: extra.origem || 'criado do zero',
     };
     if (genero === 'nave') p.fisica.rolagem = 80;
@@ -198,13 +198,11 @@
     return p;
   }
   function mundo3dPadrao(semente) {
-    const R = rng(semente || 3); const obj = [{ t: 'chao', x: 0, y: -0.5, z: 0, w: 14, h: 1, d: 14, cor: '#7a9a62' }];
-    let x = 0, z = -4, y = 0;
-    for (let i = 0; i < 9; i++) { x += (R() - 0.5) * 4; z -= 2.6 + R() * 1.4; y += R() < 0.5 ? 0.6 : 0; obj.push({ t: 'cubo', x: +x.toFixed(2), y: +y.toFixed(2), z: +z.toFixed(2), w: 2, h: 1, d: 2, cor: i % 2 ? '#b48e72' : '#a8b8a0' }); obj.push({ t: 'moeda', x: +x.toFixed(2), y: +(y + 1.4).toFixed(2), z: +z.toFixed(2) }); }
-    obj.push({ t: 'chegada', x: +x.toFixed(2), y: +(y + 1).toFixed(2), z: +z.toFixed(2) });
-    obj.push({ t: 'inicio', x: 0, y: 0.5, z: 3 });
-    obj.push({ t: 'inimigo', x: 3, y: 0.5, z: -2 });
-    return { objetos: obj, ceu: '#2a3350', neblina: 0.02 };
+    const R=rng(semente||3),objetos=[{t:'chao',x:0,y:-.5,z:0,w:14,h:1,d:14,cor:'#7a9a62'},{t:'inicio',x:0,y:.5,z:3}];
+    // Deliberately separated platforms: no overlapping solids.
+    let x=0,z=-8.6,y=.5;
+    for(let i=0;i<7;i++){if(i){x+=(R()-.5)*.8;z-=2.6;y+=.15;}objetos.push({t:'cubo',x:+x.toFixed(2),y:+y.toFixed(2),z:+z.toFixed(2),w:2,h:1,d:2,cor:i%2?'#b48e72':'#a8b8a0'},{t:'moeda',x:+x.toFixed(2),y:+(y+1).toFixed(2),z:+z.toFixed(2)});}
+    objetos.push({t:'chegada',x:+x.toFixed(2),y:+(y+1).toFixed(2),z:+z.toFixed(2)});return {objetos,ceu:'#2a3350',neblina:.02};
   }
 
   // ------------------------------------------------------------------ sugestões depois de identificar
