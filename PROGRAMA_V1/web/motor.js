@@ -412,8 +412,8 @@
     function desenharSprite(nome, x, y, w, h, dir, pose, padrao) {
       const conj = imgs[nome];
       const lista = conj && (conj[pose] && conj[pose].length ? conj[pose] : conj.parado);
-      if (lista && lista.length && lista[0].complete && lista[0].naturalWidth) {
-        const im = lista[Math.floor(st.t * 8) % lista.length];
+      const im = lista && lista.length ? lista[Math.floor(st.t * 8) % lista.length] : null;
+      if (im && im.complete && im.naturalWidth && im.naturalHeight) {
         const ar = im.naturalWidth / im.naturalHeight; const hh = h * 1.05, ww = hh * ar;
         cx.save(); cx.imageSmoothingEnabled = !(P.dimensao === 'pixel'); cx.translate(x + w / 2, y + h); cx.scale(dir < 0 ? -1 : 1, 1);
         cx.drawImage(im, -ww / 2, -hh, ww, hh); cx.restore();
