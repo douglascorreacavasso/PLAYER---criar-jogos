@@ -1,0 +1,9 @@
+'use strict';
+const O=require('../web/engines/scene_optics.js'),L=require('../web/engines/scene_light.js'),M=require('../web/texturas_core.js'),assert=require('node:assert/strict');let n=0;const ok=(v,m)=>{assert.ok(v,m);n++;};
+const boxes=[{i:1,min:[-3,-3,4],max:[3,3,5],color:'#0000ff'},{i:2,min:[-3,-3,2],max:[3,3,3],color:'#ff0000'}];
+ok(O.ray([0,0,0],[0,0,1],boxes).id===2);ok(O.ray([0,0,0],[0,0,1],boxes).distance===2);ok(O.ray([0,0,0],[0,0,-1],boxes)===null);ok(O.ray([0,0,0],[0,0,1],boxes,1)===null);ok(!O.visible([0,0,0],[0,0,1],boxes));ok(O.visible([4,0,0],[0,0,1],boxes));ok(!O.visible([0,0,2.5],[0,0,1],boxes));
+const a=O.probe([0,0,0],[0,0,1],[0,0,1],boxes,{rough:.05});ok(a.hits===5);ok(a.coverage>.8);ok(a.color[0]===1&&a.color[1]===0&&a.color[2]===0);ok(O.probe([0,0,0],[0,0,1],[0,0,1],[],{}).coverage===0);
+const p=M.normalize({...M.preset('metal',7),color:'#cccccc',rough:.08}),scene={level:7,sun:0,point:0,ambient:0,reflection:1,sky:'#777777',ground:'#777777'},center=[0,0,0],N=[0,0,1],U=[1,0,0],V=[0,1,0],target=[{i:3,min:[-10,-10,1],max:[10,10,2],color:'#ff0000'}],plain=L.context(scene,center,N,U,V,target),reflected=L.context(scene,center,N,U,V,target,O,.08);
+ok(reflected.probe.hits>0);const sample={color:[.8,.8,.8],rough:.08,metal:1,ao:1},x=L.shade(sample,[0,0,1],plain,7),y=L.shade(sample,[0,0,1],reflected,7);ok(y[0]>y[2]);ok(x[0]===x[2]);ok(JSON.stringify(L.shade(sample,[0,0,1],plain,5))===JSON.stringify(L.shade(sample,[0,0,1],reflected,5)));
+for(let i=0;i<20;i++){const b={i,min:[-1,-1,i+1],max:[1,1,i+1.5],color:'#ffffff'};ok(O.ray([0,0,0],[0,0,1],[b]).distance===i+1);ok(O.ray([2,0,0],[0,0,1],[b])===null);}
+const pixels=L.render(M,p,reflected,16);ok(pixels.length===1024);ok(pixels.every((v,i)=>i%4!==3||v===255));console.log(n+' verificações de sondas ópticas e oclusão aprovadas');

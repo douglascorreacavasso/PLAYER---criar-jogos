@@ -1,22 +1,22 @@
 'use strict';
 (function(G){
-const W=G.PlayerWorld3D,Light=G.PlayerSceneLight,M=G.PlayerTexture,cache=new Map();let budget=12;
+const W=G.PlayerWorld3D,Light=G.PlayerSceneLight,M=G.PlayerTexture,Optics=G.PlayerSceneOptics,cache=new Map();let budget=12;
 const vec=(a,b)=>a.map((v,k)=>v-b[k]),unit=v=>{const l=Math.hypot(...v);return v.map(x=>x/l);};
 function texture(recipe,c){const key=JSON.stringify([recipe,c]);if(cache.has(key))return cache.get(key);if(budget<=0)return null;budget--;if(cache.size>=192)cache.delete(cache.keys().next().value);const n=32,cv=document.createElement('canvas');cv.width=cv.height=n;cv.getContext('2d').putImageData(new ImageData(Light.render(M,recipe,c,n),n,n),0,0);cache.set(key,cv);return cv;}
 function draw(canvas,world,{body=null,removed=[],selected=-1,follow=false,time=0}={}){
  budget=12;const cx=canvas.getContext('2d'),cw=canvas.width,ch=canvas.height,objs=world.objetos||[],all=objs.flatMap(o=>[W.box(o).min,W.box(o).max]);
  let center=[0,0,0],scale=32;if(follow&&body)center=body.min.map((v,k)=>(v+body.max[k])/2);else if(all.length){const lo=[0,1,2].map(k=>Math.min(...all.map(v=>v[k]))),hi=[0,1,2].map(k=>Math.max(...all.map(v=>v[k])));center=lo.map((v,k)=>(v+hi[k])/2);scale=Math.min(55,Math.min(cw,ch)*.75/Math.max(1,...hi.map((v,k)=>v-lo[k])));}
  const project=p=>{const [x,y,z]=p.map((v,k)=>v-center[k]);return [cw/2+scale*(x-.62*z),ch/2-scale*(y-.35*x-.45*z)];};
- cx.fillStyle=world.ceu||'#2a3350';cx.fillRect(0,0,cw,ch);const faces=[],scene=world.appearance&&Light&&M?Light.normalize(world.appearance):null,boxes=scene?objs.flatMap((o,i)=>W.solid(o)?[{...W.box(o),i}]:[]):[];
+ cx.fillStyle=world.ceu||'#2a3350';cx.fillRect(0,0,cw,ch);const faces=[],scene=world.appearance&&Light&&M?Light.normalize(world.appearance):null,boxes=scene?objs.flatMap((o,i)=>W.solid(o)?[{...W.box(o),i,color:o.material?.color||o.cor}]:[]):[];
  function add(a,color,id,material){const v=[];for(let i=0;i<8;i++)v.push([0,1,2].map(k=>i&(1<<k)?a.max[k]:a.min[k]));for(const [ids,shade,normal] of [[[4,5,7,6],.72,[0,0,1]],[[1,3,7,5],.84,[1,0,0]],[[2,6,7,3],1,[0,1,0]]]){const ps=ids.map(i=>v[i]);faces.push({ps,depth:ps.reduce((s,p)=>s+p[0]*.62+p[1]*.45+p[2],0)/4,color,shade,id,normal,material});}}
  objs.forEach((o,i)=>{if(removed.includes(i)||o.t==='inicio'&&follow)return;add(W.box(o),o.cor||'#a5b3bc',i,o.material);});if(body)add(body,'#55e6dd',-2);
  faces.sort((a,b)=>a.depth-b.depth);for(const f of faces){cx.beginPath();f.ps.forEach((p,i)=>{const q=project(p);i?cx.lineTo(...q):cx.moveTo(...q);});cx.closePath();const n=parseInt(f.color.slice(1),16);cx.fillStyle='rgb('+[16,8,0].map(k=>Math.round(((n>>k)&255)*f.shade)).join(',')+')';cx.fill();
- if(scene&&f.normal){const mid=[0,1,2].map(k=>f.ps.reduce((s,p)=>s+p[k],0)/4),u=unit(vec(f.ps[1],f.ps[0])),v=unit(vec(f.ps[3],f.ps[0])),c=Light.context(scene,mid,f.normal,u,v,boxes.filter(b=>b.i!==f.id)),recipe=f.material?M.normalize(f.material):M.normalize({...M.preset('stone',scene.level),color:f.color,rough:.8,metal:0});
+ if(scene&&f.normal){const mid=[0,1,2].map(k=>f.ps.reduce((s,p)=>s+p[k],0)/4),u=unit(vec(f.ps[1],f.ps[0])),v=unit(vec(f.ps[3],f.ps[0])),recipe=f.material?M.normalize(f.material):M.normalize({...M.preset('stone',scene.level),color:f.color,rough:.8,metal:0}),c=Light.context(scene,mid,f.normal,u,v,boxes.filter(b=>b.i!==f.id),recipe.level>=7?Optics:null,recipe.rough);
  const pts=f.ps.map(project);cx.save();cx.clip();
  if(f.material&&recipe.level>1){const img=texture(recipe,c),a=pts[0],b=pts[1],d=pts[3];if(img){cx.setTransform((b[0]-a[0])/img.width,(b[1]-a[1])/img.width,(d[0]-a[0])/img.height,(d[1]-a[1])/img.height,a[0],a[1]);cx.drawImage(img,0,0);}else{cx.fillStyle=recipe.color;cx.fill();}cx.restore();}else{const sample={color:[1,3,5].map(i=>parseInt(recipe.color.slice(i,i+2),16)/255),metal:recipe.metal,rough:recipe.rough,ao:1};cx.fillStyle='rgb('+Light.shade(sample,[0,0,1],c,recipe.level).map(x=>Math.round(x*255)).join(',')+')';cx.fill();cx.restore();}
  const fog=Light.fog(scene,Math.hypot(...vec(mid,center)));if(fog){cx.save();cx.globalAlpha=fog;cx.fillStyle=scene.fogColor;cx.fill();cx.restore();}
  }cx.strokeStyle=f.id===selected?'#ffdc79':'rgba(0,0,0,.35)';cx.lineWidth=f.id===selected?2:1;cx.stroke();}
- if(scene){for(const q of Light.particles(scene,time,center)){const [x,y]=project(q.p);cx.save();cx.globalAlpha=q.alpha;cx.fillStyle=scene.pointColor;cx.beginPath();cx.arc(x,y,q.size,0,Math.PI*2);cx.fill();cx.restore();}}
+ if(scene){for(const q of Light.particles(scene,time,center)){if(Optics&&scene.level>=7&&!Optics.visible(q.p,[.62,.667,1],boxes))continue;const [x,y]=project(q.p);cx.save();cx.globalAlpha=q.alpha;cx.fillStyle=scene.pointColor;cx.beginPath();cx.arc(x,y,q.size,0,Math.PI*2);cx.fill();cx.restore();}}
 }
 function jogar(area,p,{aoFim}={}){
  const game=W.create(p),state=game.state,canvas=document.createElement('canvas'),hud=document.createElement('p'),keys={},map={ArrowLeft:'esq',a:'esq',ArrowRight:'dir',d:'dir',ArrowUp:'cima',w:'cima',ArrowDown:'baixo',s:'baixo',' ':'pulo'};
