@@ -1,0 +1,40 @@
+{
+  "versao": 1,
+  "id": "base-labirinto",
+  "nome": "Caminhos cruzados",
+  "genero": "labirinto",
+  "dimensao": "2d",
+  "historia": "Percorrer corredores e escolher o caminho até a saída.",
+  "origem": "biblioteca_v2:labirinto",
+  "exemploBase": "labirinto",
+  "tile": 24,
+  "fases": [
+    {
+      "nome": "Fase 1",
+      "mapa": [
+        "#########",
+        "#P..#..F#",
+        "###.#.###",
+        "#.......#",
+        "#########"
+      ],
+      "fundo": "#203448",
+      "fundo2": "#365d6c"
+    }
+  ],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {}
+}

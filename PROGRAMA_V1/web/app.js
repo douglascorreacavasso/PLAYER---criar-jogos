@@ -82,7 +82,7 @@
     for(const id in mesas)if(mesas[id].aoTrocarProjeto)try{mesas[id].aoTrocarProjeto(p);}catch(e){console.warn(id,e);}
     ir(mesa||mesaInicial(p));return true;
   }
-  function mesaInicial(p) { return p.genero === '3d' || p.dimensao === '3d' ? 'm3d' : p.dimensao === 'pixel' ? 'pixel' : 'm2d'; }
+  function mesaInicial(p) { if(p.mechanics)return 'modelo_config';return p.genero === '3d' || p.dimensao === '3d' ? 'm3d' : p.dimensao === 'pixel' ? 'pixel' : 'm2d'; }
   async function abrirPorId(id, mesa) { try { const r = await api('/api/player/projeto/ler', { id }); abrirProjeto(r.projeto, mesa); } catch (e) { toast('Não abri o projeto: ' + e.message, 'erro'); } }
   async function listarProjetos() { try { return (await api('/api/player/projetos', {})).projetos || []; } catch (e) { return []; } }
   function atualizarTitulo() {
@@ -128,6 +128,7 @@
     const cap = $('#teste'); cap.hidden = false;
     const area = $('#teste-area'); area.innerHTML = '';
     $('#teste-titulo').textContent = 'Testando: ' + p.nome;
+    if(p.mechanics){try{jogoTeste=G.PlayerMechanicsView.jogar(area,clonar(p),{aoFim:r=>{App.ultimoResultado=r;registrarJogada(p,r);}});App.jogo=jogoTeste;ajustarTeste();if(config.controlesToque==='sempre'||(config.controlesToque==='auto'&&matchMedia('(pointer:coarse)').matches))area.append(controlesToque(()=>jogoTeste));}catch(e){fecharTeste();toast('Mecânica inválida: '+e.message,'erro');}return;}
     if (p.genero === '3d' || p.dimensao === '3d') {
       if (!G.Mundo3D) { toast('A mesa 3D ainda está carregando.', 'aviso'); return; }
       try { jogoTeste = G.Mundo3D.jogar(area, clonar(p), { aoFim: r => { App.ultimoResultado = r; registrarJogada(p, r); } }); App.jogo = jogoTeste; ajustarTeste(); if (config.controlesToque === 'sempre' || (config.controlesToque === 'auto' && matchMedia('(pointer:coarse)').matches)) area.append(controlesToque(() => jogoTeste)); } catch(e) { fecharTeste(); toast('Mundo 3D inválido: '+e.message,'erro'); }

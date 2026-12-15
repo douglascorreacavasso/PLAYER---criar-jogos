@@ -1,0 +1,42 @@
+{
+  "versao": 1,
+  "id": "base-corredor",
+  "nome": "Corrida do bosque",
+  "genero": "corredor",
+  "dimensao": "2d",
+  "historia": "Corrida automática e obstáculo; sobreviver ao tempo.",
+  "origem": "biblioteca_v2:corredor",
+  "exemploBase": "corredor",
+  "tile": 24,
+  "fases": [
+    {
+      "nome": "Fase 1",
+      "mapa": [
+        "..............................",
+        "..............................",
+        ".P.......^..................F.",
+        "##############################"
+      ],
+      "fundo": "#203448",
+      "fundo2": "#365d6c"
+    }
+  ],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {
+    "vel": 190
+  },
+  "regras": {
+    "vidas": 3,
+    "tempo": 2,
+    "meta": {
+      "tipo": "tempo"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {}
+}

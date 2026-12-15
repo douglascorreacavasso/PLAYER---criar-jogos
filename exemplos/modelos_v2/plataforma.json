@@ -1,0 +1,40 @@
+{
+  "versao": 1,
+  "id": "base-plataforma",
+  "nome": "Ilhas de salto",
+  "genero": "plataforma",
+  "dimensao": "pixel",
+  "historia": "Correr, saltar um buraco e alcançar a bandeira; arte e fase editáveis.",
+  "origem": "biblioteca_v2:plataforma",
+  "exemploBase": "plataforma",
+  "tile": 24,
+  "fases": [
+    {
+      "nome": "Fase 1",
+      "mapa": [
+        "..................",
+        "..................",
+        "..P.............F.",
+        "######..##########",
+        "######..##########"
+      ],
+      "fundo": "#203448",
+      "fundo2": "#365d6c"
+    }
+  ],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {}
+}

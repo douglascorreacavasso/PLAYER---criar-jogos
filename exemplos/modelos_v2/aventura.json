@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-aventura",
+  "nome": "Câmara da chave",
+  "genero": "aventura",
+  "dimensao": "2d",
+  "historia": "Chave necessária para atravessar a porta e alcançar a saída.",
+  "origem": "biblioteca_v2:aventura",
+  "exemploBase": "aventura",
+  "tile": 24,
+  "fases": [
+    {
+      "nome": "Fase 1",
+      "mapa": [
+        "############",
+        "#P.C.D...F.#",
+        "############"
+      ],
+      "fundo": "#203448",
+      "fundo2": "#365d6c"
+    }
+  ],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {}
+}

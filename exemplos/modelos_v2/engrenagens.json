@@ -1,0 +1,45 @@
+{
+  "versao": 1,
+  "id": "base-engrenagens",
+  "nome": "Oficina de engrenagens",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → escolhem eixo; ↑ ↓ escolhem dentes; X testa o trem. A soma de dentes de cada par deve corresponder à distância e a saída à relação pedida.",
+  "origem": "biblioteca_v2:engrenagens",
+  "exemploBase": "engrenagens",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "engrenagens",
+    "config": {
+      "input": 12,
+      "options": [
+        12,
+        18,
+        24,
+        30
+      ],
+      "spacing": [
+        30,
+        42
+      ],
+      "ratio": 0.5,
+      "direction": 1
+    }
+  }
+}

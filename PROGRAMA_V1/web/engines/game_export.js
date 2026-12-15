@@ -2,11 +2,12 @@
 (function(G){
 const copy=v=>JSON.parse(JSON.stringify(v)),scripts2D=['texturas_core.js','hud.js','blocos_run.js','motor.js'],scripts3D=['engines/solid_contact.js','engines/world3d_core.js','mundo3d.js'];
 const is3D=p=>p.genero==='3d'||p.dimensao==='3d';
-function required(p){return [...(is3D(p)?scripts3D:scripts2D)];}
-function project(p,{audit,world}){
+function required(p){return p.mechanics?['engines/mechanics_examples.js','mechanics_view.js']:[...(is3D(p)?scripts3D:scripts2D)];}
+function project(p,{audit,world,mechanics=G.PlayerMechanics}){
  if(!p||typeof p.nome!=='string'||!p.nome.trim())throw Error('Projeto inválido');
- const mode=is3D(p)?'3d':'2d',warnings=[],q={nome:p.nome.slice(0,200),genero:mode==='3d'?'3d':p.genero,dimensao:mode==='3d'?'3d':p.dimensao,regras:copy(p.regras||{})};
- if(mode==='3d'){
+ const mode=p.mechanics?'mechanics':is3D(p)?'3d':'2d',warnings=[],q={nome:p.nome.slice(0,200),genero:mode==='3d'?'3d':p.genero,dimensao:mode==='3d'?'3d':p.dimensao,regras:copy(p.regras||{})};
+ if(mode==='mechanics'){if(!mechanics)throw Error('Motor de mecânicas indisponível');q.mechanics={type:p.mechanics.type,config:mechanics.validate(p.mechanics.type,p.mechanics.config)};}
+ else if(mode==='3d'){
   const a=world.audit(p.mundo3d);if(!a.ok)throw Error(a.errors.join('; '));q.mundo3d=a.world;warnings.push('Prévia 3D de blocos: rig, NPCs complexos e materiais avançados não exportados.');
  }else{
   const a=audit.inspect(p,p.faseAtual||0);if(!a.ok)throw Error(a.errors.join('; '));warnings.push(...a.warnings);
@@ -20,7 +21,7 @@ function project(p,{audit,world}){
  const json=JSON.stringify(q);if(json.length>12*1024*1024)throw Error('Dados jogáveis acima de 12 MiB de texto');
  return {mode,project:q,warnings};
 }
-const bootstrap="(()=>{'use strict';const p=JSON.parse(document.getElementById('player-data').textContent),area=document.getElementById('play-area'),status=document.getElementById('play-status');let game=null,epoch=0;const clone=()=>JSON.parse(JSON.stringify(p));function start(){const token=++epoch;if(game)game.parar();area.replaceChildren();status.textContent='Jogando';const aoFim=r=>{if(token===epoch)status.textContent=(r.venceu?'Vitória':'Fim')+' · '+r.motivo+' · '+r.pontos+' pontos';};try{if(p.dimensao==='3d'){game=Mundo3D.jogar(area,clone(),{aoFim});}else{const cv=document.createElement('canvas');cv.width=960;cv.height=540;cv.tabIndex=0;area.append(cv);const q=clone();game=Motor.criar(cv,q,{roteiro:BlocosRun.compilar(q.blocos||[]),aoFim,aoReiniciar:start});game.iniciar();cv.focus();}window.PLAYER_GAME=game;}catch(e){status.textContent='Erro: '+e.message;}}document.getElementById('play-start').onclick=start;document.getElementById('play-pause').onclick=()=>{if(game)game.estado.pausa=!game.estado.pausa;};document.getElementById('play-stop').onclick=()=>{epoch++;if(game)game.parar();game=null;window.PLAYER_GAME=null;status.textContent='Parado';};window.addEventListener('pagehide',()=>{if(game)game.parar();});})();";
+const bootstrap="(()=>{'use strict';const p=JSON.parse(document.getElementById('player-data').textContent),area=document.getElementById('play-area'),status=document.getElementById('play-status');let game=null,epoch=0;const clone=()=>JSON.parse(JSON.stringify(p));function start(){const token=++epoch;if(game)game.parar();area.replaceChildren();status.textContent='Jogando';const aoFim=r=>{if(token===epoch)status.textContent=(r.venceu?'Vitória':'Fim')+' · '+r.motivo+' · '+r.pontos+' pontos';};try{if(p.mechanics){game=PlayerMechanicsView.jogar(area,clone(),{aoFim});}else if(p.dimensao==='3d'){game=Mundo3D.jogar(area,clone(),{aoFim});}else{const cv=document.createElement('canvas');cv.width=960;cv.height=540;cv.tabIndex=0;area.append(cv);const q=clone();game=Motor.criar(cv,q,{roteiro:BlocosRun.compilar(q.blocos||[]),aoFim,aoReiniciar:start});game.iniciar();cv.focus();}window.PLAYER_GAME=game;}catch(e){status.textContent='Erro: '+e.message;}}document.getElementById('play-start').onclick=start;document.getElementById('play-pause').onclick=()=>{if(game)game.estado.pausa=!game.estado.pausa;};document.getElementById('play-stop').onclick=()=>{epoch++;if(game)game.parar();game=null;window.PLAYER_GAME=null;status.textContent='Parado';};window.addEventListener('pagehide',()=>{if(game)game.parar();});})();";
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function build(p,sources,deps){
  const r=project(p,deps),names=required(p),chunks=names.map(n=>{const s=sources[n];if(typeof s!=='string'||!s.length||s.length>500000||/<\/script/i.test(s))throw Error('Motor indisponível ou incompatível: '+n);return '<script>'+s+'</script>';});
