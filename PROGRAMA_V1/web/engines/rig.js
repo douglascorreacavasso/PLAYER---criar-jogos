@@ -1,6 +1,7 @@
 'use strict';
 (function(G){
 
+const Volume=typeof module==='object'&&module.exports?require('./volume_guard.js'):G.PlayerVolumeGuard;
 const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mul=(a,b)=>a.map(r=>b[0].map((_,i)=>r.reduce((s,x,j)=>s+x*b[j][i],0))),mv=(a,b)=>a.map(r=>dot(r,b)),I=[[1,0,0],[0,1,0],[0,0,1]];
 const template=[
 ['pelvis',-1,0,.51,0],['spine',0,0,.65,0],['chest',1,0,.76,0],['neck',2,0,.86,0],['head',3,0,.95,0],
@@ -15,6 +16,6 @@ function forward(j,angles={}){validate(j);const out=[];for(const b of j){const l
 function bind(M,m,j){validate(j);if(!M.inspect(m).ok||m.v.length>60000)throw Error('Malha inválida');return m.v.map(v=>{const rank=j.map((b,i)=>{if(b.parent<0)return {i,d:Math.hypot(...sub(v,b.p))};const a=j[b.parent].p,u=sub(b.p,a),t=Math.max(0,Math.min(1,dot(sub(v,a),u)/Math.max(1e-12,dot(u,u))));return {i:b.parent,d:Math.hypot(...sub(v,add(a,u.map(x=>x*t))))};}).sort((a,b)=>a.d-b.d||a.i-b.i);const unique=[];for(const q of rank)if(!unique.some(t=>t.i===q.i)){unique.push(q);if(unique.length===3)break;}const weights=unique.map(q=>1/Math.max(1e-8,q.d*q.d)),total=weights.reduce((a,b)=>a+b,0);return unique.map((q,i)=>({i:q.i,w:weights[i]/total}));});}
 function deform(m,j,weights,angles={}){const f=forward(j,angles);if(weights.length!==m.v.length)throw Error('Pesos incompatíveis');return {v:m.v.map((v,k)=>{const p=[0,0,0];let sum=0;for(const q of weights[k]){if(!f[q.i]||!Number.isFinite(q.w)||q.w<0)throw Error('Peso inválido');const a=add(f[q.i].p,mv(f[q.i].r,sub(v,j[q.i].p)));for(let i=0;i<3;i++)p[i]+=a[i]*q.w;sum+=q.w;}if(Math.abs(sum-1)>1e-5)throw Error('Pesos não normalizados');return p;}),f:m.f.map(f=>[...f])};}
 
-function deformSolid(M,m,j,weights,angles={},previous=null){const next=deform(m,j,weights,angles);M.assertSolid(next);if(previous)M.transitionSolid(previous,next);return next;}
+function deformSolid(M,m,j,weights,angles={},previous=null){const next=deform(m,j,weights,angles);M.assertSolid(next);const report=Volume.check(M,m,next,{previous});if(!report.ok){const bad=report.components.find(c=>!c.ok);throw Error('Bloqueio volumétrico: '+bad.reason+' (face '+bad.firstFace+', volume final '+(bad.ratio*100).toFixed(1)+'% do original)');}if(previous)M.transitionSolid(previous,next);return next;}
 const api={deformSolid,template,fit,validate,forward,bind,deform};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerRigEngine=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
