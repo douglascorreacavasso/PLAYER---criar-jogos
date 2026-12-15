@@ -76,8 +76,9 @@ function pattern(p,u,v){
   edge=Math.min(a,1-a);const grain=Math.sin(2*Math.PI*(u*48+warp*(level>=3?3:0))),grain2=Math.sin(2*Math.PI*(u*97+warp*4));
   shade=.83+.19*id+.12*grain+(level>=3?.045*grain2:0);height=.55+.055*grain+.025*grain2;structure=grain;
  }else if(p.kind==='fabric'){
-  const x=u*p.cols*3,y=v*p.rows*3,a=Math.sin(2*Math.PI*x),b=Math.sin(2*Math.PI*y),over=(Math.floor(x)+Math.floor(y))%2===0;
-  const thread=over?Math.abs(a):Math.abs(b);shade=.78+.23*thread;height=.4+.28*thread;structure=thread;
+  const x=u*p.cols*4,y=v*p.rows*4,a=Math.sin(Math.PI*x)**2,b=Math.sin(Math.PI*y)**2;
+  // Alternating smooth over-under weave; even repeat counts ensure periodic parity.
+  const over=.5+.5*Math.cos(Math.PI*x)*Math.cos(Math.PI*y),thread=mix(a,b,over);shade=.78+.23*thread;height=.4+.28*thread;structure=thread;
  }else if(p.kind==='metal'){
   const grain=noise(u,v,32,p.seed+3),line=Math.sin(2*Math.PI*(u*64+low*.08));shade=.90+.09*grain+.035*line;height=.53+.018*line;structure=line;
  }else {shade=.82+.30*n;height=.50+.16*(n-.5);}
@@ -131,6 +132,21 @@ function mipmap(data,n,map='albedo'){
 }
 function inspectProfile(input){const p=normalize(input),missing=[];if(p.level>=3)missing.push('lightmap de cena/UV1');if(p.level>=5)missing.push('render PBR integrado');if(p.level>=8)missing.push('4K nativo e displacement no runtime');if(p.level>=9)missing.push('scan real, GI e streaming');if(p.level>=10)missing.push('8K nativo, bake high-low e path tracing');return {schema:p.schema,level:p.level,target:levels[p.level-1],nativeMax:2048,capability:profiles[p.level-1][2],missing,certified:false};}
 
+
+function preview(input,size=128,{light=[-.5,.65,1],exposure=1}={}){
+ const p=normalize(input);if(![64,128,256,512].includes(size)||!Array.isArray(light)||light.length!==3||!light.every(Number.isFinite)||light[2]<=0||!Number.isFinite(exposure)||exposure<=0||exposure>3)throw Error('Prévia inválida');
+ const unit=v=>{const n=Math.hypot(...v);return v.map(x=>x/n);},dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),L=unit(light),H=unit([L[0],L[1],L[2]+1]),V=[0,0,1],linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4,srgb=x=>x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;
+ const fields=new Array(size*size);for(let y=0;y<size;y++)for(let x=0;x<size;x++)fields[y*size+x]=sample(p,(x+.5)/size,(y+.5)/size);
+ const at=(x,y)=>fields[mod(y,size)*size+mod(x,size)].height,out=new Uint8ClampedArray(size*size*4);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const i=y*size+x,s=fields[i],dx=p.level>=4?(at(x+1,y)-at(x-1,y))*size*.025:0,dy=p.level>=4?(at(x,y+1)-at(x,y-1))*size*.025:0,N=unit([-dx,dy,1]);
+  const nl=Math.max(0,dot(N,L)),nv=Math.max(.0001,dot(N,V)),nh=Math.max(0,dot(N,H)),vh=Math.max(0,dot(V,H)),base=s.color.map(linear),rough=clamp(s.rough,.04,1),metal=p.level>=5?s.metal:0,alpha=rough*rough,a2=alpha*alpha,den=nh*nh*(a2-1)+1,D=a2/(Math.PI*den*den),k=(rough+1)**2/8,G1=t=>t/(t*(1-k)+k),visibility=G1(nv)*G1(nl);
+  const c=base.map(b=>{const F0=mix(.04,b,metal),F=F0+(1-F0)*(1-vh)**5,diff=(1-F)*(1-metal)*b/Math.PI,spec=D*visibility*F/Math.max(.0001,4*nv*nl),radiance=p.level>=5?(.24*b*(1-metal)+.12*F0)*s.ao+2.4*nl*(diff+spec):b*(.28+.85*nl);return Math.round(clamp(srgb(Math.max(0,radiance*exposure)))*255);});
+  out.set([...c,255],i*4);
+ }return out;
+}
+function previewCanvas(input,size=128,options){const c=document.createElement('canvas');c.width=c.height=size;c.getContext('2d').putImageData(new ImageData(preview(input,size,options),size,size),0,0);return c;}
+
 function available(level){return level===1?['albedo']:level<4?['albedo']:level===4?['albedo','height','normal']:level<6?['albedo','height','normal','roughness','metallic','ao']:['albedo','height','normal','roughness','metallic','ao','mask'];}
 function render(input,size,map='albedo'){const p=normalize(input);if(![64,128,256,512,1024,2048].includes(size))throw Error('Resolução nativa suportada: 64 a 2048');if(!available(p.level).includes(map))throw Error('Mapa indisponível neste nível');const out=new Uint8ClampedArray(size*size*4);let heights;if(map==='normal'){heights=new Float32Array(size*size);for(let y=0;y<size;y++)for(let x=0;x<size;x++)heights[y*size+x]=sample(p,(x+.5)/size,(y+.5)/size).height;}
 for(let y=0;y<size;y++)for(let x=0;x<size;x++){let c;const i=y*size+x;if(map==='normal'){const at=(a,b)=>heights[mod(b,size)*size+mod(a,size)],dx=(at(x+1,y)-at(x-1,y))*size*.025,dy=(at(x,y+1)-at(x,y-1))*size*.025,l=Math.hypot(dx,dy,1);c=[.5-.5*dx/l,.5+.5*dy/l,.5+.5/l];}else{const s=sample(p,(x+.5)/size,(y+.5)/size);const v=map==='roughness'?s.rough:map==='metallic'?s.metal:s[map];c=map==='albedo'?s.color:[v,v,v];}out.set([Math.round(c[0]*255),Math.round(c[1]*255),Math.round(c[2]*255),255],i*4);}return out;}
@@ -144,5 +160,5 @@ function cellKey(x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0)th
 function setCell(f,x,y,recipe){const k=cellKey(x,y),ch=f?.mapa?.[y]?.[x];if(!tileKinds.includes(ch))throw Error('Selecione uma célula de chão, parede ou plataforma');const cells={...(f.texturasCells||{})};if(recipe===null)delete cells[k];else cells[k]={ch,recipe:normalize(recipe)};return cells;}
 function resolveTile(f,ch,x,y){if(!tileKinds.includes(ch))return null;const q=f?.texturasCells?.[x+':'+y];return q?.ch===ch&&q.recipe?q.recipe:f?.texturasTiles?.[ch]||null;}
 
-const api={profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
+const api={preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
