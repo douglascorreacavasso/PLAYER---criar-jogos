@@ -37,6 +37,11 @@ with sync_playwright() as p:
     assert "Mundo válido" in page.locator("[data-w-audit]").inner_text()
     page.get_by_role("button",name="Aplicar mundo validado").click()
     assert page.evaluate("changed")==1
+    page.evaluate("App.p.genero='plataforma';App.p.dimensao='2d'")
+    page.once("dialog",lambda d:d.dismiss())
+    page.get_by_role("button",name="Aplicar mundo validado").click()
+    assert page.evaluate("changed")==1 and page.evaluate("App.p.genero")=="plataforma"
+    page.evaluate("App.p.genero='3d';App.p.dimensao='3d'")
     page.get_by_role("button",name="Jogar rascunho válido").click()
     page.locator("#teste-canvas").focus();page.keyboard.down("w")
     page.wait_for_function("game.estado.fim?.venceu === true",timeout=5000)
