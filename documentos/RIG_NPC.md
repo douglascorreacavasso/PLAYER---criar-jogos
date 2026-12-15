@@ -5,3 +5,7 @@ Expansão: Animation Timeline valida e edita quadros-chave com marcadores de eve
 
 
 IK: solução iterativa CCD para mãos e pés, com alvo XYZ e relatório de erro; conserva comprimentos ósseos e mantém a melhor aproximação, inclusive para alvos inalcançáveis. Sem limites anatômicos, pole vector, contato físico ou prevenção de interpenetração. Ciclos idle/walk/run/wave retornam à pose inicial; eventos no reinício são ordenados temporalmente. Reposicionamento rejeita nós consecutivos coincidentes, edição de rotação valida antes de aplicar e importação limita 12 MiB. Teste: node PROGRAMA_V1/tests/ik.test.js. Prévia desktop ainda não verificada.
+
+
+## Importação e ajustes do corpo
+OBJ triangulado (até 20 mil faces), com índices positivos/negativos e inspeção de topologia. Importação exclusivamente geométrica, sem UV, materiais, GLB ou FBX. Joint Limits: faixas Euler XYZ experimentais e opcionais, incluindo aplicação no CCD; não representam restrições biomecânicas completas. Skin Weights: seleção de vértice projetado, pincel radial para aumentar a influência do osso selecionado, até quatro influências normalizadas, visualização por cor, desfazer oito operações e persistência de pesos no rig. Reposicionar articulações recalcula pesos e elimina histórico de pintura; salve antes de alterações. A seleção em aramado não resolve oclusão. Testes de núcleo e sintaxe, desktop não validado. Teste: node PROGRAMA_V1/tests/rig_pesos.test.js.
