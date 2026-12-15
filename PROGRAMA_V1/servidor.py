@@ -10,6 +10,7 @@ import os
 import time
 from pathlib import Path
 from project_store import ProjectStore, StoreError, LOCK, atomic_bytes, encode, MAX_BYTES
+from canonical_store import CanonicalStore
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -21,6 +22,8 @@ GEP = os.path.join(DADOS, "gep.jsonl")
 PESOS = os.path.join(DADOS, "pesos_genero.json")
 PORTA = 8899
 STORE = ProjectStore(PROJETOS, os.path.join(AQUI, 'SAIDA'))
+
+CANONICAL = CanonicalStore(os.path.join(DADOS, 'canonical'), os.path.join(AQUI, 'SAIDA'))
 
 TIPO = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -108,6 +111,20 @@ class Tratador(BaseHTTPRequestHandler):
             return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
 
     def _dispatch(self, rota, b):
+        if rota.startswith("/api/player/canonical/"):
+            if self.command != "POST":
+                return self._json({"ok": False, "erro": "Use POST"}, 405)
+            if rota == "/api/player/canonical/list":
+                return self._json({"ok": True, "projects": CANONICAL.list()})
+            if rota == "/api/player/canonical/save":
+                result = CANONICAL.save_document(b.get("document"), b.get("diskRevision"))
+            elif rota == "/api/player/canonical/read":
+                result = CANONICAL.read_document(b.get("id"))
+            elif rota == "/api/player/canonical/recover":
+                result = CANONICAL.recover_document(b.get("id"), b.get("diskRevision"))
+            else:
+                return self._json({"ok": False, "erro": "rota desconhecida"}, 404)
+            return self._json({"ok": True, **result})
         if rota == "/api/player/projetos":
             return self._json({"ok": True, "projetos": STORE.list()})
         if rota == "/api/player/projeto/ler":

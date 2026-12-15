@@ -90,6 +90,16 @@ function store(initial){
   const n=get();const scene=n.scenes.find(s=>s.id===c.sceneId);
   switch(c.kind){
    case 'project.rename':n.name=c.name;break;
+   case 'scene.add':{
+    if(!id(c.id)||!label(c.name)||!['1D','2D','2.5D','3D'].includes(c.dimension))fail('Nova cena inválida');
+    n.scenes.push({id:c.id,name:c.name,dimension:c.dimension,units:c.dimension==='3D'?'meter':c.dimension==='1D'?'scalar':'pixel',axis:'Y-up',tickHz:60,entities:[]});n.activeScene=c.id;break;
+   }
+   case 'entity.add':if(!scene)fail('Cena inexistente');scene.entities.push(copy(c.entity));break;
+   case 'entity.remove':{
+    if(!scene||!scene.entities.some(e=>e.id===c.entityId))fail('Entidade inexistente');
+    if(scene.entities.some(e=>e.parent===c.entityId))fail('Remova ou mova os filhos primeiro');
+    scene.entities=scene.entities.filter(e=>e.id!==c.entityId);break;
+   }
    case 'scene.select':if(!scene)fail('Cena inexistente');n.activeScene=scene.id;break;
    case 'entity.transform':case 'entity.rename':case 'entity.reparent':{
     const e=scene?.entities.find(x=>x.id===c.entityId);if(!e)fail('Entidade inexistente');

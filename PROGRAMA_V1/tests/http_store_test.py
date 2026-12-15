@@ -11,12 +11,14 @@ from urllib.error import HTTPError
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import servidor as server
 from project_store import ProjectStore
+from canonical_store import CanonicalStore
 
 class HTTPTests(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup)
         root=Path(tmp.name)
         server.STORE=ProjectStore(root/'projects',root/'out')
+        server.CANONICAL=CanonicalStore(root/'canonical',root/'out')
         server.ESTADO=str(root/'state.json');server.PESOS=str(root/'weights.json')
         self.http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Tratador)
         self.base='http://127.0.0.1:'+str(self.http.server_port)
@@ -64,6 +66,23 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.post('/api/player/pesos_genero',{})['pesos'],{})
         self.post('/api/player/apontar_genero',{'genero':'3d','certo':True})
         self.assertEqual(self.post('/api/player/pesos_genero',{})['pesos'],{'3d':1})
+    def test_canonical_flow(self):
+        route='/api/player/canonical/'
+        doc={'schema':'player.project/2','id':'same','name':'A','revision':0,'scenes':[{}],'assets':[]}
+        self.post('/api/player/projeto/salvar',{'projeto':{'id':'same','nome':'Legado'}})
+        a=self.post(route+'save',{'document':doc,'diskRevision':0})
+        self.assertEqual(a['diskRevision'],1)
+        b=self.post(route+'save',{'document':dict(doc,name='B',revision=7),'diskRevision':1})
+        self.assertEqual(b['document']['revision'],7)
+        self.post(route+'save',{'document':doc,'diskRevision':1},409)
+        self.assertEqual(self.post(route+'read',{'id':'same'})['document']['name'],'B')
+        recovered=self.post(route+'recover',{'id':'same','diskRevision':2})
+        self.assertEqual((recovered['document']['name'],recovered['diskRevision']),('A',3))
+        self.assertEqual(self.post('/api/player/projeto/ler',{'id':'same'})['projeto']['nome'],'Legado')
+        self.assertEqual(len(self.post(route+'list',{})['projects']),1)
+        self.post(route+'save',{'document':dict(doc,schema='other'),'diskRevision':3},400)
+        self.post(route+'read',{'id':'../x'},400)
+        self.post(route+'save',{'document':doc,'diskRevision':True},400)
     def test_invalid(self):
         self.post('/api/player/projeto/ler',{'id':'missing'},404)
         self.post('/api/player/projeto/ler',{'id':'../x'},400)
