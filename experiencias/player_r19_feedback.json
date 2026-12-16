@@ -1,0 +1,16 @@
+{
+  "checks": 47,
+  "rendered": 40,
+  "stoneAudit": {
+    "historicalUniqueCaseIDs": [
+      "05-03",
+      "11-05",
+      "14-02"
+    ],
+    "R15": "carved stone, overlap unknown",
+    "R17": "synthetic cobblestone",
+    "originalPhotosVerified": 0
+  },
+  "scope": "R19 procedural, UV metric and segmented. No physical refraction or full 8K.",
+  "feedback": "R18 wet/dry finish classified as clay/mud, not wood."
+}
