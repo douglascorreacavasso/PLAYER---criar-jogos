@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),M=require('../web/texturas_core.js'),T=require('../web/engines/totem_lod.js'),I=require('../web/engines/inverse_material.js'),S=require('../web/engines/scene_light.js');
-const wood=require('../../evidencias/R17/wood.json').recipe,stone=require('../../evidencias/R17/stone.json').recipe;
+const wood=require('../web/data/totem_r18/wood.json').recipe,stone=require('../web/data/totem_r18/stone.json').recipe;
 for(const [kind,p] of [['wood',wood],['stone',stone],['fire',null],['ice',null]]){let count=0;for(let level=1;level<=10;level++){const mesh=T.mesh(M,p?M.normalize({...p,level}):null,kind,level);assert.ok(mesh.faces.length>count);count=mesh.faces.length;assert.ok(mesh.verts.every(v=>v.p.every(Number.isFinite)&&v.n.every(Number.isFinite)));}const tile=T.tile(M,p,kind,10,{x:4096,y:4096,size:32});assert.equal(tile.resolution,8192);assert.equal(tile.albedo.length,4096);}
+assert.ok(T.obj(T.mesh(M,wood,'wood',1)).includes('vt '));
 const before=JSON.stringify(wood),oil=T.render(M,wood,'wood',10,{width:64,height:80,finish:'oil'}),dry=T.render(M,wood,'wood',10,{width:64,height:80,finish:'dry'});assert.notDeepEqual(oil.pixels,dry.pixels);assert.equal(JSON.stringify(wood),before);assert.throws(()=>T.tile(M,wood,'wood',10,{x:8190,y:8190,size:32}));console.log('R18: 4 materiais, 10 LODs, atlas virtual 8K e acabamento independente aprovados');
