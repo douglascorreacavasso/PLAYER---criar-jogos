@@ -20,7 +20,7 @@ function radius(M,recipe,kind,level,u,v,opts){const p=profiles[kind];let j=1;whi
  if(level>=4){r+=.018*Math.cos(angle*12)*Math.exp(-(((v-.77)/.035)**2))+.018*Math.cos(angle*10)*Math.exp(-(((v-.12)/.025)**2));}
  if(kind==='fire')r*=1+.09*Math.sin(angle*5+v*8)*clamp((v-.75)*4);
  if(kind==='ice')r*=1+.075*Math.cos(angle*7+v*2);
- if(level>=8)r+=fields(M,recipe,kind,level,u,v,opts).height*.7;
+ if(level>=8)r+=fields(M,recipe,kind,level,u,v,opts).height*.42;
  return Math.max(.008,r);
 }
 function mesh(M,recipe,kind,level,opts={}){const {s,r}=check(kind,level),verts=[],faces=[];for(let j=0;j<=r;j++)for(let k=0;k<=s;k++){const u=k/s,v=j/r,a=TAU*(u-.5),rad=radius(M,recipe,kind,level,u,v,opts);verts.push({p:[Math.sin(a)*rad,v*2.6,Math.cos(a)*rad],u,v});}for(let j=0;j<r;j++)for(let k=0;k<s;k++){const a=j*(s+1)+k,b=a+1,c=a+s+1,d=c+1;faces.push([a,b,d],[a,d,c]);}
@@ -37,9 +37,10 @@ function render(M,recipe,kind,level,{width=144,height=192,finish='oil',angle=0,z
  if(zoom===1){for(const f of q.faces)raster(...f.map(k=>vv[k].shadow),(j)=>shadow[j]=1);for(let y=0;y<height;y++)for(let x=0;x<width;x++){let n=0;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)if(y+a>=0&&y+a<height&&x+b>=0&&x+b<width)n+=shadow[(y+a)*width+x+b];if(n)for(let k=0;k<3;k++)data[(y*width+x)*4+k]*=1-.48*n/25;}}
  for(const face of q.faces){const [A,B,C]=face.map(k=>vv[k]),Nf=unit(cross(sub(B.world,A.world),sub(C.world,A.world)));if(dot(Nf,view)<-.03)continue;
  raster(A.screen,B.screen,C.screen,(j,a,b,c)=>{const d=a*A.screen[2]+b*B.screen[2]+c*C.screen[2];if(d<=depth[j])return;depth[j]=d;const u=a*A.u+b*B.u+c*C.u,v=a*A.v+b*B.v+c*C.v,F=fields(M,recipe,kind,level,u,v,{finish});let N=level<=2?Nf:unit(A.normal.map((n,k)=>a*n+b*B.normal[k]+c*C.normal[k]));
- if(level>=4){const e=1/(level>=9?2048:512),du=(fields(M,recipe,kind,level,u+e,v,{finish}).height-fields(M,recipe,kind,level,u-e,v,{finish}).height)/(2*e),dv=(fields(M,recipe,kind,level,u,v+e,{finish}).height-fields(M,recipe,kind,level,u,v-e,{finish}).height)/(2*e),T=rot([Math.cos(TAU*(u-.5)),0,-Math.sin(TAU*(u-.5))]),V=[0,1,0];N=unit(N.map((n,k)=>n-clamp(du,-3,3)*.13*T[k]-clamp(dv,-3,3)*.13*V[k]));}
+ if(level>=4){const e=Math.max(1/(level>=9?2048:512),.70/(scale*2.6)),du=(fields(M,recipe,kind,level,u+e,v,{finish}).height-fields(M,recipe,kind,level,u-e,v,{finish}).height)/(2*e),dv=(fields(M,recipe,kind,level,u,v+e,{finish}).height-fields(M,recipe,kind,level,u,v-e,{finish}).height)/(2*e),T=rot([Math.cos(TAU*(u-.5)),0,-Math.sin(TAU*(u-.5))]),V=[0,1,0];N=unit(N.map((n,k)=>n-clamp(du,-2,2)*.085*T[k]-clamp(dv,-2,2)*.085*V[k]));}
  const nl=Math.max(0,dot(N,light)),nv=Math.max(.001,dot(N,view)),nh=Math.max(0,dot(N,H)),fres=(1-nv)**5,rough=F.rough,spec=level>=5?Math.pow(nh,Math.max(3,2/(rough*rough)))*(.10+F.coat*.42):0,env=level>=7?.12*fres:0;
  let out=F.color.map((v,k)=>{let b=lin(v),light=(.24+nl*.88);if(level===1)light=.47+nl*.53;let c=b*light+spec*(k===2?.92:1)+env;if(kind==='fire')c+=F.emit*[.60,.19,.015][k];if(kind==='ice')c+=F.transmission*(.05+.22*fres)*[.35,.72,1][k]+spec*.35;return Math.round(clamp(srgb(Math.max(0,c)))*255);});data.set([...out,255],j*4);});}
  return {width,height,pixels:data,triangles:q.faces.length,vertices:q.verts.length,textureTarget:q.textureTarget};}
-const api={quality,fields,mesh,tile,render};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTotemLOD=api;
+function obj(q){if(!q?.verts||!q?.faces)throw Error('Malha inválida');const lines=['# PLAYER R18: malha e UV; mapas exportados separadamente'];for(const v of q.verts)lines.push('v '+v.p.join(' '));for(const v of q.verts)lines.push('vt '+(q.kind==='wood'?v.v+' '+v.u:v.u+' '+v.v));for(const v of q.verts)lines.push('vn '+v.n.join(' '));for(const f of q.faces)lines.push('f '+f.map(i=>[i+1,i+1,i+1].join('/')).join(' '));return lines.join('\n')+'\n';}
+const api={quality,fields,mesh,tile,render,obj};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTotemLOD=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
