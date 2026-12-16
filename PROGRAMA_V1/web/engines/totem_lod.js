@@ -19,6 +19,16 @@ function legacyFields(M,recipe,kind,level,u,v,{finish='oil'}={}){
 const cuts={wood:[0,.12,.25,.38,.63,.74,.86,1],stone:[0,.12,.25,.42,.67,.78,1],fire:[0,.13,.30,.42,.63,.78,1],ice:[0,.12,.35,.64,.82,1]};
 function surface(kind,v){const c=cuts[kind]||cuts.wood;v=clamp(v);let id=0;while(id<c.length-2&&v>=c[id+1])id++;return {id,start:c[id],end:c[id+1],local:(v-c[id])/(c[id+1]-c[id])};}
 function scaleOptions(o={}){const height=o.heightM??1,diameter=o.diameterM??.5,board=o.boardM??.1;if(![height,diameter,board].every(v=>Number.isFinite(v)&&v>0)||height>20||diameter>20||board<.005||board>2)throw Error('Dimensões físicas inválidas');return {heightM:height,diameterM:diameter,boardM:board};}
+const stoneCache=new WeakMap();
+function stonePatches(recipe){
+ if(stoneCache.has(recipe))return stoneCache.get(recipe);
+ const p=recipe.reference?.pyramid?.[256],out=[];if(!p)return [{u:.18,v:.16,w:.085}];
+ const n=256,w=16, candidates=[];
+ for(let y=0;y<=n-w;y+=8)for(let x=0;x<=n-w;x+=8){let sum=0,sq=0,min=1;for(let j=y;j<y+w;j++)for(let i=x;i<x+w;i++){const k=(j*n+i)*6,r=parseInt(p.slice(k,k+2),16),g=parseInt(p.slice(k+2,k+4),16),b=parseInt(p.slice(k+4,k+6),16),v=(r*.2126+g*.7152+b*.0722)/255;sum+=v;sq+=v*v;min=Math.min(min,v);}const mean=sum/(w*w),variance=Math.max(0,sq/(w*w)-mean*mean);candidates.push({x,y,u:x/n,v:y/n,w:w/n,mean,min,variance,score:min+mean*.3-Math.sqrt(variance)*2});}
+ candidates.sort((a,b)=>b.score-a.score);for(const c of candidates)if(out.every(p=>Math.abs(p.x-c.x)>=w||Math.abs(p.y-c.y)>=w)){out.push(c);if(out.length===3)break;}
+ stoneCache.set(recipe,out);return out;
+}
+function rings(kind,r){const c=cuts[kind]||cuts.wood,counts=c.slice(1).map((v,i)=>Math.max(1,Math.floor((v-c[i])*r)));while(counts.reduce((a,b)=>a+b,0)<r){let i=counts.map((n,j)=>(c[j+1]-c[j])*r-n).reduce((best,v,j,a)=>v>a[best]?j:best,0);counts[i]++;}while(counts.reduce((a,b)=>a+b,0)>r){let i=counts.map((n,j)=>n>1?n-(c[j+1]-c[j])*r:-Infinity).reduce((best,v,j,a)=>v>a[best]?j:best,0);counts[i]--;}const result=[0];counts.forEach((n,i)=>{for(let j=1;j<=n;j++)result.push(j===n?c[i+1]:c[i]+(c[i+1]-c[i])*j/n);});return result;}
 function fields(M,recipe,kind,level,u,v,opts={}){
  check(kind,level);const {heightM,diameterM,boardM}=scaleOptions(opts),finish=opts.finish||'oil';u=mod(u,1);v=clamp(v);
  const seg=surface(kind,v),x=u*Math.PI*diameterM,y=v*heightM,localY=(v-seg.start)*heightM,detail=Math.max(0,(level-3)/7),micro=Math.max(0,(level-6)/4);
@@ -47,7 +57,7 @@ function fields(M,recipe,kind,level,u,v,opts={}){
   // Sample only interior of a single R17 stone (no dark mortar). Each face
   // band uses its own transform and the texture repeats in physical metres.
   const variant=seg.id%3,px=mod(x/.22+seg.id*.173,1),py=mod(localY/.20+seg.id*.117,1),
-  p=M.sample(recipe,.18+px*.085,.16+py*.085),n=noise(px,py,15,440+seg.id),fine=noise(px,py,95,461+seg.id),
+  patches=stonePatches(recipe),patch=patches[variant%patches.length],p=M.sample(recipe,patch.u+px*patch.w,patch.v+py*patch.w),n=noise(px,py,15,440+seg.id),fine=noise(px,py,95,461+seg.id),
   palette=[[.70,.69,.65],[.50,.48,.44],[.66,.59,.48]][variant],color=palette.map((c,k)=>clamp(.55*c+.45*p.color[k]+(n-.5)*.075*detail+(fine-.5)*.035*micro));
   return {color,rough:clamp(.83+(n-.5)*.17),height:detail*((n-.5)*.008)+(fine-.5)*.003*micro,coat:0,emit:0,metal:0,transmission:0,material:'stone-'+variant,ior:1.52};
  }
@@ -70,7 +80,7 @@ function radius(M,recipe,kind,level,u,v,opts){const p=profiles[kind]||profiles.w
  if(level>=8)r+=fields(M,recipe,kind,level,u,v,opts).height*.42;
  return Math.max(.008,r);
 }
-function mesh(M,recipe,kind,level,opts={}){const {s,r}=check(kind,level),physical=scaleOptions(opts),verts=[],faces=[];for(let j=0;j<=r;j++)for(let k=0;k<=s;k++){const u=k/s,v=j/r,a=TAU*(u-.5),rad=radius(M,recipe,kind,level,u,v,opts);verts.push({p:[Math.sin(a)*rad,v*2.6,Math.cos(a)*rad],u,v});}for(let j=0;j<r;j++)for(let k=0;k<s;k++){const a=j*(s+1)+k,b=a+1,c=a+s+1,d=c+1;faces.push([a,b,d],[a,d,c]);}
+function mesh(M,recipe,kind,level,opts={}){const {s,r}=check(kind,level),physical=scaleOptions(opts),ys=rings(kind,r),verts=[],faces=[];for(let j=0;j<=r;j++)for(let k=0;k<=s;k++){const u=k/s,v=ys[j],a=TAU*(u-.5),rad=radius(M,recipe,kind,level,u,v,opts);verts.push({p:[Math.sin(a)*rad,v*2.6,Math.cos(a)*rad],u,v});}for(let j=0;j<r;j++)for(let k=0;k<s;k++){const a=j*(s+1)+k,b=a+1,c=a+s+1,d=c+1;faces.push([a,b,d],[a,d,c]);}
  // caps use a separate center vertex; no open ends
  for(const j of [0,r]){const c=verts.length;verts.push({p:[0,j/r*2.6,0],u:.5,v:j/r});for(let k=0;k<s;k++){const a=j*(s+1)+k;faces.push(j===0?[c,a+1,a]:[c,a,a+1]);}}
  const normals=verts.map(()=>[0,0,0]);for(const f of faces){const n=cross(sub(verts[f[1]].p,verts[f[0]].p),sub(verts[f[2]].p,verts[f[0]].p));for(const id of f)for(let k=0;k<3;k++)normals[id][k]+=n[k];}
@@ -96,5 +106,5 @@ function render(M,recipe,kind,level,{width=144,height=192,finish='oil',angle=0,z
  }}
  return {width,height,pixels:data,triangles:q.faces.length,vertices:q.verts.length,textureTarget:q.textureTarget};}
 function obj(q){if(!q?.verts||!q?.faces)throw Error('Malha inválida');const lines=['# PLAYER R18: malha e UV; mapas exportados separadamente'];for(const v of q.verts){const s=q.physical||scaleOptions();lines.push('v '+[v.p[0]*s.diameterM/1.3,v.p[1]*s.heightM/2.6,v.p[2]*s.diameterM/1.3].join(' '));}for(const v of q.verts)lines.push('vt '+(q.kind==='wood'?v.v+' '+v.u:v.u+' '+v.v));for(const v of q.verts){const s=q.physical||scaleOptions();lines.push('vn '+unit([v.n[0]*1.3/s.diameterM,v.n[1]*2.6/s.heightM,v.n[2]*1.3/s.diameterM]).join(' '));}let faceGroup=-1;for(const [j,f] of q.faces.entries()){const g=q.faceSurfaces?.[j]??0;if(g!==faceGroup){lines.push('g surface_'+g);faceGroup=g;}lines.push('f '+f.map(i=>[i+1,i+1,i+1].join('/')).join(' '));}return lines.join('\n')+'\n';}
-const api={quality,fields,mesh,tile,render,obj,surface,scaleOptions,legacyFields};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTotemLOD=api;
+const api={quality,fields,mesh,tile,render,obj,surface,scaleOptions,legacyFields,stonePatches,rings};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTotemLOD=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

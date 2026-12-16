@@ -1,0 +1,65 @@
+{
+  "schema": "player.totem.materials/1",
+  "materials": [
+    {
+      "id": "clay-wet",
+      "label": "Argila molhada",
+      "kind": "clay",
+      "finish": "oil",
+      "origin": "R18 optical feedback; R19 procedural reclassification without wood lines"
+    },
+    {
+      "id": "clay-fired",
+      "label": "Argila queimada",
+      "kind": "clay",
+      "finish": "dry",
+      "origin": "R18 optical feedback; R19 procedural reclassification"
+    },
+    {
+      "id": "mud",
+      "label": "Lama",
+      "kind": "mud",
+      "finish": "oil",
+      "origin": "R19 procedural variant"
+    }
+  ],
+  "stonePatches": {
+    "source": "R17 synthetic cobblestone",
+    "count": 3,
+    "patches": [
+      {
+        "x": 96,
+        "y": 8,
+        "u": 0.375,
+        "v": 0.03125,
+        "w": 0.0625,
+        "mean": 0.5995537224264702,
+        "min": 0.5646274509803922,
+        "variance": 0.00016253990903286608,
+        "score": 0.7189953396104544
+      },
+      {
+        "x": 16,
+        "y": 0,
+        "u": 0.0625,
+        "v": 0,
+        "w": 0.0625,
+        "mean": 0.5789394638480387,
+        "min": 0.5455858823529411,
+        "variance": 0.00017425306990270784,
+        "score": 0.6928667313817755
+      },
+      {
+        "x": 16,
+        "y": 160,
+        "u": 0.0625,
+        "v": 0.625,
+        "w": 0.0625,
+        "mean": 0.5563021078431368,
+        "min": 0.5310164705882353,
+        "variance": 0.00010101092733383332,
+        "score": 0.677806264417987
+      }
+    ]
+  }
+}
