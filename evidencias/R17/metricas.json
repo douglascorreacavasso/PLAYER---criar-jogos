@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "sourceSize": 256,
+  "levels": [
+    1,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    256,
+    256
+  ],
+  "materials": [
+    {
+      "name": "Madeira",
+      "meanAbsoluteRGBError": 0.16355387369791666,
+      "maxRGBError": 3,
+      "meanDisagreement": 0.03284373563878341
+    },
+    {
+      "name": "Pedra",
+      "meanAbsoluteRGBError": 0.16912841796875,
+      "maxRGBError": 1,
+      "meanDisagreement": 0.02452416513480009
+    },
+    {
+      "name": "Metal",
+      "meanAbsoluteRGBError": 0.18704732259114584,
+      "maxRGBError": 2,
+      "meanDisagreement": 0.018803974226406027
+    },
+    {
+      "name": "Tecido",
+      "meanAbsoluteRGBError": 0.163238525390625,
+      "maxRGBError": 2,
+      "meanDisagreement": 0.0225185618681026
+    }
+  ],
+  "limitations": [
+    "N8-N10 same measured albedo; no new observed detail",
+    "128px sphere preview; no projected shadows or full 3D scene",
+    "Synthetic diffuse sources; real capture not validated"
+  ]
+}

@@ -40,9 +40,17 @@ function spherePreview(M,S,recipe,angle,size=64){
  const X=2*(x+.5)/size-1,Y=1-2*(y+.5)/size,d=X*X+Y*Y;if(d>=1)continue;
  const Z=Math.sqrt(1-d),N=[X,Y,Z],theta=Math.atan2(X,Z),U=[Math.cos(theta),0,-Math.sin(theta)],V=[N[1]*U[2]-N[2]*U[1],N[2]*U[0]-N[0]*U[2],N[0]*U[1]-N[1]*U[0]];
  const sample=M.sample(p,.5+theta/(2*Math.PI),.5-Math.asin(Y)/Math.PI),c=S.context(scene,N,N,U,V,[],null,sample.rough);
- c.view=[U[2],V[2],N[2]];const rgb=S.shade(sample,[0,0,1],c,Math.max(2,p.level));
+ c.view=[U[2],V[2],N[2]];const u=.5+theta/(2*Math.PI),v=.5-Math.asin(Y)/Math.PI,e=1/256;
+ const du=(M.sample(p,u+e,v).height-M.sample(p,u-e,v).height)/(2*e),dv=(M.sample(p,u,v+e).height-M.sample(p,u,v-e).height)/(2*e);
+ const rgb=S.shade(sample,p.level>=4?[-du*.025,dv*.025,1]:[0,0,1],c,p.level);
  out.set([...rgb.map(v=>Math.round(clamp(v)*255)),255],(y*size+x)*4);}
  return out;
 }
-const api={delight,propose,calibrated,neutral,spherePreview};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerInverseMaterial=api;
+function calibratedStack(frames,w,h){
+ if(!Array.isArray(frames)||frames.length<3||frames.length>9||frames.length%2===0)throw Error('Use 3, 5, 7 ou 9 observações alinhadas');
+ const recovered=frames.map(f=>calibrated(f.image,w,h,f.light)),pixels=new Uint8ClampedArray(recovered[0].pixels);let sum=0;
+ for(let p=0;p<w*h;p++){let d=0;for(let k=0;k<3;k++){const j=p*4+k,values=recovered.map(q=>q.pixels[j]).sort((a,b)=>a-b);pixels[j]=values[values.length>>1];d=Math.max(d,(values.at(-1)-values[0])/255);}sum+=d;}
+ return {pixels,meanDisagreement:sum/(w*h),method:'calibrated-stack-median-v1',scope:'maioria de observações difusas calibradas e alinhadas; reflexos persistentes ou regiões ocultas não recuperáveis'};
+}
+const api={delight,propose,calibrated,neutral,spherePreview,calibratedStack};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerInverseMaterial=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
