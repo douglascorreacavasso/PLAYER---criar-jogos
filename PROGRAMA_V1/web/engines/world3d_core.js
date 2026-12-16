@@ -22,18 +22,35 @@ function create(project){const r=audit(project?.mundo3d);if(!r.ok)throw Error(r.
  const state={body:copy(initial),vy:0,grounded:false,paused:false,pausa:false,t:0,vidas:Number.isInteger(lives)&&lives>0?Math.min(99,lives):3,moedas:0,pontos:0,removed:[],fim:null},collected=new Set(),fall=Math.min(...obstacles.map(b=>b.min[1]))-6;
  const end=(venceu,motivo)=>{state.fim={venceu,motivo,pontos:state.pontos,t:state.t,vidas:state.vidas,moedas:state.moedas};};
  function damage(){state.vidas--;if(state.vidas<=0){end(false,'vidas');return;}state.body=copy(initial);state.vy=0;state.grounded=false;}
+ // Evaluate sensors along actual collision-resolved movement, not the intended path.
+ // Equal-time priority: hazard, coin, goal. A goal only wins when its coin requirement is met.
+ const sensors=[...hazards.map((b,i)=>({kind:'hazard',i,b,priority:0})),...coins.map(i=>({kind:'coin',i,b:box(objects[i]),priority:1})),{kind:'goal',i:0,b:goal,priority:2}];
+ const need=meta?.tipo==='moedas'?Math.max(0,Number(meta.n)||0):0;
+ function triggers(paths){
+  for(const segment of paths){
+   const events=sensors.filter(s=>s.kind!=='coin'||!collected.has(s.i)).map(s=>({...s,time:Contact.sweepOverlap(segment.body,s.b,segment.delta)})).filter(s=>s.time!==null).sort((a,b)=>a.time-b.time||a.priority-b.priority||a.i-b.i);
+   for(const e of events){
+    if(e.kind==='hazard'){damage();return true;}
+    if(e.kind==='coin'&&!collected.has(e.i)){collected.add(e.i);state.removed.push(e.i);state.moedas++;state.pontos+=10;}
+    if(e.kind==='goal'&&state.moedas>=need){end(true,'chegada');return true;}
+   }
+  }
+  return false;
+ }
  function step(input={}){
   if(state.fim||state.pausa||state.paused)return state;const dt=1/60;state.t+=dt;
   const x=Number(!!input.dir)-Number(!!input.esq),z=Number(!!input.baixo)-Number(!!input.cima),l=Math.max(1,Math.hypot(x,z)),speed=4.8;
   const ground=Contact.move(state.body,obstacles,[0,-.015,0]);state.grounded=ground.blocked;
   if(input.pulo&&state.grounded)state.vy=7.2;
-  state.body=Contact.move(state.body,obstacles,[x/l*speed*dt,0,z/l*speed*dt]).body;
+  const horizontal=Contact.move(state.body,obstacles,[x/l*speed*dt,0,z/l*speed*dt]);state.body=horizontal.body;
   state.vy=Math.max(-30,state.vy-18*dt);const vertical=Contact.move(state.body,obstacles,[0,state.vy*dt,0]);state.body=vertical.body;if(vertical.blocked){state.grounded=state.vy<0;state.vy=0;}else state.grounded=false;
-  for(const i of coins)if(!collected.has(i)&&Contact.penetration(state.body,box(objects[i]))){collected.add(i);state.removed.push(i);state.moedas++;state.pontos+=10;}
-  if(state.body.min[1]<fall||hazards.some(h=>Contact.penetration(state.body,h))){damage();return state;}
-  const need=meta?.tipo==='moedas'?Math.max(0,Number(meta.n)||0):0;
-  if(Contact.penetration(state.body,goal)&&state.moedas>=need)end(true,'chegada');
-  else if(Number.isFinite(limit)&&limit>0&&state.t>=limit)end(false,'tempo');
+  const paths=[...horizontal.path,...vertical.path];
+  // Include stationary endpoint so overlapping sensors are not lost when standing still.
+  paths.push({body:state.body,delta:[0,0,0]});
+  const stopped=triggers(paths);
+  if(!stopped&&state.body.min[1]<fall)damage();
+  // A respawn must not defer the time limit; an already terminal result wins.
+  if(!state.fim&&Number.isFinite(limit)&&limit>0&&state.t>=limit)end(false,'tempo');
   return state;
  }
  return {world,state,step};

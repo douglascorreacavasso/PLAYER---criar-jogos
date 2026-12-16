@@ -5,6 +5,7 @@
  const res=await fetch('data/player_learning_graph.json');if(!res.ok)throw Error('Arquivo de experiência indisponível');
  const g=G.validate(await res.json());$('status').textContent=g.nodes.length+' nós · '+g.edges.length+' relações · '+g.recorded;
  const svg=$('graph'),pos=new Map(),color={rejected:'#e47a83',partial:'#73b8e8',corrected:'#70d5bd',conditional_user_approval:'#f7c96c',active:'#70d5bd',pending:'#a9a7c8'};
+ svg.setAttribute('viewBox','0 0 900 '+Math.max(650,Math.ceil(g.nodes.length/3)*125+10));
  g.nodes.forEach((n,i)=>{const col=i%3,row=Math.floor(i/3);pos.set(n.id,[150+col*300,70+row*125]);});
  const make=(tag,attrs,parent=svg)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;};
  for(const e of g.edges){const [x1,y1]=pos.get(e.source),[x2,y2]=pos.get(e.target);make('line',{x1,y1,x2,y2,stroke:'#577087','stroke-width':1.5});}

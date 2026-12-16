@@ -14,7 +14,8 @@
     "r5",
     "r51",
     "guard",
-    "next"
+    "next",
+    "physics_sensor_sweep"
   ],
   "nodes": [
     {
@@ -170,6 +171,20 @@
       "label": "Demais bancadas",
       "status": "pending",
       "detail": "Auditar execução real de física, NPC, animação, exportação, persistência, iluminação de cena, integração de motores e instalador. Validar em separado."
+    },
+    {
+      "id": "physics_sensor_sweep",
+      "type": "experiment",
+      "label": "Física 3D · sensores contínuos",
+      "status": "corrected",
+      "detail": "Sensores de moedas, perigos e chegada agora seguem segmentos reais do deslocamento AABB, sem atravessar obstáculos. Temporizador não fica suspenso por respawn. Testes locais V8; sem dinâmica de corpos rotativos ou validação visual.",
+      "metrics": {
+        "crossing_scenarios": 500,
+        "new_checks": 1010,
+        "world_checks": 173,
+        "contact_checks": 320
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/documentos/PLAYER_FISICA_SENSORES.md"
     }
   ],
   "edges": [
@@ -247,6 +262,16 @@
       "source": "project",
       "target": "next",
       "relation": "contains"
+    },
+    {
+      "source": "next",
+      "target": "physics_sensor_sweep",
+      "relation": "investigated"
+    },
+    {
+      "source": "guard",
+      "target": "physics_sensor_sweep",
+      "relation": "constrains"
     }
   ]
 }

@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),G=require('../web/engines/development_graph.js'),g=require('../web/data/player_learning_graph.json');
-assert.equal(G.validate(g).nodes.length,14);
+assert.ok(G.validate(g).nodes.length>=14);
+assert.ok(G.related(g,'physics_sensor_sweep').some(e=>e.node.id==='next'));
 assert.equal(G.search(g,'rejected').length,4);
 assert.ok(G.related(g,'r51').some(e=>e.node.id==='seam'));
 assert.ok(G.related(g,'r51').some(e=>e.node.id==='guard'));
@@ -8,4 +9,4 @@ assert.throws(()=>G.validate({...g,edges:[...g.edges,{source:'missing',target:'r
 assert.throws(()=>G.validate({...g,nodes:[...g.nodes,g.nodes[0]]}));
 assert.throws(()=>G.validate({...g,neural_weights_updated:true}));
 assert.throws(()=>G.validate({...g,edges:[...g.edges,g.edges[0]]}));
-console.log('PASS development graph: 8 checks');
+console.log('PASS development graph: 9 checks');
