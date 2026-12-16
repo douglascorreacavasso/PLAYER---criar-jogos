@@ -1,0 +1,8 @@
+# R16 — Albedo independente e iluminação
+
+- A referência original permanece na memória visual, separada do albedo reutilizável. Novos registros exigem cálculo e revisão explícita. Referências legadas não revisadas não podem ser escolhidas para nova conversão regional; materiais já aplicados permanecem intactos.
+- Foto única: remoção de iluminação de baixa frequência é uma hipótese; pode eliminar variações reais ou deixar sombras duras/reflexos. Não promete cor absoluta. Mapa calibrado: irradiância RGB sRGB de branco difuso ideal, 32×32, alinhado ao recorte. Divisão em espaço linear; rejeita irradiância abaixo de 0,04. O mapa e os diagnósticos são guardados à parte. Original sem luz: declaração explícita do operador.
+- O novo material entra com relevo/detalhe neutros: não transformar iluminação ou pigmento em geometria automaticamente. Propriedades físicas continuam estimadas e podem ser ajustadas na oficina.
+- Bancada Construir: recorte, albedo, biblioteca, prévia esférica UV e luz móvel; miniatura não simula sombra projetada. Modo Teste existente executa cópia do projeto, com motor de iluminação da cena; não altera a receita.
+- Limitações: UV completo de objetos fotografados, desoclusão, reflexos especulares, resolução nativa além do descritor 32×32, validação visual de referências reais, integração de outras ferramentas e instalador ainda requerem trabalho/testes. Não migra projetos automaticamente.
+- Evidência: teste sintético em runtime JS com 3124 verificações; 46 verificações de reconstrução inversa e candidatos aprovadas; R16: 3072 canais calibrados, fonte preservada, luz móvel e relevo neutro aprovados. Não equivale a execução do navegador/Windows nem validação visual real.

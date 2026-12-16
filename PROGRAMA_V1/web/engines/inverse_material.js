@@ -18,5 +18,31 @@ function propose(a,w,h,{size=64,max=24}={}){
  result.push({x,y,width:size,height:size,edge:edge/count,variance,score:Math.max(0,1-edge/count-variance*2)});}
  return result.sort((a,b)=>b.score-a.score||a.y-b.y||a.x-b.x).slice(0,max);
 }
-const api={delight,propose};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerInverseMaterial=api;
+// Irradiância RGB registrada no mesmo UV, em sRGB, sobre branco difuso ideal.
+// Modelo difuso em espaço linear. Reflexos aditivos, saturação e oclusão
+// total não são recuperáveis; o chamador deve preservar a referência bruta.
+function calibrated(a,w,h,light){
+ validate(a,w,h);validate(light,w,h);
+ const pixels=new Uint8ClampedArray(a),gain=new Float32Array(w*h*3);let clipped=0,saturated=0,energy=0;
+ for(let p=0;p<w*h;p++){const j=p*4;if(a[j+3]!==255||light[j+3]!==255)throw Error('Mapas devem ser opacos e alinhados');
+ for(let k=0;k<3;k++){const e=lin(light[j+k]/255);if(e<.04)throw Error('Irradiância insuficiente: região sem informação recuperável');
+ const v=lin(a[j+k]/255)/e;gain[p*3+k]=1/e;energy+=Math.abs(Math.log(e));if(v>1)clipped++;if(a[j+k]===255)saturated++;pixels[j+k]=Math.round(srgb(clamp(v))*255);}}
+ return {pixels,gain,meanLogCorrection:energy/(w*h*3),clippedFraction:clipped/(w*h*3),saturatedFraction:saturated/(w*h*3),method:'calibrated-rgb-diffuse-v1',scope:'estimativa difusa calibrada; não recupera reflexos aditivos, saturação ou regiões ocultas'};
+}
+function neutral(a,w,h){validate(a,w,h);for(let j=3;j<a.length;j+=4)if(a[j]!==255)throw Error('Recorte deve ser opaco');return {pixels:new Uint8ClampedArray(a),clippedFraction:0,method:'declared-unlit-v1',scope:'albedo declarado sem luz pelo operador; não verificado automaticamente'};}
+// Visualização de material independente: a geometria e a luz não alteram a receita.
+// A esfera usa UV esférico e o mesmo shader da cena. Sem sombra projetada nesta miniatura.
+function spherePreview(M,S,recipe,angle,size=64){
+ if(!Number.isFinite(angle)||!Number.isInteger(size)||size<16||size>128)throw Error('Prévia inválida');
+ const p=M.normalize(recipe),out=new Uint8ClampedArray(size*size*4),rad=angle*Math.PI/180;
+ const scene=S.normalize({level:10,ambient:.16,sun:0,point:5,pointPosition:[3*Math.sin(rad),1.4,3*Math.cos(rad)],pointColor:'#ffffff',pointRange:9,reflection:0,exposure:1});
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+ const X=2*(x+.5)/size-1,Y=1-2*(y+.5)/size,d=X*X+Y*Y;if(d>=1)continue;
+ const Z=Math.sqrt(1-d),N=[X,Y,Z],theta=Math.atan2(X,Z),U=[Math.cos(theta),0,-Math.sin(theta)],V=[N[1]*U[2]-N[2]*U[1],N[2]*U[0]-N[0]*U[2],N[0]*U[1]-N[1]*U[0]];
+ const sample=M.sample(p,.5+theta/(2*Math.PI),.5-Math.asin(Y)/Math.PI),c=S.context(scene,N,N,U,V,[],null,sample.rough);
+ c.view=[U[2],V[2],N[2]];const rgb=S.shade(sample,[0,0,1],c,Math.max(2,p.level));
+ out.set([...rgb.map(v=>Math.round(clamp(v)*255)),255],(y*size+x)*4);}
+ return out;
+}
+const api={delight,propose,calibrated,neutral,spherePreview};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerInverseMaterial=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

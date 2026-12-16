@@ -128,10 +128,10 @@
     fecharTeste(); projetoTeste=clonar(p);
     const cap = $('#teste'); cap.hidden = false;
     const area = $('#teste-area'); area.innerHTML = '';
-    $('#teste-titulo').textContent = 'Testando: ' + p.nome;
+    $('#teste-titulo').textContent = 'Modo Teste — ' + p.nome;
     if(p.mechanics){try{jogoTeste=G.PlayerMechanicsView.jogar(area,clonar(p),{aoFim:r=>{App.ultimoResultado=r;registrarJogada(p,r);}});App.jogo=jogoTeste;ajustarTeste();if(config.controlesToque==='sempre'||(config.controlesToque==='auto'&&matchMedia('(pointer:coarse)').matches))area.append(controlesToque(()=>jogoTeste));}catch(e){fecharTeste();toast('Mecânica inválida: '+e.message,'erro');}return;}
     if (p.genero === '3d' || p.dimensao === '3d') {
-      if (!G.Mundo3D) { toast('A mesa 3D ainda está carregando.', 'aviso'); return; }
+      if (!G.Mundo3D) { fecharTeste(); toast('A mesa 3D ainda está carregando.', 'aviso'); return; }
       try { jogoTeste = G.Mundo3D.jogar(area, clonar(p), { aoFim: r => { App.ultimoResultado = r; registrarJogada(p, r); } }); App.jogo = jogoTeste; ajustarTeste(); if (config.controlesToque === 'sempre' || (config.controlesToque === 'auto' && matchMedia('(pointer:coarse)').matches)) area.append(controlesToque(() => jogoTeste)); } catch(e) { fecharTeste(); toast('Mundo 3D inválido: '+e.message,'erro'); }
       return;
     }
