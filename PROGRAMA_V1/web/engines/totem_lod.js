@@ -36,6 +36,16 @@ function semantic(u,v,cap=null){
  return {name:u<.5?'cheek_left':'cheek_right',u:u<.5?(u-.38)/.12:(u-.5)/.12,v:(v-.46)/.18};
 }
 function partition(c,count){if(count<c.length-1)throw Error('Subdivisão insuficiente');const counts=c.slice(1).map((v,i)=>Math.max(1,Math.floor((v-c[i])*count)));while(counts.reduce((a,b)=>a+b,0)<count){let i=counts.map((n,j)=>(c[j+1]-c[j])*count-n).reduce((best,v,j,a)=>v>a[best]?j:best,0);counts[i]++;}while(counts.reduce((a,b)=>a+b,0)>count){let i=counts.map((n,j)=>n>1?n-(c[j+1]-c[j])*count:-Infinity).reduce((best,v,j,a)=>v>a[best]?j:best,0);counts[i]--;}const a=[c[0]];counts.forEach((n,i)=>{for(let j=1;j<=n;j++)a.push(j===n?c[i+1]:c[i]+(c[i+1]-c[i])*j/n);});return a;}
+// Geometric bands use the actual generator profile, not guessed height bands.
+// Angles are measured relative to the vertical axis in physical metres.
+function inclinationBands(kind,opts={}){
+ const p=profiles[kind]||profiles.wood,{heightM,diameterM}=scaleOptions(opts),out=[];
+ for(let i=1;i<p.length;i++){const [a,r0]=p[i-1],[b,r1]=p[i],dy=(b-a)*heightM,dr=(r1-r0)*diameterM/1.3,angle=Math.atan2(dr,dy)*180/Math.PI,len=Math.hypot(dy,dr);
+ const previous=out.at(-1);if(previous&&Math.abs(angle-previous.angle)<8&&Math.sign(angle)===Math.sign(previous.angle)){previous.end=b;previous.length+=len;previous.angle=Math.atan2((r1-previous.r0)*diameterM/1.3,(b-previous.start)*heightM)*180/Math.PI;}
+ else out.push({id:out.length,start:a,end:b,angle,length:len,r0});}
+ return out;
+}
+function inclination(kind,v,opts={}){const bands=opts.bands||inclinationBands(kind,opts);v=clamp(v);const b=bands.find(x=>v<x.end)||bands.at(-1);return {...b,local:clamp((v-b.start)/(b.end-b.start))};}
 function scaleOptions(o={}){const height=o.heightM??1,diameter=o.diameterM??.5,board=o.boardM??.1;if(![height,diameter,board].every(v=>Number.isFinite(v)&&v>0)||height>20||diameter>20||board<.005||board>2)throw Error('Dimensões físicas inválidas');return {heightM:height,diameterM:diameter,boardM:board};}
 const stoneCache=new WeakMap();
 function stonePatches(recipe){
@@ -59,8 +69,16 @@ function fields(M,recipe,kind,level,u,v,opts={}){
  if(kind==='wood'&&opts.woodMode!=='planks'){
   const board=Math.floor((y+1e-9)/boardM),p=M.sample(recipe,.11+.027*noise(u,v,5,84),mod(v*.5+.25,1)),base=level===1?[.49,.30,.15]:p.color;
   if(opts.cap){const r=clamp(opts.capRadius??0),ring=Math.sin(TAU*(r*12+.11*noise(u,v,5,21))),tone=level>=3?.067*ring:0;return {color:base.map((c,k)=>clamp(c+tone*(1-k*.2))),rough:finish==='oil'?.29:.72,height:detail*ring*.0006,coat:finish==='oil'?.32:0,emit:0,metal:0,transmission:0,material:'wood-endgrain',ior:1.47,board};}
-  const axis=u+(noise(u,v,5,83)-.5)*.010,seed=opts.woodMode==='assembled'?37+seg.id*31:37,grain=Math.sin(TAU*(axis*84+noise(u,v,6,seed)*.22)),fine=Math.sin(TAU*(axis*233+noise(u,v,8,seed+1)*.36)),broad=noise(u,v,7,seed+2),dark=clamp((noise(u,v,10,seed+3)-.70)*3),crack=clamp((.075-Math.abs(Math.sin(TAU*(axis*43))))*13)*clamp((noise(u,v,12,seed+4)-.65)*4),tone=level>=3?.027*grain+.016*fine+.023*(broad-.5)-.025*dark:0;
-  return {color:base.map((c,k)=>clamp(c+tone*(1-k*.2))),rough:clamp((finish==='oil'?.29:.72)+detail*(broad-.5)*.13,.12,.94),height:detail*(grain*.00030-crack*.0013)+micro*fine*.00016,coat:finish==='oil'&&level>=5?.35:0,emit:0,metal:0,transmission:0,material:'wood-longitudinal',ior:1.47,board};
+  const band=inclination(kind,v,opts),assembled=opts.woodMode==='assembled',seed=assembled?37+band.id*31:37,
+  localV=assembled?band.local*band.length/heightM:v,
+  // Slope-local tangent mapping. Separate cut pieces have phase/rotation
+  // differences, while a true one-piece trunk retains a continuous grain.
+  a=u+(noise(u,localV,5,seed)-.5)*.008+(assembled?band.id*.071:0),
+  axis=a+(assembled?Math.sin(band.angle*Math.PI/180)*localV*.20:0),
+  grain=Math.sin(TAU*(axis*31+noise(u,localV,5,seed)*.18)),fine=Math.sin(TAU*(axis*107+noise(u,localV,8,seed+1)*.25)),
+  broad=noise(u,localV,7,seed+2),dark=clamp((noise(u,localV,9,seed+3)-.73)*3),crack=clamp((.07-Math.abs(Math.sin(TAU*(axis*43))))*14)*clamp((noise(u,localV,12,seed+4)-.69)*4),
+  tone=level>=3?.016*grain+.007*fine+.035*(broad-.5)-.019*dark+(assembled?.012*Math.sin(band.id*2.4):0):0;
+  return {color:base.map((c,k)=>clamp(c+tone*(1-k*.2))),rough:clamp((finish==='oil'?.29:.72)+detail*(broad-.5)*.13,.12,.94),height:detail*(grain*.00014-crack*.00065)+micro*fine*.00008,coat:finish==='oil'&&level>=5?.35:0,emit:0,metal:0,transmission:0,material:'wood-longitudinal',ior:1.47,board,band:band.id,angle:band.angle};
  }
  if(kind==='wood'){
   // A 10 cm plank is a physical period; fibers run along the circumference,
@@ -93,8 +111,8 @@ function fields(M,recipe,kind,level,u,v,opts={}){
  const type=v<.12||v>=.70&&v<.82?'glass':v>=.12&&v<.38?'water':'ice',n=noise(region.u,region.v,12,620+seg.id),cloud=noise(u,v,11,621),vein=clamp((.07-Math.abs(Math.sin(TAU*(region.u*6+region.v*3+n*.3))))*14),wave=Math.sin(TAU*(region.v*10+.4*Math.sin(u*TAU*5)));
  if(type==='glass')return {color:[.72,.89,.92],rough:.045,height:0,coat:.65,emit:0,metal:0,transmission:.89,material:type,ior:1.50,region:region.name};
  if(type==='water')return {color:[.45,.82,.91],rough:.075,height:detail*wave*.0012,coat:.40,emit:0,metal:0,transmission:.97,material:type,ior:1.333,region:region.name};
- const frost=clamp((cloud-.30)*1.8+vein*.38),white=.43+frost*.52;
- return {color:[white*.87,white*.96,Math.min(1,white*1.05)],rough:.24+frost*.40,height:detail*((n-.5)*.007-vein*.002),coat:.20,emit:0,metal:0,transmission:.38*(1-frost),material:type,ior:1.31,region:region.name};
+ const frost=clamp((cloud-.46)*1.35+vein*.20),white=.43+frost*.38;
+ return {color:[white*.87,white*.96,Math.min(1,white*1.05)],rough:.22+frost*.28,height:detail*((n-.5)*.007-vein*.002),coat:.20,emit:0,metal:0,transmission:.48*(1-frost*.8),material:type,ior:1.31,region:region.name};
 
 }
 function radius(M,recipe,kind,level,u,v,opts){const p=profiles[kind]||profiles.wood;let j=1;while(j<p.length-1&&p[j][0]<v)j++;let t=clamp((v-p[j-1][0])/(p[j][0]-p[j-1][0])),r=mix(p[j-1][1],p[j][1],t);const angle=TAU*(u-.5),a=Math.atan2(Math.sin(angle),Math.cos(angle)),ga=(x,y,sx,sy)=>Math.exp(-(((a-x)/sx)**2)-(((v-y)/sy)**2));
@@ -105,40 +123,70 @@ function radius(M,recipe,kind,level,u,v,opts){const p=profiles[kind]||profiles.w
  if(level>=8)r+=fields(M,recipe,kind,level,u,v,opts).height*((kind==='clay'||kind==='mud')?.80:.42);
  return Math.max(.008,r);
 }
-function mesh(M,recipe,kind,level,opts={}){const {s,r}=check(kind,level),physical=scaleOptions(opts),cutsY=[...new Set([...(cuts[kind]||cuts.wood),...faceV])].sort((a,b)=>a-b),ys=level>=4?partition(cutsY,r):rings(kind,r),xs=level>=4?partition(faceU,s):Array.from({length:s+1},(_,k)=>k/s),verts=[],faces=[];for(let j=0;j<=r;j++)for(let k=0;k<=s;k++){const u=xs[k],v=ys[j],a=TAU*(u-.5),rad=radius(M,recipe,kind,level,u,v,opts);verts.push({p:[Math.sin(a)*rad,v*2.6,Math.cos(a)*rad],u,v});}for(let j=0;j<r;j++)for(let k=0;k<s;k++){const a=j*(s+1)+k,b=a+1,c=a+s+1,d=c+1;faces.push([a,b,d],[a,d,c]);}
+function mesh(M,recipe,kind,level,opts={}){const {s,r}=check(kind,level),physical=scaleOptions(opts),bands=inclinationBands(kind,opts),cutsY=[...new Set([...(cuts[kind]||cuts.wood),...faceV,...bands.flatMap(b=>[b.start,b.end])])].sort((a,b)=>a-b),ys=level>=4?partition(cutsY,r):rings(kind,r),xs=level>=4?partition(faceU,s):Array.from({length:s+1},(_,k)=>k/s),verts=[],faces=[];for(let j=0;j<=r;j++)for(let k=0;k<=s;k++){const u=xs[k],v=ys[j],a=TAU*(u-.5),rad=radius(M,recipe,kind,level,u,v,{...opts,bands});verts.push({p:[Math.sin(a)*rad,v*2.6,Math.cos(a)*rad],u,v});}for(let j=0;j<r;j++)for(let k=0;k<s;k++){const a=j*(s+1)+k,b=a+1,c=a+s+1,d=c+1;faces.push([a,b,d],[a,d,c]);}
  // caps use a separate center vertex; no open ends
  for(const j of [0,r]){const cap=j===0?'ground_cap':'top_cap',c=verts.length;verts.push({p:[0,j/r*2.6,0],u:.5,v:j/r,cap,capUV:[.5,.5]});for(let k=0;k<=s;k++){const a=verts[j*(s+1)+k],rad=Math.hypot(a.p[0],a.p[2])||1;verts.push({...a,p:a.p.slice(),cap,capUV:[.5+a.p[0]/rad*.5,.5+a.p[2]/rad*.5]});}for(let k=0;k<s;k++){const a=c+1+k;faces.push(j===0?[c,a+1,a]:[c,a,a+1]);}}
  const normals=verts.map(()=>[0,0,0]);for(const f of faces){const n=cross(sub(verts[f[1]].p,verts[f[0]].p),sub(verts[f[2]].p,verts[f[0]].p));for(const id of f)for(let k=0;k<3;k++)normals[id][k]+=n[k];}
- for(let j=0;j<=r;j++){let a=j*(s+1),b=a+s,n=normals[a].map((v,k)=>v+normals[b][k]);normals[a]=n;normals[b]=n.slice();}verts.forEach((v,k)=>v.n=unit(normals[k]));return {verts,faces,level,kind,physical,faceSurfaces:faces.map(f=>surface(kind,f.reduce((s,i)=>s+verts[i].v,0)/3).id),faceRegions:faces.map(f=>semantic(f.reduce((s,i)=>s+verts[i].u,0)/3,f.reduce((s,i)=>s+verts[i].v,0)/3,verts[f[0]].cap).name),textureTarget:quality[level-1].tex};}
+ for(let j=0;j<=r;j++){let a=j*(s+1),b=a+s,n=normals[a].map((v,k)=>v+normals[b][k]);normals[a]=n;normals[b]=n.slice();}verts.forEach((v,k)=>v.n=unit(normals[k]));return {verts,faces,level,kind,physical,faceSurfaces:faces.map(f=>surface(kind,f.reduce((s,i)=>s+verts[i].v,0)/3).id),faceRegions:faces.map(f=>semantic(f.reduce((s,i)=>s+verts[i].u,0)/3,f.reduce((s,i)=>s+verts[i].v,0)/3,verts[f[0]].cap).name),faceBands:faces.map(f=>verts[f[0]].cap||inclination(kind,f.reduce((s,i)=>s+verts[i].v,0)/3,{bands}).id),bands,textureTarget:quality[level-1].tex};}
 function tile(M,recipe,kind,level,{x=0,y=0,size=128,finish='oil',heightM=1,diameterM=.5,boardM=.1,woodMode='log'}={}){const resolution=check(kind,level).tex;if(!Number.isInteger(size)||size<1||size>256||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x+size>resolution||y+size>resolution)throw Error('Tile fora do atlas virtual');const albedo=new Uint8ClampedArray(size*size*4),height=new Float32Array(size*size),roughness=new Float32Array(size*size);for(let j=0;j<size;j++)for(let k=0;k<size;k++){const f=fields(M,recipe,kind,level,(x+k+.5)/resolution,(y+j+.5)/resolution,{finish,heightM,diameterM,boardM,woodMode}),i=j*size+k;albedo.set([...f.color.map(v=>Math.round(v*255)),255],i*4);height[i]=f.height;roughness[i]=f.rough;}return {resolution,albedo,height,roughness};}
-function render(M,recipe,kind,level,{width=144,height=192,finish='oil',angle=0,zoom=1,targetY=1.29,heightM=1,diameterM=.5,boardM=.1,lightDirection=[-.85,.72,.65],woodMode='log',time=0,transmissionTest=false,showRegions=false}={}){const opts={finish,heightM,diameterM,boardM,woodMode},q=mesh(M,recipe,kind,level,opts),data=new Uint8ClampedArray(width*height*4),depth=new Float32Array(width*height).fill(-Infinity),shadow=new Uint8Array(width*height),scale=height*(kind==='fire'&&zoom===1?.245:.302)*zoom,el=.11,ce=Math.cos(el),se=Math.sin(el),ca=Math.cos(angle),sa=Math.sin(angle),light=unit(lightDirection),view=unit([0,se,ce]),H=unit(light.map((v,k)=>v+view[k]));
- const rot=p=>[ca*p[0]+sa*p[2],p[1],-sa*p[0]+ca*p[2]],proj=p=>[width/2+p[0]*scale,height*(kind==='fire'&&zoom===1?.62:.50)-(p[1]*ce-p[2]*se-targetY)*scale,p[2]*ce+p[1]*se];
+function render(M,recipe,kind,level,{width=144,height=192,finish='oil',angle=0,zoom=1,targetY=1.29,heightM=1,diameterM=.5,boardM=.1,lightDirection=[-.85,.72,.65],woodMode='log',time=0,transmissionTest=false,showRegions=false,showInclination=false}={}){const opts={finish,heightM,diameterM,boardM,woodMode,bands:inclinationBands(kind,{heightM,diameterM,boardM})},q=mesh(M,recipe,kind,level,opts),data=new Uint8ClampedArray(width*height*4),depth=new Float32Array(width*height).fill(-Infinity),shadow=new Uint8Array(width*height),scale=height*(kind==='fire'&&zoom===1?.245:.302)*zoom,el=.11,ce=Math.cos(el),se=Math.sin(el),ca=Math.cos(angle),sa=Math.sin(angle),light=unit(lightDirection),view=unit([0,se,ce]),H=unit(light.map((v,k)=>v+view[k]));
+ const ratio=diameterM/(.5*heightM),rot=p=>[ratio*(ca*p[0]+sa*p[2]),p[1],ratio*(-sa*p[0]+ca*p[2])],proj=p=>[width/2+p[0]*scale,height*(kind==='fire'&&zoom===1?.62:.50)-(p[1]*ce-p[2]*se-targetY)*scale,p[2]*ce+p[1]*se];
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){const k=(y*width+x)*4,t=y/height,glow=Math.max(0,1-Math.hypot((x-width*.5)/(width*.72),(y-height*.42)/(height*.82)));data.set([Math.round(16+14*glow+9*t),Math.round(24+16*glow+8*t),Math.round(34+20*glow+7*t),255],k);}
  if(kind==='ice'&&transmissionTest){for(let y=0;y<height;y++)for(let x=0;x<width;x++)if((x%28<3||y%28<3)&&y<height*.88){const j=(y*width+x)*4;data[j]=65;data[j+1]=98;data[j+2]=113;}}
- const materialMask=new Uint8Array(width*height),background=new Uint8ClampedArray(data),regionNames=['base','pedestal','waist','chin','mouth','nose','cheek_left','cheek_right','eye_left','eye_right','forehead','hat','crown','back_side','top_cap','ground_cap'];
+ const materialMask=new Uint8Array(width*height),effectMask=new Uint8Array(width*height),background=new Uint8ClampedArray(data),regionNames=['base','pedestal','waist','chin','mouth','nose','cheek_left','cheek_right','eye_left','eye_right','forehead','hat','crown','back_side','top_cap','ground_cap'];
  function raster(a,b,c,fn){const area=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(Math.abs(area)<1e-8)return;for(let y=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1])));y<=Math.min(height-1,Math.ceil(Math.max(a[1],b[1],c[1])));y++)for(let x=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0])));x<=Math.min(width-1,Math.ceil(Math.max(a[0],b[0],c[0])));x++){const px=x+.5-a[0],py=y+.5-a[1],v=(px*(c[1]-a[1])-py*(c[0]-a[0]))/area,w=((b[0]-a[0])*py-(b[1]-a[1])*px)/area,u=1-v-w;if(u>=-1e-7&&v>=-1e-7&&w>=-1e-7)fn(y*width+x,u,v,w);}}
- const vv=q.verts.map(v=>({...v,world:rot(v.p),normal:rot(v.n)}));vv.forEach(v=>{v.screen=proj(v.world);const p=v.world;v.shadow=proj([p[0]-p[1]*light[0]/Math.max(.1,light[1]),0,p[2]-p[1]*light[2]/Math.max(.1,light[1])]);});
+ const vv=q.verts.map(v=>({...v,world:rot(v.p),normal:unit([ (ca*v.n[0]+sa*v.n[2])/ratio,v.n[1],(-sa*v.n[0]+ca*v.n[2])/ratio])}));vv.forEach(v=>{v.screen=proj(v.world);const p=v.world;v.shadow=proj([p[0]-p[1]*light[0]/Math.max(.1,light[1]),0,p[2]-p[1]*light[2]/Math.max(.1,light[1])]);});
  if(zoom===1){for(const f of q.faces)raster(...f.map(k=>vv[k].shadow),(j)=>shadow[j]=1);for(let y=0;y<height;y++)for(let x=0;x<width;x++){let n=0;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)if(y+a>=0&&y+a<height&&x+b>=0&&x+b<width)n+=shadow[(y+a)*width+x+b];if(n)for(let k=0;k<3;k++)data[(y*width+x)*4+k]*=1-.48*n/25;}}
  for(const face of q.faces){const [A,B,C]=face.map(k=>vv[k]),Nf=unit(cross(sub(B.world,A.world),sub(C.world,A.world)));if(dot(Nf,view)<-.03)continue;
  raster(A.screen,B.screen,C.screen,(j,a,b,c)=>{const d=a*A.screen[2]+b*B.screen[2]+c*C.screen[2];if(d<=depth[j])return;depth[j]=d;const u=a*A.u+b*B.u+c*C.u,v=a*A.v+b*B.v+c*C.v,cap=A.cap,capRadius=cap?Math.hypot(a*A.capUV[0]+b*B.capUV[0]+c*C.capUV[0]-.5,a*A.capUV[1]+b*B.capUV[1]+c*C.capUV[1]-.5)*2:0,F=fields(M,recipe,kind,level,u,v,{...opts,cap,capRadius});materialMask[j]=F.material==='water'?1:F.material==='glass'?2:F.material==='ice'?3:4;let N=level<=2?Nf:unit(A.normal.map((n,k)=>a*n+b*B.normal[k]+c*C.normal[k]));
  if(level>=4&&!cap){const e=Math.max(1/(level>=9?2048:512),.70/(scale*2.6)),du=(fields(M,recipe,kind,level,u+e,v,opts).height-fields(M,recipe,kind,level,u-e,v,opts).height)/(2*e),dv=(fields(M,recipe,kind,level,u,v+e,opts).height-fields(M,recipe,kind,level,u,v-e,opts).height)/(2*e),T=rot([Math.cos(TAU*(u-.5)),0,-Math.sin(TAU*(u-.5))]),V=[0,1,0];N=unit(N.map((n,k)=>n-clamp(du,-2,2)*.085*T[k]-clamp(dv,-2,2)*.085*V[k]));}
  const nl=Math.max(0,dot(N,light)),nv=Math.max(.001,dot(N,view)),nh=Math.max(0,dot(N,H)),fres=(1-nv)**5,rough=F.rough,spec=level>=5?Math.pow(nh,Math.max(3,2/(rough*rough)))*(.10+F.coat*.42):0,env=level>=7?.12*fres:0;
- let out=F.color.map((v,k)=>{let b=lin(v),light=(.24+nl*.88);if(level===1)light=.47+nl*.53;let c=b*(.12+nl*1.22)+spec*(k===2?.92:1)+env;if(kind==='fire')c+=F.emit*[.60,.21,.025][k];if(kind==='ice'){const px=j%width,py=Math.floor(j/width),offset=(F.ior-1)*scale*.19,bx=Math.round(clamp(px-N[0]*offset,0,width-1)),by=Math.round(clamp(py+N[1]*offset,0,height-1)),bg=lin(background[(by*width+bx)*4+k]/255),tr=F.transmission*(1-.68*fres);c=c*(1-tr)+bg*tr+[.018,.036,.045][k]*F.transmission+spec*.85+fres*(F.material==='glass'?.15:.065);}return Math.round(clamp(srgb(Math.max(0,c)))*255);});if(showRegions){const i=regionNames.indexOf(semantic(u,v,cap).name),col=[.25+.55*((i*7)%13)/12,.25+.55*((i*11+2)%17)/16,.25+.55*((i*5+3)%11)/10];out=col.map(x=>Math.round(x*255*(.55+.45*nl)));}data.set([...out,255],j*4);});}
+ let out=F.color.map((v,k)=>{let b=lin(v),light=(.24+nl*.88);if(level===1)light=.47+nl*.53;let c=b*(.12+nl*1.22)+spec*(k===2?.92:1)+env;if(kind==='fire')c+=F.emit*[.60,.21,.025][k];if(kind==='ice'){const px=j%width,py=Math.floor(j/width),offset=(F.ior-1)*scale*.19,bx=Math.round(clamp(px-N[0]*offset,0,width-1)),by=Math.round(clamp(py+N[1]*offset,0,height-1)),bg=lin(background[(by*width+bx)*4+k]/255),tr=F.transmission*(1-.68*fres);c=c*(1-tr)+bg*tr+[.018,.036,.045][k]*F.transmission+spec*.85+fres*(F.material==='glass'?.15:.065);}return Math.round(clamp(srgb(Math.max(0,c)))*255);});if(showRegions||showInclination){const i=showInclination?(cap?(cap==='top_cap'?23:24):inclination(kind,v,opts).id):regionNames.indexOf(semantic(u,v,cap).name),col=[.25+.55*((i*7)%13)/12,.25+.55*((i*11+2)%17)/16,.25+.55*((i*5+3)%11)/10];out=col.map(x=>Math.round(x*255*(.55+.45*nl)));}data.set([...out,255],j*4);});}
  // Distinct volumetric-looking effects, depth-aware approximate compositing.
  function blend(x,y,c,a){x=Math.round(x);y=Math.round(y);if(x<0||x>=width||y<0||y>=height)return;const j=(y*width+x)*4;for(let k=0;k<3;k++)data[j+k]=Math.round(mix(data[j+k],c[k],clamp(a)));}
  const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
- if(!showRegions&&kind==='fire'){
-  const top=proj([0,2.6,0]),bottom=proj([0,0,0]),bodyH=bottom[1]-top[1];
-  function flame(cx,cy,len,wide,seed,power){for(let yy=Math.max(0,Math.floor(cy-len));yy<=Math.min(height-1,Math.ceil(cy));yy++){let t=clamp((cy-yy)/len),bend=Math.sin(t*5+seed+time*2)*wide*.25*t+Math.sin(t*12+seed)*wide*.10*t,w=wide*(.25+.75*Math.sin(Math.PI*Math.pow(t,.72)))*Math.pow(1-t,.38);for(let xx=Math.max(0,Math.floor(cx+bend-w*1.45));xx<=Math.min(width-1,Math.ceil(cx+bend+w*1.45));xx++){const j=yy*width+xx;if(materialMask[j]&&t>.13)continue;const d=Math.abs(xx-cx-bend)/Math.max(.5,w),n=M.noise(mod(xx/width,1),mod(yy/height+time*.035,1),level>=6?44:16,seed+90),density=clamp((1-d)*1.3+(n-.5)*.36)*Math.sin(Math.PI*clamp(t+.08))**.48*power;if(density<=0)continue;const hot=clamp((1-d)*.8+(1-t)*.25);blend(xx,yy,[255,Math.round(58+170*hot),Math.round(12+122*hot**3)],density);}}}
-  for(let k=0;k<(level>=6?7:4);k++)flame(top[0]+(hash(k+2)-.5)*scale*.63,top[1]+scale*.13,Math.min(top[1]+scale*.12,bodyH*(.22+.13*hash(k+8))),scale*(.14+.14*hash(k+17)),k+4,.94);
-  for(let k=0;k<(level>=6?10:5);k++){const v=(k+.5)/(level>=6?10:5),side=k%2?1:-1;flame(top[0]+side*scale*(.44+.10*hash(k+41)),mix(bottom[1],top[1],v),bodyH*(.04+.13*v),scale*(.04+.10*v),k+21,.74);}
-  if(level>=4)for(let k=0;k<36;k++){const t=mod(hash(k+33)+time*.25,1);blend(top[0]+(hash(k+61)-.5)*scale*(.65+.3*t),top[1]+scale*.22-t*bodyH*.42,[255,181,60],.5+.4*(1-t));}
- }else if(!showRegions&&kind==='ice'){
-  for(let k=0;k<(level>=6?7:3);k++){const t=mod(hash(k+4)+time*.30,1),v=.14+.21*t,p=proj([(hash(k+22)-.5)*.58,v*2.6,.36]),r=Math.max(1.2,scale*(.018+.018*hash(k+50)));for(let yy=-Math.ceil(r);yy<=r;yy++)for(let xx=-Math.ceil(r);xx<=r;xx++){const px=Math.round(p[0]+xx),py=Math.round(p[1]+yy);if(px<0||py<0||px>=width||py>=height||materialMask[py*width+px]!==1)continue;const d=Math.hypot(xx,yy)/r;if(d<=1)blend(px,py,[210,240,250],d>.65?.62:.11);}}
-  for(let k=0;k<(level>=6?38:14);k++){const v=k%3===0?.87+.12*hash(k+2):.40+.28*hash(k+2),side=k%2?1:-1,rad=v>.82?.12:.46,p=proj([side*(rad+.13*hash(k+7)),v*2.6+.04*Math.sin(time+k),.23]),r=scale*(.065+.10*hash(k+19));for(let yy=-Math.ceil(r);yy<=r;yy++)for(let xx=-Math.ceil(r);xx<=r;xx++){const d=(xx*xx+yy*yy)/(r*r);if(d>=1)continue;const px=Math.round(p[0]+xx),py=Math.round(p[1]+yy);if(px<0||py<0||px>=width||py>=height)continue;const mat=materialMask[py*width+px];if(mat!==0&&mat!==3)continue;blend(px,py,[184,217,232],(1-d)**2*.10);}}
+ // Camera-independent vertical rise and descent are projected from world y.
+ if(!showRegions&&!showInclination&&kind==='fire'){
+  const top=proj([0,2.6,0]),bottom=proj([0,0,0]),bodyH=bottom[1]-top[1],
+  D=2*Math.max(...profiles.fire.map(p=>p[1]))*ratio*scale;
+  function flame(cx,cy,len,wide,seed,power,side=0){if(len<1||wide<.2)return;for(let yy=Math.max(0,Math.floor(cy-len));yy<=Math.min(height-1,Math.ceil(cy));yy++){
+   const t=clamp((cy-yy)/len),bend=side*wide*.28*Math.sin(Math.PI*t)+wide*.13*Math.sin(t*8+seed+time*2)*t,
+   w=wide*(.64+.48*Math.sin(Math.PI*t))*Math.pow(1-t,.60);
+   for(let xx=Math.max(0,Math.floor(cx+bend-w*1.5));xx<=Math.min(width-1,Math.ceil(cx+bend+w*1.5));xx++){
+    const j=yy*width+xx;if(materialMask[j]&&t>.08)continue;
+    const d=Math.abs(xx-cx-bend)/Math.max(.5,w),n=M.noise(mod(xx/width,1),mod(yy/height+time*.028,1),level>=6?34:12,seed+90),
+    fil=M.noise(mod(xx/width,1),mod(yy/height+time*.035,1),level>=8?85:22,seed+37),
+    density=clamp((1-d)*1.6+(n-.5)*.42+(fil-.5)*.17)*Math.pow(1-t,.22)*power;
+    if(density<=.015)continue;const hot=clamp((1-d)*.74+(1-t)*.22+fil*.12);
+    blend(xx,yy,[255,Math.round(65+175*hot),Math.round(10+155*hot**3)],density);effectMask[j]=1;
+   }}}
+  // Symmetric emitter envelope about the axis; central tongue plus paired
+  // tongues taper into a curved tip. Diameter and height are both constraints.
+  const crown=proj([0,2.48,0]),L=Math.min(bodyH*.34,D*1.08,crown[1]-3),W=D*.22;
+  flame(crown[0],crown[1],L,W,7,.97,0);
+  for(const side of [-1,1])for(let k=0;k<(level>=6?3:2);k++)flame(crown[0]+side*D*(.10+.067*k),crown[1]+D*.025*k,L*(.88-.14*k),W*(.63-.11*k),15+k,.85,side);
+  for(const side of [-1,1])for(let k=0;k<(level>=6?6:3);k++){const v=.10+.70*(k+.5)/(level>=6?6:3),y=proj([0,v*2.6,0])[1],rad=radius(M,recipe,'fire',level,side===1?.75:.25,v,opts)*ratio*scale;flame(top[0]+side*(rad+D*.025),y,Math.min(bodyH*(.035+.10*v),D*(.14+.16*v)),D*(.025+.035*v),35+k,.68,side);}
+  if(level>=4)for(let k=0;k<30;k++){const t=mod(hash(k+33)+time*.25,1),x=Math.round(crown[0]+(hash(k+61)-.5)*D*(.55+.4*t)),y=Math.round(crown[1]-t*L*1.12);if(x>=0&&x<width&&y>=0&&y<height&&!materialMask[y*width+x]){blend(x,y,[255,177,60],.48+.36*(1-t));effectMask[y*width+x]=1;}}
+ }else if(!showRegions&&!showInclination&&kind==='ice'){
+  const optical=new Uint8ClampedArray(data);
+  // Sphere-normal approximation: thin refractive rim, distorted interior
+  // and specular highlight from the same scene light, not a flat circle.
+  for(let k=0;k<(level>=6?5:2);k++){const t=mod(hash(k+4)+time*.24,1),v=.14+.21*t,p=proj([(hash(k+22)-.5)*.48*ratio,v*2.6,.36*ratio]),r=Math.max(1.35,scale*ratio*(.022+.023*hash(k+50)));
+   for(let yy=-Math.ceil(r);yy<=r;yy++)for(let xx=-Math.ceil(r);xx<=r;xx++){const px=Math.round(p[0]+xx),py=Math.round(p[1]+yy);if(px<0||py<0||px>=width||py>=height)continue;const j=py*width+px;if(materialMask[j]!==1)continue;
+   const nx=(px+.5-p[0])/r,ny=-(py+.5-p[1])/r,d=nx*nx+ny*ny;if(d>1)continue;
+   const nz=Math.sqrt(1-d),fres=.025+.72*(1-nz)**4,spec=Math.max(0,dot([nx,ny,nz],H))**34,
+   bx=Math.round(clamp(px+nx*r*.48,0,width-1)),by=Math.round(clamp(py-ny*r*.48,0,height-1)),bj=(materialMask[by*width+bx]===1?by*width+bx:j)*4;
+   const edge=clamp((1-d)*r*2),col=[0,1,2].map(c=>clamp(optical[bj+c]*(1-fres)+(c===0?153:c===1?201:223)*fres+spec*118,0,255));blend(px,py,col,edge*.88);effectMask[j]=2;
+  }}
+  // Mist descends from only frozen surfaces. Reject glass/water and
+  // their immediate silhouette neighbourhood to keep optical zones clean.
+  function nearClear(x,y){for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){let xx=x+a,yy=y+b;if(xx>=0&&xx<width&&yy>=0&&yy<height){const t=materialMask[yy*width+xx];if(t===1||t===2)return true;}}return false;}
+  for(const side of [-1,1])for(let k=0;k<(level>=6?16:7);k++){const t=mod(hash(k+2)+time*.13,1),origin=k%3===0?.97:.67-.16*hash(k+17),v=origin-.17*t,rad=radius(M,recipe,'ice',level,side===1?.75:.25,origin,opts)*ratio,p=proj([side*(rad+ratio*(.05+.09*t)),v*2.6,.20*ratio]),r=scale*ratio*(.035+.065*t);
+   for(let yy=-Math.ceil(r);yy<=r;yy++)for(let xx=-Math.ceil(r);xx<=r;xx++){const d=(xx*xx+yy*yy)/(r*r);if(d>=1)continue;const px=Math.round(p[0]+xx),py=Math.round(p[1]+yy);if(px<0||px>=width||py<0||py>=height||nearClear(px,py))continue;const j=py*width+px,mat=materialMask[j];if(mat!==0&&mat!==3)continue;const n=M.noise(mod(px/width,1),mod(py/height-time*.015,1),24,62),alpha=(1-d)**2*.15*(1-t)*(.6+.4*n);if(alpha>.003){blend(px,py,[180,211,231],alpha);effectMask[j]=3;}}
+  }
  }
 
- return {width,height,pixels:data,triangles:q.faces.length,vertices:q.verts.length,textureTarget:q.textureTarget,materialMask};}
-function obj(q){if(!q?.verts||!q?.faces)throw Error('Malha inválida');const lines=['# PLAYER R18: malha e UV; mapas exportados separadamente'];for(const v of q.verts){const s=q.physical||scaleOptions();lines.push('v '+[v.p[0]*s.diameterM/1.3,v.p[1]*s.heightM/2.6,v.p[2]*s.diameterM/1.3].join(' '));}for(const v of q.verts)lines.push('vt '+(v.capUV?v.capUV.join(' '):v.u+' '+v.v));for(const v of q.verts){const s=q.physical||scaleOptions();lines.push('vn '+unit([v.n[0]*1.3/s.diameterM,v.n[1]*2.6/s.heightM,v.n[2]*1.3/s.diameterM]).join(' '));}let faceGroup=-1;for(const [j,f] of q.faces.entries()){const g=(q.faceSurfaces?.[j]??0)+'_'+(q.faceRegions?.[j]||'body');if(g!==faceGroup){lines.push('g surface_'+g);faceGroup=g;}lines.push('f '+f.map(i=>[i+1,i+1,i+1].join('/')).join(' '));}return lines.join('\n')+'\n';}
-const api={quality,fields,mesh,tile,render,obj,surface,scaleOptions,legacyFields,stonePatches,rings,semantic,partition};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTotemLOD=api;
+ return {width,height,pixels:data,triangles:q.faces.length,vertices:q.verts.length,textureTarget:q.textureTarget,materialMask,effectMask};}
+function obj(q){if(!q?.verts||!q?.faces)throw Error('Malha inválida');const lines=['# PLAYER R18: malha e UV; mapas exportados separadamente'];for(const v of q.verts){const s=q.physical||scaleOptions();lines.push('v '+[v.p[0]*s.diameterM/1.3,v.p[1]*s.heightM/2.6,v.p[2]*s.diameterM/1.3].join(' '));}for(const v of q.verts)lines.push('vt '+(v.capUV?v.capUV.join(' '):v.u+' '+v.v));for(const v of q.verts){const s=q.physical||scaleOptions();lines.push('vn '+unit([v.n[0]*1.3/s.diameterM,v.n[1]*2.6/s.heightM,v.n[2]*1.3/s.diameterM]).join(' '));}let faceGroup=-1;for(const [j,f] of q.faces.entries()){const g=(q.faceSurfaces?.[j]??0)+'_'+(q.faceRegions?.[j]||'body')+'_incl_'+(q.faceBands?.[j]??0);if(g!==faceGroup){lines.push('g surface_'+g);faceGroup=g;}lines.push('f '+f.map(i=>[i+1,i+1,i+1].join('/')).join(' '));}return lines.join('\n')+'\n';}
+const api={quality,fields,mesh,tile,render,obj,surface,scaleOptions,legacyFields,stonePatches,rings,semantic,partition,inclinationBands,inclination};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTotemLOD=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

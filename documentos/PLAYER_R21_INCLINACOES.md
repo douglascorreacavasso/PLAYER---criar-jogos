@@ -1,0 +1,7 @@
+R21 — Regras de superfícies e materiais
+
+1. Inclinação de cada trecho do perfil: θ = atan2((r1-r0)D/1.3, (v1-v0)H), em graus. Comprimento físico L = hypot(Δr, Δy). Faixas vizinhas podem ser agrupadas apenas se mantêm o sinal e diferença angular inferior a 8° (limiar de projeto, configurado no código). N4+ insere anéis em todos os limites calculados; cada face tem rótulo anatômico e de inclinação. Para peças montadas, UV local é orientado pela inclinação, com fase própria; tronco inteiro preserva continuidade, tábuas R19 preservadas. Classificação do perfil paramétrico, não segmentação automática de qualquer malha.
+2. Madeira: reduzir amplitude, frequência e contraste dos veios, preservar acabamento seco/oleoso e anéis nas tampas. Argila e pedra preservadas.
+3. Fogo: envelope simétrico, emissor central e pares laterais, limite de comprimento min(0,34 H projetada, 1,08 D projetado, margem de quadro); ponta curva e estreitamento com a altura. Render por composição em tela, não CFD.
+4. Água: bolhas com normal de esfera, Fresnel, distorção de imagem e reflexo da luz; só máscara água. Gelo: menor brancura e rugosidade, névoa descendente (v=origem-0,17t) de origem gelada bilateral; não pintar água/vidro e vizinhança imediata. Aproximações de tela.
+5. Imagens de 190x264 por objeto, 8 renderizações; sem certificação N10/8K, sem alteração de instalador. Imagens originais não recuperadas.
