@@ -22,7 +22,8 @@
     "studio_v9",
     "studio_v10",
     "studio_v11",
-    "r12_perception"
+    "r12_perception",
+    "studio_v12_guided"
   ],
   "nodes": [
     {
@@ -526,7 +527,25 @@
         "fx_candidates": 1572,
         "fx_outside_solid": 1132
       },
-      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_perception_r12.json"
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/eadd73f4c52e9c8a7f783b9c1f6a567311054b4c/experiencias/player_perception_r12.json"
+    },
+    {
+      "id": "studio_v12_guided",
+      "type": "experiment",
+      "label": "Studio V12 · geometria guiada e emissão",
+      "status": "partial",
+      "detail": "Relatório upstream: quatro GLB 2.5D abertos, luz guiada, partículas separadas. Estimativa automática suficiente apenas no escudo (correlação 0,4562); ângulo 40,23° aparente sob hipótese ortográfica. Sem aprovação integral, sem viewport ou profundidade medida.",
+      "metrics": {
+        "tests_reported_passed": 5,
+        "objects": 4,
+        "triangles": 121972,
+        "emission_candidates": 1249,
+        "shield_mask_added": 3237,
+        "pillar_mask_added": 3336,
+        "flame_mask_added": 102,
+        "disk_mask_added": 442
+      },
+      "source": "https://github.com/douglascorreacavasso/Studio-Games/blob/62094cadfb76d6b68c7494a9f583ad6962a6c27b/docs/MIMETISMO_V12_LUZ_EMISSAO.md"
     }
   ],
   "edges": [
@@ -974,6 +993,16 @@
       "source": "mrc",
       "target": "r12_perception",
       "relation": "informs"
+    },
+    {
+      "source": "studio_v11",
+      "target": "studio_v12_guided",
+      "relation": "followed_by"
+    },
+    {
+      "source": "studio_v12_guided",
+      "target": "r12_perception",
+      "relation": "parallel_evidence"
     }
   ]
 }
