@@ -1,0 +1,108 @@
+{
+  "source": "wood and stone R17 recovered synthetic albedos; fire and ice new procedural materials, no external photo",
+  "levels": [
+    {
+      "level": 1,
+      "triangles": 208,
+      "vertices": 119,
+      "textureTarget": 1
+    },
+    {
+      "level": 2,
+      "triangles": 456,
+      "vertices": 249,
+      "textureTarget": 256
+    },
+    {
+      "level": 3,
+      "triangles": 800,
+      "vertices": 427,
+      "textureTarget": 512
+    },
+    {
+      "level": 4,
+      "triangles": 1776,
+      "vertices": 927,
+      "textureTarget": 1024
+    },
+    {
+      "level": 5,
+      "triangles": 3136,
+      "vertices": 1619,
+      "textureTarget": 1024
+    },
+    {
+      "level": 6,
+      "triangles": 6240,
+      "vertices": 3187,
+      "textureTarget": 2048
+    },
+    {
+      "level": 7,
+      "triangles": 12416,
+      "vertices": 6307,
+      "textureTarget": 2048
+    },
+    {
+      "level": 8,
+      "triangles": 24768,
+      "vertices": 12515,
+      "textureTarget": 4096
+    },
+    {
+      "level": 9,
+      "triangles": 41216,
+      "vertices": 20771,
+      "textureTarget": 4096
+    },
+    {
+      "level": 10,
+      "triangles": 98688,
+      "vertices": 49603,
+      "textureTarget": 8192
+    }
+  ],
+  "tiles": [
+    {
+      "kind": "wood",
+      "resolution": 8192,
+      "generated": 128,
+      "coordinates": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "kind": "stone",
+      "resolution": 8192,
+      "generated": 128,
+      "coordinates": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "kind": "fire",
+      "resolution": 8192,
+      "generated": 128,
+      "coordinates": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "kind": "ice",
+      "resolution": 8192,
+      "generated": 128,
+      "coordinates": [
+        4096,
+        4096
+      ]
+    }
+  ],
+  "checks": 48,
+  "extraction": {
+    "fire": 0.14021809895833334,
+    "ice": 0.12471516927083333
+  }
+}

@@ -39,9 +39,9 @@ function spherePreview(M,S,recipe,angle,size=64){
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
  const X=2*(x+.5)/size-1,Y=1-2*(y+.5)/size,d=X*X+Y*Y;if(d>=1)continue;
  const Z=Math.sqrt(1-d),N=[X,Y,Z],theta=Math.atan2(X,Z),U=[Math.cos(theta),0,-Math.sin(theta)],V=[N[1]*U[2]-N[2]*U[1],N[2]*U[0]-N[0]*U[2],N[0]*U[1]-N[1]*U[0]];
- const sample=M.sample(p,.5+theta/(2*Math.PI),.5-Math.asin(Y)/Math.PI),c=S.context(scene,N,N,U,V,[],null,sample.rough);
+ const horizontal=p.kind==='wood',u0=.5+theta/(2*Math.PI),v0=.5-Math.asin(Y)/Math.PI,sample=M.sample(p,horizontal?v0:u0,horizontal?u0:v0),c=S.context(scene,N,N,U,V,[],null,sample.rough);
  c.view=[U[2],V[2],N[2]];const u=.5+theta/(2*Math.PI),v=.5-Math.asin(Y)/Math.PI,e=1/256;
- const du=(M.sample(p,u+e,v).height-M.sample(p,u-e,v).height)/(2*e),dv=(M.sample(p,u,v+e).height-M.sample(p,u,v-e).height)/(2*e);
+ const height=(a,b)=>M.sample(p,horizontal?b:a,horizontal?a:b).height,du=(height(u+e,v)-height(u-e,v))/(2*e),dv=(height(u,v+e)-height(u,v-e))/(2*e);
  const rgb=S.shade(sample,p.level>=4?[-du*.025,dv*.025,1]:[0,0,1],c,p.level);
  out.set([...rgb.map(v=>Math.round(clamp(v)*255)),255],(y*size+x)*4);}
  return out;
