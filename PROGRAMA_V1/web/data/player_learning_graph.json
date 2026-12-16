@@ -21,7 +21,8 @@
     "player_p03",
     "studio_v9",
     "studio_v10",
-    "studio_v11"
+    "studio_v11",
+    "r12_perception"
   ],
   "nodes": [
     {
@@ -509,6 +510,23 @@
       "status": "pending",
       "detail": "CIS recebeu registros de cascata e auditoria visual. Não há execução de seu motor comprovada nas rodadas PLAYER R1–R5.1; conhecimento externo, não treino próprio.",
       "source": "https://github.com/douglascorreacavasso/CIS/commit/a6250a492c06335c7b35d12f34b1329b9e45996b"
+    },
+    {
+      "id": "r12_perception",
+      "type": "experiment",
+      "label": "R12 · contorno, luz e emissão",
+      "status": "partial",
+      "detail": "Quatro casos reavaliados; suporte revisado manual, pistas de luz/sombra, emissão separada do sólido e teste de direção com normais conhecidas. Ainda não é réplica 3D ou segmentação automática.",
+      "metrics": {
+        "cases": 4,
+        "tests_passed": 7,
+        "shield_missing": 24819,
+        "pillar_missing": 4085,
+        "disk_missing": 617,
+        "fx_candidates": 1572,
+        "fx_outside_solid": 1132
+      },
+      "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_perception_r12.json"
     }
   ],
   "edges": [
@@ -916,6 +934,46 @@
       "source": "historical_cases",
       "target": "cis_transfer",
       "relation": "external_evidence"
+    },
+    {
+      "source": "curves",
+      "target": "r12_perception",
+      "relation": "investigated"
+    },
+    {
+      "source": "shadow",
+      "target": "r12_perception",
+      "relation": "investigated"
+    },
+    {
+      "source": "depth",
+      "target": "r12_perception",
+      "relation": "investigated"
+    },
+    {
+      "source": "gate",
+      "target": "r12_perception",
+      "relation": "constrains"
+    },
+    {
+      "source": "studio_v11",
+      "target": "r12_perception",
+      "relation": "followed_by"
+    },
+    {
+      "source": "ota",
+      "target": "r12_perception",
+      "relation": "informs"
+    },
+    {
+      "source": "ocrota",
+      "target": "r12_perception",
+      "relation": "informs"
+    },
+    {
+      "source": "mrc",
+      "target": "r12_perception",
+      "relation": "informs"
     }
   ]
 }
