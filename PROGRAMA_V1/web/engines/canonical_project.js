@@ -101,6 +101,10 @@ function store(initial){
     scene.entities=scene.entities.filter(e=>e.id!==c.entityId);break;
    }
    case 'scene.select':if(!scene)fail('Cena inexistente');n.activeScene=scene.id;break;
+   case 'entity.edit':{
+    const e=scene?.entities.find(x=>x.id===c.entityId);if(!e)fail('Entidade inexistente');
+    e.name=c.name;e.transform=copy(c.transform);break;
+   }
    case 'entity.transform':case 'entity.rename':case 'entity.reparent':{
     const e=scene?.entities.find(x=>x.id===c.entityId);if(!e)fail('Entidade inexistente');
     if(c.kind==='entity.transform')e.transform=copy(c.transform);

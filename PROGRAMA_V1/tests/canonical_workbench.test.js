@@ -11,3 +11,5 @@ test('protect parent',()=>{run('entity.add',{entity:{...e,id:'b',parent:'a'}});a
 test('remove then undo',()=>{run('entity.remove',{entityId:'b'});run('entity.remove',{entityId:'a'});assert.equal(s.get().scenes.at(-1).entities.length,0);s.undo(s.get().revision);assert.equal(s.get().scenes.at(-1).entities[0].id,'a');});
 test('serialize',()=>assert.deepEqual(C.migrate(JSON.parse(s.serialize())).project,s.get()));
 console.log(count+' workbench checks');
+
+test('inspector atomic undo/redo',()=>{const p=s.get(),scene=p.scenes.find(x=>x.id===p.activeScene),old=scene.entities[0],next={...old.transform,position:[2,3,4]};const edited=run('entity.edit',{entityId:old.id,name:'Nova caixa',transform:next});assert.equal(edited.revision,p.revision+1);assert.equal(edited.scenes.at(-1).entities[0].name,'Nova caixa');assert.deepEqual(s.undo(edited.revision).scenes.at(-1).entities[0],old);assert.equal(s.redo(s.get().revision).scenes.at(-1).entities[0].name,'Nova caixa');const before=s.get();assert.throws(()=>run('entity.edit',{entityId:old.id,name:'',transform:next}));assert.deepEqual(s.get(),before);});

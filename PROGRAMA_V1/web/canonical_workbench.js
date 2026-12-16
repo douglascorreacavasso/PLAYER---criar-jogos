@@ -40,8 +40,7 @@
  action('addentity',()=>{const id=uid();command('entity.add',{entity:{id,name:'Caixa',parent:null,transform:{position:[0,0,0],rotation:[0,0,0,1],size:[1,1,1],pivot:'center'},components:{geometry:{shape:'box'}},assetRefs:[]}});selected=id;render();});
  action('remove',()=>{if(selected&&confirm('Remover entidade selecionada?'))command('entity.remove',{entityId:selected});});
  action('apply',()=>{const p=s.get(),e=p.scenes.find(x=>x.id===p.activeScene).entities.find(x=>x.id===selected);if(!e)return;const inputs=fields.map((_,i)=>$('v'+i));if(inputs.some(i=>i.value===''||!Number.isFinite(i.valueAsNumber)))throw Error('Preencha todos os campos numéricos.');const v=inputs.map(i=>i.valueAsNumber),name=$('entityname').value;
-  const t={...e.transform,position:v.slice(0,3),size:v.slice(3)};const draft=C.store(p);draft.apply({kind:'entity.transform',expectedRevision:p.revision,sceneId:p.activeScene,entityId:selected,transform:t});draft.apply({kind:'entity.rename',expectedRevision:p.revision+1,sceneId:p.activeScene,entityId:selected,name});
-  s.apply({kind:'entity.transform',expectedRevision:p.revision,sceneId:p.activeScene,entityId:selected,transform:t});s.apply({kind:'entity.rename',expectedRevision:p.revision+1,sceneId:p.activeScene,entityId:selected,name});render();});
+  const t={...e.transform,position:v.slice(0,3),size:v.slice(3)};command('entity.edit',{entityId:selected,name,transform:t});});
  window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});
  use(fresh());refresh().catch(e=>status('API local indisponível: '+e.message));
 })();
