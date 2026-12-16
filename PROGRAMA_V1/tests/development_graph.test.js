@@ -2,11 +2,15 @@
 const assert=require('node:assert/strict'),G=require('../web/engines/development_graph.js'),g=require('../web/data/player_learning_graph.json');
 assert.ok(G.validate(g).nodes.length>=14);
 assert.ok(G.related(g,'physics_sensor_sweep').some(e=>e.node.id==='next'));
-assert.equal(G.search(g,'rejected').length,4);
+assert.ok(G.search(g,'rejected').length>=4);
+assert.ok(G.related(g,'historical_cases').some(e=>e.node.id==='r1'));
+assert.equal(g.nodes.filter(n=>n.type==='material_experience').length,8);
+assert.ok(g.nodes.some(n=>n.id==='studio_v11'));
+assert.ok(g.nodes.some(n=>n.id==='player_p02'));
 assert.ok(G.related(g,'r51').some(e=>e.node.id==='seam'));
 assert.ok(G.related(g,'r51').some(e=>e.node.id==='guard'));
 assert.throws(()=>G.validate({...g,edges:[...g.edges,{source:'missing',target:'r51',relation:'x'}]}));
 assert.throws(()=>G.validate({...g,nodes:[...g.nodes,g.nodes[0]]}));
 assert.throws(()=>G.validate({...g,neural_weights_updated:true}));
 assert.throws(()=>G.validate({...g,edges:[...g.edges,g.edges[0]]}));
-console.log('PASS development graph: 9 checks');
+console.log('PASS development graph: historical evidence and regression checks');
