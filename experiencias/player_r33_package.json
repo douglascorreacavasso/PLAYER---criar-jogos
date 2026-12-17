@@ -1,0 +1,20 @@
+{
+  "round": 33,
+  "parent": "1b3405367631f1ce6e369fdf920aa9f54802b1ca",
+  "features": [
+    "portable ZIP",
+    "recipe JSON import",
+    "manifest with CRC32 per PNG",
+    "source provenance"
+  ],
+  "tests": {
+    "zipStructure": true,
+    "crcKnownVector": true,
+    "unsafeNamesRejected": true,
+    "recipeRoundtrip": true,
+    "baselineMapsByteIdentical": 77,
+    "uiSyntax": true,
+    "execution": "V8 with assertion adapter; not browser DOM or Windows installer"
+  },
+  "learning": "Regression evidence, not neural weight updates."
+}

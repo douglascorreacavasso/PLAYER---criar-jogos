@@ -345,5 +345,39 @@ function fireSheet(input,size=128,count=8,map='rgba'){
  }
  return {width,height,cols,rows,count,data};
 }
-const api={referenceCatalog,bundledReference,solidKinds,supportedPhysicalKinds,solidFields,fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
+
+ // R33: portable, offline ZIP (stored entries, standard CRC-32; no external dependencies).
+const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);return c>>>0;});
+function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function zipStore(entries){
+ if(!Array.isArray(entries)||!entries.length||entries.length>64)throw Error('Pacote inválido');
+ const seen=new Set(),records=[];let total=0,central=0;
+ for(const e of entries){
+  if(!e||typeof e.name!=='string'||!/^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(e.name)||e.name.length>160||seen.has(e.name)||!(e.data instanceof Uint8Array))throw Error('Entrada ZIP inválida');
+  seen.add(e.name);const name=Uint8Array.from(e.name,c=>c.charCodeAt(0)),len=e.data.length;
+  if(total+len+central>128*1024*1024)throw Error('Pacote excede 128 MiB');
+  records.push({name,data:e.data,len,crc:crc32(e.data),offset:total});total+=30+name.length+len;central+=46+name.length;
+ }
+ const out=new Uint8Array(total+central+22),v=new DataView(out.buffer);
+ const w=(i,n)=>v.setUint16(i,n,true),d=(i,n)=>v.setUint32(i,n,true);
+ let c=total;
+ for(const e of records){let p=e.offset;d(p,0x04034b50);w(p+4,20);w(p+12,33);d(p+14,e.crc);d(p+18,e.len);d(p+22,e.len);w(p+26,e.name.length);out.set(e.name,p+30);out.set(e.data,p+30+e.name.length);
+  d(c,0x02014b50);w(c+4,20);w(c+6,20);w(c+14,33);d(c+16,e.crc);d(c+20,e.len);d(c+24,e.len);w(c+28,e.name.length);d(c+42,p);out.set(e.name,c+46);c+=46+e.name.length;
+ }
+ d(c,0x06054b50);w(c+8,records.length);w(c+10,records.length);d(c+12,central);d(c+16,total);return out;
+}
+function packageManifest(input,size){
+ if(![64,128,256,512,1024].includes(size))throw Error('Pacote: resolução entre 64 e 1024 px');
+ const p=normalize(input),maps=mapsFor(p);
+ return {schema:'player.material-package/1',level:p.level,width:size,height:size,recipe:'recipe.json',maps:maps.map(id=>({id,file:'maps/'+id+'.png',colorSpace:id==='albedo'?'sRGB':'linear',origin:id==='albedo'&&p.reference?'reference_blend':'procedural_or_recipe'})),source:p.voxel?{id:p.voxel.id,reference:p.voxel.source,license:p.voxel.license,voxelSource:voxelCatalog.find(v=>v.id===p.voxel.id).source,voxelLicense:'CC0-1.0'}:null,normalConvention:'tangent space +Y',certified:false,notes:'PNG maps are static; optical and height maps are procedural approximations, not measured scans.'};
+}
+function importRecipe(value){
+ if(!value||typeof value!=='object'||Array.isArray(value)||![1,2].includes(value.schema)||!kinds.includes(value.kind)||!Number.isInteger(value.level)||value.level<1||value.level>10)throw Error('Receita PLAYER inválida');
+ if(value.voxel!=null&&!validVoxel(value.voxel))throw Error('Âncora voxel inválida');
+ if(value.reference!=null&&!validReference(value.reference))throw Error('Referência inválida');
+ if(value.strokes!=null&&(!Array.isArray(value.strokes)||value.strokes.length>128||value.strokes.some(x=>!normalizeBrush(x))))throw Error('Marcas inválidas');
+ return normalize(value);
+}
+
+const api={crc32,zipStore,packageManifest,importRecipe,referenceCatalog,bundledReference,solidKinds,supportedPhysicalKinds,solidFields,fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
