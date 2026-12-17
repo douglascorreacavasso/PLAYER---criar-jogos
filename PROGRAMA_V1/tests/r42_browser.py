@@ -20,5 +20,5 @@ for mode in ('before','after'):
         png=out/(mode+'.png')
         shot=subprocess.run(base+['--screenshot='+str(png),url],capture_output=True,timeout=180)
         if shot.returncode or not png.exists() or png.read_bytes()[:8]!=b'\x89PNG\r\n\x1a\n': raise SystemExit('Screenshot failed')
-(out/'metrics.json').write_text(json.dumps({'method':'20 warmed synchronous renders + gl.finish; software ANGLE; separate real screenshot invocation','results':results},indent=2),encoding='utf-8')
+(out/'metrics.json').write_text(json.dumps({'method':'30 warmed synchronous renders + readPixels + gl.finish; software ANGLE; separate real screenshot invocation','results':results},indent=2),encoding='utf-8')
 if results[0]['crc32']==results[1]['crc32']:raise SystemExit('Rendered pixels identical')

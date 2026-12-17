@@ -190,6 +190,15 @@ function transparentOrder(groups,view){
  const items=[];for(const g of groups)for(let j=0;j<g.count;j+=3){let z=0;for(let v=0;v<3;v++){const i=(j+v)*12;z+=dot(g.data.subarray(i,i+3),view)/3;}items.push({group:g,first:j,depth:z});}
  return items.sort((a,b)=>a.depth-b.depth);
 }
+function transparentBatches(groups,view){
+ const sorted=transparentOrder(groups,view),indices=new Map(),runs=[];
+ for(const item of sorted){
+  const g=item.group;if(!indices.has(g))indices.set(g,[]);
+  const list=indices.get(g),offset=list.length;list.push(item.first,item.first+1,item.first+2);
+  const last=runs.at(-1);if(last&&last.group===g)last.count+=3;else runs.push({group:g,offset,count:3});
+ }
+ return {indices:new Map([...indices].map(([g,idx])=>[g,Uint32Array.from(idx)])),runs};
+}
 function create(canvas,{low=false}={}){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:true});
  if(!gl)throw Error('WebGL2 indisponível');
@@ -230,7 +239,7 @@ function create(canvas,{low=false}={}){
   envMax=levels.length-1;envOwner=hdr;probeKey=key;probeMesh=m;probeMaterials=materials;
  }
  let owner=null,matOwner=null,smoothing=null,groups=[],radius=1,textures=new Map(),disposed=false;
- function clearGeometry(){for(const g of groups){gl.deleteBuffer(g.buffer);gl.deleteVertexArray(g.vao);}groups=[];owner=null;}
+ function clearGeometry(){for(const g of groups){gl.deleteBuffer(g.buffer);if(g.elements)gl.deleteBuffer(g.elements);gl.deleteVertexArray(g.vao);}groups=[];owner=null;}
  function clearTextures(){for(const t of textures.values())for(const x of t.images)gl.deleteTexture(x);textures.clear();matOwner=null;}
  function upload(data,n){const t=gl.createTexture();try{gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,data);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.generateMipmap(gl.TEXTURE_2D);return t;}catch(e){gl.deleteTexture(t);throw e;}}
  function prepare(M,F,T,m,materials,smooth){
@@ -271,7 +280,11 @@ function create(canvas,{low=false}={}){
   const translucent=groups.filter(g=>options.transparency!==false&&textures.get(g.id).transparent);
   for(const g of groups){if(translucent.includes(g))continue;bind(g,false);gl.drawArrays(gl.TRIANGLES,0,g.count);triangles+=g.count/3;drawCalls++;}
   if(translucent.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.disable(gl.CULL_FACE);bound=null;
-   try{for(const t of transparentOrder(translucent,c.view)){bind(t.group,true);gl.drawArrays(gl.TRIANGLES,t.first,3);triangles++;transparentTriangles++;drawCalls++;}}
+   try{
+    const batch=transparentBatches(translucent,c.view);
+    for(const [g,idx] of batch.indices){if(!g.elements)g.elements=gl.createBuffer();gl.bindVertexArray(g.vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.elements);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STREAM_DRAW);}
+    for(const run of batch.runs){bind(run.group,true);gl.drawElements(gl.TRIANGLES,run.count,gl.UNSIGNED_INT,run.offset*4);triangles+=run.count/3;transparentTriangles+=run.count/3;drawCalls++;}
+   }
    finally{gl.depthMask(true);gl.disable(gl.BLEND);}
   }
   gl.bindVertexArray(null);gl.flush();if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL2 na renderização');
@@ -280,5 +293,5 @@ function create(canvas,{low=false}={}){
  function dispose(){if(disposed)return;disposed=true;clearGeometry();clearTextures();for(const target of [shadow,nearShadow])if(target){gl.deleteFramebuffer(target.framebuffer);gl.deleteTexture(target.depth);gl.deleteProgram(target.program);}gl.deleteTexture(dummy);if(envTexture)gl.deleteTexture(envTexture);gl.deleteProgram(program);}
  return {render,dispose};
 }
-const api={geometry,camera,materialPixels,create,VS,FS,shadowMatrix,nearShadowMatrix,qualityLimits,environmentLevels,captureProbe,transparentOrder};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU=api;
+const api={geometry,camera,materialPixels,create,VS,FS,shadowMatrix,nearShadowMatrix,qualityLimits,environmentLevels,captureProbe,transparentOrder,transparentBatches};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
