@@ -19,3 +19,6 @@ Experimental game editor; installer and regression validation pending.
 - Auditor estático de estrutura: `scripts/auditar_protocolos.py` (ferramenta de desenvolvimento, não instalador).
 
 Estado: documentação inicial de adequação, 15/12/2026. Nenhuma homologação completa presumida. Versão, licença e plataformas finais devem ser verificadas antes de distribuir.
+
+## Referência óptica verificável
+Abra `PROGRAMA_V1/web/vision-reference.html` para revisar manifest.json, reference.json e observed.png exportados por OTA/OCROTA/VOTRA. Confere SHA-256 e mostra malha aramada e textura original, sem colisão, sem rig e sem modificar o importador de sólidos. Use servidor local seguro se WebCrypto não estiver disponível via file://.

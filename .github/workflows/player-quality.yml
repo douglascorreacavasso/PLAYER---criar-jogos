@@ -31,3 +31,5 @@ jobs:
         with:
           node-version: '22'
       - run: python PROGRAMA_V1/tests/quality_gate.py
+
+      - run: node --test PROGRAMA_V1/tests/vision-reference.test.cjs
