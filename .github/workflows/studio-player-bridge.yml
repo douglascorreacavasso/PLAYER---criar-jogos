@@ -1,0 +1,75 @@
+name: Studio Games to PLAYER proof
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PROGRAMA_V1/web/studio-bridge.*'
+      - 'PROGRAMA_V1/web/studio-runtime/**'
+      - '.github/workflows/studio-player-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1/web
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/Studio-Games
+          ref: 299fbd474c536c4fce403949b8c4b197ce84c1a9
+          path: studio-source
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          mkdir -p evidence
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from playwright.sync_api import sync_playwright
+          root=Path.cwd()
+          out=root/'evidence'
+          for n in ['templates.js','templates-render.js','templates-export.js','fire-study.js']:
+              assert (root/'studio-source/src'/n).read_bytes()==(root/'PROGRAMA_V1/web/studio-runtime'/n).read_bytes(),n
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--no-sandbox'])
+              c=b.new_context(offline=True,viewport={'width':1200,'height':1000})
+              page=c.new_page()
+              errors=[]
+              requests=[]
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.on('request',lambda r:requests.append(r.url) if r.url.startswith(('http:','https:')) else None)
+              page.goto((root/'studio-source/modelos.html').as_uri())
+              page.locator('[data-template="line"]').click()
+              page.locator('#name').fill('Ponte Studio PLAYER')
+              page.locator('#apply').click()
+              with page.expect_download() as d:page.locator('#save').click()
+              project=out/'studio-project.json'
+              project.write_bytes(Path(d.value.path()).read_bytes())
+              assert json.loads(project.read_text())['name']=='Ponte Studio PLAYER'
+              page.goto((root/'PROGRAMA_V1/web/studio-bridge.html').as_uri())
+              page.locator('#studio-file').set_input_files(project)
+              page.locator('#studio-open').click()
+              page.locator('#studio-status').filter(has_text='Projeto aberto: Ponte Studio PLAYER').wait_for()
+              frame=page.frame_locator('#studio-game')
+              frame.locator('#status').filter(has_text='PRÉVIA').wait_for()
+              assert frame.locator('#name').inner_text()=='Ponte Studio PLAYER'
+              page.screenshot(path=str(out/'player-import.png'),full_page=True)
+              frame.locator('#play').click()
+              page.keyboard.down('ArrowRight')
+              try:frame.locator('#status').filter(has_text='VITÓRIA').wait_for(timeout=15000)
+              finally:page.keyboard.up('ArrowRight')
+              page.screenshot(path=str(out/'player-victory.png'),full_page=True)
+              assert not errors,errors
+              assert not requests,requests
+              b.close()
+          (out/'report.json').write_text(json.dumps({'source_commit':'299fbd474c536c4fce403949b8c4b197ce84c1a9','studio_ui_export':True,'player_import':True,'victory':True,'external_requests':0,'page_errors':0},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-player-proof
+          path: evidence/
