@@ -52,6 +52,9 @@ uniform float uShadowSize;
 uniform sampler2D uAlbedo;
 uniform sampler2D uNormal;
 uniform sampler2D uFields;
+uniform sampler2D uTransmission;
+uniform float uIor;
+uniform bool uTransparent;
 uniform vec3 uView;
 uniform int uLevel;
 out vec4 frag;
@@ -76,7 +79,8 @@ void main(){
  float rough=clamp(fields.r,.045,1.0),metal=fields.g,ao=fields.b;
  vec3 V=normalize(uView),L=normalize(vec3(.4,.85,.6)),H=normalize(V+L);
  float nv=max(dot(N,V),.001),nl=max(dot(N,L),0.0),nh=max(dot(N,H),0.0),vh=max(dot(V,H),0.0);
- vec3 F0=mix(vec3(.04),base,metal),F=F0+(1.0-F0)*pow(1.0-vh,5.0);
+ float dielectric=pow((uIor-1.0)/(uIor+1.0),2.0);
+ vec3 F0=mix(vec3(dielectric),base,metal),F=F0+(1.0-F0)*pow(1.0-vh,5.0);
  float a2=pow(rough,4.0),den=nh*nh*(a2-1.0)+1.0,D=a2/max(PI*den*den,.00001),k=pow(rough+1.0,2.0)/8.0;
  float vis=(nv/(nv*(1.0-k)+k))*(nl/(nl*(1.0-k)+k));
  vec3 diffuse=(1.0-F)*(1.0-metal)*base/PI,spec=D*vis*F/max(4.0*nv*nl,.001);
@@ -87,7 +91,10 @@ void main(){
   vec3 ibl=(irradiance.rgb*irradiance.a*32.0*base*(1.0-metal)*(1.0-fEnv)+reflection.rgb*reflection.a*32.0*fEnv)*ao;
   color+=ibl*uEnvStrength;
  }
- color=color/(color+vec3(1.0));frag=vec4(pow(max(color,vec3(0.0)),vec3(1.0/2.2)),1.0);
+ float transmission=uTransparent?texture(uTransmission,vUV).r*(1.0-metal):0.0;
+ float fresnel=dielectric+(1.0-dielectric)*pow(1.0-nv,5.0);
+ float opacity=clamp(1.0-transmission*(1.0-fresnel),.04,1.0);
+ color=color/(color+vec3(1.0));frag=vec4(pow(max(color,vec3(0.0)),vec3(1.0/2.2)),opacity);
 }`;
 function materialPixels(T,recipe,n){
  const p=recipe?T.normalize(recipe):null,available=p?T.mapsFor(p):[],len=n*n*4;
@@ -96,7 +103,8 @@ function materialPixels(T,recipe,n){
  const albedo=get('albedo',[100,145,180,255]),normal=get('normal',[128,128,255,255]),fields=new Uint8Array(len),
  rough=get('roughness',[190,190,190,255]),metal=get('metallic',[0,0,0,255]),ao=get('ao',[255,255,255,255]),emission=get('emission',[0,0,0,255]);
  for(let i=0;i<len;i+=4){fields[i]=rough[i];fields[i+1]=metal[i];fields[i+2]=ao[i];fields[i+3]=emission[i];}
- return {albedo,normal,fields,level:p?p.level:5};
+ const transmission=get('transmission',[0,0,0,255]),transparent=available.includes('transmission')&&transmission.some((v,i)=>i%4===0&&v>0),ior=p?.voxel?.id==='water'?1.333:p?.voxel?.id==='ice'?1.31:1.5;
+ return {albedo,normal,fields,transmission,transparent,ior,level:p?p.level:5};
 }
 // R42 directional orthographic depth map. Two resolutions cover the same fixed preview bounds;
 // this is not a camera-frustum cascaded shadow map.
@@ -135,6 +143,11 @@ function environmentLevels(H,hdr,size=16){
   }levels.push({size:n,faces});
  }return levels;
 }
+// Stable far-to-near triangle order for translucent surfaces in orthographic view.
+function transparentOrder(groups,view){
+ const items=[];for(const g of groups)for(let j=0;j<g.count;j+=3){let z=0;for(let v=0;v<3;v++){const i=(j+v)*12;z+=dot(g.data.subarray(i,i+3),view)/3;}items.push({group:g,first:j,depth:z});}
+ return items.sort((a,b)=>a.depth-b.depth);
+}
 function create(canvas){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:true});
  if(!gl)throw Error('WebGL2 indisponível');
@@ -142,7 +155,7 @@ function create(canvas){
  let vs,fs,program;
  try{vs=shader(gl.VERTEX_SHADER,VS);fs=shader(gl.FRAGMENT_SHADER,FS);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Programa: '+gl.getProgramInfoLog(program));}
  catch(e){if(program)gl.deleteProgram(program);throw e;}finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
- const locations=Object.fromEntries(['uCamera','uView','uLevel','uAlbedo','uNormal','uFields','uLight','uShadow','uShadowSize','uEnvironment','uEnvMax','uEnvStrength'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ const locations=Object.fromEntries(['uCamera','uView','uLevel','uAlbedo','uNormal','uFields','uLight','uShadow','uShadowSize','uEnvironment','uEnvMax','uEnvStrength','uTransmission','uIor','uTransparent'].map(k=>[k,gl.getUniformLocation(program,k)]));
  const limits=qualityLimits(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS));let shadow=null,shadowError='';
  function makeShadow(n){
   const framebuffer=gl.createFramebuffer(),depth=gl.createTexture();let sp=null,v=null,f=null;
@@ -178,12 +191,12 @@ function create(canvas){
   if(matOwner!==materials){clearTextures();clearGeometry();}
   if(owner!==m||smoothing!==smooth){
    clearGeometry();const data=geometry(M,F,m,materials,smooth);radius=data.radius;
-   for(const g of data.groups){const vao=gl.createVertexArray(),buffer=gl.createBuffer();groups.push({id:g.id,count:g.count,vao,buffer});gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,g.data,gl.STATIC_DRAW);
+   for(const g of data.groups){const vao=gl.createVertexArray(),buffer=gl.createBuffer();groups.push({id:g.id,count:g.count,data:g.data,vao,buffer});gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,g.data,gl.STATIC_DRAW);
     for(const [i,count,offset] of [[0,3,0],[1,3,12],[2,4,24],[3,2,40]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,gl.FLOAT,false,48,offset);}
    }owner=m;smoothing=smooth;
   }
   const n=materials.recipes.length<=8?128:64;
-  for(const g of groups)if(!textures.has(g.id)){const p=materialPixels(T,materials.recipes[g.id],n),entry={level:p.level,images:[]};textures.set(g.id,entry);for(const data of [p.albedo,p.normal,p.fields])entry.images.push(upload(data,n));}
+  for(const g of groups)if(!textures.has(g.id)){const p=materialPixels(T,materials.recipes[g.id],n),entry={level:p.level,images:[],transparent:p.transparent,ior:p.ior};textures.set(g.id,entry);for(const data of [p.albedo,p.normal,p.fields,p.transmission])entry.images.push(upload(data,n));}
   matOwner=materials;
  }
  function render(M,F,T,m,materials,options={}){
@@ -193,7 +206,7 @@ function create(canvas){
   if(active){
    gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,shadow.framebuffer);gl.viewport(0,0,shadow.n,shadow.n);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
    gl.useProgram(shadow.program);gl.uniformMatrix4fv(shadow.location,false,lm);
-   for(const g of groups){gl.bindVertexArray(g.vao);gl.drawArrays(gl.TRIANGLES,0,g.count);}
+   for(const g of groups){if(options.transparency!==false&&textures.get(g.id).transparent)continue;gl.bindVertexArray(g.vao);gl.drawArrays(gl.TRIANGLES,0,g.count);}
    gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   }
   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(8/255,16/255,27/255,1);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -201,12 +214,21 @@ function create(canvas){
   if(options.doubleSided)gl.disable(gl.CULL_FACE);else{gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);}
   gl.useProgram(program);gl.uniformMatrix4fv(locations.uCamera,false,c.matrix);gl.uniform3fv(locations.uView,c.view);gl.uniformMatrix4fv(locations.uLight,false,lm);gl.uniform1f(locations.uShadowSize,active?shadow.n:0);gl.uniform1i(locations.uShadow,3);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,active?shadow.depth:dummy);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_CUBE_MAP,envTexture);gl.uniform1i(locations.uEnvironment,4);gl.uniform1f(locations.uEnvMax,envMax);gl.uniform1f(locations.uEnvStrength,options.environment===false?0:Math.max(0,Math.min(4,options.hdrStrength??.7)));
   ['uAlbedo','uNormal','uFields'].forEach((k,i)=>gl.uniform1i(locations[k],i));
-  let triangles=0;for(const g of groups){const t=textures.get(g.id);gl.uniform1i(locations.uLevel,t.level);t.images.forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);});gl.bindVertexArray(g.vao);gl.drawArrays(gl.TRIANGLES,0,g.count);triangles+=g.count/3;}
+  gl.uniform1i(locations.uTransmission,5);
+  let triangles=0,drawCalls=0,transparentTriangles=0,bound=null;
+  function bind(g,transparent){if(bound===g)return;bound=g;const t=textures.get(g.id);gl.uniform1i(locations.uLevel,t.level);gl.uniform1f(locations.uIor,t.ior);gl.uniform1i(locations.uTransparent,transparent?1:0);
+   t.images.forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+(i===3?5:i));gl.bindTexture(gl.TEXTURE_2D,x);});gl.bindVertexArray(g.vao);}
+  const translucent=groups.filter(g=>options.transparency!==false&&textures.get(g.id).transparent);
+  for(const g of groups){if(translucent.includes(g))continue;bind(g,false);gl.drawArrays(gl.TRIANGLES,0,g.count);triangles+=g.count/3;drawCalls++;}
+  if(translucent.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.disable(gl.CULL_FACE);bound=null;
+   try{for(const t of transparentOrder(translucent,c.view)){bind(t.group,true);gl.drawArrays(gl.TRIANGLES,t.first,3);triangles++;transparentTriangles++;drawCalls++;}}
+   finally{gl.depthMask(true);gl.disable(gl.BLEND);}
+  }
   gl.bindVertexArray(null);gl.flush();if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL2 na renderização');
-  return {triangles,drawCalls:groups.length,shadowSize:active?shadow.n:0,shadowError,textureSize:materials.recipes.length<=8?128:64};
+  return {triangles,drawCalls,transparentTriangles,shadowSize:active?shadow.n:0,shadowError,textureSize:materials.recipes.length<=8?128:64};
  }
  function dispose(){if(disposed)return;disposed=true;clearGeometry();clearTextures();if(shadow){gl.deleteFramebuffer(shadow.framebuffer);gl.deleteTexture(shadow.depth);gl.deleteProgram(shadow.program);}gl.deleteTexture(dummy);if(envTexture)gl.deleteTexture(envTexture);gl.deleteProgram(program);}
  return {render,dispose};
 }
-const api={geometry,camera,materialPixels,create,VS,FS,shadowMatrix,qualityLimits,environmentLevels};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU=api;
+const api={geometry,camera,materialPixels,create,VS,FS,shadowMatrix,qualityLimits,environmentLevels,transparentOrder};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
