@@ -1,0 +1,18 @@
+{
+  "schema": "player.material.learning/1",
+  "round": "R29",
+  "material": "fire",
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:Campfire_Flames.jpg",
+    "license": "CC0-1.0",
+    "state": "page_verified_image_not_downloaded"
+  },
+  "rules": [
+    "efeito não sólido",
+    "alpha independente de emissão",
+    "chama e fogo rasteiro em loop",
+    "expansão e dissipação em execução única",
+    "níveis baixos quantizados"
+  ],
+  "status": "procedural_unvalidated_visual"
+}

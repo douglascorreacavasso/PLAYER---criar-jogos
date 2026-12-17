@@ -210,5 +210,70 @@ function cellKey(x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0)th
 function setCell(f,x,y,recipe){const k=cellKey(x,y),ch=f?.mapa?.[y]?.[x];if(!tileKinds.includes(ch))throw Error('Selecione uma célula de chão, parede ou plataforma');const cells={...(f.texturasCells||{})};if(recipe===null)delete cells[k];else cells[k]={ch,recipe:normalize(recipe)};return cells;}
 function resolveTile(f,ch,x,y){if(!tileKinds.includes(ch))return null;const q=f?.texturasCells?.[x+':'+y];return q?.ch===ch&&q.recipe?q.recipe:f?.texturasTiles?.[ch]||null;}
 
-const api={physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
+// R29: separate animated VFX, not a solid or measured volumetric simulation.
+const fireTypes=['flame','ground','burst'];
+function fireRecipe(input={}){
+ const n=(k,d,a,b)=>Number.isFinite(input[k])?clamp(input[k],a,b):d;
+ return {schema:'player.fire/1',type:fireTypes.includes(input.type)?input.type:'flame',level:Math.round(n('level',5,1,10)),seed:Math.round(n('seed',42,0,2147483647)),intensity:n('intensity',.8,.2,1),wind:n('wind',0,-.35,.35)};
+}
+function fireField(p,u,v,phase){
+ const L=p.level,t=p.type==='burst'?clamp(phase):mod(phase,1),tau=2*Math.PI;
+ // Low levels use spatial/temporal quantization, higher levels progressively resolve details.
+ const resolution=[16,24,32,48,64,96,128,160,192,256][L-1];
+ if(L<=3){u=(Math.floor(u*resolution)+.5)/resolution;v=(Math.floor(v*resolution)+.5)/resolution;}
+ const y=1-v,osc=Math.sin(tau*t),adv=(y-2*t),s=p.seed;
+ let density=0,heat=0,smoke=0;
+ if(p.type==='burst'){
+  // One-shot expansion and dissipation; both ends transparent, suitable for sprite playback.
+  const x=u-.5,dy=v-.5,r=Math.hypot(x,dy),angle=Math.atan2(dy,x);
+  const radius=.025+.39*t,thickness=.045+.095*(1-t),perturb=.018*Math.sin(9*angle+tau*t)+.012*Math.cos(13*angle-tau*t);
+  const envelope=smooth(clamp(t/.13))*smooth(clamp((1-t)/.28));
+  const ring=1-smooth(clamp(Math.abs(r-radius-perturb)/thickness));
+  const center=(1-smooth(clamp(r/(radius+.02))))*(1-smooth(clamp((t-.15)/.45)));
+  density=envelope*clamp(Math.max(ring,center));heat=clamp(.35+.65*center+.3*ring);
+ }else{
+  const ground=p.type==='ground',x=u-.5-p.wind*y;
+  const centers=ground?[-.30,-.15,0,.15,.30]:[-.12,0,.12];
+  for(let i=0;i<centers.length;i++){
+   const f=1+.15*Math.sin(tau*(t+i*.23)),h=(ground?.43:.82)*f*(.73+.27*hash(i,1,s));
+   const yn=y/h,base=ground?.12:.15;
+   const bend=(.045+.04*L/10)*yn*Math.sin(tau*(2*y-t+i*.29));
+   const turbulence=(noise(mod(u,1),mod(adv,1),8,s+i+203)-.5)*.10*yn*(L/10);
+   const width=base*Math.pow(Math.max(0,1-yn),.65);
+   const d=1-smooth(clamp(Math.abs(x-centers[i]-bend-turbulence)/Math.max(.001,width)));
+   const vertical=smooth(clamp(y/.045))*smooth(clamp((1-yn)/.20));
+   const a=d*vertical;density=Math.max(density,a);
+   heat=Math.max(heat,a*(.35+.65*(1-clamp(yn))));
+  }
+  const f=noise(mod(u,1),mod(adv,1),24,s+207);
+  density*=.78+.22*f;heat=clamp(heat+.17*f*density);
+  const plume=Math.max(0,1-Math.abs(x-.03*osc)/(.15+.2*y))*smooth(clamp((y-.28)/.25))*smooth(clamp((.98-y)/.22));
+  smoke=plume*noise(mod(u,1),mod(adv,1),10,s+209)*.38*smooth((L-1)/9);
+ }
+ const fade=smooth(clamp(u/.035))*smooth(clamp((1-u)/.035))*smooth(clamp(v/.025))*smooth(clamp((1-v)/.025));
+ density=clamp(density*fade*p.intensity);smoke=clamp(smoke*fade*p.intensity*(1-density));
+ if(L<=3){density=Math.round(density*4)/4;heat=Math.round(heat*4)/4;smoke=Math.round(smoke*4)/4;}
+ const color=heat<.5?[1,mix(.12,.48,heat*2),.025]:[1,mix(.48,1,(heat-.5)*2),mix(.025,.72,(heat-.5)*2)];
+ const alpha=clamp(density+smoke),rgb=alpha?color.map((c,i)=>(c*density+[.24,.21,.19][i]*smoke)/alpha):[0,0,0];
+ return {color:rgb,alpha,emission:clamp(density*(.4+.6*heat)),smoke};
+}
+function fireFrame(input,size=128,phase=0,map='rgba'){
+ if(![32,64,128,256].includes(size)||!Number.isFinite(phase)||!['rgba','emission','smoke'].includes(map))throw Error('Quadro de fogo inválido');
+ const p=fireRecipe(input),out=new Uint8ClampedArray(size*size*4);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const s=fireField(p,(x+.5)/size,(y+.5)/size,phase);
+  const c=map==='rgba'?[...s.color,s.alpha]:[s[map],s[map],s[map],1];out.set(c.map(v=>Math.round(255*clamp(v))),(y*size+x)*4);
+ }
+ return out;
+}
+function fireSheet(input,size=128,count=8,map='rgba'){
+ if(!Number.isInteger(count)||count<2||count>32)throw Error('Quantidade de quadros inválida');
+ const p=fireRecipe(input),cols=Math.min(4,count),rows=Math.ceil(count/cols),width=cols*size,height=rows*size,data=new Uint8ClampedArray(width*height*4);
+ for(let i=0;i<count;i++){
+  const frame=fireFrame(p,size,p.type==='burst'?i/(count-1):i/count,map);
+  for(let y=0;y<size;y++)data.set(frame.subarray(y*size*4,(y+1)*size*4),((Math.floor(i/cols)*size+y)*width+i%cols*size)*4);
+ }
+ return {width,height,cols,rows,count,data};
+}
+const api={fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
