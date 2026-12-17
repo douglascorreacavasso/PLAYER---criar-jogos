@@ -49,6 +49,10 @@ uniform samplerCube uEnvironment;
 uniform float uEnvMax;
 uniform float uEnvStrength;
 uniform float uShadowSize;
+uniform sampler2D uNearShadow;
+uniform mat4 uNearLight;
+uniform float uNearSize;
+uniform float uCascadeBlend;
 uniform sampler2D uAlbedo;
 uniform sampler2D uNormal;
 uniform sampler2D uFields;
@@ -59,13 +63,20 @@ uniform vec3 uView;
 uniform int uLevel;
 out vec4 frag;
 const float PI=3.14159265359;
-float shadow(vec3 N,vec3 L){
- if(uShadowSize<1.0)return 1.0;
- vec4 p=uLight*vec4(vPosition,1.0);vec3 q=p.xyz*.5+.5;
- if(any(lessThan(q,vec3(0.0)))||any(greaterThan(q,vec3(1.0))))return 1.0;
+float pcf(sampler2D tex,mat4 matrix,float size,vec3 N,vec3 L){
+ if(size<1.0)return -1.0;
+ vec3 q=(matrix*vec4(vPosition,1.0)).xyz*.5+.5;
+ if(any(lessThan(q,vec3(0.0)))||any(greaterThan(q,vec3(1.0))))return -1.0;
  float bias=max(.00035,.0015*(1.0-max(dot(N,L),0.0))),sum=0.0;
- for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float d=texture(uShadow,q.xy+vec2(float(x),float(y))/uShadowSize).r;sum+=q.z-bias<=d?1.0:0.0;}
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float d=texture(tex,q.xy+vec2(float(x),float(y))/size).r;sum+=q.z-bias<=d?1.0:0.0;}
  return sum/9.0;
+}
+float shadow(vec3 N,vec3 L){
+ float farS=pcf(uShadow,uLight,uShadowSize,N,L);if(farS<0.0)farS=1.0;
+ float depth=dot(vPosition,uView);
+ if(uNearSize<1.0||depth<-uCascadeBlend)return farS;
+ float nearS=pcf(uNearShadow,uNearLight,uNearSize,N,L);
+ return nearS<0.0?farS:mix(farS,nearS,smoothstep(-uCascadeBlend,uCascadeBlend,depth));
 }
 void main(){
  vec3 base=pow(texture(uAlbedo,vUV).rgb,vec3(2.2));
@@ -106,12 +117,25 @@ function materialPixels(T,recipe,n){
  const transmission=get('transmission',[0,0,0,255]),transparent=available.includes('transmission')&&transmission.some((v,i)=>i%4===0&&v>0),ior=p?.voxel?.id==='water'?1.333:p?.voxel?.id==='ice'?1.31:1.5;
  return {albedo,normal,fields,transmission,transparent,ior,level:p?p.level:5};
 }
-// R42 directional orthographic depth map. Two resolutions cover the same fixed preview bounds;
-// this is not a camera-frustum cascaded shadow map.
+// R42: far cascade contains the scene; near cascade fits the front camera-depth slab.
 function shadowMatrix(radius,light=[.4,.85,.6]){
  const v=unit(light),u=unit(cross([0,1,0],v)),w=cross(v,u),k=.96/Math.max(radius,1);
  const a=u.map(x=>x*k),b=w.map(x=>x*k),c=v.map(x=>-x*k);
  return Float32Array.from([a[0],b[0],c[0],0,a[1],b[1],c[1],0,a[2],b[2],c[2],0,0,0,0,1]);
+}
+function nearShadowMatrix(groups,view,radius,resolution,light=[.4,.85,.6]){
+ const l=unit(light),u=unit(cross([0,1,0],l)),v=cross(l,u),blend=Math.max(.02,radius*.06),lo=[Infinity,Infinity],hi=[-Infinity,-Infinity];
+ const include=p=>{for(let k=0;k<2;k++){const q=dot(p,k? v:u);lo[k]=Math.min(lo[k],q);hi[k]=Math.max(hi[k],q);}};
+ // Clip receiver triangles against the near depth slab, retaining the overlap band.
+ for(const g of groups)for(let j=0;j<g.count;j+=3){
+  const points=[0,1,2].map(k=>Array.from(g.data.subarray((j+k)*12,(j+k)*12+3))),depth=points.map(p=>dot(p,view)+blend);
+  for(let k=0;k<3;k++){const n=(k+1)%3;if(depth[k]>=0)include(points[k]);if((depth[k]>=0)!==(depth[n]>=0)){const t=depth[k]/(depth[k]-depth[n]);include(points[k].map((x,i)=>x+(points[n][i]-x)*t));}}
+ }
+ if(!lo.every(Number.isFinite))return null;
+ const half=lo.map((x,i)=>Math.max(radius*.025,(hi[i]-x)*.5)*1.06+radius*.002),center=lo.map((x,i)=>(x+hi[i])*.5);
+ for(let k=0;k<2;k++){const texel=2*half[k]/resolution;center[k]=Math.round(center[k]/texel)*texel;}
+ const a=u.map(x=>x/half[0]),b=v.map(x=>x/half[1]),c=l.map(x=>-x*.96/radius);
+ return {blend,matrix:Float32Array.from([a[0],b[0],c[0],0,a[1],b[1],c[1],0,a[2],b[2],c[2],0,-center[0]/half[0],-center[1]/half[1],0,1])};
 }
 function qualityLimits(maxTexture,units){return {shadowSize:maxTexture>=2048&&units>=6?1024:maxTexture>=512&&units>=6?512:0,advanced:units>=6};}
 const SHADOW_VS=`#version 300 es
@@ -155,8 +179,8 @@ function create(canvas,{low=false}={}){
  let vs,fs,program;
  try{vs=shader(gl.VERTEX_SHADER,VS);fs=shader(gl.FRAGMENT_SHADER,FS);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Programa: '+gl.getProgramInfoLog(program));}
  catch(e){if(program)gl.deleteProgram(program);throw e;}finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
- const locations=Object.fromEntries(['uCamera','uView','uLevel','uAlbedo','uNormal','uFields','uLight','uShadow','uShadowSize','uEnvironment','uEnvMax','uEnvStrength','uTransmission','uIor','uTransparent'].map(k=>[k,gl.getUniformLocation(program,k)]));
- const limits=qualityLimits(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS));let shadow=null,shadowError='';
+ const locations=Object.fromEntries(['uCamera','uView','uLevel','uAlbedo','uNormal','uFields','uLight','uShadow','uShadowSize','uNearShadow','uNearLight','uNearSize','uCascadeBlend','uEnvironment','uEnvMax','uEnvStrength','uTransmission','uIor','uTransparent'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ const limits=qualityLimits(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS));let shadow=null,nearShadow=null,shadowError='';
  function makeShadow(n){
   const framebuffer=gl.createFramebuffer(),depth=gl.createTexture();let sp=null,v=null,f=null;
   try{
@@ -171,6 +195,7 @@ function create(canvas,{low=false}={}){
   finally{if(v)gl.deleteShader(v);if(f)gl.deleteShader(f);gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
  }
  if(limits.shadowSize){for(const n of [...new Set([low?512:limits.shadowSize,512])]){try{shadow=makeShadow(n);break;}catch(e){shadowError=e.message;}}}
+ if(shadow&&!low&&gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)>=7){try{nearShadow=makeShadow(shadow.n);}catch(e){shadowError+='; near cascade: '+e.message;}}
  // Complete dummy sampler even when depth framebuffer is unavailable.
  const dummy=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,dummy);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,Uint8Array.of(255,255,255,255));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
  let envTexture=null,envOwner=undefined,envMax=0;
@@ -203,16 +228,20 @@ function create(canvas,{low=false}={}){
   if(disposed||gl.isContextLost())throw Error('Contexto WebGL2 perdido');
   prepare(M,F,T,m,materials,options.smooth===true);prepareEnvironment(options.hdr||null);
   const c=camera(canvas.width,canvas.height,radius,options.yaw??28,options.pitch??18),lm=shadowMatrix(radius),active=shadow&&options.shadows!==false;
+  const near=active&&nearShadow?nearShadowMatrix(groups,c.view,radius,nearShadow.n):null;
   if(active){
-   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,shadow.framebuffer);gl.viewport(0,0,shadow.n,shadow.n);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
-   gl.useProgram(shadow.program);gl.uniformMatrix4fv(shadow.location,false,lm);
-   for(const g of groups){if(options.transparency!==false&&textures.get(g.id).transparent)continue;gl.bindVertexArray(g.vao);gl.drawArrays(gl.TRIANGLES,0,g.count);}
+   for(const unit of [3,6]){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,null);}
+   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
+   const pass=(target,matrix)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,target.framebuffer);gl.viewport(0,0,target.n,target.n);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(target.program);gl.uniformMatrix4fv(target.location,false,matrix);
+    for(const g of groups){if(options.transparency!==false&&textures.get(g.id).transparent)continue;gl.bindVertexArray(g.vao);gl.drawArrays(gl.TRIANGLES,0,g.count);}
+   };
+   pass(shadow,lm);if(near)pass(nearShadow,near.matrix);
    gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   }
   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(8/255,16/255,27/255,1);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);
   if(options.doubleSided)gl.disable(gl.CULL_FACE);else{gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);}
-  gl.useProgram(program);gl.uniformMatrix4fv(locations.uCamera,false,c.matrix);gl.uniform3fv(locations.uView,c.view);gl.uniformMatrix4fv(locations.uLight,false,lm);gl.uniform1f(locations.uShadowSize,active?shadow.n:0);gl.uniform1i(locations.uShadow,3);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,active?shadow.depth:dummy);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_CUBE_MAP,envTexture);gl.uniform1i(locations.uEnvironment,4);gl.uniform1f(locations.uEnvMax,envMax);gl.uniform1f(locations.uEnvStrength,options.environment===false?0:Math.max(0,Math.min(4,options.hdrStrength??.7)));
+  gl.useProgram(program);gl.uniformMatrix4fv(locations.uCamera,false,c.matrix);gl.uniform3fv(locations.uView,c.view);gl.uniformMatrix4fv(locations.uLight,false,lm);gl.uniform1f(locations.uShadowSize,active?shadow.n:0);gl.uniform1i(locations.uShadow,3);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,active?shadow.depth:dummy);gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,near?nearShadow.depth:dummy);gl.uniform1i(locations.uNearShadow,6);gl.uniformMatrix4fv(locations.uNearLight,false,near?.matrix||lm);gl.uniform1f(locations.uNearSize,near?nearShadow.n:0);gl.uniform1f(locations.uCascadeBlend,near?.blend||.01);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_CUBE_MAP,envTexture);gl.uniform1i(locations.uEnvironment,4);gl.uniform1f(locations.uEnvMax,envMax);gl.uniform1f(locations.uEnvStrength,options.environment===false?0:Math.max(0,Math.min(4,options.hdrStrength??.7)));
   ['uAlbedo','uNormal','uFields'].forEach((k,i)=>gl.uniform1i(locations[k],i));
   gl.uniform1i(locations.uTransmission,5);
   let triangles=0,drawCalls=0,transparentTriangles=0,bound=null;
@@ -225,10 +254,10 @@ function create(canvas,{low=false}={}){
    finally{gl.depthMask(true);gl.disable(gl.BLEND);}
   }
   gl.bindVertexArray(null);gl.flush();if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL2 na renderização');
-  return {triangles,drawCalls,transparentTriangles,shadowSize:active?shadow.n:0,shadowError,quality:low?'low':'standard',textureSize:low?64:materials.recipes.length<=8?128:64};
+  return {triangles,drawCalls,transparentTriangles,shadowSize:active?shadow.n:0,cascades:active?(near?2:1):0,shadowError,quality:low?'low':'standard',textureSize:low?64:materials.recipes.length<=8?128:64};
  }
- function dispose(){if(disposed)return;disposed=true;clearGeometry();clearTextures();if(shadow){gl.deleteFramebuffer(shadow.framebuffer);gl.deleteTexture(shadow.depth);gl.deleteProgram(shadow.program);}gl.deleteTexture(dummy);if(envTexture)gl.deleteTexture(envTexture);gl.deleteProgram(program);}
+ function dispose(){if(disposed)return;disposed=true;clearGeometry();clearTextures();for(const target of [shadow,nearShadow])if(target){gl.deleteFramebuffer(target.framebuffer);gl.deleteTexture(target.depth);gl.deleteProgram(target.program);}gl.deleteTexture(dummy);if(envTexture)gl.deleteTexture(envTexture);gl.deleteProgram(program);}
  return {render,dispose};
 }
-const api={geometry,camera,materialPixels,create,VS,FS,shadowMatrix,qualityLimits,environmentLevels,transparentOrder};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU=api;
+const api={geometry,camera,materialPixels,create,VS,FS,shadowMatrix,nearShadowMatrix,qualityLimits,environmentLevels,transparentOrder};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
