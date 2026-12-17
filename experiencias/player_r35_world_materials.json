@@ -1,0 +1,7 @@
+{
+  "round": 35,
+  "parent": "b88226de95744b571ec78058d7eb7e285c767c6e",
+  "baselineRenderIdentical": 28,
+  "tests": "V8 material assignment, fallback, removal, optical alpha, time and syntax",
+  "limitations": "No browser, Windows installer or neural weight training; 3 visible faces; approximate Canvas renderer"
+}

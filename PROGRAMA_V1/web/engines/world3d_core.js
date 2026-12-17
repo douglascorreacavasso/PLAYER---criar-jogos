@@ -5,6 +5,15 @@ const TYPES=['chao','cubo','moeda','inicio','chegada','inimigo'],solid=o=>o.t===
 const sizes={chao:[6,1,6],cubo:[2,1,2],moeda:[.35,.35,.35],inicio:[.7,1,.7],chegada:[.8,1,.8],inimigo:[.7,1,.7]},colors={chao:'#7a9a62',cubo:'#b48e72',moeda:'#f5d05e',inicio:'#6ae2d5',chegada:'#73e18c',inimigo:'#ed897a'};
 function box(o){const p=[o.x,o.y,o.z],s=[o.w,o.h,o.d];return {min:p.map((v,k)=>v-s[k]/2),max:p.map((v,k)=>v+s[k]/2)};}
 function object(t,p=[0,0,0]){if(!TYPES.includes(t))throw Error('Tipo inválido');const [w,h,d]=sizes[t];return {t,x:p[0],y:p[1],z:p[2],w,h,d,cor:colors[t]};}
+const FACE_KEYS=['front','right','top','back','left','bottom'];
+function faceRecipe(o,face){return FACE_KEYS.includes(face)&&o?.faceMaterials?.[face]||o?.material||null;}
+function setMaterial(o,face,recipe,normalize){
+ if(!o||!TYPES.includes(o.t)||!['all',...FACE_KEYS].includes(face)||typeof normalize!=='function')throw Error('Atribuição de material inválida');
+ const out=copy(o);
+ if(face==='all'){if(recipe===null)delete out.material;else out.material=normalize(recipe);}
+ else {const f={};for(const k of FACE_KEYS)if(out.faceMaterials?.[k])f[k]=out.faceMaterials[k];if(recipe===null)delete f[face];else f[face]=normalize(recipe);if(Object.keys(f).length)out.faceMaterials=f;else delete out.faceMaterials;}
+ return out;
+}
 function audit(input){
  const errors=[];if(!input||!Array.isArray(input.objetos)||input.objetos.length<2||input.objetos.length>256)return {ok:false,errors:['Mundo requer 2–256 objetos.'],world:null};
  const objects=[];for(let i=0;i<input.objetos.length;i++){const o=input.objetos[i];if(!o||!TYPES.includes(o.t)||![o.x,o.y,o.z].every(finite)){errors.push('Objeto '+i+': tipo ou posição inválida');continue;}
@@ -55,5 +64,5 @@ function create(project){const r=audit(project?.mundo3d);if(!r.ok)throw Error(r.
  }
  return {world,state,step};
 }
-const api={TYPES,object,box,solid,audit,create};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerWorld3D=api;
+const api={FACE_KEYS,faceRecipe,setMaterial,TYPES,object,box,solid,audit,create};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerWorld3D=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
