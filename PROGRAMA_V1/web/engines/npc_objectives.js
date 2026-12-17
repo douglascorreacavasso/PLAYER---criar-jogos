@@ -71,6 +71,36 @@ function stepTeam(nav,grid,team,objectives){
  }
  return {tick:team.tick+1,actors,collected,events};
 }
+// Definição autoral versionada, independente do progresso da sessão.
+function validateMission(nav,grid,definition){
+ if(!definition||definition.schema!=='player.npc.mission/1'||typeof definition.name!=='string'||!definition.name.trim()||definition.name.length>100||
+ !Array.isArray(definition.items)||!definition.items.length||definition.items.length>128)throw Error('Definição de missão inválida');
+ const ids=new Set(),positions=new Set();
+ const items=definition.items.map(item=>{
+  if(!item||typeof item.id!=='string'||!/^mission-[1-9][0-9]{0,5}$/.test(item.id)||ids.has(item.id)||!point(item.target)||!nav.path(grid,item.target,item.target))throw Error('Item de missão inválido');
+  const k=item.target.x+','+item.target.y;if(positions.has(k))throw Error('Célula já possui item');
+  ids.add(item.id);positions.add(k);return {id:item.id,target:{x:item.target.x,y:item.target.y}};
+ });
+ return {schema:definition.schema,name:definition.name.trim(),items};
+}
+function editMission(nav,grid,definition,command){
+ const d=validateMission(nav,grid,definition);
+ if(!command)throw Error('Comando de missão inválido');
+ if(command.type==='rename')d.name=command.name;
+ else if(command.type==='add'){
+  let i=1;const ids=new Set(d.items.map(x=>x.id));while(ids.has('mission-'+i))i++;
+  if(!point(command.target))throw Error('Destino inválido');
+  d.items.push({id:'mission-'+i,target:{x:command.target.x,y:command.target.y}});
+ }else if(command.type==='remove'){
+  if(!d.items.some(x=>x.id===command.id))throw Error('Item inexistente');
+  d.items=d.items.filter(x=>x.id!==command.id);
+ }else throw Error('Comando de missão desconhecido');
+ return validateMission(nav,grid,d);
+}
+function resetMissionInventory(collected){
+ if(!Array.isArray(collected))throw Error('Inventário inválido');
+ return collected.filter(k=>typeof k!=='string'||!/^item:mission-[1-9][0-9]{0,5}$/.test(k));
+}
 // Missão de coleta cooperativa: reserva única, seleção por distância real na grade e progresso derivado do inventário.
 function planMission(nav,grid,team,items){
  if(!team||!Array.isArray(team.actors)||!team.actors.length||team.actors.length>32||
@@ -101,5 +131,5 @@ function planMission(nav,grid,team,items){
  }
  return {goals,reservations,complete,total:items.length,finished:complete===items.length,unassigned:pending.filter(x=>!reserved.has(x.id)).map(x=>x.id)};
 }
-const api={step,reset,stepRuntime,stepTeam,planMission};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerNPCObjectives=api;
+const api={step,reset,stepRuntime,stepTeam,planMission,validateMission,editMission,resetMissionInventory};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerNPCObjectives=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),N=require('../web/engines/npc_navigation.js'),O=require('../web/engines/npc_objectives.js');
+const grid=['.....','..#..','.....'],initial={schema:'player.npc.mission/1',name:'Minha missão',items:[{id:'mission-1',target:{x:0,y:0}}]};
+let d=O.editMission(N,grid,initial,{type:'add',target:{x:4,y:2}});
+assert.equal(d.items.length,2);assert.equal(d.items[1].id,'mission-2');
+assert.equal(initial.items.length,1);
+assert.throws(()=>O.editMission(N,grid,d,{type:'add',target:{x:2,y:1}}));
+assert.throws(()=>O.editMission(N,grid,d,{type:'add',target:{x:4,y:2}}));
+assert.throws(()=>O.editMission(N,grid,initial,{type:'remove',id:'mission-1'}));
+assert.throws(()=>O.editMission(N,grid,d,{type:'remove',id:'missing'}));
+assert.throws(()=>O.editMission(N,grid,d,{type:'rename',name:' '}));
+d=O.editMission(N,grid,d,{type:'rename',name:'  Tesouros  '});assert.equal(d.name,'Tesouros');
+assert.deepEqual(O.validateMission(N,grid,JSON.parse(JSON.stringify(d))),d);
+assert.deepEqual(O.resetMissionInventory(['cell:1,2','item:mission-1','item:other']),['cell:1,2','item:other']);
+let team={tick:0,actors:[{id:'A',x:0,y:0,hp:10},{id:'B',x:4,y:0,hp:10}],collected:[]};
+for(let i=0;i<100;i++){const p=O.planMission(N,grid,team,d.items);team=O.stepTeam(N,grid,team,p.goals);}
+assert.equal(O.planMission(N,grid,team,d.items).finished,true);
+assert.equal(team.collected.length,2);assert.equal(d.items.length,2);
+d=O.editMission(N,grid,d,{type:'remove',id:'mission-1'});assert.equal(d.items.length,1);
+console.log('R26: edição, validação, round-trip JSON, isolamento de progresso e missão personalizada aprovados');

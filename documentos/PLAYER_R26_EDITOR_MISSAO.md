@@ -1,0 +1,5 @@
+# PLAYER R26 — editor de missões cooperativas
+
+Base R25 (f09681ff7aea2acfdd4639233ab80c679ef193df), CI R25 aprovado (run 49943550319). Definição versionada player.npc.mission/1, nome, inclusão e remoção de itens por célula da grade de demonstração, validação de células sólidas, duplicatas, limites e manutenção de pelo menos um item. Bancada permite salvar a definição no projeto legado (npcMission), carregar na abertura e reiniciar somente o progresso da missão. O progresso de prévia não é salvo junto com a definição. Edições de itens reiniciam o inventário específico da missão; itens de coleta simples são preservados. Uma definição inválida não é sobrescrita automaticamente.
+
+Testes R22–R26 em V8 com adaptador de assertions: edição, serialização JSON, validação, isolamento do inventário e execução de 100 passos com missão personalizada. Sintaxe da interface verificada. Persistência pela interface, renderização e CI R26 ainda pendentes. Escopo limitado à grade fixa da bancada e à coleta cooperativa; não há editor de mapas, diálogos, campanha ou exportação destas missões. Materiais, totens e instalador preservados.
