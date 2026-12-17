@@ -71,5 +71,35 @@ function stepTeam(nav,grid,team,objectives){
  }
  return {tick:team.tick+1,actors,collected,events};
 }
-const api={step,reset,stepRuntime,stepTeam};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerNPCObjectives=api;
+// Missão de coleta cooperativa: reserva única, seleção por distância real na grade e progresso derivado do inventário.
+function planMission(nav,grid,team,items){
+ if(!team||!Array.isArray(team.actors)||!team.actors.length||team.actors.length>32||
+ !Array.isArray(team.collected)||!Array.isArray(items)||!items.length||items.length>128)throw Error('Missão inválida');
+ const ids=new Set(),positions=new Set(),key=p=>p.x+','+p.y;
+ for(const item of items){
+  if(!item||typeof item.id!=='string'||!item.id||item.id.length>100||ids.has(item.id)||!point(item.target)||positions.has(key(item.target))||!nav.path(grid,item.target,item.target))throw Error('Item de missão inválido');
+  ids.add(item.id);positions.add(key(item.target));
+ }
+ const complete=items.filter(item=>team.collected.includes('item:'+item.id)).length;
+ const pending=items.filter(item=>!team.collected.includes('item:'+item.id));
+ const candidates=[],assigned=new Set(),reserved=new Set(),goals=team.actors.map(a=>({type:'go',target:{x:a.x,y:a.y}})),reservations=[];
+ // Rotas estáticas determinam a atribuição; stepTeam trata ocupação dinâmica.
+ for(const [i,a] of team.actors.entries()){
+  if(a.hp<=0)continue;
+  for(const item of pending){
+   const route=nav.path(grid,a,item.target);if(!route)continue;
+   const goal={type:'pickup',id:item.id,target:{x:item.target.x,y:item.target.y},run:true};
+   const retained=a.task?.key===descriptor(goal).key&&a.task.ticks<600&&!a.task.done;
+   candidates.push({i,item,goal,cost:route.length-1,retained});
+  }
+ }
+ candidates.sort((a,b)=>Number(b.retained)-Number(a.retained)||a.cost-b.cost||a.i-b.i||(a.item.id<b.item.id?-1:a.item.id>b.item.id?1:0));
+ for(const c of candidates){
+  if(assigned.has(c.i)||reserved.has(c.item.id))continue;
+  assigned.add(c.i);reserved.add(c.item.id);goals[c.i]=c.goal;
+  reservations.push({actorId:team.actors[c.i].id,itemId:c.item.id,distance:c.cost});
+ }
+ return {goals,reservations,complete,total:items.length,finished:complete===items.length,unassigned:pending.filter(x=>!reserved.has(x.id)).map(x=>x.id)};
+}
+const api={step,reset,stepRuntime,stepTeam,planMission};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerNPCObjectives=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
