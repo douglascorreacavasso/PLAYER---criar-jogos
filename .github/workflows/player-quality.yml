@@ -33,3 +33,6 @@ jobs:
       - run: python PROGRAMA_V1/tests/quality_gate.py
 
       - run: node --test PROGRAMA_V1/tests/vision-reference.test.cjs
+      - name: WebGL2 browser smoke (software ANGLE)
+        if: runner.os == 'Linux'
+        run: python PROGRAMA_V1/tests/mesh_gpu_browser.py

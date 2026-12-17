@@ -9,6 +9,7 @@
     "exportScripts": true,
     "uiSyntax": true
   },
-  "browserSmoke": "created, not executed",
-  "limits": "Experimental WebGL2 mesh editor only; no hardware or installer certification"
+  "browserSmoke": "Automated in Linux quality gate via Chrome/ANGLE SwiftShader; execution not yet confirmed",
+  "limits": "Experimental WebGL2 mesh editor only; no hardware or installer certification",
+  "resourceLifecycle": "Dispose on mode switch or close; retry by switching mode"
 }
