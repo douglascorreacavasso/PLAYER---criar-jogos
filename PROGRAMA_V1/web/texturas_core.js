@@ -209,7 +209,7 @@ function solidFields(p,u,v){
  return {height,rough,mask:clamp(mask*a),ao:clamp(1-Math.max(0,.5-height)*.6),transmission:0,emission:0,scatter:0,ior:1};
 }
 function mapsFor(input){const p=normalize(input),maps=available(p.level);return p.voxel?.physical&&physicalKinds.includes(p.voxel.id)&&p.level>=4?[...maps,'transmission','emission','scatter']:maps;}
-function voxelSample(p,u,v){
+function voxelSample(p,u,v,time=0){
  u=mod(u,1);v=mod(v,1);const L=p.level,i=(Math.floor(v*48)*48+Math.floor(u*48))*6;
  const low=[0,1,2].map(k=>parseInt(p.voxel.low.slice(i+k*2,i+k*2+2),16)/255);
  const linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4,srgb=x=>x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;
@@ -217,7 +217,7 @@ function voxelSample(p,u,v){
  if(L>1&&p.reference){const wanted=[4,8,16,16,32,64,128,256,256,256][L-1],n=[4,8,16,32,64,128,256].filter(q=>q<=wanted&&p.reference.pyramid[q]).at(-1);
  const hi=refColor(p.reference,u,v,n),w=smooth((L-1)/9);
  color=low.map((x,k)=>clamp(srgb(mix(linear(x),linear(hi[k]),w))));}
- const fields=p.voxel.physical?(physicalKinds.includes(p.voxel.id)?physicalFields(p,u,v):solidKinds.includes(p.voxel.id)?solidFields(p,u,v):{height:.5,rough:p.rough,mask:0}):{height:.5,rough:p.rough,mask:0};
+ const fields=p.voxel.physical?(physicalKinds.includes(p.voxel.id)?physicalFields(p,u,v,time):solidKinds.includes(p.voxel.id)?solidFields(p,u,v):{height:.5,rough:p.rough,mask:0}):{height:.5,rough:p.rough,mask:0};
  return applyBrushes(p,u,v,{color,metal:0,ao:1,...fields});
 }
 function voxelRecipe(id,low,reference=null,source='',license=''){
@@ -225,7 +225,7 @@ function voxelRecipe(id,low,reference=null,source='',license=''){
  if(reference!==null&&!validReference(reference))throw Error('Referência N10 inválida');
  return normalize({...preset(entry.kind,reference?10:1),rough:entry.rough,voxel:{id,low,source,license},reference});
 }
-function sample(p,u,v){if(p.voxel)return voxelSample(p,u,v);if(p.reference)return referenceSample(p,u,v);return p.schema===2?modernSample(p,u,v):legacySample(p,u,v);}
+function sample(p,u,v,time=0){if(p.voxel)return voxelSample(p,u,v,time);if(p.reference)return referenceSample(p,u,v);return p.schema===2?modernSample(p,u,v):legacySample(p,u,v);}
 function mipmap(data,n,map='albedo'){
  if(!Number.isInteger(n)||n<2||n%2||data.length!==n*n*4)throw Error('Mapa inválido para mipmap');
  const size=n/2,out=new Uint8ClampedArray(size*size*4),linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4,srgb=x=>x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;
@@ -239,15 +239,29 @@ function mipmap(data,n,map='albedo'){
 function inspectProfile(input){const p=normalize(input),missing=[];if(p.voxel)return {schema:p.schema,level:p.level,target:p.reference?256:48,nativeMax:2048,capability:p.reference?'Transição voxel → referência de cor até 256px':'Âncora voxel N1; importe a referência N10',missing:['mapas físicos medidos e render N10 não homologados'],certified:false};if(p.level>=3)missing.push('lightmap de cena/UV1');if(p.level>=5)missing.push('render PBR integrado');if(p.level>=8)missing.push('4K nativo e displacement no runtime');if(p.level>=9)missing.push('scan real, GI e streaming');if(p.level>=10)missing.push('8K nativo, bake high-low e path tracing');return {schema:p.schema,level:p.level,target:levels[p.level-1],nativeMax:2048,capability:profiles[p.level-1][2],missing,certified:false};}
 
 
-function preview(input,size=128,{light=[-.5,.65,1],exposure=1}={}){
- const p=normalize(input);if(![64,128,256,512].includes(size)||!Array.isArray(light)||light.length!==3||!light.every(Number.isFinite)||light[2]<=0||!Number.isFinite(exposure)||exposure<=0||exposure>3)throw Error('Prévia inválida');
+function preview(input,size=128,{light=[-.5,.65,1],exposure=1,time=0,optical=true}={}){
+ const p=normalize(input);if(![64,128,256,512].includes(size)||!Array.isArray(light)||light.length!==3||!light.every(Number.isFinite)||light[2]<=0||!Number.isFinite(exposure)||exposure<=0||exposure>3||!Number.isFinite(time)||typeof optical!=='boolean')throw Error('Prévia inválida');
  const unit=v=>{const n=Math.hypot(...v);return v.map(x=>x/n);},dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),L=unit(light),H=unit([L[0],L[1],L[2]+1]),V=[0,0,1],linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4,srgb=x=>x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055;
- const fields=new Array(size*size);for(let y=0;y<size;y++)for(let x=0;x<size;x++)fields[y*size+x]=sample(p,(x+.5)/size,(y+.5)/size);
+ const fields=new Array(size*size);for(let y=0;y<size;y++)for(let x=0;x<size;x++)fields[y*size+x]=sample(p,(x+.5)/size,(y+.5)/size,time);
  const at=(x,y)=>fields[mod(y,size)*size+mod(x,size)].height,out=new Uint8ClampedArray(size*size*4);
  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
   const i=y*size+x,s=fields[i],dx=p.level>=4?(at(x+1,y)-at(x-1,y))*size*.025:0,dy=p.level>=4?(at(x,y+1)-at(x,y-1))*size*.025:0,N=unit([-dx,dy,1]);
   const nl=Math.max(0,dot(N,L)),nv=Math.max(.0001,dot(N,V)),nh=Math.max(0,dot(N,H)),vh=Math.max(0,dot(V,H)),base=s.color.map(linear),rough=clamp(s.rough,.04,1),metal=p.level>=5?s.metal:0,alpha=rough*rough,a2=alpha*alpha,den=nh*nh*(a2-1)+1,D=a2/(Math.PI*den*den),k=(rough+1)**2/8,G1=t=>t/(t*(1-k)+k),visibility=G1(nv)*G1(nl);
-  const c=base.map(b=>{const F0=mix(.04,b,metal),F=F0+(1-F0)*(1-vh)**5,diff=(1-F)*(1-metal)*b/Math.PI,spec=D*visibility*F/Math.max(.0001,4*nv*nl),radiance=p.level>=5?(.24*b*(1-metal)+.12*F0)*s.ao+2.4*nl*(diff+spec):b*(.28+.85*nl);return Math.round(clamp(srgb(Math.max(0,radiance*exposure)))*255);});
+  // R32: illustrative optical compositing on a checkerboard, not refraction/ray tracing.
+  const opticalActive=optical&&p.level>=4&&p.voxel?.physical&&physicalKinds.includes(p.voxel.id);
+  const eta=opticalActive&&s.ior>1?s.ior:1.5,dielectric=((eta-1)/(eta+1))**2;
+  const transmission=opticalActive?clamp(s.transmission||0):0,scatter=opticalActive?clamp(s.scatter||0):0,emission=opticalActive?clamp(s.emission||0):0;
+  const xx=x-Math.round(dx*size*.035),yy=y+Math.round(dy*size*.035);
+  const checker=(Math.floor(xx/(size/8))+Math.floor(yy/(size/8)))%2===0?.72:.23;
+  const c=base.map((b,channel)=>{const F0=mix(opticalActive?dielectric:.04,b,metal),F=F0+(1-F0)*(1-vh)**5,diff=(1-F)*(1-metal)*b/Math.PI,spec=D*visibility*F/Math.max(.0001,4*nv*nl);let radiance=p.level>=5?(.24*b*(1-metal)+.12*F0)*s.ao+2.4*nl*(diff+spec):b*(.28+.85*nl);
+   if(opticalActive){
+    const pass=transmission*(1-F)*(1-scatter*.65);
+    radiance=radiance*(1-pass)+checker*(.45+.55*b)*pass;
+    radiance+=scatter*(.10+.18*nl)*(.55+.45*b);
+    // Lava emits warm light independently of the external directional light.
+    radiance+=emission*[1.65,.48,.055][channel];
+   }
+   return Math.round(clamp(srgb(Math.max(0,radiance*exposure)))*255);});
   out.set([...c,255],i*4);
  }return out;
 }

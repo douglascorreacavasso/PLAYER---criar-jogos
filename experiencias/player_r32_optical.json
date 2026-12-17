@@ -1,0 +1,16 @@
+{
+  "round": 32,
+  "parent": "3b6b2138c6263244ad56e9c2814401ec6321f3bc",
+  "scope": "Optical preview only; no measured optical maps or N10 certification",
+  "tests": {
+    "opticalMaterials": 4,
+    "animatedMaterials": 2,
+    "solidMaterials": 8,
+    "legacyProcedural": 1,
+    "invalidOptions": 2,
+    "baselinePreviewsByteIdentical": 36,
+    "uiSyntax": true,
+    "execution": "V8 JavaScript; no browser, Windows installer, GPU runtime or complete regression suite executed"
+  },
+  "learning": "Deterministic regression evidence; no neural weight updates."
+}
