@@ -18,3 +18,5 @@
 - Fibra de carbono (carbon_fiber): industrial
 
 Teste V8 com adaptador de assert: 140 combinações, 98 mapas a 64 px, periodicidade, importação e 119 mapas legados idênticos. Sintaxe UI aprovada. Não executado teste visual dos novos materiais, GPU física, 4K/8K ou instalador. Sem treinamento neural.
+
+Correção de compatibilidade após CI R40: o contrato histórico `kinds` conserva sete famílias; `allKinds` lista 21 opções e é utilizado pela oficina e validação de receitas. O benchmark e os testes antigos permanecem intactos. Verificados pincéis, matriz de níveis e fingerprints antigos em V8. CI completo da correção ainda pendente.

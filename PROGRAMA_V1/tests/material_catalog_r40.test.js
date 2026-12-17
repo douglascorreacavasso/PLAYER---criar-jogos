@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),M=require('../web/texturas_core.js');
-assert.equal(M.materialCatalog.length,14);
+assert.equal(M.materialCatalog.length,14);assert.equal(M.kinds.length,7);assert.equal(M.allKinds.length,21);
 const hashes=new Set();
 for(const item of M.materialCatalog){
  const p=M.preset(item.id,10,42);assert.equal(p.kind,item.id);assert.equal(p.schema,2);assert.deepEqual(M.importRecipe(p),p);assert.equal(item.measured,false);

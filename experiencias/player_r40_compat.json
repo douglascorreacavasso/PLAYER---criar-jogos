@@ -1,0 +1,7 @@
+{
+  "failedRun": 50114852493,
+  "rootCause": "Expansion of public kinds changed legacy API contract and test scope",
+  "fix": "Keep kinds unchanged; add allKinds",
+  "legacyTests": "brushes and levels run in V8; old benchmark fingerprints confirmed",
+  "testsModified": "Only R40 test adds API compatibility assertions; legacy tests unchanged"
+}
