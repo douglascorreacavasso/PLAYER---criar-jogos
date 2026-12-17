@@ -267,7 +267,7 @@ function mipmap(data,n,map='albedo'){
   out.set([...c.map(v=>Math.round(clamp(v)*255)),255],i);
  }return {size,data:out};
 }
-function inspectProfile(input){const p=normalize(input),missing=[];if(p.voxel)return {schema:p.schema,level:p.level,target:p.reference?256:48,nativeMax:2048,capability:p.reference?'Transição voxel → referência de cor até 256px':'Âncora voxel N1; importe a referência N10',missing:['mapas físicos medidos e render N10 não homologados'],certified:false};if(p.level>=3)missing.push('lightmap de cena/UV1');if(p.level>=5)missing.push('render PBR integrado');if(p.level>=8)missing.push('4K nativo e displacement no runtime');if(p.level>=9)missing.push('scan real, GI e streaming');if(p.level>=10)missing.push('8K nativo, bake high-low e path tracing');return {schema:p.schema,level:p.level,target:levels[p.level-1],nativeMax:2048,capability:profiles[p.level-1][2],missing,certified:false};}
+function inspectProfile(input){const p=normalize(input),missing=[];if(p.voxel)return {schema:p.schema,level:p.level,target:p.reference?256:48,nativeMax:2048,capability:p.reference?'Transição voxel → referência de cor até 256px':'Âncora voxel N1; importe a referência N10',missing:['mapas físicos medidos e render N10 não homologados'],certified:false};if(p.level>=3)missing.push('lightmap de cena/UV1');if(p.level>=5)missing.push('render PBR integrado');if(p.level>=8)missing.push('displacement no runtime');if(p.level>=9)missing.push('scan real, GI e streaming');if(p.level>=10)missing.push('bake high-low e path tracing');return {schema:p.schema,level:p.level,target:levels[p.level-1],nativeMax:2048,capability:profiles[p.level-1][2],missing,certified:false};}
 
 
 function preview(input,size=128,{light=[-.5,.65,1],exposure=1,time=0,optical=true}={}){
@@ -301,6 +301,30 @@ function previewCanvas(input,size=128,options){const c=document.createElement('c
 function available(level){return level===1?['albedo']:level<4?['albedo']:level===4?['albedo','height','normal']:level<6?['albedo','height','normal','roughness','metallic','ao']:['albedo','height','normal','roughness','metallic','ao','mask'];}
 function render(input,size,map='albedo'){const p=normalize(input);if(![64,128,256,512,1024,2048].includes(size))throw Error('Resolução nativa suportada: 64 a 2048');if(!mapsFor(p).includes(map))throw Error('Mapa indisponível neste nível');const out=new Uint8ClampedArray(size*size*4);let heights;if(map==='normal'){heights=new Float32Array(size*size);for(let y=0;y<size;y++)for(let x=0;x<size;x++)heights[y*size+x]=sample(p,(x+.5)/size,(y+.5)/size).height;}
 for(let y=0;y<size;y++)for(let x=0;x<size;x++){let c;const i=y*size+x;if(map==='normal'){const at=(a,b)=>heights[mod(b,size)*size+mod(a,size)],dx=(at(x+1,y)-at(x-1,y))*size*.025,dy=(at(x,y+1)-at(x,y-1))*size*.025,l=Math.hypot(dx,dy,1);c=[.5-.5*dx/l,.5+.5*dy/l,.5+.5/l];}else{const s=sample(p,(x+.5)/size,(y+.5)/size);const v=map==='roughness'?s.rough:map==='metallic'?s.metal:s[map];c=map==='albedo'?s.color:[v,v,v];}out.set([Math.round(c[0]*255),Math.round(c[1]*255),Math.round(c[2]*255),255],i*4);}return out;}
+// R41: native sampling in bounded horizontal strips, including wrapped normal-map borders.
+const nativeSizes=[64,128,256,512,1024,2048,4096,8192];
+function renderRows(input,size,map,start,count){
+ if(!nativeSizes.includes(size)||!Number.isInteger(start)||!Number.isInteger(count)||start<0||count<1||count>64||start+count>size)throw Error('Faixa de textura inválida');
+ const p=normalize(input);if(!mapsFor(p).includes(map))throw Error('Mapa indisponível neste nível');
+ const out=new Uint8ClampedArray(size*count*4);
+ if(map==='albedo'&&p.level===1&&!p.voxel&&!p.reference&&!p.strokes.length){
+  const c=sample(p,0,0).color.map(x=>Math.round(x*255)),row=new Uint8ClampedArray(size*4);
+  for(let i=0;i<row.length;i+=4){row[i]=c[0];row[i+1]=c[1];row[i+2]=c[2];row[i+3]=255;}
+  for(let y=0;y<count;y++)out.set(row,y*row.length);return out;
+ }
+ let heights;
+ if(map==='normal'){
+  heights=new Float32Array(size*(count+2));
+  for(let y=-1;y<=count;y++){const v=(mod(start+y,size)+.5)/size;for(let x=0;x<size;x++)heights[(y+1)*size+x]=sample(p,(x+.5)/size,v).height;}
+ }
+ for(let y=0;y<count;y++)for(let x=0;x<size;x++){
+  let c;
+  if(heights){const j=(y+1)*size,dx=(heights[j+mod(x+1,size)]-heights[j+mod(x-1,size)])*size*.025,dy=(heights[j+size+x]-heights[j-size+x])*size*.025,l=Math.hypot(dx,dy,1);c=[.5-.5*dx/l,.5+.5*dy/l,.5+.5/l];}
+  else{const s=sample(p,(x+.5)/size,(start+y+.5)/size),v=map==='roughness'?s.rough:map==='metallic'?s.metal:s[map];c=map==='albedo'?s.color:[v,v,v];}
+  out.set([Math.round(c[0]*255),Math.round(c[1]*255),Math.round(c[2]*255),255],(y*size+x)*4);
+ }
+ return out;
+}
 function estimate(size,maps,mips=true){if(!Number.isInteger(size)||size<1||!Number.isInteger(maps)||maps<1)throw Error('Parâmetros inválidos');return size*size*maps*4*(mips?4/3:1);}
 function canvas(p,size=128,map='albedo'){const c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d');ctx.putImageData(new ImageData(render(p,size,map),size,size),0,0);return c;}
 const cache=new Map();function tile(recipe){if(!recipe)return null;const p=normalize(recipe),k=JSON.stringify(p);if(!cache.has(k)){if(cache.size>=24)cache.delete(cache.keys().next().value);cache.set(k,canvas(p,128));}return cache.get(k);}
@@ -447,5 +471,5 @@ function readMaterialPackage(bytes,decode){
  return {recipe,manifest:expected,mapCount:expected.maps.length};
 }
 
-const api={materialCatalog,legacyKinds,unzipStored,readMaterialPackage,crc32,zipStore,packageManifest,importRecipe,referenceCatalog,bundledReference,solidKinds,supportedPhysicalKinds,solidFields,fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
+const api={nativeSizes,renderRows,materialCatalog,legacyKinds,unzipStored,readMaterialPackage,crc32,zipStore,packageManifest,importRecipe,referenceCatalog,bundledReference,solidKinds,supportedPhysicalKinds,solidFields,fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

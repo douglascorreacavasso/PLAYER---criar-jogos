@@ -1,0 +1,16 @@
+{
+  "round": 41,
+  "parent": "d7a0e25d6dec9322b0ac19d8981c443bef795a97",
+  "tests": {
+    "legacyMapsIdentical": 35,
+    "nativeStripes": [
+      4096,
+      8192
+    ],
+    "pngFilter": true,
+    "pngCRC": true,
+    "uiSyntax": true
+  },
+  "fullPNG": "Node compression tests added; not executed in V8",
+  "limitations": "Worker/browser and physical GPU not verified, ZIP remains 1024, compressed PNG held in RAM"
+}
