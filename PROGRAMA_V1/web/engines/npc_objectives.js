@@ -21,6 +21,7 @@ function step(nav,grid,state,objective){
  const target=d.points[objective.type==='patrol'?s.waypoint:0];
  if(!target)throw Error('Índice de patrulha inválido');
  if(same(s,target)){
+  if(!nav.path(grid,s,target)){s.pose='idle';s.status='bloqueado';return s;}
   if(objective.type==='pickup'){s.pose='pickup';s.event='pickup';s.status='concluído';t.done=true;}
   else if(objective.type==='patrol'){s.waypoint=(s.waypoint+1)%d.points.length;s.pose='idle';s.status='patrulha';}
   else if(objective.type==='challenge'){s.pose='aim';s.status='requisito: equipamento';if(objective.equipped){s.status='ação de jogo';if(!t.cooldown){s.pose='fire';s.event='game_attack';t.cooldown=d.cooldown;}}}
@@ -31,5 +32,21 @@ function step(nav,grid,state,objective){
  s.x=p[1].x;s.y=p[1].y;s.pose=objective.run?'run':'walk';s.status='navegando';return s;
 }
 function reset(state){const s=copy(state);delete s.task;s.waypoint=0;s.event=null;return s;}
-const api={step,reset};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerNPCObjectives=api;
+// Inventário da sessão: a ativação de tarefa não cria novamente um item consumido.
+function stepRuntime(nav,grid,runtime,objective){
+ if(!runtime||!Array.isArray(runtime.collected)||runtime.collected.length>16384||
+    runtime.collected.some(k=>typeof k!=='string'||!k||k.length>160)||
+    new Set(runtime.collected).size!==runtime.collected.length)throw Error('Inventário da sessão inválido');
+ const d=descriptor(objective),collected=runtime.collected.slice(),npc=step(nav,grid,runtime.npc,objective);
+ if(objective.type==='pickup'&&npc.hp>0&&npc.task?.key===d.key&&npc.task.done){
+  const key=objective.id===undefined?'cell:'+objective.target.x+','+objective.target.y:'item:'+objective.id;
+  if(npc.event==='pickup'){
+   if(collected.includes(key)){npc.event=null;npc.task.pickupResult='already';}
+   else{if(collected.length>=16384)throw Error('Inventário cheio');collected.push(key);npc.task.pickupResult='new';}
+  }
+  npc.status=npc.task.pickupResult==='already'?'item já coletado':npc.task.pickupResult==='new'?'item coletado':npc.status;
+ }
+ return {npc,collected};
+}
+const api={step,reset,stepRuntime};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerNPCObjectives=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
