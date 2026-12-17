@@ -1,0 +1,155 @@
+{
+  "round": 40,
+  "parent": "f08d6535e2764bffd724d32354cbd9e33749992f",
+  "materials": [
+    {
+      "id": "marble",
+      "name": "Mármore",
+      "family": "natural",
+      "color": "#d9d4ca",
+      "rough": 0.24,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "granite",
+      "name": "Granito",
+      "family": "natural",
+      "color": "#827b73",
+      "rough": 0.72,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "slate",
+      "name": "Ardósia",
+      "family": "natural",
+      "color": "#464e56",
+      "rough": 0.75,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "bark",
+      "name": "Casca de árvore",
+      "family": "natural",
+      "color": "#74503a",
+      "rough": 0.9,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "cork",
+      "name": "Cortiça",
+      "family": "natural",
+      "color": "#b38a57",
+      "rough": 0.89,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "leather",
+      "name": "Couro",
+      "family": "orgânico",
+      "color": "#784527",
+      "rough": 0.58,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "denim",
+      "name": "Jeans",
+      "family": "têxtil",
+      "color": "#385479",
+      "rough": 0.92,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "rubber",
+      "name": "Borracha",
+      "family": "industrial",
+      "color": "#33363a",
+      "rough": 0.77,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "copper",
+      "name": "Cobre",
+      "family": "metal",
+      "color": "#c17b51",
+      "rough": 0.3,
+      "metal": 1,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "brass",
+      "name": "Latão",
+      "family": "metal",
+      "color": "#bca05e",
+      "rough": 0.28,
+      "metal": 1,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "rusted_steel",
+      "name": "Aço oxidado",
+      "family": "metal",
+      "color": "#74777a",
+      "rough": 0.52,
+      "metal": 1,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "brushed_aluminum",
+      "name": "Alumínio escovado",
+      "family": "metal",
+      "color": "#a9b2bd",
+      "rough": 0.29,
+      "metal": 1,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "porcelain",
+      "name": "Porcelana",
+      "family": "industrial",
+      "color": "#e4dfd4",
+      "rough": 0.18,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    },
+    {
+      "id": "carbon_fiber",
+      "name": "Fibra de carbono",
+      "family": "industrial",
+      "color": "#41464c",
+      "rough": 0.36,
+      "metal": 0,
+      "origin": "PLAYER procedural R40",
+      "measured": false
+    }
+  ],
+  "tests": {
+    "levels": 140,
+    "maps": 98,
+    "legacyMapsByteIdentical": 119,
+    "periodicity": true,
+    "recipeImport": true,
+    "uiSyntax": true
+  },
+  "limitations": "Procedural only; no new scans, browser validation, hardware certification or installer"
+}
