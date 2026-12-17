@@ -1,0 +1,7 @@
+# R28 — mapas físicos experimentais e pesquisa N10
+
+Base R27 (b19b377bf5301756f8cc3977e1f3f1f201cef68e), CI R27 aprovado (run 49982052415). Pesquisa web confirmou 11 páginas de materiais candidatos (Poly Haven/ambientCG); água ainda sem referência fotográfica adequada. Manifesto atualizado; nenhum download N10 concluído. Ice002 e Snow02 são candidatos distintos; não são as imagens do operador. 
+
+R28 implementa opção física independente para gelo, neve, lava e água: fissuras Voronoi, gelo fosco, transmissão e espalhamento; neve granular e espalhamento; lava com crosta e canais de emissão; água com ondas periódicas no tempo. Exporta mapas RGBA de altura, normal, transmissão, emissão e scatter, entre outros. Parâmetros são hipóteses procedurais, não medidas nem render volumétrico; o canal IOR é metadado de amostra, não mapa de refração. A cor de referência continua no fluxo R27. Não simula fogo ainda. A onda temporal é API de amostragem, exportação usa tempo zero. Opt-in preserva receitas anteriores e totens. Corrigida troca de receita e cancelamento de importação assíncrona em edição/undo/redo.
+
+Validação V8: R27 e R28, 4096 amostras físicas e 20 mapas de 64px, sintaxe de interface. CI R28, render real e instalador pendentes. Pesquisador não executado nesta rodada; continuam pendentes a seleção e aquisição individual de referências, calibração geométrica e integração óptica no runtime.

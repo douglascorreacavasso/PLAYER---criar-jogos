@@ -11,36 +11,36 @@
       "name": "Pedra",
       "kind": "stone",
       "query": "rock surface seamless closeup",
-      "candidate": null,
+      "candidate": "https://polyhaven.com/a/rock_01",
       "rough": 0.83,
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_stone.png",
       "blob": "6676c15075ec0a0e58d8c45f2e7ec73a3662a491",
       "license": "CC0-1.0",
-      "realReferenceStatus": "research_required"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "cobblestone",
       "name": "Pedregulho",
       "kind": "stone",
       "query": "cobblestone pavement rock texture",
-      "candidate": "https://polyhaven.com/a/rock_ground_02",
+      "candidate": "https://polyhaven.com/a/cobblestone_floor_001",
       "rough": 0.88,
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_cobble.png",
       "blob": "d555b889ae938e5bf961fe90414b23d9239cf72c",
       "license": "CC0-1.0",
-      "realReferenceStatus": "candidate_page_only"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "bricks",
       "name": "Tijolos",
       "kind": "brick",
       "query": "red brick wall seamless texture",
-      "candidate": null,
+      "candidate": "https://polyhaven.com/a/brick_wall_001",
       "rough": 0.78,
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_brick.png",
       "blob": "80d16d2fca9697d6056fca7cd53652926818ec3a",
       "license": "CC0-1.0",
-      "realReferenceStatus": "research_required"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "oak_planks",
@@ -52,43 +52,43 @@
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_wood.png",
       "blob": "8745c5124a309fd6d0db3602cc87ce3064c9c88e",
       "license": "CC0-1.0",
-      "realReferenceStatus": "candidate_page_only"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "dirt",
       "name": "Terra",
       "kind": "concrete",
       "query": "soil dirt macro texture",
-      "candidate": "https://polyhaven.com/a/forrest_ground_01",
+      "candidate": "https://polyhaven.com/a/park_dirt",
       "rough": 0.9,
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_dirt.png",
       "blob": "31dd98d9414afc8f9cd2e964a1d9d8b432e3e314",
       "license": "CC0-1.0",
-      "realReferenceStatus": "candidate_page_only"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "grass_block",
       "name": "Grama",
       "kind": "concrete",
       "query": "green grass ground overhead texture",
-      "candidate": null,
+      "candidate": "https://polyhaven.com/a/sparse_grass",
       "rough": 0.9,
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_grass.png",
       "blob": "21b52830656c14f168804cc9660f5e8abb281217",
       "license": "CC0-1.0",
-      "realReferenceStatus": "research_required"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "sand",
       "name": "Areia",
       "kind": "concrete",
       "query": "fine dry sand surface texture",
-      "candidate": null,
+      "candidate": "https://polyhaven.com/a/park_sand",
       "rough": 0.88,
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_sand.png",
       "blob": "d81bc4733aa4952713dfe106d35e0523f2452c07",
       "license": "CC0-1.0",
-      "realReferenceStatus": "research_required"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "clay",
@@ -100,19 +100,19 @@
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_clay.png",
       "blob": "f842d77bb4e9b7ddad516d957828982d5b4a1a8b",
       "license": "CC0-1.0",
-      "realReferenceStatus": "candidate_page_only"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "ice",
       "name": "Gelo",
       "kind": "tile",
       "query": "blue translucent fractured ice macro texture",
-      "candidate": null,
+      "candidate": "https://ambientcg.com/view?id=Ice002",
       "rough": 0.15,
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_ice.png",
       "blob": "507446764515ba2a391afb8a447c5a220e1be3c9",
       "license": "CC0-1.0",
-      "realReferenceStatus": "research_required"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "snow_block",
@@ -124,7 +124,7 @@
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_snow.png",
       "blob": "3d5affce1139816a2996338ca20f98ad8c3fdc54",
       "license": "CC0-1.0",
-      "realReferenceStatus": "candidate_page_only"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "lava",
@@ -136,7 +136,7 @@
       "source": "https://github.com/minetest-mods/voxelpack_by_kenney/blob/6440c631e46bb4daa532e0db63c67a63ede3b90f/default_lava_source.png",
       "blob": "a513e81eced61ddde2c4d510b679e53d391a12f8",
       "license": "CC0-1.0",
-      "realReferenceStatus": "candidate_page_only"
+      "realReferenceStatus": "candidate_page_verified_not_downloaded"
     },
     {
       "id": "water",
