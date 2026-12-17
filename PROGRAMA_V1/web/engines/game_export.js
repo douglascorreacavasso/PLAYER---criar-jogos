@@ -2,7 +2,7 @@
 (function(G){
 const copy=v=>JSON.parse(JSON.stringify(v)),scripts2D=['texturas_core.js','hud.js','blocos_run.js','motor.js'],scripts3D=['engines/solid_contact.js','engines/world3d_core.js','mundo3d.js'],lit2D=['texturas_core.js','engines/hdr_environment.js','engines/scene_light.js','hud.js','blocos_run.js','motor.js'],lit3D=['texturas_core.js','engines/solid_contact.js','engines/world3d_core.js','engines/scene_optics.js','engines/hdr_environment.js','engines/scene_light.js','mundo3d.js'];
 const is3D=p=>p.genero==='3d'||p.dimensao==='3d';
-function required(p){return p.mechanics?['engines/mechanics_examples.js','mechanics_view.js']:[...(is3D(p)?(p.mundo3d?.appearance?lit3D:scripts3D):(p.fases?.[p.faseAtual||0]?.appearance?lit2D:scripts2D))];}
+function required(p){return p.mechanics?['engines/mechanics_examples.js','mechanics_view.js']:[...(is3D(p)?((p.mundo3d?.appearance||p.mundo3d?.objetos?.some(o=>o.material||o.faceMaterials))?lit3D:scripts3D):(p.fases?.[p.faseAtual||0]?.appearance?lit2D:scripts2D))];}
 function project(p,{audit,world,mechanics=G.PlayerMechanics}){
  if(!p||typeof p.nome!=='string'||!p.nome.trim())throw Error('Projeto inválido');
  const mode=p.mechanics?'mechanics':is3D(p)?'3d':'2d',warnings=[],q={nome:p.nome.slice(0,200),genero:mode==='3d'?'3d':p.genero,dimensao:mode==='3d'?'3d':p.dimensao,regras:copy(p.regras||{})};

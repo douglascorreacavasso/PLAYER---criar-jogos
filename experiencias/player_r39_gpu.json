@@ -1,0 +1,14 @@
+{
+  "round": 39,
+  "parent": "714e0669b4c2d296902ee3461822855cb0a0d595",
+  "tests": {
+    "triangles": 512,
+    "cameras": 24,
+    "mapPacking": true,
+    "fallback": true,
+    "exportScripts": true,
+    "uiSyntax": true
+  },
+  "browserSmoke": "created, not executed",
+  "limits": "Experimental WebGL2 mesh editor only; no hardware or installer certification"
+}

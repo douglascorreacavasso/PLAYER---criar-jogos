@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>PLAYER R39 - WebGL2 smoke</title><canvas id="cv" width="320" height="240"></canvas><pre id="result">RUNNING</pre>
+<script src="../web/engines/swept_surface.js"></script><script src="../web/engines/solid_guard.js"></script><script src="../web/malhas_core.js"></script><script src="../web/materiais_faces.js"></script><script src="../web/texturas_core.js"></script><script src="../web/engines/mesh_gpu.js"></script><script>
+try {
+ const M=PlayerMesh,F=PlayerFaceMaterials,T=PlayerTexture,P=PlayerMeshGPU,cv=document.getElementById('cv');
+ const m=M.primitive('sphere'),s=F.assign(F.state(m.f.length),m.f.map((_,i)=>i),T.preset('wood',8),T.normalize);
+ const renderer=P.create(cv),r=renderer.render(M,F,T,m,s,{smooth:true});
+ const copy=document.createElement('canvas');copy.width=cv.width;copy.height=cv.height;const ctx=copy.getContext('2d');ctx.drawImage(cv,0,0);
+ const bytes=ctx.getImageData(0,0,copy.width,copy.height).data;let changed=0;for(let i=0;i<bytes.length;i+=4)if(bytes[i]!==8||bytes[i+1]!==16||bytes[i+2]!==27)changed++;
+ if(changed<100||r.triangles!==8)throw Error('Sem geometria visível: '+changed);
+ renderer.render(M,F,T,m,s,{yaw:120,pitch:-25,smooth:true});renderer.dispose();
+ document.getElementById('result').textContent='PASS: '+changed+' pixels não-fundo, '+r.triangles+' triângulos';
+}catch(e){document.getElementById('result').textContent='FAIL: '+e.message;}
+</script></html>
