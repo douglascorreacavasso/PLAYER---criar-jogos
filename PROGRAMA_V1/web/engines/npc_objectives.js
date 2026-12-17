@@ -48,5 +48,28 @@ function stepRuntime(nav,grid,runtime,objective){
  }
  return {npc,collected};
 }
-const api={step,reset,stepRuntime};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerNPCObjectives=api;
+// Coordenador de prévia: ocupação exclusiva por célula, inventário comum e prioridade rotativa.
+function stepTeam(nav,grid,team,objectives){
+ if(!team||!Array.isArray(team.actors)||!team.actors.length||team.actors.length>32||
+    !Number.isSafeInteger(team.tick)||team.tick<0||team.tick>=Number.MAX_SAFE_INTEGER||
+    !Array.isArray(objectives)||objectives.length!==team.actors.length)throw Error('Equipe inválida');
+ const actors=copy(team.actors),ids=new Set(),cells=new Set(),key=p=>p.x+','+p.y;
+ for(const a of actors){
+  if(!a||typeof a.id!=='string'||!a.id||a.id.length>100||ids.has(a.id)||!point(a)||!Number.isFinite(a.hp)||
+     cells.has(key(a))||!nav.path(grid,a,a))throw Error('NPC ou ocupação inválida');
+  ids.add(a.id);cells.add(key(a));
+ }
+ let collected=team.collected,events=[];
+ // O primeiro ator muda a cada tick; os demais veem as posições já confirmadas.
+ const order=actors.map((_,i)=>(i+team.tick%actors.length)%actors.length);
+ for(const i of order){
+  const a=actors[i],occupied=new Set(actors.filter((_,j)=>j!==i).map(key));
+  const blockedGrid=grid.map((row,y)=>Array.from(row,(c,x)=>occupied.has(x+','+y)?'#':c).join(''));
+  const next=stepRuntime(nav,blockedGrid,{npc:a,collected},objectives[i]);
+  actors[i]=next.npc;collected=next.collected;
+  if(next.npc.event)events.push({actorId:a.id,type:next.npc.event});
+ }
+ return {tick:team.tick+1,actors,collected,events};
+}
+const api={step,reset,stepRuntime,stepTeam};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerNPCObjectives=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
