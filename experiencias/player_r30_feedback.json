@@ -1,0 +1,51 @@
+{
+  "schema": "player.material.learning/1",
+  "round": "R30",
+  "rules": [
+    {
+      "id": "stone",
+      "model": "fraturas multiescala",
+      "state": "procedural_not_measured"
+    },
+    {
+      "id": "cobblestone",
+      "model": "Voronoi e juntas",
+      "state": "procedural_not_measured"
+    },
+    {
+      "id": "bricks",
+      "model": "fiadas alternadas e poros",
+      "state": "procedural_not_measured"
+    },
+    {
+      "id": "oak_planks",
+      "model": "fibras longitudinais e junções",
+      "state": "procedural_not_measured"
+    },
+    {
+      "id": "dirt",
+      "model": "torrões e partículas",
+      "state": "procedural_not_measured"
+    },
+    {
+      "id": "grass_block",
+      "model": "cobertura e microestrutura",
+      "state": "procedural_not_measured"
+    },
+    {
+      "id": "sand",
+      "model": "ondulações e grãos",
+      "state": "procedural_not_measured"
+    },
+    {
+      "id": "clay",
+      "model": "fissuras e rugosidade dependentes de umidade",
+      "state": "procedural_not_measured"
+    }
+  ],
+  "validation": {
+    "samples": 8192,
+    "maps": 40,
+    "visual": false
+  }
+}

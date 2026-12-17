@@ -152,6 +152,60 @@ function physicalFields(p,u,v,time=0){
  }
  return {height:clamp(height),rough:clamp(rough,.04,1),transmission:clamp(transmission),emission:clamp(emission),scatter:clamp(scatter),ior,mask:clamp(mask)};
 }
+// R30: independent solid-material hypotheses; keep R28 optical materials unchanged.
+const solidKinds=['stone','cobblestone','bricks','oak_planks','dirt','grass_block','sand','clay'];
+const supportedPhysicalKinds=[...physicalKinds,...solidKinds];
+function solidFields(p,u,v){
+ const k=p.voxel?.id;if(!solidKinds.includes(k))throw Error('Receita sólida indisponível');
+ if(!Number.isFinite(u)||!Number.isFinite(v))throw Error('Coordenada inválida');
+ u=mod(u,1);v=mod(v,1);
+ const s=p.seed,L=p.level,a=smooth(clamp((L-3)/7))*p.relief,detail=smooth(clamp((L-5)/5))*p.detail;
+ const low=noise(u,v,4,s+301),mid=noise(u,v,16,s+302),fine=noise(u,v,96,s+303),micro=noise(u,v,192,s+304);
+ let h=.5,r=p.rough,mask=0;
+ if(k==='stone'){
+  const fracture=1-smooth(clamp(voronoi(u,v,5,7,s+305,.9).edge/.065));
+  h=.5+.22*(low-.5)+.1*(mid-.5)-.12*fracture+.07*detail*(fine-.5);
+  r=.69+.24*mid+.05*fracture;mask=fracture;
+ }else if(k==='cobblestone'){
+  const q=voronoi(u,v,p.cols,p.rows,s+306,.82);
+  const face=smooth(clamp((q.edge-p.joint*.6)/.13));
+  h=.15+face*(.53+.12*q.id+.06*(mid-.5)+.06*detail*(fine-.5));
+  r=mix(.94,.65+.24*mid,face);mask=1-face;
+ }else if(k==='bricks'){
+  const y=v*p.rows,x=u*p.cols+(Math.floor(y)%2)*.5;
+  const edge=Math.min(mod(x,1),1-mod(x,1),mod(y,1),1-mod(y,1));
+  const face=smooth(clamp((edge-p.joint)/.085));
+  const pore=smooth(clamp((fine-.60)*3));
+  h=.17+face*(.53+.06*(mid-.5)-.09*detail*pore);
+  r=mix(.94,.72+.20*fine,face);mask=1-face;
+ }else if(k==='oak_planks'){
+  const x=u*p.cols,edge=Math.min(mod(x,1),1-mod(x,1)),face=smooth(clamp((edge-p.joint*.5)/.065));
+  const warp=(noise(u,v,5,s+307)-.5)*.5;
+  const grain=.65*Math.sin(2*Math.PI*(32*u+warp))+.35*Math.sin(2*Math.PI*(79*u+warp*2));
+  h=.23+face*(.33+.09*grain+.018*detail*(micro-.5));
+  r=mix(.83,.48+.15*(grain*.5+.5),face);mask=1-face;
+ }else if(k==='dirt'){
+  const q=voronoi(u,v,20,20,s+308,.95),clod=smooth(clamp(q.edge/.22));
+  h=.5+.17*(low-.5)+.15*(clod-.5)+.10*detail*(fine-.5);
+  r=.85+.12*fine;mask=1-clod;
+ }else if(k==='grass_block'){
+  const blades=noise(u,v,64,s+309),patch=smooth(clamp((low-.25)*1.8));
+  h=.4+patch*(.18+.13*(blades-.5))+.06*detail*(micro-.5);
+  r=.82+.13*blades;mask=patch;
+ }else if(k==='sand'){
+  const ripple=Math.sin(2*Math.PI*(4*v+2*u+.10*Math.sin(2*Math.PI*u)));
+  const grain=.65*fine+.35*micro;
+  h=.5+.045*ripple+.13*detail*(grain-.5);
+  r=.87+.10*grain;mask=grain;
+ }else{
+  const crack=1-smooth(clamp(voronoi(u,v,9,9,s+310,.9).edge/.045));
+  const dry=(1-p.wet)*smooth(clamp((low-.25)*2));
+  h=.5+.09*(mid-.5)-.13*dry*crack+.025*detail*(micro-.5);
+  r=mix(.80+.15*fine,.22+.16*mid,p.wet);mask=crack*dry;
+ }
+ const height=clamp(mix(.5,h,a)),rough=clamp(mix(p.rough,r,smooth(clamp((L-3)/7))),.04,1);
+ return {height,rough,mask:clamp(mask*a),ao:clamp(1-Math.max(0,.5-height)*.6),transmission:0,emission:0,scatter:0,ior:1};
+}
 function mapsFor(input){const p=normalize(input),maps=available(p.level);return p.voxel?.physical&&physicalKinds.includes(p.voxel.id)&&p.level>=4?[...maps,'transmission','emission','scatter']:maps;}
 function voxelSample(p,u,v){
  u=mod(u,1);v=mod(v,1);const L=p.level,i=(Math.floor(v*48)*48+Math.floor(u*48))*6;
@@ -161,7 +215,7 @@ function voxelSample(p,u,v){
  if(L>1&&p.reference){const wanted=[4,8,16,16,32,64,128,256,256,256][L-1],n=[4,8,16,32,64,128,256].filter(q=>q<=wanted&&p.reference.pyramid[q]).at(-1);
  const hi=refColor(p.reference,u,v,n),w=smooth((L-1)/9);
  color=low.map((x,k)=>clamp(srgb(mix(linear(x),linear(hi[k]),w))));}
- const fields=p.voxel.physical&&physicalKinds.includes(p.voxel.id)?physicalFields(p,u,v):{height:.5,rough:p.rough,mask:0};
+ const fields=p.voxel.physical?(physicalKinds.includes(p.voxel.id)?physicalFields(p,u,v):solidKinds.includes(p.voxel.id)?solidFields(p,u,v):{height:.5,rough:p.rough,mask:0}):{height:.5,rough:p.rough,mask:0};
  return applyBrushes(p,u,v,{color,metal:0,ao:1,...fields});
 }
 function voxelRecipe(id,low,reference=null,source='',license=''){
@@ -275,5 +329,5 @@ function fireSheet(input,size=128,count=8,map='rgba'){
  }
  return {width,height,cols,rows,count,data};
 }
-const api={fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
+const api={solidKinds,supportedPhysicalKinds,solidFields,fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
