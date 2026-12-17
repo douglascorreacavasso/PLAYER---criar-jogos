@@ -1,0 +1,11 @@
+{
+  "round": 37,
+  "parent": "ded4c076c947970987e1b8d53afcacad290695c3",
+  "tests": {
+    "orientations": 260,
+    "faceSelections": 1560,
+    "legacyViews": 8,
+    "syntax": true
+  },
+  "limits": "Orthographic orbit on Canvas, no DOM/Windows/GPU test or neural training"
+}

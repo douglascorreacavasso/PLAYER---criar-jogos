@@ -11,7 +11,30 @@ const FACE_GEOMETRY={
  front:{ids:[4,5,7,6],shade:.72,normal:[0,0,1]},right:{ids:[1,3,7,5],shade:.84,normal:[1,0,0]},top:{ids:[2,6,7,3],shade:1,normal:[0,1,0]},
  back:{ids:[1,0,2,3],shade:.72,normal:[0,0,-1]},left:{ids:[4,6,2,0],shade:.84,normal:[-1,0,0]},bottom:{ids:[4,0,1,5],shade:1,normal:[0,-1,0]}
 };
+// R37: orthographic orbit; preserve legacy discrete camera.
+const cameraClamp=(v,d,a,b)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;
+const dot3=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+function orbit(input={}){
+ const azimuth=Number.isFinite(input.azimuth)?((input.azimuth%360)+360)%360:32,elevation=cameraClamp(input.elevation,30,-89,89),zoom=cameraClamp(input.zoom,1,.15,8);
+ const pan=Array.isArray(input.pan)&&input.pan.length===2?input.pan.map(v=>cameraClamp(v,0,-4,4)):[0,0];
+ const target=Array.isArray(input.target)&&input.target.length===3&&input.target.every(v=>Number.isFinite(v)&&Math.abs(v)<=1000)?input.target.slice():null;
+ return {mode:'orbit',azimuth,elevation,zoom,pan,target};
+}
+function orbitFrom(input={}){
+ if(input.mode==='orbit')return orbit(input);
+ const v=camera(input).view;return orbit({azimuth:Math.atan2(v[0],v[2])*180/Math.PI,elevation:Math.atan2(v[1],Math.hypot(v[0],v[2]))*180/Math.PI});
+}
+function orbitCamera(input){
+ const o=orbit(input),a=o.azimuth*Math.PI/180,e=o.elevation*Math.PI/180,right=[Math.cos(a),0,-Math.sin(a)],up=[-Math.sin(a)*Math.sin(e),Math.cos(e),-Math.cos(a)*Math.sin(e)],view=[Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)];
+ const transform=p=>[dot3(p,right),dot3(p,up),dot3(p,view)],inverse=([x,y,z])=>right.map((v,i)=>v*x+up[i]*y+view[i]*z);
+ return {...o,transform,inverse,view,visible:FACE_KEYS.filter(k=>dot3(FACE_GEOMETRY[k].normal,view)>1e-9)};
+}
+function orbitMove(input,{dx=0,dy=0,pan=false,zoomFactor=1}={}){
+ const o=orbitFrom(input),x=cameraClamp(dx,0,-2000,2000),y=cameraClamp(dy,0,-2000,2000);
+ return orbit({...o,azimuth:o.azimuth+(pan?0:x*.4),elevation:o.elevation+(pan?0:y*.4),pan:pan?[o.pan[0]+x/800,o.pan[1]+y/450]:o.pan,zoom:o.zoom*cameraClamp(zoomFactor,1,.1,10)});
+}
 function camera(input={}){
+ if(input?.mode==='orbit')return orbitCamera(input);
  const yaw=Number.isInteger(input?.yaw)?((input.yaw%4)+4)%4:0,below=input?.below===true;
  const transform=([x,y,z])=>{const [u,v]=[[x,z],[-z,x],[-x,-z],[z,-x]][yaw];return [u,below?-y:y,v];};
  const inverse=([x,y,z])=>{const [u,v]=[[x,z],[z,-x],[-x,-z],[-z,x]][yaw];return [u,below?-y:y,v];};
@@ -20,14 +43,20 @@ function camera(input={}){
  return {yaw,below,transform,inverse,visible,view};
 }
 function cameraForFace(face,input={}){
- const c=camera(input);if(!FACE_KEYS.includes(face)||c.visible.includes(face))return {yaw:c.yaw,below:c.below};
+ const c=camera(input);
+ if(input.mode==='orbit'){
+  const o=orbit(input);if(!FACE_KEYS.includes(face)||c.visible.includes(face))return o;
+  const angle={front:0,right:90,back:180,left:270};
+  return orbit({...o,azimuth:angle[face]??o.azimuth,elevation:face==='top'?45:face==='bottom'?-45:o.elevation});
+ }
+ if(!FACE_KEYS.includes(face)||c.visible.includes(face))return {yaw:c.yaw,below:c.below};
  if(face==='top'||face==='bottom')return {yaw:c.yaw,below:face==='bottom'};
  for(let d=1;d<=3;d++){const q=camera({yaw:c.yaw+d,below:c.below});if(q.visible.includes(face))return {yaw:q.yaw,below:q.below};}
  return {yaw:c.yaw,below:c.below};
 }
 function visibleFaces(a,object,orientation={}){
  const c=camera(orientation),v=Array.from({length:8},(_,i)=>[0,1,2].map(k=>i&(1<<k)?a.max[k]:a.min[k]));
- return c.visible.map(side=>{const g=FACE_GEOMETRY[side],ps=g.ids.map(i=>v[i]);return {side,ps,normal:g.normal.slice(),shade:g.shade,material:faceRecipe(object,side),depth:ps.reduce((sum,p)=>{const [x,y,z]=c.transform(p);return sum+x*.62+y*.45+z;},0)/4};});
+ return c.visible.map(side=>{const g=FACE_GEOMETRY[side],ps=g.ids.map(i=>v[i]);return {side,ps,normal:g.normal.slice(),shade:g.shade,material:faceRecipe(object,side),depth:ps.reduce((sum,p)=>{const [x,y,z]=c.transform(p);return c.mode==='orbit'?sum+z:sum+x*.62+y*.45+z;},0)/4};});
 }
 function faceRecipe(o,face){return FACE_KEYS.includes(face)&&o?.faceMaterials?.[face]||o?.material||null;}
 function setMaterial(o,face,recipe,normalize){
@@ -87,5 +116,5 @@ function create(project){const r=audit(project?.mundo3d);if(!r.ok)throw Error(r.
  }
  return {world,state,step};
 }
-const api={FACE_KEYS,camera,cameraForFace,visibleFaces,faceRecipe,setMaterial,TYPES,object,box,solid,audit,create};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerWorld3D=api;
+const api={FACE_KEYS,orbit,orbitFrom,orbitMove,camera,cameraForFace,visibleFaces,faceRecipe,setMaterial,TYPES,object,box,solid,audit,create};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerWorld3D=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

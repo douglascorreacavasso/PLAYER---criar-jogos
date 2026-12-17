@@ -6,7 +6,9 @@ function texture(recipe,c,time){const t=recipe.voxel?.physical&&['water','lava']
 function draw(canvas,world,{body=null,removed=[],selected=-1,follow=false,time=0,orientation={}}={}){
  budget=12;const cx=canvas.getContext('2d'),cw=canvas.width,ch=canvas.height,objs=world.objetos||[],all=objs.flatMap(o=>[W.box(o).min,W.box(o).max]);
  let center=[0,0,0],scale=32;if(follow&&body)center=body.min.map((v,k)=>(v+body.max[k])/2);else if(all.length){const lo=[0,1,2].map(k=>Math.min(...all.map(v=>v[k]))),hi=[0,1,2].map(k=>Math.max(...all.map(v=>v[k])));center=lo.map((v,k)=>(v+hi[k])/2);scale=Math.min(55,Math.min(cw,ch)*.75/Math.max(1,...hi.map((v,k)=>v-lo[k])));}
- const cam=W.camera(orientation),project=p=>{const [x,y,z]=cam.transform(p.map((v,k)=>v-center[k]));return [cw/2+scale*(x-.62*z),ch/2-scale*(y-.35*x-.45*z)];};
+ const cam=W.camera(orientation);
+ if(cam.mode==='orbit'){if(cam.target)center=cam.target;scale*=cam.zoom;}
+ const project=p=>{const [x,y,z]=cam.transform(p.map((v,k)=>v-center[k]));return cam.mode==='orbit'?[cw*(.5+cam.pan[0])+scale*x,ch*(.5+cam.pan[1])-scale*y]:[cw/2+scale*(x-.62*z),ch/2-scale*(y-.35*x-.45*z)];};
  cx.fillStyle=world.ceu||'#2a3350';cx.fillRect(0,0,cw,ch);const faces=[],scene=Light&&M&&(world.appearance||objs.some(o=>o.material||o.faceMaterials))?Light.normalize(world.appearance):null,boxes=scene?objs.flatMap((o,i)=>W.solid(o)?[{...W.box(o),i,color:o.material?.color||o.cor}]:[]):[];
  function add(a,color,id,object){for(const f of W.visibleFaces(a,object,orientation))faces.push({...f,color,id});}
  objs.forEach((o,i)=>{if(removed.includes(i)||o.t==='inicio'&&follow)return;add(W.box(o),o.cor||'#a5b3bc',i,o);});if(body)add(body,'#55e6dd',-2);
