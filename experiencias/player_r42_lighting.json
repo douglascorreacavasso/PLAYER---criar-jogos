@@ -8,10 +8,10 @@
       600
     ]
   },
-  "validation": "CI artifact only; not yet measured",
+  "validation": "CI artifact only; not yet measured on final code",
   "limitations": [
-    "no cascaded frustum",
-    "no dynamic interior probe",
+    "orthographic cascades only; acne/peter-panning not certified",
+    "static local probe with 4096 triangle limit",
     "approximate IBL and alpha transmission",
     "no hardware certification"
   ]
