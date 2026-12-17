@@ -1,0 +1,120 @@
+'use strict';
+(function(G){
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const n=Math.hypot(...a);if(!Number.isFinite(n)||n<1e-12)throw Error('Base de superfície inválida');return a.map(x=>x/n);};
+function geometry(M,F,mesh,materials,smooth=false){
+ if(!M.inspect(mesh).ok||materials.faces.length!==mesh.f.length)throw Error('Malha ou materiais inválidos');
+ const normals=smooth?M.normals(mesh):null,groups=new Map();let radius=1;
+ for(const p of mesh.v){radius=Math.max(radius,Math.hypot(...p));if(!Number.isFinite(radius)||radius>1e6)throw Error('Malha fora da escala da prévia GPU');}
+ for(let i=0;i<mesh.f.length;i++){
+  const f=mesh.f[i],p=f.map(j=>mesh.v[j]),uv=F.triangleUV(f,mesh.v);
+  if(!uv)throw Error('UV inválido');
+  const e1=sub(p[1],p[0]),e2=sub(p[2],p[0]),n=unit(cross(e1,e2)),du=sub(uv[1],uv[0]),dv=sub(uv[2],uv[0]),det=du[0]*dv[1]-du[1]*dv[0];
+  if(Math.abs(det)<1e-15)throw Error('UV degenerado');
+  const t=unit(e1.map((x,k)=>(x*dv[1]-e2[k]*du[1])/det)),b=unit(e1.map((x,k)=>(e2[k]*du[0]-x*dv[0])/det)),sign=dot(cross(n,t),b)<0?-1:1;
+  const id=materials.faces[i];if(!Number.isInteger(id)||id< -1||id>=materials.recipes.length)throw Error('Índice de material inválido');
+  if(!groups.has(id))groups.set(id,[]);
+  const g=groups.get(id);
+  for(let j=0;j<3;j++){const nn=normals&&Math.hypot(...normals[f[j]])>.9?normals[f[j]]:n;g.push(...p[j],...nn,...t,sign,...uv[j]);}
+ }
+ return {radius,groups:[...groups].map(([id,values])=>({id,data:Float32Array.from(values),count:values.length/12}))};
+}
+function camera(width,height,radius,yaw,pitch){
+ if(![width,height,radius,yaw,pitch].every(Number.isFinite)||width<=0||height<=0||radius<=0)throw Error('Câmera inválida');
+ const a=yaw*Math.PI/180,b=pitch*Math.PI/180,c=Math.cos(a),s=Math.sin(a),d=Math.cos(b),e=Math.sin(b),k=.36*Math.min(width,height)/radius;
+ const right=[c,0,s],up=[s*e,d,-c*e],view=[-s*d,e,c*d];
+ const x=right.map(v=>v*2*k/width),y=up.map(v=>v*2*k/height),z=view.map(v=>-v*.95/radius);
+ return {view,matrix:Float32Array.from([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,0,0,0,1])};
+}
+const VS=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPosition;
+layout(location=1) in vec3 aNormal;
+layout(location=2) in vec4 aTangent;
+layout(location=3) in vec2 aUV;
+uniform mat4 uCamera;
+out vec3 vNormal;
+out vec4 vTangent;
+out vec2 vUV;
+void main(){gl_Position=uCamera*vec4(aPosition,1.0);vNormal=aNormal;vTangent=aTangent;vUV=aUV;}`;
+const FS=`#version 300 es
+precision highp float;
+in vec3 vNormal;
+in vec4 vTangent;
+in vec2 vUV;
+uniform sampler2D uAlbedo;
+uniform sampler2D uNormal;
+uniform sampler2D uFields;
+uniform vec3 uView;
+uniform int uLevel;
+out vec4 frag;
+const float PI=3.14159265359;
+void main(){
+ vec3 base=pow(texture(uAlbedo,vUV).rgb,vec3(2.2));
+ if(uLevel==1){frag=vec4(texture(uAlbedo,vUV).rgb,1.0);return;}
+ vec3 N=normalize(vNormal);
+ vec3 T=normalize(vTangent.xyz-N*dot(N,vTangent.xyz));
+ vec3 B=cross(N,T)*vTangent.w;
+ if(!gl_FrontFacing){N=-N;B=-B;}
+ if(uLevel>=4){vec3 nm=texture(uNormal,vUV).rgb*2.0-1.0;N=normalize(mat3(T,B,N)*nm);}
+ vec4 fields=texture(uFields,vUV);
+ float rough=clamp(fields.r,.045,1.0),metal=fields.g,ao=fields.b;
+ vec3 V=normalize(uView),L=normalize(vec3(.4,.85,.6)),H=normalize(V+L);
+ float nv=max(dot(N,V),.001),nl=max(dot(N,L),0.0),nh=max(dot(N,H),0.0),vh=max(dot(V,H),0.0);
+ vec3 F0=mix(vec3(.04),base,metal),F=F0+(1.0-F0)*pow(1.0-vh,5.0);
+ float a2=pow(rough,4.0),den=nh*nh*(a2-1.0)+1.0,D=a2/max(PI*den*den,.00001),k=pow(rough+1.0,2.0)/8.0;
+ float vis=(nv/(nv*(1.0-k)+k))*(nl/(nl*(1.0-k)+k));
+ vec3 diffuse=(1.0-F)*(1.0-metal)*base/PI,spec=D*vis*F/max(4.0*nv*nl,.001);
+ vec3 color=(diffuse+spec)*nl*2.5+base*.22*ao*(1.0-metal*.65)+F0*.16*ao+fields.a*vec3(1.4,.4,.04);
+ color=color/(color+vec3(1.0));frag=vec4(pow(max(color,vec3(0.0)),vec3(1.0/2.2)),1.0);
+}`;
+function materialPixels(T,recipe,n){
+ const p=recipe?T.normalize(recipe):null,available=p?T.mapsFor(p):[],len=n*n*4;
+ const solid=(rgba)=>{const a=new Uint8Array(len);for(let i=0;i<len;i+=4)a.set(rgba,i);return a;};
+ const get=(id,fallback)=>available.includes(id)?T.render(p,n,id):solid(fallback);
+ const albedo=get('albedo',[100,145,180,255]),normal=get('normal',[128,128,255,255]),fields=new Uint8Array(len),
+ rough=get('roughness',[190,190,190,255]),metal=get('metallic',[0,0,0,255]),ao=get('ao',[255,255,255,255]),emission=get('emission',[0,0,0,255]);
+ for(let i=0;i<len;i+=4){fields[i]=rough[i];fields[i+1]=metal[i];fields[i+2]=ao[i];fields[i+3]=emission[i];}
+ return {albedo,normal,fields,level:p?p.level:5};
+}
+function create(canvas){
+ const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:true});
+ if(!gl)throw Error('WebGL2 indisponível');
+ const shader=(kind,source)=>{const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const err=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error('Shader: '+err);}return s;};
+ let vs,fs,program;
+ try{vs=shader(gl.VERTEX_SHADER,VS);fs=shader(gl.FRAGMENT_SHADER,FS);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Programa: '+gl.getProgramInfoLog(program));}
+ catch(e){if(program)gl.deleteProgram(program);throw e;}finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
+ const locations=Object.fromEntries(['uCamera','uView','uLevel','uAlbedo','uNormal','uFields'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ let owner=null,matOwner=null,smoothing=null,groups=[],radius=1,textures=new Map(),disposed=false;
+ function clearGeometry(){for(const g of groups){gl.deleteBuffer(g.buffer);gl.deleteVertexArray(g.vao);}groups=[];owner=null;}
+ function clearTextures(){for(const t of textures.values())for(const x of t.images)gl.deleteTexture(x);textures.clear();matOwner=null;}
+ function upload(data,n){const t=gl.createTexture();try{gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,data);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.generateMipmap(gl.TEXTURE_2D);return t;}catch(e){gl.deleteTexture(t);throw e;}}
+ function prepare(M,F,T,m,materials,smooth){
+  if(matOwner!==materials){clearTextures();clearGeometry();}
+  if(owner!==m||smoothing!==smooth){
+   clearGeometry();const data=geometry(M,F,m,materials,smooth);radius=data.radius;
+   for(const g of data.groups){const vao=gl.createVertexArray(),buffer=gl.createBuffer();groups.push({id:g.id,count:g.count,vao,buffer});gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,g.data,gl.STATIC_DRAW);
+    for(const [i,count,offset] of [[0,3,0],[1,3,12],[2,4,24],[3,2,40]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,gl.FLOAT,false,48,offset);}
+   }owner=m;smoothing=smooth;
+  }
+  const n=materials.recipes.length<=8?128:64;
+  for(const g of groups)if(!textures.has(g.id)){const p=materialPixels(T,materials.recipes[g.id],n),entry={level:p.level,images:[]};textures.set(g.id,entry);for(const data of [p.albedo,p.normal,p.fields])entry.images.push(upload(data,n));}
+  matOwner=materials;
+ }
+ function render(M,F,T,m,materials,options={}){
+  if(disposed||gl.isContextLost())throw Error('Contexto WebGL2 perdido');
+  prepare(M,F,T,m,materials,options.smooth===true);
+  const c=camera(canvas.width,canvas.height,radius,options.yaw??28,options.pitch??18);
+  gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(8/255,16/255,27/255,1);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.BLEND);
+  if(options.doubleSided)gl.disable(gl.CULL_FACE);else{gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);}
+  gl.useProgram(program);gl.uniformMatrix4fv(locations.uCamera,false,c.matrix);gl.uniform3fv(locations.uView,c.view);
+  ['uAlbedo','uNormal','uFields'].forEach((k,i)=>gl.uniform1i(locations[k],i));
+  let triangles=0;for(const g of groups){const t=textures.get(g.id);gl.uniform1i(locations.uLevel,t.level);t.images.forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);});gl.bindVertexArray(g.vao);gl.drawArrays(gl.TRIANGLES,0,g.count);triangles+=g.count/3;}
+  gl.bindVertexArray(null);gl.flush();if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL2 na renderização');
+  return {triangles,drawCalls:groups.length,textureSize:materials.recipes.length<=8?128:64};
+ }
+ function dispose(){if(disposed)return;disposed=true;clearGeometry();clearTextures();gl.deleteProgram(program);}
+ return {render,dispose};
+}
+const api={geometry,camera,materialPixels,create,VS,FS};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU_R39=api;
+})(typeof globalThis!=='undefined'?globalThis:this);

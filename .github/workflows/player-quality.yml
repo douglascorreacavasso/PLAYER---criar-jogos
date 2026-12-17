@@ -36,3 +36,13 @@ jobs:
       - name: WebGL2 browser smoke (software ANGLE)
         if: runner.os == 'Linux'
         run: python PROGRAMA_V1/tests/mesh_gpu_browser.py
+      - name: R42 reference scene real captures and timing
+        if: runner.os == 'Linux'
+        run: python PROGRAMA_V1/tests/r42_browser.py
+      - name: Upload real R42 reference captures
+        if: runner.os == 'Linux' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: player-r42-capturas-reais
+          path: PROGRAMA_V1/tests/r42_evidence/
+          if-no-files-found: warn

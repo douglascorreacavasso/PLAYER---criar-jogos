@@ -1,0 +1,18 @@
+{
+  "round": 42,
+  "baseline": "f08d6535e2764bffd724d32354cbd9e33749992f",
+  "scene": {
+    "triangles": 1038,
+    "resolution": [
+      960,
+      600
+    ]
+  },
+  "validation": "CI artifact only; not yet measured",
+  "limitations": [
+    "no cascaded frustum",
+    "no dynamic interior probe",
+    "approximate IBL and alpha transmission",
+    "no hardware certification"
+  ]
+}
