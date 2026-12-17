@@ -1,0 +1,14 @@
+{
+  "round": 34,
+  "parent": "0fd50edccf83f2166c29248cf8657e633f61c19b",
+  "tests": {
+    "roundTrip": true,
+    "corruptionRejected": true,
+    "truncatedRejected": true,
+    "compressionRejected": true,
+    "wrongDimensionsRejected": true,
+    "extraEntryRejected": true,
+    "uiSyntax": true
+  },
+  "limits": "V8 assertion adapter; PNG header only; no browser/Windows test or neural training"
+}

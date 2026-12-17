@@ -379,5 +379,42 @@ function importRecipe(value){
  return normalize(value);
 }
 
-const api={crc32,zipStore,packageManifest,importRecipe,referenceCatalog,bundledReference,solidKinds,supportedPhysicalKinds,solidFields,fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
+
+ // R34: read only the bounded, uncompressed ZIP format emitted by PLAYER.
+function unzipStored(bytes){
+ if(!(bytes instanceof Uint8Array)||bytes.length<22||bytes.length>128*1024*1024)throw Error('ZIP inválido ou excede limite');
+ const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),w=i=>v.getUint16(i,true),d=i=>v.getUint32(i,true),end=bytes.length-22;
+ if(d(end)!==0x06054b50||w(end+4)||w(end+6)||w(end+20)||w(end+8)!==w(end+10))throw Error('ZIP não suportado');
+ const count=w(end+10),start=d(end+16);if(!count||count>64||start+d(end+12)!==end)throw Error('Diretório ZIP inválido');
+ const files=new Map();let c=start,expected=0;
+ for(let i=0;i<count;i++){
+  if(c+46>end||d(c)!==0x02014b50||w(c+8)||w(c+10)||w(c+30)||w(c+32)||w(c+34))throw Error('Entrada ZIP não suportada');
+  const n=w(c+28),len=d(c+24),crc=d(c+16),p=d(c+42);
+  if(!n||n>160||c+46+n>end||len!==d(c+20)||p!==expected||p+30+n+len>start||d(p)!==0x04034b50||w(p+6)||w(p+8)||w(p+28)||w(p+26)!==n||d(p+14)!==crc||d(p+18)!==len||d(p+22)!==len)throw Error('Entrada ZIP inconsistente');
+  const name=String.fromCharCode(...bytes.subarray(c+46,c+46+n));
+  if(!/^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)||files.has(name)||name!==String.fromCharCode(...bytes.subarray(p+30,p+30+n)))throw Error('Nome ZIP inválido');
+  const data=bytes.subarray(p+30+n,p+30+n+len);if(crc32(data)!==crc)throw Error('CRC ZIP divergente: '+name);
+  files.set(name,data);expected=p+30+n+len;c+=46+n;
+ }
+ if(c!==end||expected!==start)throw Error('Diretório ZIP inconsistente');return files;
+}
+function readMaterialPackage(bytes,decode){
+ if(typeof decode!=='function')throw Error('Decodificador UTF-8 obrigatório');
+ const files=unzipStored(bytes),read=name=>{const b=files.get(name);if(!b||b.length>2*1024*1024)throw Error('JSON ausente ou excessivo: '+name);return JSON.parse(decode(b));};
+ const manifest=read('manifest.json'),recipe=importRecipe(read('recipe.json'));
+ if(!manifest||manifest.schema!=='player.material-package/1'||manifest.recipe!=='recipe.json'||manifest.width!==manifest.height||manifest.level!==recipe.level)throw Error('Manifesto incompatível');
+ const expected=packageManifest(recipe,manifest.width);
+ if(!Array.isArray(manifest.maps)||manifest.maps.length!==expected.maps.length||files.size!==expected.maps.length+2)throw Error('Conjunto de mapas divergente');
+ for(let i=0;i<expected.maps.length;i++){
+  const e=expected.maps[i],m=manifest.maps[i];if(!m||m.id!==e.id||m.file!==e.file||m.colorSpace!==e.colorSpace)throw Error('Mapa inesperado');
+  const b=files.get(e.file);
+  if(!b||b.length<33||b.length!==m.bytes||crc32(b).toString(16).padStart(8,'0')!==m.crc32)throw Error('Mapa corrompido: '+e.id);
+  const d=new DataView(b.buffer,b.byteOffset,b.byteLength);
+  if(d.getUint32(0)!==0x89504e47||d.getUint32(4)!==0x0d0a1a0a||d.getUint32(8)!==13||d.getUint32(12)!==0x49484452||d.getUint32(16)!==expected.width||d.getUint32(20)!==expected.height)throw Error('Cabeçalho PNG inválido: '+e.id);
+ }
+ // Provenance is derived from the normalized recipe, not trusted from arbitrary manifest fields.
+ return {recipe,manifest:expected,mapCount:expected.maps.length};
+}
+
+const api={unzipStored,readMaterialPackage,crc32,zipStore,packageManifest,importRecipe,referenceCatalog,bundledReference,solidKinds,supportedPhysicalKinds,solidFields,fireTypes,fireRecipe,fireFrame,fireSheet,physicalKinds,physicalFields,mapsFor,voxelCatalog,voxelRecipe,preview,previewCanvas,profiles,preset,mipmap,inspectProfile,brushes,stamp,strokePath,setCell,resolveTile,kinds,levels,normalize,noise,sample,available,render,estimate,canvas,drawTile};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerTexture=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

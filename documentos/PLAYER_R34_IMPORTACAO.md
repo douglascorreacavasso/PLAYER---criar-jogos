@@ -1,0 +1,3 @@
+# PLAYER R34 — Importação direta de pacote
+
+Importação ZIP offline da própria oficina, com validação do diretório, nomes, CRC32, tamanho, manifesto, cabeçalho e dimensões PNG. Importa a receita, regenerando mapas; não incorpora pixels arbitrários nem executa conteúdo. ZIPs comprimidos, ZIP64 e formatos externos não são suportados. CRC32 detecta corrupção, não autentica a autoria. Teste: `node PROGRAMA_V1/tests/texture_package_import_r34.test.js`. Executado em V8 com adaptador de assert, incluindo uma fixture de cabeçalho PNG (não decodificação integral), e sintaxe da interface. Navegador, executável e compartilhamento com Studio Games ainda não homologados.

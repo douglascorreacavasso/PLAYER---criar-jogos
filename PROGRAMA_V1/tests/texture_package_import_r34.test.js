@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),M=require('../web/texturas_core.js');
+const enc=s=>Uint8Array.from(s,c=>c.charCodeAt(0)),dec=b=>String.fromCharCode(...b);
+const p=M.preset('brick',1),manifest=M.packageManifest(p,64);
+// Fixture tests header validation only, not PNG image decoding.
+const png=new Uint8Array(33),d=new DataView(png.buffer);
+[0x89504e47,0x0d0a1a0a,13,0x49484452,64,64].forEach((n,i)=>d.setUint32(i*4,n));
+const m=manifest.maps[0];m.bytes=png.length;m.crc32=M.crc32(png).toString(16).padStart(8,'0');
+const files=[{name:m.file,data:png},{name:'manifest.json',data:enc(JSON.stringify(manifest))},{name:'recipe.json',data:enc(JSON.stringify(p))}];
+const zip=M.zipStore(files);
+assert.deepEqual(M.readMaterialPackage(zip,dec).recipe,p);
+assert.equal(M.readMaterialPackage(zip,dec).mapCount,1);
+assert.deepEqual(M.unzipStored(zip).get(m.file),png);
+const corrupt=zip.slice();corrupt[30+m.file.length]^=1;assert.throws(()=>M.readMaterialPackage(corrupt,dec));
+assert.throws(()=>M.unzipStored(zip.subarray(0,zip.length-1)));
+const unsupported=zip.slice();new DataView(unsupported.buffer).setUint16(8,8,true);assert.throws(()=>M.unzipStored(unsupported));
+const wrong=png.slice();new DataView(wrong.buffer).setUint32(16,65);
+const wrongManifest={...manifest,maps:[{...m,crc32:M.crc32(wrong).toString(16).padStart(8,'0')}]};
+assert.throws(()=>M.readMaterialPackage(M.zipStore([{name:m.file,data:wrong},{name:'manifest.json',data:enc(JSON.stringify(wrongManifest))},files[2]]),dec));
+assert.throws(()=>M.readMaterialPackage(M.zipStore([...files,{name:'extra.txt',data:enc('x')}]),dec));
+console.log('R34: importação, CRC, truncamento, compressão não suportada, dimensões e conteúdo extra verificados.');
