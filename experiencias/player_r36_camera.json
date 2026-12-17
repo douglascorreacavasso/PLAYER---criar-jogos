@@ -1,0 +1,13 @@
+{
+  "round": 36,
+  "parent": "0922ffb981474c56e3323c272d3f4593fb815edf",
+  "tests": {
+    "views": 8,
+    "visibleFaces": 24,
+    "materials": 6,
+    "automaticSelections": 48,
+    "legacyRenderIdentical": 28,
+    "syntax": true
+  },
+  "limitations": "Discrete editor camera; no GPU, browser or Windows test; no neural training"
+}

@@ -6,6 +6,29 @@ const sizes={chao:[6,1,6],cubo:[2,1,2],moeda:[.35,.35,.35],inicio:[.7,1,.7],cheg
 function box(o){const p=[o.x,o.y,o.z],s=[o.w,o.h,o.d];return {min:p.map((v,k)=>v-s[k]/2),max:p.map((v,k)=>v+s[k]/2)};}
 function object(t,p=[0,0,0]){if(!TYPES.includes(t))throw Error('Tipo inválido');const [w,h,d]=sizes[t];return {t,x:p[0],y:p[1],z:p[2],w,h,d,cor:colors[t]};}
 const FACE_KEYS=['front','right','top','back','left','bottom'];
+// R36: discrete orthographic camera; fixed world-space face UVs and independent camera orientation.
+const FACE_GEOMETRY={
+ front:{ids:[4,5,7,6],shade:.72,normal:[0,0,1]},right:{ids:[1,3,7,5],shade:.84,normal:[1,0,0]},top:{ids:[2,6,7,3],shade:1,normal:[0,1,0]},
+ back:{ids:[1,0,2,3],shade:.72,normal:[0,0,-1]},left:{ids:[4,6,2,0],shade:.84,normal:[-1,0,0]},bottom:{ids:[4,0,1,5],shade:1,normal:[0,-1,0]}
+};
+function camera(input={}){
+ const yaw=Number.isInteger(input?.yaw)?((input.yaw%4)+4)%4:0,below=input?.below===true;
+ const transform=([x,y,z])=>{const [u,v]=[[x,z],[-z,x],[-x,-z],[z,-x]][yaw];return [u,below?-y:y,v];};
+ const inverse=([x,y,z])=>{const [u,v]=[[x,z],[z,-x],[-x,-z],[-z,x]][yaw];return [u,below?-y:y,v];};
+ const pairs=[['front','right'],['right','back'],['back','left'],['left','front']];
+ const visible=[...pairs[yaw],below?'bottom':'top'],view=inverse([.62,.667,1]);
+ return {yaw,below,transform,inverse,visible,view};
+}
+function cameraForFace(face,input={}){
+ const c=camera(input);if(!FACE_KEYS.includes(face)||c.visible.includes(face))return {yaw:c.yaw,below:c.below};
+ if(face==='top'||face==='bottom')return {yaw:c.yaw,below:face==='bottom'};
+ for(let d=1;d<=3;d++){const q=camera({yaw:c.yaw+d,below:c.below});if(q.visible.includes(face))return {yaw:q.yaw,below:q.below};}
+ return {yaw:c.yaw,below:c.below};
+}
+function visibleFaces(a,object,orientation={}){
+ const c=camera(orientation),v=Array.from({length:8},(_,i)=>[0,1,2].map(k=>i&(1<<k)?a.max[k]:a.min[k]));
+ return c.visible.map(side=>{const g=FACE_GEOMETRY[side],ps=g.ids.map(i=>v[i]);return {side,ps,normal:g.normal.slice(),shade:g.shade,material:faceRecipe(object,side),depth:ps.reduce((sum,p)=>{const [x,y,z]=c.transform(p);return sum+x*.62+y*.45+z;},0)/4};});
+}
 function faceRecipe(o,face){return FACE_KEYS.includes(face)&&o?.faceMaterials?.[face]||o?.material||null;}
 function setMaterial(o,face,recipe,normalize){
  if(!o||!TYPES.includes(o.t)||!['all',...FACE_KEYS].includes(face)||typeof normalize!=='function')throw Error('Atribuição de material inválida');
@@ -64,5 +87,5 @@ function create(project){const r=audit(project?.mundo3d);if(!r.ok)throw Error(r.
  }
  return {world,state,step};
 }
-const api={FACE_KEYS,faceRecipe,setMaterial,TYPES,object,box,solid,audit,create};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerWorld3D=api;
+const api={FACE_KEYS,camera,cameraForFace,visibleFaces,faceRecipe,setMaterial,TYPES,object,box,solid,audit,create};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerWorld3D=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
