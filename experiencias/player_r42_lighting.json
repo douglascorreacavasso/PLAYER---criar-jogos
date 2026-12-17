@@ -8,11 +8,60 @@
       600
     ]
   },
-  "validation": "CI artifact only; not yet measured on final code",
+  "validation": {
+    "baseline": {
+      "fps": 98.98,
+      "msPerFrame": 10.1,
+      "drawCalls": 4,
+      "crc32": 2247760433
+    },
+    "r42": {
+      "fps": 28.66,
+      "msPerFrame": 34.89,
+      "drawCalls": 4,
+      "crc32": 2765131307,
+      "transparentTriangles": 512,
+      "shadowSize": 1024,
+      "cascades": 2,
+      "probeHits": 174
+    },
+    "frames": 30,
+    "triangles": 1038,
+    "canvas": [
+      960,
+      600
+    ],
+    "renderer": "Chromium WebGL2 ANGLE/SwiftShader software",
+    "method": "30 warmed synchronous renders + readPixels + gl.finish; not display FPS; screenshots captured in separate executions",
+    "workflowRun": 50124138796,
+    "artifactId": 17149332518,
+    "artifactSha256": "e3deafa891afcfb17503f3d203d7ed24734afa922a9c56aeb7ec4231469ac1ee",
+    "tests": {
+      "windows": {
+        "passed": 82,
+        "failed": 0
+      },
+      "linux": {
+        "passed": 82,
+        "failed": 0
+      },
+      "browser": "PASS",
+      "fullPNG": [
+        "4096x4096 N1",
+        "8192x8192 N1"
+      ]
+    },
+    "testedCommit": "b65f494c5dd3f3dc23b32581a00ec5aa7c03dc3e"
+  },
   "limitations": [
     "orthographic cascades only; acne/peter-panning not certified",
     "static local probe with 4096 triangle limit",
     "approximate IBL and alpha transmission",
     "no hardware certification"
-  ]
+  ],
+  "r43Target": {
+    "repository": "douglascorreacavasso/Studio-Games",
+    "observedCommit": "0d84a1a6cc1bd57418a72b71586246b997b2fc82",
+    "contract": "workspace.studio-games.json; external PBR asset IDs/maps; preserve native project schema"
+  }
 }

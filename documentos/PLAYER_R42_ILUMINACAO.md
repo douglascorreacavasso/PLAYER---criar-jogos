@@ -5,3 +5,13 @@ Cena de referência fixa: plano de mármore, esfera metálica, bloco de madeira,
 Auditar ambos os repos e contratos; definir manifesto versionado de receitas/material packages, malhas trianguladas/UV/atribuições, mundo de blocos, níveis e mapas. Adaptadores de importação/exportação nos dois sentidos, com validação e preservação de IDs, origem/licença, coordenadas, espaço de cor, normal e recursos desconhecidos. Fixtures compartilhadas e roundtrip entre os dois programas, sem sobrescrever projetos ou misturar instaladores. Não prometer compatibilidade de rig ou física até testes específicos. Preservar versões e rollback.
 
 O primeiro benchmark real (run 50123348128, versão intermediária sem segunda cascata/sonda) registrou 6250 e 33,29 renders/s pelo cronômetro de submissão + gl.finish, com 4 e 515 draw calls. A diferença motivou a otimização: índices dinâmicos por material e lotes consecutivos preservando a ordem global de transparência; e readback de pixel a cada frame para medir trabalho sincronizado, não FPS de tela. A medição final deve ser lida no artefato do commit mais recente.
+
+## Evidência confirmada — commit b65f494c5dd3f3dc23b32581a00ec5aa7c03dc3e
+
+Quality gate Linux e Windows: 82/82 scripts de teste em cada sistema; Chromium WebGL2 PASS. Cena de 1038 triângulos, 960×600, 30 renders sincronizados com readPixels/gl.finish. R39: 98,98 renders/s (10,10 ms); R42: 28,66 renders/s (34,89 ms). Ambos 4 draw calls de cor, sem contar passes de sombra; a etapa intermediária R42 fazia 515 chamadas de cor. Duas cascatas de 1024 px, 512 triângulos translúcidos, 174 interseções na sonda. CRC de pixels 2247760433 → 2765131307; mesma imagem R42 antes/depois da otimização de lotes (CRC 2765131307). O custo das novas funções é real; não se trata de FPS de monitor nem GPU física. PNG N1 completo 4096 e 8192 aprovado em ambos os sistemas. Capturas são do renderizador real em bancada de teste, não da janela instalada.
+
+Workflow: https://github.com/douglascorreacavasso/PLAYER---criar-jogos/actions/runs/50124138796
+Artefato: https://github.com/douglascorreacavasso/PLAYER---criar-jogos/actions/runs/50124138796/artifacts/17149332518
+SHA-256 do ZIP: e3deafa891afcfb17503f3d203d7ed24734afa922a9c56aeb7ec4231469ac1ee
+
+R43: repositório Studio-Games identificado, revisão observada 0d84a1a6cc1bd57418a72b71586246b997b2fc82. Contrato atual workspace.studio-games.json e biblioteca PBR externa por ID; preservar ambos, sem alterar o Studio nesta rodada.
