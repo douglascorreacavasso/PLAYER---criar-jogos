@@ -1,0 +1,5 @@
+# PLAYER R38 — Texturas em malhas trianguladas
+
+A oficina de malhas agora projeta texturas repetidas por UV dominante em cada triângulo, em vez de apenas amostrar uma cor no centro. Seleção de albedo, iluminação aproximada, normal, altura, rugosidade, metalicidade, AO, máscara e mapas ópticos quando disponíveis. Mantém o modo de cor legado. Resolução de prévia 128 px por receita (64 px quando há mais de oito receitas); cache por conjunto de materiais e mapa. O JSON de malha exportado pode ser reimportado com todas as atribuições, validação de índices, receitas e solidez, e Desfazer. Importação geométrica sem materiais permanece.
+
+Teste `node PROGRAMA_V1/tests/mesh_texture_r38.test.js`: 22 triângulos de cubo/plano/esfera, correspondência UV, transformações, repetição, chamada Canvas simulada, importação e remapeamento. 22 cores legadas comparadas. Executado em V8 com adaptador de assert, sintaxe UI verificada. Sem navegador real, GPU, rig texturizado em runtime, integração de malha livre ao mundo jogável, exportação OBJ/MTL com texturas, N10 certificado ou instalador. Não houve treinamento neural.

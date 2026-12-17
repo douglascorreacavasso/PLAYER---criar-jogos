@@ -1,0 +1,14 @@
+{
+  "round": 38,
+  "parent": "aca5798ff83890e536075b1c3968428ce865adb7",
+  "tests": {
+    "triangles": 22,
+    "legacyColors": 22,
+    "affineMapping": true,
+    "canvasMock": true,
+    "recipeRoundtrip": true,
+    "remap": true,
+    "uiSyntax": true
+  },
+  "limitations": "Canvas preview only; no actual browser, GPU, runtime mesh integration, installer or neural training"
+}
