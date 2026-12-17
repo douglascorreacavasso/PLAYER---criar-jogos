@@ -148,7 +148,7 @@ function transparentOrder(groups,view){
  const items=[];for(const g of groups)for(let j=0;j<g.count;j+=3){let z=0;for(let v=0;v<3;v++){const i=(j+v)*12;z+=dot(g.data.subarray(i,i+3),view)/3;}items.push({group:g,first:j,depth:z});}
  return items.sort((a,b)=>a.depth-b.depth);
 }
-function create(canvas){
+function create(canvas,{low=false}={}){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:true});
  if(!gl)throw Error('WebGL2 indisponível');
  const shader=(kind,source)=>{const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const err=gl.getShaderInfoLog(s);gl.deleteShader(s);throw Error('Shader: '+err);}return s;};
@@ -170,14 +170,14 @@ function create(canvas){
   }catch(e){gl.deleteFramebuffer(framebuffer);gl.deleteTexture(depth);if(sp)gl.deleteProgram(sp);throw e;}
   finally{if(v)gl.deleteShader(v);if(f)gl.deleteShader(f);gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
  }
- if(limits.shadowSize){for(const n of [...new Set([limits.shadowSize,512])]){try{shadow=makeShadow(n);break;}catch(e){shadowError=e.message;}}}
+ if(limits.shadowSize){for(const n of [...new Set([low?512:limits.shadowSize,512])]){try{shadow=makeShadow(n);break;}catch(e){shadowError=e.message;}}}
  // Complete dummy sampler even when depth framebuffer is unavailable.
  const dummy=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,dummy);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,Uint8Array.of(255,255,255,255));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
  let envTexture=null,envOwner=undefined,envMax=0;
  function prepareEnvironment(hdr){
   if(envTexture&&envOwner===hdr)return;
   if(envTexture)gl.deleteTexture(envTexture);
-  const levels=environmentLevels(G.PlayerHDREnvironment,hdr,16);envTexture=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_CUBE_MAP,envTexture);
+  const levels=environmentLevels(G.PlayerHDREnvironment,hdr,low?8:16);envTexture=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_CUBE_MAP,envTexture);
   levels.forEach((l,i)=>l.faces.forEach((p,f)=>gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+f,i,gl.RGBA8,l.size,l.size,0,gl.RGBA,gl.UNSIGNED_BYTE,p)));
   gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_CUBE_MAP,k,gl.CLAMP_TO_EDGE);
@@ -195,7 +195,7 @@ function create(canvas){
     for(const [i,count,offset] of [[0,3,0],[1,3,12],[2,4,24],[3,2,40]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,count,gl.FLOAT,false,48,offset);}
    }owner=m;smoothing=smooth;
   }
-  const n=materials.recipes.length<=8?128:64;
+  const n=low?64:materials.recipes.length<=8?128:64;
   for(const g of groups)if(!textures.has(g.id)){const p=materialPixels(T,materials.recipes[g.id],n),entry={level:p.level,images:[],transparent:p.transparent,ior:p.ior};textures.set(g.id,entry);for(const data of [p.albedo,p.normal,p.fields,p.transmission])entry.images.push(upload(data,n));}
   matOwner=materials;
  }
@@ -225,7 +225,7 @@ function create(canvas){
    finally{gl.depthMask(true);gl.disable(gl.BLEND);}
   }
   gl.bindVertexArray(null);gl.flush();if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL2 na renderização');
-  return {triangles,drawCalls,transparentTriangles,shadowSize:active?shadow.n:0,shadowError,textureSize:materials.recipes.length<=8?128:64};
+  return {triangles,drawCalls,transparentTriangles,shadowSize:active?shadow.n:0,shadowError,quality:low?'low':'standard',textureSize:low?64:materials.recipes.length<=8?128:64};
  }
  function dispose(){if(disposed)return;disposed=true;clearGeometry();clearTextures();if(shadow){gl.deleteFramebuffer(shadow.framebuffer);gl.deleteTexture(shadow.depth);gl.deleteProgram(shadow.program);}gl.deleteTexture(dummy);if(envTexture)gl.deleteTexture(envTexture);gl.deleteProgram(program);}
  return {render,dispose};
