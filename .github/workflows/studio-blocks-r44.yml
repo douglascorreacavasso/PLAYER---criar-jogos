@@ -1,0 +1,36 @@
+name: PLAYER R44 - native block interchange
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PROGRAMA_V1/web/engines/studio_world_bridge.js'
+      - 'PROGRAMA_V1/web/mundo3d_mesa.js'
+      - 'PROGRAMA_V1/tests/r44_browser.py'
+      - '.github/workflows/studio-blocks-r44.yml'
+permissions:
+  contents: read
+jobs:
+  real-player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: node PROGRAMA_V1/tests/studio_world_r44.test.js
+      - run: python PROGRAMA_V1/tests/r44_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-r44-native-block-proof
+          path: r44-evidence/
+          if-no-files-found: warn
