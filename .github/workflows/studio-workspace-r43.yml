@@ -6,6 +6,8 @@ on:
       - 'PROGRAMA_V1/web/studio-bridge.*'
       - 'PROGRAMA_V1/web/studio-runtime/**'
       - 'PROGRAMA_V1/tests/r43_browser.py'
+      - 'PROGRAMA_V1/web/engines/studio_material_bridge.js'
+      - 'PROGRAMA_V1/tests/studio_material_r43.test.js'
       - '.github/workflows/studio-workspace-r43.yml'
 permissions:
   contents: read
@@ -24,6 +26,11 @@ jobs:
           repository: douglascorreacavasso/Studio-Games
           ref: b11df65569c32017f271cf3ed5b2ea816dbd811e
           path: studio-source
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/Studio-Games
+          ref: abe248c4d21a0424e075b550d875189e99ed16ea
+          path: studio-material-source
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -3,7 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-import hashlib, json, subprocess
+import hashlib, json, subprocess, os
 from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parents[2]
@@ -65,7 +65,24 @@ try:
         page.locator('#studio-status').filter(has_text='Erro:').wait_for(timeout=30000)
         assert page.locator('#studio-return').is_disabled()
         assert not errors,errors
+        # Import real PNGs through Studio's actual library (IndexedDB + createImageBitmap), reload, export.
+        subprocess.check_call(['node','PROGRAMA_V1/tests/studio_material_r43.test.js'],cwd=root,env={**os.environ,'R43_MATERIAL_OUT':str(out)})
+        page.goto(url+'/studio-material-source/oficina.html')
+        page.wait_for_function('typeof SGMaterialLibrary !== "undefined"')
+        mat_id=json.loads((out/'studio-material.json').read_text())['materials'][0]['id']
+        count=page.evaluate('''async () => {const r=await fetch('/r43-evidence/studio-material.json');return SGMaterialLibrary.importPack(await r.blob());}''')
+        assert count==1
+        page.reload()
+        page.wait_for_function('typeof SGMaterialLibrary !== "undefined"')
+        returned=page.evaluate('''async id => SGMaterialLibrary.exportPack([id])''',mat_id)
+        (out/'studio-return-material.json').write_text(json.dumps(returned,ensure_ascii=False))
+        js2="const fs=require('fs'),B=require('./PROGRAMA_V1/web/engines/studio_material_bridge');const p=JSON.parse(fs.readFileSync('r43-evidence/studio-return-material.json'));fs.writeFileSync('r43-evidence/player-return.zip',B.toPlayer(p).zip);"
+        subprocess.check_call(['node','-e',js2],cwd=root)
+        material_hash=digest(out/'player-original.zip')
+        assert material_hash==digest(out/'player-return.zip')
+        assert not errors,errors
         browser.close()
-        (out/'report.json').write_text(json.dumps({'source_commit':'b11df65569c32017f271cf3ed5b2ea816dbd811e','studio_export_ui':True,'player_import_3d':True,'timer_transition':True,'invalid_rejected':True,'source_sha256':sha,'fixture_sha256':workspace_hash,'measure':stats,'page_errors':errors},ensure_ascii=False,indent=2))
+        (out/'report.json').write_text(json.dumps({'source_commit':'b11df65569c32017f271cf3ed5b2ea816dbd811e','studio_export_ui':True,'player_import_3d':True,'timer_transition':True,'invalid_rejected':True,'source_sha256':sha,'fixture_sha256':workspace_hash,'measure':stats,'page_errors':errors,'material_indexeddb_roundtrip':True,'material_zip_sha256':material_hash},ensure_ascii=False,indent=2))
+    print((out/'report.json').read_text(),flush=True)
 finally:
     server.shutdown()
