@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: douglascorreacavasso/Studio-Games
-          ref: 299fbd474c536c4fce403949b8c4b197ce84c1a9
+          ref: e11a8a1f697a84b957eefbc38dffd6c6e8500d25
           path: studio-source
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
@@ -63,10 +63,34 @@ jobs:
               try:frame.locator('#status').filter(has_text='VITÓRIA').wait_for(timeout=15000)
               finally:page.keyboard.up('ArrowRight')
               page.screenshot(path=str(out/'player-victory.png'),full_page=True)
+              page.goto((root/'studio-source/modelos.html').as_uri())
+              page.locator('[data-template="quest"]').click()
+              page.locator('#rpgEnable').click()
+              q=json.loads(page.locator('#json').input_value())
+              q['rpg']['enemies']=[{'id':'slime','x':83,'y':215,'hp':20,'attack':10,'reward':20,'loot':{'gema':2}}]
+              q['variables']={'kills':0}
+              q['rules']=[{'id':'kill','event':'defeat','when':'time','at':0,'effect':'add','target':'kills','amount':1,'message':'Conquista'}]
+              q['lighting']={'ambient':0.6,'lights':[{'x':0,'y':0,'radius':120,'intensity':1,'color':'#b5dcff','follow':'player'}]}
+              page.locator('#json').fill(json.dumps(q))
+              page.locator('#applyJson').click()
+              with page.expect_download() as d:page.locator('#save').click()
+              rpg=out/'studio-r3-rpg.json'
+              rpg.write_bytes(Path(d.value.path()).read_bytes())
+              page.goto((root/'PROGRAMA_V1/web/studio-bridge.html').as_uri())
+              page.locator('#studio-file').set_input_files(rpg)
+              page.locator('#studio-open').click()
+              frame=page.frame_locator('#studio-game')
+              frame.locator('#status').filter(has_text='PRÉVIA').wait_for()
+              frame.locator('#play').click()
+              page.keyboard.press('e')
+              page.wait_for_timeout(100)
+              page.keyboard.press('f')
+              frame.locator('#score').filter(has_text='bônus 20').wait_for(timeout=5000)
+              page.screenshot(path=str(out/'player-r3-rpg.png'),full_page=True)
               assert not errors,errors
               assert not requests,requests
               b.close()
-          (out/'report.json').write_text(json.dumps({'source_commit':'299fbd474c536c4fce403949b8c4b197ce84c1a9','studio_ui_export':True,'player_import':True,'victory':True,'external_requests':0,'page_errors':0},indent=2))
+          (out/'report.json').write_text(json.dumps({'source_commit':'e11a8a1f697a84b957eefbc38dffd6c6e8500d25','studio_ui_export':True,'player_import':True,'victory':True,'rpg_bonus_20':True,'external_requests':0,'page_errors':0},indent=2))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
