@@ -1,0 +1,52 @@
+name: PLAYER R45 - Windows installer candidate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PROGRAMA_V1/desktop.py'
+      - 'PROGRAMA_V1/servidor.py'
+      - 'packaging/**'
+      - '.github/workflows/player-windows-r45.yml'
+permissions:
+  contents: read
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1
+            packaging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test desktop/data path source
+        run: python PROGRAMA_V1/tests/desktop_r45_test.py
+      - name: Install Inno Setup if needed
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { choco install innosetup --no-progress -y; if ($LASTEXITCODE) { throw "Inno Setup install failed" } }
+      - name: Build candidate
+        shell: pwsh
+        run: ./packaging/build-windows.ps1
+      - name: Clean install, reinstall and uninstall data preservation
+        shell: pwsh
+        run: ./packaging/test-install.ps1
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: player-r45-windows-candidate
+          path: release/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: player-r45-install-failure-logs
+          path: |
+            release/*.json
+            release/*.log
+            ${{ runner.temp }}/player-r45-clean/*.log
+          if-no-files-found: warn

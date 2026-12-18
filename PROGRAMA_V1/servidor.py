@@ -8,6 +8,7 @@ registro de aprendizado (gep.jsonl). Sem dependencia externa.
 import json
 import os
 import time
+import sys
 from pathlib import Path
 from project_store import ProjectStore, StoreError, LOCK, atomic_bytes, encode, MAX_BYTES
 from canonical_store import CanonicalStore
@@ -15,15 +16,24 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, "web")
-DADOS = os.path.join(AQUI, "dados")
+# Source runs retain legacy paths; installed binaries use a writable per-user data directory.
+_DATA_OVERRIDE = os.environ.get("PLAYER_DATA_DIR")
+_INSTALLED = bool(getattr(sys, "frozen", False))
+if _DATA_OVERRIDE:
+    DADOS = os.path.abspath(_DATA_OVERRIDE)
+elif _INSTALLED:
+    DADOS = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "PLAYER", "dados")
+else:
+    DADOS = os.path.join(AQUI, "dados")
+SAIDA = os.path.join(DADOS, "saida") if (_DATA_OVERRIDE or _INSTALLED) else os.path.join(AQUI, "SAIDA")
 PROJETOS = os.path.join(DADOS, "projetos")
 ESTADO = os.path.join(DADOS, "estado.json")
 GEP = os.path.join(DADOS, "gep.jsonl")
 PESOS = os.path.join(DADOS, "pesos_genero.json")
 PORTA = 8899
-STORE = ProjectStore(PROJETOS, os.path.join(AQUI, 'SAIDA'))
+STORE = ProjectStore(PROJETOS, SAIDA)
 
-CANONICAL = CanonicalStore(os.path.join(DADOS, 'canonical'), os.path.join(AQUI, 'SAIDA'))
+CANONICAL = CanonicalStore(os.path.join(DADOS, 'canonical'), SAIDA)
 
 TIPO = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -171,7 +181,7 @@ class Tratador(BaseHTTPRequestHandler):
 
         if rota == "/api/player/manual":
             return self._json({"ok": True, "manual": ler_json(os.path.join(DADOS, "manual.json"),
-                                                              {"paginas": []})})
+                                                              ler_json(os.path.join(AQUI, "dados", "manual.json"), {"paginas": []}))})
 
         return self._json({"ok": False, "erro": "rota desconhecida: " + rota}, 404)
 
