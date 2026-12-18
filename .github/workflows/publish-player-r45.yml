@@ -1,0 +1,53 @@
+name: PLAYER R45 - Publish verified candidate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-player-r45.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify approved build and regression runs
+        run: |
+          set -euo pipefail
+          for run in 50378323543 50378323595 50378323591; do
+            gh api "repos/$GH_REPO/actions/runs/$run" --jq '[.head_sha,.conclusion] | @tsv' | grep -Fx $'79fda6632b0233e204fc3b414d841bd18542634f\tsuccess'
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-r45-windows-candidate
+          path: candidate
+          run-id: 50378323543
+          github-token: ${{ github.token }}
+      - name: Validate exact installer and proof
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          p = pathlib.Path("candidate")
+          setup = p / "PLAYER-Setup-5.45.1-x64.exe"
+          report = json.loads((p / "windows-install-report.json").read_text(encoding="utf-8-sig"))
+          expected = "af69cb3a746584f98aab2488b2b9d444220b0289d4651b3cf2ae1f565120639f"
+          assert hashlib.sha256(setup.read_bytes()).hexdigest() == expected
+          assert setup.stat().st_size == report["installerBytes"] == 13624047
+          assert report["installerSHA256"].lower() == expected
+          assert report["status"] == "PASS"
+          assert all(report[k] is True for k in ("clean","reinstall","uninstallPreservesData"))
+          (p / "SHA256SUMS.txt").write_text(expected + "  " + setup.name + "\n")
+          PY
+      - name: Publish only the tested binary
+        run: |
+          set -euo pipefail
+          tag=v5.45.1-rc.1
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Already exists; refusing overwrite."
+            exit 1
+          fi
+          gh release create "$tag" --target 79fda6632b0233e204fc3b414d841bd18542634f --prerelease --title "PLAYER 5.45.1 RC1 — Windows x64" --notes "Candidato não assinado, homologado em CI para instalação limpa, reinstalação da mesma versão e desinstalação com preservação dos dados. Falta homologação manual em GPU física, atualização entre versões e atualizador automático. Artefato original do run 50378323543; regressão Linux/Windows 50378323595; prova visual R44 50378323591." candidate/PLAYER-Setup-5.45.1-x64.exe candidate/windows-install-report.json candidate/SHA256SUMS.txt candidate/install-clean.json candidate/install-repair.json
