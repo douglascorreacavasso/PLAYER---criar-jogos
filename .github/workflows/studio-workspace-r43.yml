@@ -1,0 +1,42 @@
+name: PLAYER R43 - Studio 3D bridge
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PROGRAMA_V1/web/studio-bridge.*'
+      - 'PROGRAMA_V1/web/studio-runtime/**'
+      - 'PROGRAMA_V1/tests/r43_browser.py'
+      - '.github/workflows/studio-workspace-r43.yml'
+permissions:
+  contents: read
+jobs:
+  real-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1/web
+            PROGRAMA_V1/tests
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/Studio-Games
+          ref: b11df65569c32017f271cf3ed5b2ea816dbd811e
+          path: studio-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: node PROGRAMA_V1/tests/studio_workspace_r43.test.js
+      - run: python PROGRAMA_V1/tests/r43_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-r43-studio-workspace-proof
+          path: r43-evidence/
+          if-no-files-found: warn
