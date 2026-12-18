@@ -18,7 +18,7 @@ try:
     with sync_playwright() as p:
         b=p.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
         page=b.new_page(viewport={'width':1440,'height':1000},accept_downloads=True)
-        errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+        errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda e:print('JS:',e.text,flush=True) if e.type=='error' else None)
         page.goto('http://127.0.0.1:8899/')
         page.locator('#bt-m3d').wait_for(state='attached')
         page.evaluate("""()=>{const p=Generos.projetoDe('3d',{}, {nome:'R44 prova real'});p.regras={...p.regras,meta:{tipo:'chegada'},vidas:3,tempo:120};App.abrirProjeto(p,'m3d');}""")
@@ -32,6 +32,13 @@ try:
         exported.write_bytes(Path(d.value.path()).read_bytes())
         assert json.loads(exported.read_text())['schema']=='studio.games/1'
         page.get_by_role('button',name='Jogar rascunho válido').click()
+        try:
+            page.locator('#teste-canvas').wait_for(timeout=5000)
+        except Exception:
+            print('DIAGNÓSTICO:',page.locator('#toasts').inner_text(),page.locator('[data-w-status]').inner_text(),errors,flush=True)
+            print('ESTADO:',page.evaluate("({testHidden:document.querySelector('#teste').hidden,game:!!App.jogo,genre:App.p.genero})"),flush=True)
+            page.screenshot(path=str(out/'player-native-error.png'),full_page=True)
+            raise
         page.locator('#teste-canvas').focus()
         page.keyboard.down('d')
         try:page.wait_for_function('App.jogo?.estado?.fim?.venceu === true',timeout=15000)
