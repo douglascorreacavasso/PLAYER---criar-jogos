@@ -5,6 +5,10 @@ on:
     paths:
       - 'PROGRAMA_V1/web/engines/studio_world_bridge.js'
       - 'PROGRAMA_V1/web/mundo3d_mesa.js'
+      - 'PROGRAMA_V1/web/index.html'
+      - 'PROGRAMA_V1/web/app.js'
+      - 'PROGRAMA_V1/desktop.py'
+      - 'PROGRAMA_V1/servidor.py'
       - 'PROGRAMA_V1/tests/r44_browser.py'
       - '.github/workflows/studio-blocks-r44.yml'
 permissions:

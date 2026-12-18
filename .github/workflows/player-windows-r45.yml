@@ -5,6 +5,7 @@ on:
     paths:
       - 'PROGRAMA_V1/desktop.py'
       - 'PROGRAMA_V1/servidor.py'
+      - 'PROGRAMA_V1/web/**'
       - 'packaging/**'
       - '.github/workflows/player-windows-r45.yml'
 permissions:
