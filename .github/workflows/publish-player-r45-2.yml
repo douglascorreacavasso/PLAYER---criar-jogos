@@ -1,0 +1,54 @@
+name: PLAYER R45.2 - Publish verified updater candidate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-player-r45-2.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify approved build and regression runs
+        run: |
+          set -euo pipefail
+          for run in 50563443120 50563443088 50563443074; do
+            gh api "repos/$GH_REPO/actions/runs/$run" --jq '[.head_sha,.conclusion] | @tsv' | grep -Fx $'6573c9e9caef71beaeaf66dac614ba1a75da880b\tsuccess'
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-r45-windows-candidate
+          path: candidate
+          run-id: 50563443120
+          github-token: ${{ github.token }}
+      - name: Validate exact installer and both proofs
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          p = pathlib.Path("candidate")
+          setup = p / "PLAYER-Setup-5.45.2-x64.exe"
+          report = json.loads((p / "windows-install-report.json").read_text(encoding="utf-8-sig"))
+          upgrade = json.loads((p / "windows-upgrade-report.json").read_text(encoding="utf-8-sig"))
+          expected = "eeb0853bd5c3bb1e20cbd3274710cd03d461a9f87f0116522a4d335ad748dc90"
+          assert hashlib.sha256(setup.read_bytes()).hexdigest() == expected
+          assert setup.stat().st_size == report["installerBytes"] == 13627126
+          assert report["installerSHA256"].lower() == upgrade["newInstallerSHA256"].lower() == expected
+          assert report["status"] == upgrade["status"] == "PASS"
+          assert all(report[k] is True for k in ("clean","reinstall","uninstallPreservesData"))
+          assert all(upgrade[k] is True for k in ("upgradePreservesData","rollbackPreservesData"))
+          assert upgrade["oldTag"] == "v5.45.1-rc.1" and upgrade["newTag"] == "v5.45.2-rc.1"
+          assert upgrade["oldExeSHA256"] == upgrade["rollbackExeSHA256"] != upgrade["newExeSHA256"]
+          (p / "SHA256SUMS.txt").write_text(expected + "  " + setup.name + "\n")
+          PY
+      - name: Publish only the tested binary
+        run: |
+          set -euo pipefail
+          tag=v5.45.2-rc.1
+          if gh release view "$tag" >/dev/null 2>&1; then echo "Already exists; refusing overwrite."; exit 1; fi
+          gh release create "$tag" --target 6573c9e9caef71beaeaf66dac614ba1a75da880b --prerelease --title "PLAYER 5.45.2 RC1 — Atualização e rollback" --notes "Candidato não assinado. Instalação, reinstalação, atualização real da 5.45.1 RC1 e rollback preservaram o projeto em CI. Verificação automática de versão e download explícito com SHA-256; execução manual do instalador. Homologação física e assinatura pendentes. Build 50563443120, regressão 50563443088, integração Studio 50563443074." candidate/PLAYER-Setup-5.45.2-x64.exe candidate/windows-install-report.json candidate/windows-upgrade-report.json candidate/SHA256SUMS.txt candidate/upgrade-before.json candidate/upgrade-after.json candidate/upgrade-rollback.json
