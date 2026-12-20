@@ -2,8 +2,8 @@
 <script src="../web/engines/swept_surface.js"></script><script src="../web/engines/solid_guard.js"></script><script src="../web/malhas_core.js"></script><script src="../web/materiais_faces.js"></script><script src="../web/texturas_core.js"></script><script src="../web/engines/hdr_environment.js"></script><script src="fixtures/mesh_gpu_r39.js"></script><script src="../web/engines/mesh_gpu.js"></script>
 <script>
 try{
- const M=PlayerMesh,F=PlayerFaceMaterials,T=PlayerTexture,mode=new URLSearchParams(location.search).get('mode')==='before'?'before':'after',P=mode==='before'?PlayerMeshGPU_R39:PlayerMeshGPU,cv=document.getElementById('cv');
- document.getElementById('title').textContent='PLAYER | '+(mode==='before'?'R39 — antes':'R42 — depois')+' | cena fixa, render real';
+ const M=PlayerMesh,F=PlayerFaceMaterials,T=PlayerTexture,requested=new URLSearchParams(location.search).get('mode'),mode=['before','legacy','low'].includes(requested)?requested:'after',P=mode==='before'?PlayerMeshGPU_R39:PlayerMeshGPU,cv=document.getElementById('cv');
+ document.getElementById('title').textContent='PLAYER | '+({before:'R39 — antes',legacy:'R42 — IBL anterior',after:'R42.5 — GGX split-sum',low:'R42.5 — fallback reduzido'}[mode])+' | cena fixa, render real';
  const mesh={v:[],f:[]},materials={recipes:[],faces:[]};
  function add(m,transform,recipe){const off=mesh.v.length,id=materials.recipes.push(recipe)-1;mesh.v.push(...m.v.map(transform));mesh.f.push(...m.f.map(f=>f.map(i=>i+off)));materials.faces.push(...m.f.map(()=>id));}
  add(M.primitive('plane'),([x,y])=>[x*3.4,-1.15,-y*3.4],T.preset('marble',8));
@@ -12,14 +12,17 @@ try{
  add(M.primitive('cube'),([x,y,z])=>[x*.55+.35,y*.7-.45,z*.55-.45],T.preset('wood',8));
  const low='8090a0'.repeat(48*48),ice=T.normalize({...T.voxelRecipe('ice',low),level:10,voxel:{id:'ice',low,physical:true}});
  add(ball,([x,y,z])=>[x*.65+1.45,y*.65-.50,z*.65+.6],ice);
- const renderer=P.create(cv),options={yaw:32,pitch:24,smooth:true,doubleSided:false,probe:[0,1,0]},gl=cv.getContext('webgl2');
+ const renderer=P.create(cv,{low:mode==='low'}),options={yaw:32,pitch:24,smooth:true,doubleSided:false,probe:[0,1,0],iblMode:mode==='legacy'?'legacy':undefined},gl=cv.getContext('webgl2');
  let stats=renderer.render(M,F,T,mesh,materials,options);gl.finish();
  for(let i=0;i<3;i++){renderer.render(M,F,T,mesh,materials,options);gl.finish();}
  const n=30,readback=new Uint8Array(4),start=performance.now();for(let i=0;i<n;i++){renderer.render(M,F,T,mesh,materials,{...options,yaw:32+i*.15});gl.readPixels(480,300,1,1,gl.RGBA,gl.UNSIGNED_BYTE,readback);gl.finish();}const ms=performance.now()-start;
  stats=renderer.render(M,F,T,mesh,materials,options);gl.finish();
  const pixels=new Uint8Array(cv.width*cv.height*4);gl.readPixels(0,0,cv.width,cv.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);let changed=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]!==8||pixels[i+1]!==16||pixels[i+2]!==27)changed++;
  if(changed<100||stats.triangles!==1038)throw Error('Cena não desenhada: '+changed+' / '+stats.triangles);
- if(mode==='after'&&(!stats.shadowSize||stats.cascades!==2||!stats.transparentTriangles||!stats.probeHits))throw Error('Recursos R42 não ativos');
+ if(['after','legacy'].includes(mode)&&(!stats.shadowSize||stats.cascades!==2||!stats.transparentTriangles||!stats.probeHits))throw Error('Recursos R42 não ativos');
+ if(mode==='after'&&stats.iblMode!=='ggx-split-sum')throw Error('IBL GGX não ativo');
+ if(mode==='legacy'&&stats.iblMode!=='legacy')throw Error('IBL legado não preservado');
+ if(mode==='low'&&(stats.iblMode!=='legacy'||stats.cascades!==1||stats.shadowSize!==512))throw Error('Fallback reduzido não ativo');
  const debug=gl.getExtension('WEBGL_debug_renderer_info'),rendererName=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
  document.getElementById('result').textContent='PASS '+JSON.stringify({mode,fps:Math.round(n*1000/ms*100)/100,msPerFrame:Math.round(ms/n*100)/100,frames:n,width:cv.width,height:cv.height,changed,crc32:T.crc32(pixels),renderer:rendererName,...stats});
 }catch(e){document.getElementById('result').textContent='FAIL '+e.message;}

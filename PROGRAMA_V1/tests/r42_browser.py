@@ -7,7 +7,7 @@ out.mkdir(exist_ok=True)
 browser=os.environ.get('PLAYER_CHROME') or next((p for name in ('google-chrome','chromium','chromium-browser','chrome') if (p:=shutil.which(name))),None)
 if not browser: raise SystemExit('Chromium not found')
 results=[]
-for mode in ('before','after'):
+for mode in ('before','legacy','after','low'):
     with tempfile.TemporaryDirectory(prefix='player-r42-') as profile:
         base=[browser,'--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--no-default-browser-check','--window-size=1000,800','--user-data-dir='+profile]
         url=(root/'r42_reference.html').as_uri()+'?mode='+mode
@@ -21,4 +21,4 @@ for mode in ('before','after'):
         shot=subprocess.run(base+['--screenshot='+str(png),url],capture_output=True,timeout=180)
         if shot.returncode or not png.exists() or png.read_bytes()[:8]!=b'\x89PNG\r\n\x1a\n': raise SystemExit('Screenshot failed')
 (out/'metrics.json').write_text(json.dumps({'method':'30 warmed synchronous renders + readPixels + gl.finish; software ANGLE; separate real screenshot invocation','results':results},indent=2),encoding='utf-8')
-if results[0]['crc32']==results[1]['crc32']:raise SystemExit('Rendered pixels identical')
+if len({r['crc32'] for r in results}) != len(results):raise SystemExit('Rendered pixels unexpectedly identical')

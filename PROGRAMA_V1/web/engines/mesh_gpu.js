@@ -48,6 +48,9 @@ uniform sampler2D uShadow;
 uniform samplerCube uEnvironment;
 uniform float uEnvMax;
 uniform float uEnvStrength;
+uniform samplerCube uIrradiance;
+uniform sampler2D uBrdfLUT;
+uniform bool uSplitSum;
 uniform float uShadowSize;
 uniform sampler2D uNearShadow;
 uniform mat4 uNearLight;
@@ -97,10 +100,17 @@ void main(){
  vec3 diffuse=(1.0-F)*(1.0-metal)*base/PI,spec=D*vis*F/max(4.0*nv*nl,.001);
  vec3 color=(diffuse+spec)*nl*2.5*shadow(normalize(vNormal),L)+base*.22*ao*(1.0-metal*.65)+F0*.16*ao+fields.a*vec3(1.4,.4,.04);
  if(uEnvStrength>0.0){
-  vec4 irradiance=textureLod(uEnvironment,N,uEnvMax),reflection=textureLod(uEnvironment,reflect(-V,N),rough*uEnvMax);
+  vec4 reflection=textureLod(uEnvironment,reflect(-V,N),rough*uEnvMax);
   vec3 fEnv=F0+(max(vec3(1.0-rough),F0)-F0)*pow(1.0-nv,5.0);
-  vec3 ibl=(irradiance.rgb*irradiance.a*32.0*base*(1.0-metal)*(1.0-fEnv)+reflection.rgb*reflection.a*32.0*fEnv)*ao;
-  color+=ibl*uEnvStrength;
+  if(uSplitSum){
+   vec4 irradiance=texture(uIrradiance,N);
+   vec2 brdf=texture(uBrdfLUT,vec2(nv,rough)).rg;
+   vec3 kd=(1.0-fEnv)*(1.0-metal);
+   color+=(irradiance.rgb*irradiance.a*32.0*base*kd + reflection.rgb*reflection.a*32.0*(F0*brdf.x+brdf.y))*ao*uEnvStrength;
+  }else{
+   vec4 irradiance=textureLod(uEnvironment,N,uEnvMax);
+   color+=(irradiance.rgb*irradiance.a*32.0*base*(1.0-metal)*(1.0-fEnv)+reflection.rgb*reflection.a*32.0*fEnv)*ao*uEnvStrength;
+  }
  }
  float transmission=uTransparent?texture(uTransmission,vUV).r*(1.0-metal):0.0;
  float fresnel=dielectric+(1.0-dielectric)*pow(1.0-nv,5.0);
@@ -165,7 +175,7 @@ function captureProbe(F,T,mesh,materials,position,H,hdr){
 }
 function environmentLevels(H,hdr,size=16){
  if(![8,16,32].includes(size))throw Error('Resolução da sonda inválida');
- const source=hdr&&H?.valid(hdr)?d=>H.sample(hdr,d):d=>{const t=Math.max(0,d[1]);return [.13+.52*t,.15+.62*t,.20+.8*t];};
+ const source=hdr&&H?.valid(hdr)?(H.makeSampler?H.makeSampler(hdr):d=>H.sample(hdr,d)):d=>{const t=Math.max(0,d[1]);return [.13+.52*t,.15+.62*t,.20+.8*t];};
  const direction=(face,u,v)=>unit([[1,-v,-u],[-1,-v,u],[u,1,v],[u,-1,-v],[u,-v,1],[-u,-v,-1]][face]);
  const samples=32,levels=[];
  for(let n=size,l=0;n>=1;n>>=1,l++){
@@ -185,6 +195,51 @@ function environmentLevels(H,hdr,size=16){
   }levels.push({size:n,faces});
  }return levels;
 }
+// R42.5: split-sum IBL. GGX prefilter, separate cosine irradiance, and integrated Smith-GGX BRDF LUT.
+// Low-quality mode retains the original angular-cone prefilter exactly as a fallback.
+const radicalInverse=i=>{let v=0,b=.5;for(let k=i;k;k>>>=1,b*=.5)v+=(k&1)*b;return v;};
+const cubeDirection=(face,u,v)=>unit([[1,-v,-u],[-1,-v,u],[u,1,v],[u,-1,-v],[u,-v,1],[-u,-v,-1]][face]);
+function basis(N){const U=unit(cross(Math.abs(N[1])>.95?[1,0,0]:[0,1,0],N));return [U,cross(N,U)];}
+function ggxLocal(i,count,rough){const a=rough*rough,a2=a*a,y=radicalInverse(i),phi=2*Math.PI*(i+.5)/count,c=Math.sqrt((1-y)/(1+(a2-1)*y)),s=Math.sqrt(Math.max(0,1-c*c));return [s*Math.cos(phi),s*Math.sin(phi),c];}
+function rgbm(rgb,data,j){const c=rgb.map(v=>Math.max(0,Math.min(32,v))),m=Math.max(1/255,Math.ceil(Math.max(...c)/32*255)/255);for(let k=0;k<3;k++)data[j+k]=Math.round(c[k]/(32*m)*255);data[j+3]=Math.round(m*255);}
+function splitSumEnvironment(H,hdr,size=16,count=96){
+ if(![8,16,32].includes(size)||!Number.isInteger(count)||count<16||count>256)throw Error('Resolução IBL inválida');
+ const source=hdr&&H?.valid(hdr)?(H.makeSampler?H.makeSampler(hdr):d=>H.sample(hdr,d)):d=>{const t=Math.max(0,d[1]);return [.13+.52*t,.15+.62*t,.20+.8*t];};
+ const level=(n,rough,diffuse)=>{
+  const faces=[],directions=Array.from({length:rough||diffuse?count:1},(_,i)=>{
+   if(diffuse){const t=(i+.5)/count,phi=2*Math.PI*radicalInverse(i),s=Math.sqrt(t);return [s*Math.cos(phi),s*Math.sin(phi),Math.sqrt(1-t)];}
+   if(!rough)return [0,0,1];const h=ggxLocal(i,count,rough),z=2*h[2]*h[2]-1;return [2*h[2]*h[0],2*h[2]*h[1],z];
+  });
+  for(let f=0;f<6;f++){
+   const data=new Uint8Array(n*n*4);
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const N=cubeDirection(f,2*(x+.5)/n-1,2*(y+.5)/n-1),[U,V]=basis(N),sum=[0,0,0];let weight=0;
+    for(const d of directions){if(d[2]<=0)continue;const w=diffuse?1:d[2],c=source(N.map((v,k)=>v*d[2]+U[k]*d[0]+V[k]*d[1]));for(let k=0;k<3;k++)sum[k]+=c[k]*w;weight+=w;}
+    rgbm(weight?sum.map(v=>v/weight):source(N),data,(y*n+x)*4);
+   }faces.push(data);
+  }return {size:n,faces};
+ };
+ const levels=[];for(let n=size,l=0;n>=1;n>>=1,l++)levels.push(level(n,l/Math.log2(size),false));
+ // Cosine-weighted samples give irradiance / pi — Lambertian convolution.
+ return {levels,irradiance:level(Math.min(8,size),1,true)};
+}
+function integrateBRDF(nv,rough,count=128){
+ nv=Math.max(.0001,Math.min(1,nv));rough=Math.max(.0001,Math.min(1,rough));
+ const vx=Math.sqrt(Math.max(0,1-nv*nv)),a2=rough**4;let A=0,B=0;
+ // Smith correlated-free masking term, exact GGX G1 for IBL.
+ const g1=n=>2*n/(n+Math.sqrt(a2+(1-a2)*n*n));
+ for(let i=0;i<count;i++){
+  const [hx,hy,nh]=ggxLocal(i,count,rough),vh=Math.max(0,vx*hx+nv*nh),nl=2*vh*nh-nv;
+  if(nl<=0||vh<=0||nh<=0)continue;
+  const g=g1(nv)*g1(nl)*vh/(nh*nv),fc=(1-vh)**5;A+=(1-fc)*g;B+=fc*g;
+ }
+ return [Math.max(0,Math.min(1,A/count)),Math.max(0,Math.min(1,B/count))];
+}
+function brdfLUT(size=64,count=128){
+ if(![16,32,64,128].includes(size)||!Number.isInteger(count)||count<16||count>256)throw Error('Resolução LUT inválida');const data=new Uint8Array(size*size*4);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){const [a,b]=integrateBRDF((x+.5)/size,(y+.5)/size,count),i=(y*size+x)*4;data[i]=Math.round(a*255);data[i+1]=Math.round(b*255);data[i+3]=255;}return {size,data};
+}
+let cachedBRDF=null;
 // Stable far-to-near triangle order for translucent surfaces in orthographic view.
 function transparentOrder(groups,view){
  const items=[];for(const g of groups)for(let j=0;j<g.count;j+=3){let z=0;for(let v=0;v<3;v++){const i=(j+v)*12;z+=dot(g.data.subarray(i,i+3),view)/3;}items.push({group:g,first:j,depth:z});}
@@ -206,7 +261,7 @@ function create(canvas,{low=false}={}){
  let vs,fs,program;
  try{vs=shader(gl.VERTEX_SHADER,VS);fs=shader(gl.FRAGMENT_SHADER,FS);program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Programa: '+gl.getProgramInfoLog(program));}
  catch(e){if(program)gl.deleteProgram(program);throw e;}finally{if(vs)gl.deleteShader(vs);if(fs)gl.deleteShader(fs);}
- const locations=Object.fromEntries(['uCamera','uView','uLevel','uAlbedo','uNormal','uFields','uLight','uShadow','uShadowSize','uNearShadow','uNearLight','uNearSize','uCascadeBlend','uEnvironment','uEnvMax','uEnvStrength','uTransmission','uIor','uTransparent'].map(k=>[k,gl.getUniformLocation(program,k)]));
+ const locations=Object.fromEntries(['uCamera','uView','uLevel','uAlbedo','uNormal','uFields','uLight','uShadow','uShadowSize','uNearShadow','uNearLight','uNearSize','uCascadeBlend','uEnvironment','uEnvMax','uEnvStrength','uIrradiance','uBrdfLUT','uSplitSum','uTransmission','uIor','uTransparent'].map(k=>[k,gl.getUniformLocation(program,k)]));
  const limits=qualityLimits(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS));let shadow=null,nearShadow=null,shadowError='';
  function makeShadow(n){
   const framebuffer=gl.createFramebuffer(),depth=gl.createTexture();let sp=null,v=null,f=null;
@@ -225,17 +280,19 @@ function create(canvas,{low=false}={}){
  if(shadow&&!low&&gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)>=7){try{nearShadow=makeShadow(shadow.n);}catch(e){shadowError+='; near cascade: '+e.message;}}
  // Complete dummy sampler even when depth framebuffer is unavailable.
  const dummy=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,dummy);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,Uint8Array.of(255,255,255,255));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
- let envTexture=null,envOwner=undefined,envMax=0,probeKey='',probeMesh=null,probeMaterials=null,probeHits=0,probeError='';
- function prepareEnvironment(hdr,probe,F,T,m,materials){
+ let envTexture=null,irradianceTexture=null,brdfTexture=null,envOwner=undefined,envMax=0,probeKey='',probeMesh=null,probeMaterials=null,probeHits=0,probeError='',splitSum=false;
+ const canSplit=!low&&gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)>=9;
+ function uploadCube(levels,unit){const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_CUBE_MAP,tex);levels.forEach((l,i)=>l.faces.forEach((p,f)=>gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+f,i,gl.RGBA8,l.size,l.size,0,gl.RGBA,gl.UNSIGNED_BYTE,p)));gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MIN_FILTER,levels.length>1?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MAG_FILTER,gl.LINEAR);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_CUBE_MAP,k,gl.CLAMP_TO_EDGE);return tex;}
+ function prepareBRDF(){if(brdfTexture)return;const p=cachedBRDF||(cachedBRDF=brdfLUT());brdfTexture=gl.createTexture();gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,brdfTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,p.size,p.size,0,gl.RGBA,gl.UNSIGNED_BYTE,p.data);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);}
+ function prepareEnvironment(hdr,probe,F,T,m,materials,enhanced){
   const key=Array.isArray(probe)?JSON.stringify(probe):'';
-  if(envTexture&&envOwner===hdr&&probeKey===key&&(!key||probeMesh===m&&probeMaterials===materials))return;
-  if(envTexture)gl.deleteTexture(envTexture);
+  if(envTexture&&splitSum===enhanced&&envOwner===hdr&&probeKey===key&&(!key||probeMesh===m&&probeMaterials===materials))return;
+  if(envTexture)gl.deleteTexture(envTexture);if(irradianceTexture){gl.deleteTexture(irradianceTexture);irradianceTexture=null;}
+  splitSum=enhanced;
   const H=G.PlayerHDREnvironment;let source=hdr;probeHits=0;probeError='';
   if(key){try{if(!H)throw Error('Motor HDR indisponível');source=captureProbe(F,T,m,materials,probe,H,hdr);probeHits=source.hits;}catch(e){probeError=e.message;}}
-  const levels=environmentLevels(H,source,low?8:16);envTexture=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_CUBE_MAP,envTexture);
-  levels.forEach((l,i)=>l.faces.forEach((p,f)=>gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+f,i,gl.RGBA8,l.size,l.size,0,gl.RGBA,gl.UNSIGNED_BYTE,p)));
-  gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_CUBE_MAP,k,gl.CLAMP_TO_EDGE);
+  const data=splitSum?splitSumEnvironment(H,source,16):null,levels=data?data.levels:environmentLevels(H,source,low?8:16);
+  envTexture=uploadCube(levels,4);if(data){irradianceTexture=uploadCube([data.irradiance],7);prepareBRDF();}
   envMax=levels.length-1;envOwner=hdr;probeKey=key;probeMesh=m;probeMaterials=materials;
  }
  let owner=null,matOwner=null,smoothing=null,groups=[],radius=1,textures=new Map(),disposed=false;
@@ -256,7 +313,7 @@ function create(canvas,{low=false}={}){
  }
  function render(M,F,T,m,materials,options={}){
   if(disposed||gl.isContextLost())throw Error('Contexto WebGL2 perdido');
-  prepare(M,F,T,m,materials,options.smooth===true);prepareEnvironment(options.hdr||null,options.probe,F,T,m,materials);
+  prepare(M,F,T,m,materials,options.smooth===true);prepareEnvironment(options.hdr||null,options.probe,F,T,m,materials,canSplit&&options.iblMode!=='legacy');
   const c=camera(canvas.width,canvas.height,radius,options.yaw??28,options.pitch??18),lm=shadowMatrix(radius),active=shadow&&options.shadows!==false;
   const near=active&&nearShadow?nearShadowMatrix(groups,c.view,radius,nearShadow.n):null;
   if(active){
@@ -273,7 +330,9 @@ function create(canvas,{low=false}={}){
   if(options.doubleSided)gl.disable(gl.CULL_FACE);else{gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);}
   gl.useProgram(program);gl.uniformMatrix4fv(locations.uCamera,false,c.matrix);gl.uniform3fv(locations.uView,c.view);gl.uniformMatrix4fv(locations.uLight,false,lm);gl.uniform1f(locations.uShadowSize,active?shadow.n:0);gl.uniform1i(locations.uShadow,3);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,active?shadow.depth:dummy);gl.activeTexture(gl.TEXTURE6);gl.bindTexture(gl.TEXTURE_2D,near?nearShadow.depth:dummy);gl.uniform1i(locations.uNearShadow,6);gl.uniformMatrix4fv(locations.uNearLight,false,near?.matrix||lm);gl.uniform1f(locations.uNearSize,near?nearShadow.n:0);gl.uniform1f(locations.uCascadeBlend,near?.blend||.01);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_CUBE_MAP,envTexture);gl.uniform1i(locations.uEnvironment,4);gl.uniform1f(locations.uEnvMax,envMax);gl.uniform1f(locations.uEnvStrength,options.environment===false?0:Math.max(0,Math.min(4,options.hdrStrength??.7)));
   ['uAlbedo','uNormal','uFields'].forEach((k,i)=>gl.uniform1i(locations[k],i));
-  gl.uniform1i(locations.uTransmission,5);
+  gl.uniform1i(locations.uTransmission,5);gl.uniform1i(locations.uSplitSum,splitSum?1:0);
+  gl.uniform1i(locations.uIrradiance,splitSum?7:4);gl.uniform1i(locations.uBrdfLUT,splitSum?8:3);
+  if(splitSum){gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_CUBE_MAP,irradianceTexture);gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,brdfTexture);}
   let triangles=0,drawCalls=0,transparentTriangles=0,bound=null;
   function bind(g,transparent){if(bound===g)return;bound=g;const t=textures.get(g.id);gl.uniform1i(locations.uLevel,t.level);gl.uniform1f(locations.uIor,t.ior);gl.uniform1i(locations.uTransparent,transparent?1:0);
    t.images.forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+(i===3?5:i));gl.bindTexture(gl.TEXTURE_2D,x);});gl.bindVertexArray(g.vao);}
@@ -288,10 +347,10 @@ function create(canvas,{low=false}={}){
    finally{gl.depthMask(true);gl.disable(gl.BLEND);}
   }
   gl.bindVertexArray(null);gl.flush();if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL2 na renderização');
-  return {triangles,drawCalls,transparentTriangles,shadowSize:active?shadow.n:0,cascades:active?(near?2:1):0,probeHits,probeError,shadowError,quality:low?'low':'standard',textureSize:low?64:materials.recipes.length<=8?128:64};
+  return {triangles,drawCalls,transparentTriangles,shadowSize:active?shadow.n:0,cascades:active?(near?2:1):0,probeHits,probeError,shadowError,iblMode:splitSum?'ggx-split-sum':'legacy',quality:low?'low':'standard',textureSize:low?64:materials.recipes.length<=8?128:64};
  }
- function dispose(){if(disposed)return;disposed=true;clearGeometry();clearTextures();for(const target of [shadow,nearShadow])if(target){gl.deleteFramebuffer(target.framebuffer);gl.deleteTexture(target.depth);gl.deleteProgram(target.program);}gl.deleteTexture(dummy);if(envTexture)gl.deleteTexture(envTexture);gl.deleteProgram(program);}
+ function dispose(){if(disposed)return;disposed=true;clearGeometry();clearTextures();for(const target of [shadow,nearShadow])if(target){gl.deleteFramebuffer(target.framebuffer);gl.deleteTexture(target.depth);gl.deleteProgram(target.program);}gl.deleteTexture(dummy);if(envTexture)gl.deleteTexture(envTexture);if(irradianceTexture)gl.deleteTexture(irradianceTexture);if(brdfTexture)gl.deleteTexture(brdfTexture);gl.deleteProgram(program);}
  return {render,dispose};
 }
-const api={geometry,camera,materialPixels,create,VS,FS,shadowMatrix,nearShadowMatrix,qualityLimits,environmentLevels,captureProbe,transparentOrder,transparentBatches};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU=api;
+const api={geometry,camera,materialPixels,create,VS,FS,shadowMatrix,nearShadowMatrix,qualityLimits,environmentLevels,splitSumEnvironment,integrateBRDF,brdfLUT,captureProbe,transparentOrder,transparentBatches};if(typeof module==='object'&&module.exports)module.exports=api;else G.PlayerMeshGPU=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

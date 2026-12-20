@@ -4,6 +4,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import update_service as u
 
+CURRENT = 'v5.45.2-rc.1'
 DATA = b'fixture bytes, not an executable'
 SHA = hashlib.sha256(DATA).hexdigest()
 def release(tag='v5.45.3-rc.1'):
@@ -21,35 +22,35 @@ class UpdateTests(unittest.TestCase):
         self.assertIsNone(u.select_update([release('v5.45.3-rc.1')],current='v5.45.2'))
         self.assertEqual(u.select_update([release('v5.45.2'),release('v5.45.2-rc.1')],current='v5.45.2-rc.1')['tag'],'v5.45.2')
     def test_latest_valid(self):
-        self.assertEqual(u.select_update([release('v5.45.9-rc.1'),release('v5.45.10-rc.1')])['tag'],'v5.45.10-rc.1')
+        self.assertEqual(u.select_update([release('v5.45.9-rc.1'),release('v5.45.10-rc.1')],current=CURRENT)['tag'],'v5.45.10-rc.1')
     def test_asset_origin_and_digest_required(self):
         for field,value in [('browser_download_url','https://example.com/setup.exe'),('digest',None),('size',u.MAX_INSTALLER+1),('state','new'),('size',True)]:
             row=release();row['assets'][0][field]=value
-            self.assertIsNone(u.select_update([row]),field)
+            self.assertIsNone(u.select_update([row],current=CURRENT),field)
     def test_reject_draft_and_mismatched_channel(self):
         row=release();row['draft']=True
-        self.assertIsNone(u.select_update([row]))
+        self.assertIsNone(u.select_update([row],current=CURRENT))
         row=release();row['prerelease']=False
-        self.assertIsNone(u.select_update([row]))
+        self.assertIsNone(u.select_update([row],current=CURRENT))
     def test_duplicate_assets(self):
         row=release();row['assets']*=2
-        self.assertIsNone(u.select_update([row]))
+        self.assertIsNone(u.select_update([row],current=CURRENT))
     def test_discovery_uses_fixed_endpoint(self):
-        fixture=ReadFixture(json.dumps([release()]).encode());result=u.discover(opener=fixture)
+        fixture=ReadFixture(json.dumps([release()]).encode());result=u.discover(current=CURRENT,opener=fixture)
         self.assertEqual(result['sha256'],SHA);self.assertEqual(fixture.requests,[u.API])
     def test_download_verified(self):
-        candidate=u.select_update([release()]);fixture=ReadFixture(DATA)
+        candidate=u.select_update([release()],current=CURRENT);fixture=ReadFixture(DATA)
         with tempfile.TemporaryDirectory() as directory:
             p=u.download_verified(candidate,directory,fixture)
             self.assertEqual(p.read_bytes(),DATA);p.unlink();self.assertEqual(fixture.requests,[candidate['url']])
     def test_invalid_bytes_never_retained(self):
-        candidate=u.select_update([release()])
+        candidate=u.select_update([release()],current=CURRENT)
         with tempfile.TemporaryDirectory() as directory:
             for data in (b'bad',b'X'*len(DATA),DATA+b'extra'):
                 with self.assertRaises(u.UpdateError):u.download_verified(candidate,directory,ReadFixture(data))
                 self.assertEqual(list(pathlib.Path(directory).iterdir()),[])
     def test_reject_untrusted_url_before_request(self):
-        candidate=u.select_update([release()]);candidate['url']='https://example.com/evil.exe';fixture=ReadFixture(DATA)
+        candidate=u.select_update([release()],current=CURRENT);candidate['url']='https://example.com/evil.exe';fixture=ReadFixture(DATA)
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(u.UpdateError):u.download_verified(candidate,directory,fixture)
             self.assertEqual(fixture.requests,[])
