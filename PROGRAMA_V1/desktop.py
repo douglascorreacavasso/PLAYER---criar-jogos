@@ -9,6 +9,7 @@ import threading
 import time
 import urllib.request
 from pathlib import Path
+from player_version import TAG
 
 def start_server():
     import servidor
@@ -45,8 +46,12 @@ def self_test(report):
         raise RuntimeError("PLAYER_DATA_DIR de teste obrigatório")
     http,thread,url=start_server()
     try:
+        with urllib.request.urlopen(url+"/api/player/update/status",timeout=10) as response:
+            update_status=json.load(response)
+            if update_status["version"]!=TAG or update_status["enabled"]!=bool(getattr(sys,"frozen",False) and sys.platform=="win32"):
+                raise RuntimeError("Contrato de atualização inválido")
         files={}
-        for name in ["index.html","studio-bridge.html","studio-runtime/workspace-player.html","engines/studio_material_bridge.js","engines/studio_world_bridge.js","engines/mesh_gpu.js"]:
+        for name in ["index.html","studio-bridge.html","studio-runtime/workspace-player.html","engines/studio_material_bridge.js","engines/studio_world_bridge.js","engines/mesh_gpu.js","engines/update_ui.js"]:
             with urllib.request.urlopen(url+"/"+name,timeout=10) as response:
                 data=response.read()
                 if response.status!=200 or not data:raise RuntimeError("Recurso indisponível: "+name)
@@ -59,7 +64,7 @@ def self_test(report):
         if not existed:post("/api/player/projeto/salvar",{"projeto":{"id":"r45-installer-proof","nome":"Prova R45","marker":"persistente"}})
         saved=post("/api/player/projeto/ler",{"id":"r45-installer-proof"})["projeto"]
         if saved.get("marker")!="persistente":raise RuntimeError("Dados anteriores não preservados")
-        result={"status":"PASS","frozen":bool(getattr(sys,"frozen",False)),"dataDir":os.environ["PLAYER_DATA_DIR"],"assets":files,"existingProject":existed,"projectRevision":saved["_rev"]}
+        result={"status":"PASS","version":TAG,"updateStatus":update_status,"frozen":bool(getattr(sys,"frozen",False)),"dataDir":os.environ["PLAYER_DATA_DIR"],"assets":files,"existingProject":existed,"projectRevision":saved["_rev"]}
         Path(report).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     finally:stop_server(http,thread)
 
@@ -70,6 +75,7 @@ def principal():
     try:
         try:
             import webview
+            webview.settings["ALLOW_DOWNLOADS"] = True
             webview.create_window("PLAYER - criar jogos",url,width=1280,height=860)
             webview.start()
             return 0

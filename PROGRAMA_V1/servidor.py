@@ -13,6 +13,10 @@ from pathlib import Path
 from project_store import ProjectStore, StoreError, LOCK, atomic_bytes, encode, MAX_BYTES
 from canonical_store import CanonicalStore
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from player_version import TAG
+import update_service
+import threading
+import shutil
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, "web")
@@ -31,6 +35,8 @@ ESTADO = os.path.join(DADOS, "estado.json")
 GEP = os.path.join(DADOS, "gep.jsonl")
 PESOS = os.path.join(DADOS, "pesos_genero.json")
 PORTA = 8899
+UPDATE_LOCK = threading.Lock()
+UPDATE_ENABLED = _INSTALLED and sys.platform == "win32"
 STORE = ProjectStore(PROJETOS, SAIDA)
 
 CANONICAL = CanonicalStore(os.path.join(DADOS, 'canonical'), SAIDA)
@@ -94,12 +100,53 @@ class Tratador(BaseHTTPRequestHandler):
         caminho = self.path.split("?")[0]
         if caminho in ("/", ""):
             return self._arquivo(os.path.join(WEB, "index.html"))
+        if caminho.startswith("/api/player/update/"):
+            return self._update(caminho)
         if caminho.startswith("/api/"):
             return self.do_POST()
         arquivo = os.path.normpath(os.path.join(WEB, caminho.lstrip("/")))
         if not Path(arquivo).resolve().is_relative_to(Path(WEB).resolve()):
             return self.send_error(403)
         return self._arquivo(arquivo)
+
+    def _update(self, route):
+        # No browser cross-site GET or arbitrary URL from the client; only the configured release repo.
+        if self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+            return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+        if route == "/api/player/update/status":
+            return self._json({"ok": True, "version": TAG, "enabled": UPDATE_ENABLED})
+        if route not in ("/api/player/update/check", "/api/player/update/installer"):
+            return self._json({"ok": False, "erro": "Rota desconhecida"}, 404)
+        if not UPDATE_ENABLED:
+            return self._json({"ok": False, "erro": "Atualizações disponíveis no PLAYER instalado no Windows."}, 403)
+        if not UPDATE_LOCK.acquire(blocking=False):
+            return self._json({"ok": False, "erro": "Já existe uma atualização em andamento."}, 409)
+        tmp = None
+        try:
+            candidate = update_service.discover()
+            if route.endswith("/check"):
+                return self._json({"ok": True, "version": TAG, "candidate": candidate})
+            if not candidate:
+                return self._json({"ok": False, "erro": "Nenhuma versão compatível mais nova."}, 404)
+            tmp = update_service.download_verified(candidate, os.path.join(DADOS, "updates"))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Disposition", 'attachment; filename="' + candidate["name"] + '"')
+            self.send_header("Content-Length", str(candidate["size"]))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            try:
+                with open(tmp, "rb") as installer:
+                    shutil.copyfileobj(installer, self.wfile, 1024 * 1024)
+            except OSError:
+                pass  # client canceled; never launch or retain temporary installer
+        except update_service.UpdateError as exc:
+            return self._json({"ok": False, "erro": str(exc)}, 503)
+        finally:
+            if tmp:
+                tmp.unlink(missing_ok=True)
+            UPDATE_LOCK.release()
 
     def do_POST(self):
         rota = self.path.split("?")[0]

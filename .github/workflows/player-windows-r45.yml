@@ -30,12 +30,19 @@ jobs:
         run: |
           $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
           if (!(Test-Path $iscc)) { choco install innosetup --no-progress -y; if ($LASTEXITCODE) { throw "Inno Setup install failed" } }
+      - name: Verify live update discovery and download from published RC1
+        run: python PROGRAMA_V1/tests/update_live_probe.py
       - name: Build candidate
         shell: pwsh
         run: ./packaging/build-windows.ps1
       - name: Clean install, reinstall and uninstall data preservation
         shell: pwsh
         run: ./packaging/test-install.ps1
+      - name: Upgrade from published RC1 and rollback (real Windows)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./packaging/test-upgrade.ps1
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -50,4 +57,5 @@ jobs:
             release/*.json
             release/*.log
             ${{ runner.temp }}/player-r45-clean/*.log
+            ${{ runner.temp }}/player-r45-upgrade/*.log
           if-no-files-found: warn

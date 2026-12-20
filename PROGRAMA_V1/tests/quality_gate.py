@@ -8,6 +8,7 @@ commands=[
     [sys.executable,str(ROOT/'project_store_test.py')],
     [sys.executable,str(ROOT/'http_store_test.py')],
     [sys.executable,str(ROOT/'desktop_r45_test.py')],
+    [sys.executable,str(ROOT/'update_r45_test.py')],
     ['node',str(ROOT/'run_tests.js')],
 ]
 failed=[]

@@ -42,6 +42,9 @@
   <a href="studio-bridge.html" style="color:#9cd6ff">Abrir projeto Studio Games</a>
   <a href="development_graph.html" target="_blank" rel="noopener" style="color:#9cd6ff">Grafo de experiência</a>
   <span id="estado-salvo"></span>
+  <button id="player-update-check" type="button" hidden>Verificar atualização</button>
+  <span id="player-update-status" role="status" aria-live="polite" style="font-size:12px;color:#9cd6ff"></span>
+  <a id="player-update-download" href="/api/player/update/installer" download hidden style="color:#9cd6ff">Baixar instalador verificado</a>
 </header>
 <main>
   <nav id="trilho">
@@ -76,6 +79,7 @@
 </script>
 <script src="engines/project_session.js"></script>
 <script src="app.js"></script>
+<script src="engines/update_ui.js"></script>
 <script src="generos.js"></script>
 <script src="padrao.js"></script>
 <script src="motor.js"></script>

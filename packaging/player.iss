@@ -1,5 +1,7 @@
 #define MyAppName "PLAYER"
-#define MyAppVersion "5.45.1"
+#ifndef MyAppVersion
+  #define MyAppVersion "5.45.2"
+#endif
 #define MyAppPublisher "Douglas Corrêa Cavasso"
 [Setup]
 AppId={{8BE5E864-6A6E-4B1B-9D43-E82C928A1D9A}
@@ -11,7 +13,7 @@ DefaultGroupName=PLAYER
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=..\release
-OutputBaseFilename=PLAYER-Setup-5.45.1-x64
+OutputBaseFilename=PLAYER-Setup-{#MyAppVersion}-x64
 SetupIconFile=player.ico
 UninstallDisplayIcon={app}\PLAYER.exe
 Compression=lzma2
