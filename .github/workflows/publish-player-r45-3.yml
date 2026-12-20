@@ -1,0 +1,54 @@
+name: PLAYER 5.45.3 - Publish GGX candidate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-player-r45-3.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify source runs
+        run: |
+          set -euo pipefail
+          for run in 50563813178 50563813195; do
+            gh api "repos/$GH_REPO/actions/runs/$run" --jq '[.head_sha,.conclusion] | @tsv' | grep -Fx $'648c41a28e6f11c3ae618ddb463af9b150ad3b2a\tsuccess'
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-r45-windows-candidate
+          path: candidate
+          run-id: 50563813178
+          github-token: ${{ github.token }}
+      - name: Validate exact installer
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          p=pathlib.Path('candidate')
+          setup=p/'PLAYER-Setup-5.45.3-x64.exe'
+          report=json.loads((p/'windows-install-report.json').read_text(encoding='utf-8-sig'))
+          upgrade=json.loads((p/'windows-upgrade-report.json').read_text(encoding='utf-8-sig'))
+          expected='20eba74b00ee9b34e76bcdaaf68c4f085cc972e58b4bebbdbaa27e284aa63f36'
+          assert hashlib.sha256(setup.read_bytes()).hexdigest()==expected
+          assert setup.stat().st_size==report['installerBytes']==13634858
+          assert report['installerSHA256'].lower()==upgrade['newInstallerSHA256'].lower()==expected
+          assert report['status']==upgrade['status']=='PASS'
+          assert all(report[k] is True for k in ('clean','reinstall','uninstallPreservesData'))
+          assert all(upgrade[k] is True for k in ('upgradePreservesData','rollbackPreservesData'))
+          assert upgrade['oldTag']=='v5.45.2-rc.1' and upgrade['newTag']=='v5.45.3-rc.1'
+          assert upgrade['oldExeSHA256']==upgrade['rollbackExeSHA256']!=upgrade['newExeSHA256']
+          (p/'SHA256SUMS.txt').write_text(expected+'  '+setup.name+'\n')
+          PY
+      - name: Publish exact tested candidate
+        run: |
+          set -euo pipefail
+          tag=v5.45.3-rc.1
+          if gh release view "$tag" >/dev/null 2>&1; then exit 1; fi
+          gh release create "$tag" --target 648c41a28e6f11c3ae618ddb463af9b150ad3b2a --prerelease --title "PLAYER 5.45.3 RC1 — IBL GGX e atualizador" --notes "Candidato não assinado. R42.5 acrescenta IBL split-sum GGX, irradiância difusa e BRDF LUT, preservando modo legado e fallback reduzido. 86/86 testes Linux e Windows; capturas reais antes, legado, GGX e fallback. Windows: instalação, atualização real 5.45.2→5.45.3, rollback e preservação dos projetos aprovados. O benchmark CI usa SwiftShader, não GPU física. Homologação manual e assinatura permanecem pendentes." candidate/PLAYER-Setup-5.45.3-x64.exe candidate/windows-install-report.json candidate/windows-upgrade-report.json candidate/SHA256SUMS.txt candidate/upgrade-before.json candidate/upgrade-after.json candidate/upgrade-rollback.json
