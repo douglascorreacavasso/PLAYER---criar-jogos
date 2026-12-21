@@ -1,0 +1,65 @@
+name: PLAYER 5.45.4 - Publish GGX candidate
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-player-r45-4.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify source runs
+        run: |
+          set -euo pipefail
+          for run in 50718432940 50718433017 50718432896; do
+            gh api "repos/$GH_REPO/actions/runs/$run" --jq '[.head_sha,.conclusion] | @tsv' | grep -Fx $'9df8d5f57ab350be85bf0d88d7fa05fa63db8741\tsuccess'
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-r45-windows-candidate
+          path: candidate
+          run-id: 50718432940
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: player-r42-capturas-reais
+          path: evidence
+          run-id: 50718433017
+          github-token: ${{ github.token }}
+      - name: Validate exact installer
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          e=pathlib.Path('evidence')
+          contact=json.loads((e/'contact.json').read_text())
+          assert contact['pass'] and len(contact['rows'])==6 and all(row['pass'] for row in contact['rows'])
+          for name in ('contact','before','legacy','after','low'):
+              assert (e/(name+'.png')).read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))
+          p=pathlib.Path('candidate')
+          setup=p/'PLAYER-Setup-5.45.4-x64.exe'
+          report=json.loads((p/'windows-install-report.json').read_text(encoding='utf-8-sig'))
+          upgrade=json.loads((p/'windows-upgrade-report.json').read_text(encoding='utf-8-sig'))
+          expected='63f135d31beef40ab6f2dd892192323142ec00fa27db6c032b3a32af8af32717'
+          assert hashlib.sha256(setup.read_bytes()).hexdigest()==expected
+          assert setup.stat().st_size==report['installerBytes']==13634086
+          assert report['installerSHA256'].lower()==upgrade['newInstallerSHA256'].lower()==expected
+          assert report['status']==upgrade['status']=='PASS'
+          assert all(report[k] is True for k in ('clean','reinstall','uninstallPreservesData'))
+          assert all(upgrade[k] is True for k in ('upgradePreservesData','rollbackPreservesData'))
+          assert upgrade['oldTag']=='v5.45.3-rc.1' and upgrade['newTag']=='v5.45.4-rc.1'
+          assert upgrade['oldExeSHA256']==upgrade['rollbackExeSHA256']!=upgrade['newExeSHA256']
+          (p/'SHA256SUMS.txt').write_text(expected+'  '+setup.name+'\n')
+          PY
+      - name: Publish exact tested candidate
+        run: |
+          set -euo pipefail
+          tag=v5.45.4-rc.1
+          if gh release view "$tag" >/dev/null 2>&1; then exit 1; fi
+          gh release create "$tag" --target 9df8d5f57ab350be85bf0d88d7fa05fa63db8741 --prerelease --title "PLAYER 5.45.4 RC1 — Sombras e blocos Studio" --notes "Inclui diagnóstico de contato em seis casos, correção do filtro PCF, rotações ortogonais e preservação das faces. Instalação, atualização da 5.45.3 e rollback testados em CI. As capturas usaram SwiftShader. Instalador sem assinatura digital." evidence/*.png evidence/*.json candidate/PLAYER-Setup-5.45.4-x64.exe candidate/windows-install-report.json candidate/windows-upgrade-report.json candidate/SHA256SUMS.txt candidate/upgrade-before.json candidate/upgrade-after.json candidate/upgrade-rollback.json
