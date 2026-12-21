@@ -1,6 +1,6 @@
 #define MyAppName "PLAYER"
 #ifndef MyAppVersion
-  #define MyAppVersion "5.45.3"
+  #define MyAppVersion "5.45.4"
 #endif
 #define MyAppPublisher "Douglas Corrêa Cavasso"
 [Setup]

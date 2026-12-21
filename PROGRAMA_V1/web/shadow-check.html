@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>PLAYER • Diagnóstico de sombras</title>
+<style>body{background:#12141a;color:#eee;font:16px system-ui;margin:20px}a{color:#9cd6ff}canvas{width:min(512px,100%)}pre{white-space:pre-wrap}button{padding:10px}</style>
+<a href="index.html">Voltar ao PLAYER</a><h1>Contato e autossombra</h1><canvas width="512" height="512" id="view"></canvas><pre id="result">Executando…</pre><button id="save" hidden>Salvar relatório JSON</button>
+<script src="engines/swept_surface.js"></script><script src="engines/solid_guard.js"></script><script src="malhas_core.js"></script><script src="materiais_faces.js"></script><script src="texturas_core.js"></script><script src="engines/hdr_environment.js"></script><script src="engines/mesh_gpu.js"></script>
+<script>
+const result=document.querySelector('#result'),cv=document.querySelector('#view');
+try{
+ const M=PlayerMesh,F=PlayerFaceMaterials,T=PlayerTexture,gl=cv.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:true});
+ if(!gl)throw Error('WebGL2 indisponível. Use o modo Canvas.');
+ const ext=gl.getExtension('WEBGL_debug_renderer_info'),device=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);
+ const rows=[];
+ for(const low of [true,false]){
+  const gpu=PlayerMeshGPU.create(cv,{low});
+  for(const scale of [1,10,100]){
+   const plane=M.primitive('plane'),cube=M.primitive('cube');
+   const mesh={v:[...plane.v.map(([x,y])=>[2*x,0,-2*y]),...cube.v.map(([x,y,z])=>[x*.5,(y+1)*.5,z*.5])].map(p=>p.map(v=>v*scale)),f:[...plane.f,...cube.f.map(f=>f.map(i=>i+4))]};
+   const mat=F.state(mesh.f.length);
+   function draw(shadows){
+    const stats=gpu.render(M,F,T,mesh,mat,{yaw:0,pitch:90,environment:false,shadows});
+    const pixels=new Uint8Array(512*512*4);gl.readPixels(0,0,512,512,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+    if(gl.getError()!==gl.NO_ERROR)throw Error('Falha de leitura WebGL');
+    return {pixels,stats};
+   }
+   const off=draw(false),on=draw(true),k=.36*512/Math.sqrt(8);
+   let acne=0,lit=0,contact=0,miss=0,shadow=0;
+   for(let j=0;j<512;j++)for(let i=0;i<512;i++){
+    const x=(i+.5-256)/k,z=(256-j-.5)/k,idx=(512*j+i)*4+1,delta=off.pixels[idx]-on.pixels[idx];
+    if(Math.abs(x)>1.85||Math.abs(z)>1.85)continue;
+    if((x>.65||z>.65||x< -1.15||z< -1.4)&&off.pixels[idx]>30){lit++;if(delta>3)acne++;}
+    if(Math.abs(x)<.25&&z<-.505&&z>-.55){contact++;if(delta<8)miss++;}
+    if(Math.abs(x)<.1&&z<-.65&&z>-.9&&delta>10)shadow++;
+   }
+   rows.push({scale,quality:on.stats.quality,cascades:on.stats.cascades,lit,acne,contact,miss,shadow,pass:lit>10000&&acne===0&&contact>20&&miss===0&&shadow>100&&on.stats.cascades===(low?1:2)});
+  }
+  gpu.dispose();
+ }
+ const report={device,rows,pass:rows.every(r=>r.pass)};
+ result.textContent=(report.pass?'PASS ':'FAIL ')+JSON.stringify(report);
+ const button=document.querySelector('#save');button.hidden=false;button.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='PLAYER-sombras.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+}catch(e){result.textContent='FAIL '+e.message;}
+</script></html>

@@ -69,16 +69,27 @@ const float PI=3.14159265359;
 float pcf(sampler2D tex,mat4 matrix,float size,vec3 N,vec3 L){
  if(size<1.0)return -1.0;
  vec3 q=(matrix*vec4(vPosition,1.0)).xyz*.5+.5;
+
+ // Project each PCF tap back onto the receiver plane at its actual texel centre.
+ vec3 dx=dFdx(q),dy=dFdy(q);
  if(any(lessThan(q,vec3(0.0)))||any(greaterThan(q,vec3(1.0))))return -1.0;
- float bias=max(.00035,.0015*(1.0-max(dot(N,L),0.0))),sum=0.0;
- for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float d=texture(tex,q.xy+vec2(float(x),float(y))/size).r;sum+=q.z-bias<=d?1.0:0.0;}
+ float det=dx.x*dy.y-dx.y*dy.x;
+ vec2 slope=vec2(0.0);
+ if(abs(det)>1e-12)slope=clamp(vec2(dx.z*dy.y-dy.z*dx.y,dy.z*dx.x-dx.z*dy.x)/det,vec2(-8.0),vec2(8.0));
+ float bias=0.035/size+0.000002,sum=0.0;
+ vec2 center=floor(q.xy*size)+0.5;
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+  vec2 uv=clamp(center+vec2(float(x),float(y)),vec2(0.5),vec2(size-0.5))/size;
+  float d=texture(tex,uv).r;
+  sum+=q.z+dot(slope,uv-q.xy)-bias<=d?1.0:0.0;
+ }
  return sum/9.0;
 }
 float shadow(vec3 N,vec3 L){
  float farS=pcf(uShadow,uLight,uShadowSize,N,L);if(farS<0.0)farS=1.0;
  float depth=dot(vPosition,uView);
- if(uNearSize<1.0||depth<-uCascadeBlend)return farS;
  float nearS=pcf(uNearShadow,uNearLight,uNearSize,N,L);
+ if(uNearSize<1.0||depth<-uCascadeBlend)return farS;
  return nearS<0.0?farS:mix(farS,nearS,smoothstep(-uCascadeBlend,uCascadeBlend,depth));
 }
 void main(){
@@ -318,7 +329,7 @@ function create(canvas,{low=false}={}){
   const near=active&&nearShadow?nearShadowMatrix(groups,c.view,radius,nearShadow.n):null;
   if(active){
    for(const unit of [3,6]){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,null);}
-   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
+   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.CULL_FACE);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(0,2);
    const pass=(target,matrix)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,target.framebuffer);gl.viewport(0,0,target.n,target.n);gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(target.program);gl.uniformMatrix4fv(target.location,false,matrix);
     for(const g of groups){if(options.transparency!==false&&textures.get(g.id).transparent)continue;gl.bindVertexArray(g.vao);gl.drawArrays(gl.TRIANGLES,0,g.count);}
    };
