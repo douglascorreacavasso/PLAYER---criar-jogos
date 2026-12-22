@@ -13,6 +13,16 @@
  for(const e of G.related(g,n.id)){const b=document.createElement('button');b.textContent=e.relation+' · '+e.node.label;b.onclick=()=>pick(e.node);l.append(b);}}
  for(const n of g.nodes){const [x,y]=pos.get(n.id);const a=make('g',{tabindex:0,role:'button','aria-label':n.label,style:'cursor:pointer'});make('rect',{x:x-132,y:y-22,width:264,height:44,rx:8,fill:'#1c3043',stroke:color[n.status],'stroke-width':2},a);const t=make('text',{x,y:y+4,'text-anchor':'middle',fill:'#e5eefb','font-size':12},a);t.textContent=n.label;a.onclick=()=>pick(n);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(n);}};}
  function search(){const el=$('results');el.replaceChildren();for(const n of G.search(g,$('query').value)){const b=document.createElement('button');b.textContent=n.label;b.onclick=()=>pick(n);el.append(b);}}
+ $('visual-advice').onclick=async()=>{
+  try{
+   const response=await fetch('data/player_visual_r5_learning.json');if(!response.ok)throw Error('Referência visual indisponível');
+   const prefix=$('visual-prefix').value.trim().split(/\s+/).filter(Boolean).map(Number);
+   const r=globalThis.PlayerVisualLearning.estimate(g,await response.json(),{
+    workflow:'R5',family:$('visual-family').value.trim().toLowerCase(),prefix,tolerance:Number($('visual-tolerance').value)});
+   $('visual-result').textContent=JSON.stringify(r,null,2);
+   pick(g.nodes.find(n=>n.id===r.graph_node));
+  }catch(e){$('visual-result').textContent=e.message;}
+ };
  $('query').oninput=search;search();pick(g.nodes.find(n=>n.id==='r51')||g.nodes[0]);
  }catch(e){$('status').textContent='Falha: '+e.message;}
 })();
