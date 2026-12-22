@@ -1,0 +1,449 @@
+{
+  "comando": "python PROGRAMA_V1/tests/quality_gate.py",
+  "resultado": "PASS",
+  "ambiente": "Linux, Python 3.12.16, Node 24.24.0",
+  "escopo": "bateria anterior com MIME .mjs presente; aplicação final validada em Chromium separadamente",
+  "python_testes_por_suite": [
+    7,
+    6,
+    2,
+    12
+  ],
+  "javascript": {
+    "total": 86,
+    "passed": 86,
+    "failed": 0
+  },
+  "suites_javascript": [
+    {
+      "nome": "camera_similaridade.test.js",
+      "passou": true,
+      "ms": 372
+    },
+    {
+      "nome": "canonical_project.test.js",
+      "passou": true,
+      "ms": 322
+    },
+    {
+      "nome": "canonical_workbench.test.js",
+      "passou": true,
+      "ms": 189
+    },
+    {
+      "nome": "catalogo_dificuldade.test.js",
+      "passou": true,
+      "ms": 169
+    },
+    {
+      "nome": "catalogo_jogos.test.js",
+      "passou": true,
+      "ms": 377
+    },
+    {
+      "nome": "componentes.test.js",
+      "passou": true,
+      "ms": 128
+    },
+    {
+      "nome": "continuous_sensors.test.js",
+      "passou": true,
+      "ms": 150
+    },
+    {
+      "nome": "development_graph.test.js",
+      "passou": true,
+      "ms": 203
+    },
+    {
+      "nome": "environment_r42.test.js",
+      "passou": true,
+      "ms": 230
+    },
+    {
+      "nome": "fire_r29.test.js",
+      "passou": true,
+      "ms": 664
+    },
+    {
+      "nome": "fisica_observada.test.js",
+      "passou": true,
+      "ms": 89
+    },
+    {
+      "nome": "game_export.test.js",
+      "passou": true,
+      "ms": 100
+    },
+    {
+      "nome": "game_export_runtime.test.js",
+      "passou": true,
+      "ms": 223
+    },
+    {
+      "nome": "hdr_environment.test.js",
+      "passou": true,
+      "ms": 132
+    },
+    {
+      "nome": "ibl_split_sum_r42.test.js",
+      "passou": true,
+      "ms": 447
+    },
+    {
+      "nome": "ik.test.js",
+      "passou": true,
+      "ms": 499
+    },
+    {
+      "nome": "inverse_material.test.js",
+      "passou": true,
+      "ms": 353
+    },
+    {
+      "nome": "jogabilidade.test.js",
+      "passou": true,
+      "ms": 107
+    },
+    {
+      "nome": "local_probe_r42.test.js",
+      "passou": true,
+      "ms": 126
+    },
+    {
+      "nome": "malhas.test.js",
+      "passou": true,
+      "ms": 23604
+    },
+    {
+      "nome": "malhas_arestas.test.js",
+      "passou": true,
+      "ms": 5037
+    },
+    {
+      "nome": "malhas_edicao.test.js",
+      "passou": true,
+      "ms": 35430
+    },
+    {
+      "nome": "materiais_faces.test.js",
+      "passou": true,
+      "ms": 629
+    },
+    {
+      "nome": "material_catalog_r40.test.js",
+      "passou": true,
+      "ms": 1603
+    },
+    {
+      "nome": "mechanics_examples.test.js",
+      "passou": true,
+      "ms": 126
+    },
+    {
+      "nome": "mesh_gpu_r39.test.js",
+      "passou": true,
+      "ms": 582
+    },
+    {
+      "nome": "mesh_texture_r38.test.js",
+      "passou": true,
+      "ms": 143
+    },
+    {
+      "nome": "mimetismo.test.js",
+      "passou": true,
+      "ms": 137
+    },
+    {
+      "nome": "motores_geometria.test.js",
+      "passou": true,
+      "ms": 1331
+    },
+    {
+      "nome": "npc_inventory_r23.test.js",
+      "passou": true,
+      "ms": 163
+    },
+    {
+      "nome": "npc_mission_editor_r26.test.js",
+      "passou": true,
+      "ms": 94
+    },
+    {
+      "nome": "npc_mission_r25.test.js",
+      "passou": true,
+      "ms": 411
+    },
+    {
+      "nome": "npc_objectives_r22.test.js",
+      "passou": true,
+      "ms": 94
+    },
+    {
+      "nome": "npc_team_r24.test.js",
+      "passou": true,
+      "ms": 225
+    },
+    {
+      "nome": "npc_timeline.test.js",
+      "passou": true,
+      "ms": 205
+    },
+    {
+      "nome": "observacao.test.js",
+      "passou": true,
+      "ms": 117
+    },
+    {
+      "nome": "pinceis.test.js",
+      "passou": true,
+      "ms": 964
+    },
+    {
+      "nome": "pinceis_tracado.test.js",
+      "passou": true,
+      "ms": 141
+    },
+    {
+      "nome": "procedural_texture_benchmark.test.js",
+      "passou": true,
+      "ms": 1240
+    },
+    {
+      "nome": "project_session.test.js",
+      "passou": true,
+      "ms": 158
+    },
+    {
+      "nome": "reconstrucao_assistida.test.js",
+      "passou": true,
+      "ms": 268
+    },
+    {
+      "nome": "reference_texture_benchmark.test.js",
+      "passou": true,
+      "ms": 608
+    },
+    {
+      "nome": "relevo_texturas.test.js",
+      "passou": true,
+      "ms": 6177
+    },
+    {
+      "nome": "rig_dual_capsulas.test.js",
+      "passou": true,
+      "ms": 249
+    },
+    {
+      "nome": "rig_npc.test.js",
+      "passou": true,
+      "ms": 142
+    },
+    {
+      "nome": "rig_pesos.test.js",
+      "passou": true,
+      "ms": 222
+    },
+    {
+      "nome": "scene_light.test.js",
+      "passou": true,
+      "ms": 1373
+    },
+    {
+      "nome": "scene_optics.test.js",
+      "passou": true,
+      "ms": 268
+    },
+    {
+      "nome": "script_inventory.test.js",
+      "passou": true,
+      "ms": 116
+    },
+    {
+      "nome": "shadow_cascades_r42.test.js",
+      "passou": true,
+      "ms": 74
+    },
+    {
+      "nome": "shadow_r42.test.js",
+      "passou": true,
+      "ms": 89
+    },
+    {
+      "nome": "solid_contact.test.js",
+      "passou": true,
+      "ms": 99
+    },
+    {
+      "nome": "solidez.test.js",
+      "passou": true,
+      "ms": 13104
+    },
+    {
+      "nome": "solidez_2d.test.js",
+      "passou": true,
+      "ms": 143
+    },
+    {
+      "nome": "solidez_continua.test.js",
+      "passou": true,
+      "ms": 227
+    },
+    {
+      "nome": "sprites_observados.test.js",
+      "passou": true,
+      "ms": 169
+    },
+    {
+      "nome": "studio_material_r43.test.js",
+      "passou": true,
+      "ms": 1207
+    },
+    {
+      "nome": "studio_workspace_r43.test.js",
+      "passou": true,
+      "ms": 262
+    },
+    {
+      "nome": "studio_world_r44.test.js",
+      "passou": true,
+      "ms": 298
+    },
+    {
+      "nome": "superficie_motores.test.js",
+      "passou": true,
+      "ms": 1698
+    },
+    {
+      "nome": "texturas.test.js",
+      "passou": true,
+      "ms": 3697
+    },
+    {
+      "nome": "texturas_emendas.test.js",
+      "passou": true,
+      "ms": 1925
+    },
+    {
+      "nome": "texturas_local.test.js",
+      "passou": true,
+      "ms": 83
+    },
+    {
+      "nome": "texturas_niveis.test.js",
+      "passou": true,
+      "ms": 8576
+    },
+    {
+      "nome": "texture_mimetismo.test.js",
+      "passou": true,
+      "ms": 351
+    },
+    {
+      "nome": "texture_package_import_r34.test.js",
+      "passou": true,
+      "ms": 416
+    },
+    {
+      "nome": "texture_package_r33.test.js",
+      "passou": true,
+      "ms": 164
+    },
+    {
+      "nome": "texture_png_full_r41.test.js",
+      "passou": true,
+      "ms": 4700
+    },
+    {
+      "nome": "texture_region.test.js",
+      "passou": true,
+      "ms": 444
+    },
+    {
+      "nome": "texture_rows_r41.test.js",
+      "passou": true,
+      "ms": 2045
+    },
+    {
+      "nome": "totem_lod.test.js",
+      "passou": true,
+      "ms": 5758
+    },
+    {
+      "nome": "totem_r19.test.js",
+      "passou": true,
+      "ms": 260
+    },
+    {
+      "nome": "totem_r20.test.js",
+      "passou": true,
+      "ms": 2123
+    },
+    {
+      "nome": "totem_r21.test.js",
+      "passou": true,
+      "ms": 2409
+    },
+    {
+      "nome": "transparency_r42.test.js",
+      "passou": true,
+      "ms": 434
+    },
+    {
+      "nome": "transparent_batches_r42.test.js",
+      "passou": true,
+      "ms": 153
+    },
+    {
+      "nome": "volume_guard.test.js",
+      "passou": true,
+      "ms": 231
+    },
+    {
+      "nome": "voxel_optical_r32.test.js",
+      "passou": true,
+      "ms": 1844
+    },
+    {
+      "nome": "voxel_physical_r28.test.js",
+      "passou": true,
+      "ms": 423
+    },
+    {
+      "nome": "voxel_r27.test.js",
+      "passou": true,
+      "ms": 444
+    },
+    {
+      "nome": "voxel_references_r31.test.js",
+      "passou": true,
+      "ms": 151
+    },
+    {
+      "nome": "voxel_solids_r30.test.js",
+      "passou": true,
+      "ms": 839
+    },
+    {
+      "nome": "world3d.test.js",
+      "passou": true,
+      "ms": 1221
+    },
+    {
+      "nome": "world_camera_r36.test.js",
+      "passou": true,
+      "ms": 183
+    },
+    {
+      "nome": "world_material_r35.test.js",
+      "passou": true,
+      "ms": 191
+    },
+    {
+      "nome": "world_orbit_r37.test.js",
+      "passou": true,
+      "ms": 156
+    }
+  ]
+}
