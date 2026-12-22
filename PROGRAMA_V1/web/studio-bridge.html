@@ -1,1 +1,37 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>PLAYER · Studio Games</title><style>body{background:#12141a;color:#e8eaf0;font:15px system-ui;margin:0}main{max-width:1100px;margin:auto;padding:20px}a{color:#9cd6ff}button,input{font:inherit;margin:8px 0}iframe{width:100%;height:850px;border:1px solid #5b8cff;border-radius:10px;background:#12141a}#studio-status{color:#9cd6ff}</style></head><body><main><a href="index.html">← PLAYER</a><h1>PLAYER · Abrir projeto Studio Games</h1><p>Importe um projeto 2D/2.5D ou um mundo/workspace 3D exportado pelo Studio Games. A execução usa o motor original do Studio em uma área isolada; não converte o projeto ao editor nativo do PLAYER.</p><label>Projeto Studio <input id="studio-file" type="file" accept=".json,application/json"></label><button id="studio-open">Abrir no PLAYER</button><button id="studio-return" disabled>Exportar cópia original</button><p id="studio-status" role="status">Aguardando projeto.</p><iframe id="studio-game" title="Jogo Studio no PLAYER" sandbox="allow-scripts"></iframe></main><script src="studio-runtime/templates.js"></script><script src="studio-runtime/fire-study.js"></script><script src="studio-runtime/templates-render.js"></script><script src="studio-runtime/templates-export.js"></script><script src="studio-bridge.js"></script></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>PLAYER · Studio Games</title><style>body{background:#12141a;color:#e8eaf0;font:15px system-ui;margin:0}main{max-width:1100px;margin:auto;padding:20px}a{color:#9cd6ff}button,input{font:inherit;margin:8px 0}iframe{width:100%;height:850px;border:1px solid #5b8cff;border-radius:10px;background:#12141a}#studio-status{color:#9cd6ff}</style><link rel="stylesheet" href="godot-bridge.css"></head><body><main><a href="index.html">← PLAYER</a><h1>PLAYER · Abrir projeto Studio Games</h1><p>Importe um projeto 2D/2.5D ou um mundo/workspace 3D exportado pelo Studio Games. A execução usa o motor original do Studio em uma área isolada; não converte o projeto ao editor nativo do PLAYER.</p><label>Projeto Studio <input id="studio-file" type="file" accept=".json,application/json"></label><button id="studio-open">Abrir no PLAYER</button><button id="studio-return" disabled>Exportar cópia original</button><p id="studio-status" role="status">Aguardando projeto.</p><section id="godot-inspect" class="godot-check" aria-labelledby="godot-title">
+ <header class="godot-heading">
+  <p class="godot-kicker">INTEROPERABILIDADE · PRÉVIA LOCAL</p>
+  <h2 id="godot-title">Inspecionar cena do Godot</h2>
+  <p>Abra uma cena GLB 2.0 com recursos incorporados. Arquivos .gltf soltos, manifestos JSON e projetos Godot não são carregados. Esta bancada só lê os arquivos selecionados: não executa a cena e não altera o projeto original.</p>
+ </header>
+ <div class="godot-actions">
+  <label for="godot-file">Cena GLB <input id="godot-file" type="file" accept=".glb,model/gltf-binary"></label>
+  <button id="godot-open" type="button" disabled>Inspecionar cena</button>
+  <button id="godot-clear" type="button" disabled>Limpar prévia</button>
+ </div>
+ <p id="godot-status" role="status">Nenhum arquivo selecionado.</p>
+ <div id="godot-result" hidden>
+  <dl id="godot-counts" class="godot-counts"></dl>
+  <div class="godot-columns">
+   <section aria-labelledby="godot-tree-title">
+    <h3 id="godot-tree-title">Hierarquia</h3>
+    <div id="godot-tree"></div>
+   </section>
+   <section aria-labelledby="godot-node-title">
+    <h3 id="godot-node-title">Transformação do nó</h3>
+    <dl id="godot-node" class="godot-node"></dl>
+   </section>
+  </div>
+  <details id="godot-preview-wrap" open hidden><summary>Prévia geométrica</summary><div id="godot-pose-controls" class="godot-actions" hidden>
+   <label>Animação <select id="godot-clip"><option value="">Pose de origem</option></select></label>
+   <label>Tempo (s) <input id="godot-seek" type="range" min="0" max="0" step="0.001" value="0" disabled></label>
+   <output id="godot-time" for="godot-seek">0,000 s</output>
+  </div><svg id="godot-preview" viewBox="0 0 520 260" role="img" aria-label="Prévia de geometria da cena, não renderizada pelo Godot"></svg><p id="godot-preview-note"></p></details>
+  <div class="godot-columns">
+   <section><h3>Materiais</h3><ul id="godot-materials"></ul></section>
+   <section><h3>Animações declaradas</h3><ul id="godot-animations"></ul></section>
+  </div>
+  <section class="godot-issues"><h3>Incompatibilidades e avisos</h3><ul id="godot-issues"></ul></section>
+ </div>
+</section>
+<iframe id="studio-game" title="Jogo Studio no PLAYER" sandbox="allow-scripts"></iframe></main><script src="studio-runtime/templates.js"></script><script src="studio-runtime/fire-study.js"></script><script src="studio-runtime/templates-render.js"></script><script src="studio-runtime/templates-export.js"></script><script src="studio-bridge.js"></script><script defer src="godot-bridge.js"></script></body></html>

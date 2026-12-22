@@ -1,0 +1,116 @@
+{
+  "sha256": "e7dbe95bd51af34d6ccc75084182577b549200cf0c592e4ada523b67b02a9f66",
+  "godot_source_commit": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+  "bytes": 4612,
+  "nodes": 5,
+  "meshes": 2,
+  "primitives": 2,
+  "triangles": 24,
+  "materials": [
+    {
+      "node": "Cubo_Ambar",
+      "rgba_linear": [
+        0.8275707960128784,
+        0.10048149526119232,
+        0.0085403798148036,
+        1.0
+      ],
+      "metallic": 0.05000000074505806,
+      "roughness": 0.7200000286102295
+    },
+    {
+      "node": "Bloco_Azul",
+      "rgba_linear": [
+        0.0071944077499210835,
+        0.06372378766536713,
+        0.5542217493057251,
+        1.0
+      ],
+      "metallic": 0.41999998688697815,
+      "roughness": 0.3100000023841858
+    }
+  ],
+  "instances": {
+    "Cubo_Ambar": {
+      "center_m": [
+        3.1250000984070576,
+        3.0,
+        -4.999999893035807
+      ],
+      "bounds_m": [
+        [
+          2.8750000385071095,
+          2.5,
+          -6.999999833135859
+        ],
+        [
+          3.3750001583070057,
+          3.5,
+          -2.999999952935755
+        ]
+      ],
+      "material": 0,
+      "positions": 24
+    },
+    "Bloco_Azul": {
+      "center_m": [
+        3.4999999486571873,
+        1.25,
+        -1.000000017114271
+      ],
+      "bounds_m": [
+        [
+          3.2187499309011307,
+          0.875,
+          -1.8000000112791434
+        ],
+        [
+          3.781249966413244,
+          1.625,
+          -0.20000002294939834
+        ]
+      ],
+      "material": 1,
+      "positions": 24
+    }
+  },
+  "animation": {
+    "target": "Suporte",
+    "path": "translation",
+    "length_s": 1.0,
+    "times_s": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "values_m": [
+      [
+        1.0,
+        2.0,
+        0.0
+      ],
+      [
+        1.0,
+        2.5999999046325684,
+        0.0
+      ],
+      [
+        1.0,
+        2.0,
+        0.0
+      ]
+    ]
+  },
+  "scope": "native Godot export; synthetic; transformations are in source coordinates",
+  "negative_names": [
+    "buffer-externo.glb",
+    "ciclo-no.glb",
+    "extensao-obrigatoria-incompativel.glb",
+    "extras-marcador-nao-executavel.glb",
+    "limite-tamanho.glb",
+    "nao-e-glb.glb",
+    "textura-externa.glb",
+    "truncado.glb",
+    "versao-incompativel.glb"
+  ]
+}

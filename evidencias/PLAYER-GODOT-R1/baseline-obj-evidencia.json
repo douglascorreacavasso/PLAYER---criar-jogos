@@ -1,0 +1,29 @@
+{
+  "vertices": 16,
+  "triangles": 24,
+  "ignored": 1,
+  "scope": "geometria triangulada; materiais, UV e normais de origem não importados",
+  "bounds": [
+    [
+      2.875,
+      0.875,
+      -6.9999998
+    ],
+    [
+      3.78125,
+      3.5,
+      -0.2
+    ]
+  ],
+  "fields": [
+    "v",
+    "f"
+  ],
+  "source": "native PLAYER OBJ parser, main 00dee5c",
+  "world_geometry_flattened": true,
+  "source_instances": [
+    "Cubo_Ambar",
+    "Bloco_Azul"
+  ],
+  "note": "Seam weld only for valid closed OBJ topology, no hierarchy/material/animation in OBJ baseline"
+}

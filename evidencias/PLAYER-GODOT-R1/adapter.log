@@ -1,0 +1,77 @@
+{
+  "sha256": "e7dbe95bd51af34d6ccc75084182577b549200cf0c592e4ada523b67b02a9f66",
+  "nodes": 5,
+  "meshes": 2,
+  "triangles": 24,
+  "materials": 2,
+  "animation": "Elevar_suporte",
+  "durationSeconds": 1,
+  "poseSamples": [
+    {
+      "time": 0,
+      "amber": [
+        3.1250000000000004,
+        3,
+        -4.999999999999999
+      ],
+      "blue": [
+        3.4999999999999996,
+        1.25,
+        -1
+      ]
+    },
+    {
+      "time": 0.25,
+      "amber": [
+        3.1250000000000004,
+        3.299999952316284,
+        -4.999999999999999
+      ],
+      "blue": [
+        3.4999999999999996,
+        1.25,
+        -1
+      ]
+    },
+    {
+      "time": 0.5,
+      "amber": [
+        3.1250000000000004,
+        3.5999999046325684,
+        -4.999999999999999
+      ],
+      "blue": [
+        3.4999999999999996,
+        1.25,
+        -1
+      ]
+    },
+    {
+      "time": 1,
+      "amber": [
+        3.1250000000000004,
+        3,
+        -4.999999999999999
+      ],
+      "blue": [
+        3.4999999999999996,
+        1.25,
+        -1
+      ]
+    }
+  ],
+  "rejected": {
+    "nao-e-glb": "Tamanho GLB inválido",
+    "truncado": "Cabeçalho GLB inválido",
+    "buffer-externo": "Buffer externo ou inválido",
+    "textura-externa": "Recurso GLB não suportado: images",
+    "ciclo-no": "Raiz com pai ou ciclo",
+    "extensao-obrigatoria-incompativel": "Extensão não suportada",
+    "versao-incompativel": "Versão glTF não suportada",
+    "limite-tamanho": "Tamanho GLB inválido"
+  },
+  "extras": "ignorado",
+  "oversizedBytes": 16777217,
+  "networkCalls": 0,
+  "scope": "synthetic procedural fixture, native Godot 4.8 export, no PLAYER rendering claim"
+}
