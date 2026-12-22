@@ -1,4 +1,8 @@
 #define MyAppName "PLAYER"
+; O gerador local (GERAR_INSTALADOR.bat) passa PackageVersion e OutputFile.
+#ifdef PackageVersion
+  #define MyAppVersion PackageVersion
+#endif
 #ifndef MyAppVersion
   #define MyAppVersion "5.45.4"
 #endif
@@ -13,9 +17,15 @@ DefaultGroupName=PLAYER
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=..\release
+#ifdef OutputFile
+OutputBaseFilename={#OutputFile}
+#else
 OutputBaseFilename=PLAYER-Setup-{#MyAppVersion}-x64
+#endif
 SetupIconFile=player.ico
 UninstallDisplayIcon={app}\PLAYER.exe
+; Faz o Windows recarregar o ícone quando o programa é atualizado na mesma pasta.
+ChangesAssociations=yes
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible

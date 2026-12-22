@@ -1,3 +1,9 @@
 
 instalador_gerado/
 _build_instalador/
+# montagem local do PLAYER
+/dist/
+/build/
+/release/
+/PLAYER.spec
+__pycache__/

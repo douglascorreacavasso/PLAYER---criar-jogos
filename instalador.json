@@ -1,0 +1,14 @@
+{
+  "app_id": "DouglasCorreaCavasso.PLAYER",
+  "nome": "PLAYER",
+  "executavel": "PLAYER.exe",
+  "icone": "packaging/player.ico",
+  "versao_arquivo": "PROGRAMA_V1/player_version.py",
+  "modo": "pronto",
+  "webview2": true,
+  "pronto": {
+    "comando": "./packaging/build-windows.ps1 -SemInstalador",
+    "pasta_saida": "dist/PLAYER",
+    "iss": "packaging/player.iss"
+  }
+}
