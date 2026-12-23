@@ -1,0 +1,9 @@
+.design-lab{width:100%;border:1px solid #365970;border-radius:8px;padding:9px;background:#101d2a;color:#e5f4fb;display:flex;flex-wrap:wrap;gap:7px}
+.design-lab h2,.design-lab h3,.design-lab p{margin:2px 0}.design-lab h2{font-size:15px;color:#82e2f0}.design-lab h3{font-size:12px;color:#b4a3ff}
+.design-lab .design-summary,.design-lab output,.design-columns,.design-result,.design-lab .real-game{flex-basis:100%;min-width:0}
+.design-lab output{color:#a1eee0;padding:5px;background:#193145;border-radius:4px;overflow-wrap:anywhere}
+.design-columns{display:grid;grid-template-columns:1fr 1fr;gap:7px}.design-columns>section{min-width:0;display:flex;flex-direction:column;gap:4px;padding:6px;background:#162533;border:1px solid #2b4358;border-radius:6px}
+.design-lab label{display:flex;flex-direction:column;color:#bdd4e3;font-size:10px;gap:2px;min-width:0}.design-lab input,.design-lab textarea,.design-lab select{max-width:100%;width:100%;font-size:11px}.design-lab button{white-space:normal;text-align:left}.design-compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.design-lab canvas{width:100%;height:auto;image-rendering:pixelated;background:#101925;cursor:crosshair}
+.design-lab canvas[hidden]{display:none}.design-lab pre{font:11px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1722;padding:5px;border-radius:4px;margin:0;color:#bbebff}
+@media(max-width:560px){.design-columns{grid-template-columns:1fr}}
