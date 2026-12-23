@@ -150,6 +150,8 @@ class Tratador(BaseHTTPRequestHandler):
 
     def do_POST(self):
         rota = self.path.split("?")[0]
+        if rota == "/api/player/motriz/contour":
+            return self._motriz_contour()
         try:
             tamanho = int(self.headers.get("Content-Length") or 0)
             if tamanho < 0 or tamanho > MAX_BYTES:
@@ -166,6 +168,32 @@ class Tratador(BaseHTTPRequestHandler):
             return self._json({"ok": False, "erro": "JSON ou tamanho inválido"}, 400)
         except OSError:
             return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
+
+    def _motriz_contour(self):
+        # Candidate is OFF by default. Never read or write projects, logs or files.
+        if self.command != "POST":
+            return self._json({"ok": False, "erro": "Use POST"}, 405)
+        if os.environ.get("PLAYER_MOTRIZ_CONTOUR") != "1":
+            return self._json({"ok": False, "erro": "MOTOR candidato desativado; use caixa manual"}, 503)
+        host = self.headers.get("Host")
+        valid_host = "127.0.0.1:" + str(self.server.server_port)
+        if host != valid_host or self.headers.get("Origin") != "http://" + valid_host or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+            return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+        if self.headers.get_content_type() != "application/json":
+            return self._json({"ok": False, "erro": "JSON necessário"}, 415)
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            if n <= 0 or n > 100_000:
+                return self._json({"ok": False, "erro": "Raster acima do limite"}, 413)
+            b = json.loads(self.rfile.read(n).decode("utf-8"))
+            if not isinstance(b, dict):
+                raise ValueError("Objeto exigido")
+            from motriz_contour_adapter import measure
+            return self._json(measure(b))
+        except (UnicodeError, ValueError) as exc:
+            return self._json({"ok": False, "erro": str(exc)}, 400)
+        except RuntimeError as exc:
+            return self._json({"ok": False, "erro": str(exc)}, 503)
 
     def _dispatch(self, rota, b):
         if rota.startswith("/api/player/canonical/"):

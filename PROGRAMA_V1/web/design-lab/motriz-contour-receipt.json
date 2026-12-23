@@ -1,0 +1,86 @@
+{
+  "checks": [
+    "desativado por padrão",
+    "origem externa negada",
+    "entrada fora de limites",
+    "sem caminho ou foto arbitrária",
+    "imagem vazia abstém",
+    "escada resposta API",
+    "escada área real",
+    "escada topologia",
+    "escada reprodutível",
+    "escada A/B não piora",
+    "ponte com pilares resposta API",
+    "ponte com pilares área real",
+    "ponte com pilares topologia",
+    "ponte com pilares reprodutível",
+    "ponte com pilares A/B não piora",
+    "silhueta túnel resposta API",
+    "silhueta túnel área real",
+    "silhueta túnel topologia",
+    "silhueta túnel reprodutível",
+    "silhueta túnel A/B não piora",
+    "constelação desconexa resposta API",
+    "constelação desconexa área real",
+    "constelação desconexa topologia",
+    "constelação desconexa reprodutível",
+    "quinas só no vértice resposta API",
+    "quinas só no vértice abstém",
+    "plataforma retangular resposta API",
+    "plataforma retangular área real",
+    "plataforma retangular topologia",
+    "plataforma retangular reprodutível",
+    "plataforma retangular A/B não piora",
+    "JS native Canvas + DOM stub + API real",
+    "nenhum arquivo/projeto foi alterado"
+  ],
+  "pass": 33,
+  "cases": [
+    {
+      "case": "escada",
+      "baseline_area": 400,
+      "measured_area": 208,
+      "truth_largest": 208,
+      "holes": 0
+    },
+    {
+      "case": "ponte com pilares",
+      "baseline_area": 480,
+      "measured_area": 224,
+      "truth_largest": 224,
+      "holes": 0
+    },
+    {
+      "case": "silhueta túnel",
+      "baseline_area": 480,
+      "measured_area": 288,
+      "truth_largest": 288,
+      "holes": 1
+    },
+    {
+      "case": "constelação desconexa",
+      "baseline_area": 336,
+      "measured_area": 96,
+      "truth_largest": 96,
+      "holes": 0
+    },
+    {
+      "case": "plataforma retangular",
+      "baseline_area": 224,
+      "measured_area": 224,
+      "truth_largest": 224,
+      "holes": 0
+    }
+  ],
+  "native_http": true,
+  "chromium": false,
+  "installed": false,
+  "regression": {
+    "design_lab": "20/20",
+    "http_store": "6/6",
+    "project_store": "7/7"
+  },
+  "promotion": "not_promoted_browser_binary_missing",
+  "native_motor_sha256": "a838290e17a1849036103c92a9987c466520a3ebb1b345a1fd11793ddeec807c",
+  "source_commit": "1229a5ec4a95b69a8ffb94b7316ec6fd14697c8e"
+}

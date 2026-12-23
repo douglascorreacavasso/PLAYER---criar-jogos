@@ -72,7 +72,7 @@
   perform('Baixar projeto 2D editável',()=>{if(!receipt?.learned)throw Error('Comprove primeiro.');download('player-design-projeto.json',JSON.stringify(receipt.project,null,2),'application/json');return 'Projeto 2D nativo em JSON.';});
   perform('Ir à Mesa 2D',()=>{location.hash='#5';});
   for(const e of [title,permission,mark,coords,ev,count,lives,time])e.addEventListener('input',()=>{receipt=null;result.textContent='Alterações pendentes: comprove novamente.';changes.hidden=true;});
-  bar.append(host);try{paint();summarize();}catch(e){message.textContent=e.message;}
+  window.PlayerMotrizContour?.attach(host,{readGrid:parseGrid});bar.append(host);try{paint();summarize();}catch(e){message.textContent=e.message;}
  }
  window.playerDesignLab={ids,attach,validateRules:(r,g)=>C.inputRules(r,g)};
 })();
