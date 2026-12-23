@@ -1,7 +1,9 @@
-# PLAYER: staged reference laboratory
-- Tested local WebGL N1-N10, 9 independently configured surfaces, material selection, native map generation, reference upload local, JSON feedback. Tests: 10 levels rendered; per-surface change and feedback exercised; zero page errors. Runtime map previews 64-256px.
-- N1 base color; N2 diffuse; N3 tiling/mipmaps; N4 real normal sampling; N5 approximate PBR and AO; N6/N7 inherit procedural map generation (explicit decal/mask blending not proven); N8+ subdivided displaced meshes.
-- N9 and N10 remain approximations, not scans, global illumination, cinematic path tracing or 8K.
-- Scene is intentionally independent of the game and its saved data. Missing visual parity: medieval barrel arches, torches, cast shadows, broken/worn stone, reflective wet areas and exact geometry. No 100% claims.
-- User references remain local. Reference side-by-side tests use local file selection; no source images in this repository.
+# PLAYER reference lab R2
+- N1-N10 regression passed in isolated Edge/WebGL with 0 page errors, against all ten local reference images.
+- New GGX BRDF using roughness/metallic/AO, broad procedural mask/wetness, four 3D pillars and analytic cast shadow rays from the four local lamps.
+- A/B measured 30,585 changed canvas pixels when shadows toggled and 98,655 when wetness changed. Native normal PNG exported and validated at 512x512.
+- Native chunk renderer offers 128-8192px; only 512px export specifically tested. Real-time preview remains up to 256px.
+- N9/N10 still not actual scans, GI, hybrid reflections, cinematic path tracing or verified 8K.
+- No exact visual parity with medieval architecture, arched ceilings or wet stone reflection.
+- All reference media are local, never in this repository.
 
