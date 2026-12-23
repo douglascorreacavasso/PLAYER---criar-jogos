@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-const d={name:'Meu jogo novo',goal:'Alcance a bandeira',grid:['........................','........................','........................','........................','.P........o.......F.....','########################'],sketch:null,pixel:null,frames:[]};
+const d={name:'Meu jogo novo',goal:'Alcance a bandeira',grid:['........................','........................','........................','........................','.P........o.......F.....','########################'],sketch:null,pixel:null,frames:[],rules:null};
 const pages=new Set([1,2,4,5,7,14,15,18,20,22,23,25,26,29,31,35,...window.playerF3.ids,...window.playerF4.ids,...window.playerF5.ids,...window.playerF6.ids]);
 let hudPatch=null;
 let active=null,pending=false,checkpoint=null;
@@ -12,16 +12,17 @@ const imgOk=x=>typeof x==='string'&&x.length<300000&&/^data:image\/png;base64,[A
 function project(){
  const p={nome:d.name,dimensao:d.frames.length?'pixel':'2d',genero:'plataforma',tile:32,faseAtual:0,fases:[{nome:d.goal,mapa:d.grid.slice()}]};
  if(hudPatch)p.hud=clone(hudPatch);
+ if(d.rules)p.regras=clone(d.rules);
  if(d.frames.length)p.sprites={jogador:{fps:8,quadros:{parado:d.frames,andar:d.frames}}};
  return p;
 }
 const native=()=>globalThis.Motor&&globalThis.PlayerGameplayAudit&&globalThis.PlayerGameplaySmoke&&globalThis.PlayerGameExport;
 function check(){if(!native())throw Error('Núcleo oficial ausente. Abra pelo checkout indicado.');return PlayerGameplayAudit.inspect(project());}
-function replaceGrid(g){if(!Array.isArray(g)||g.length!==6||g.some(r=>typeof r!=='string'||r.length!==24||/[^.#oPF^]/.test(r)))throw Error('Use uma grade 24 × 6 e apenas . # o P F ^');d.grid=g.slice();}
+function replaceGrid(g,r=d.rules){if(!Array.isArray(g)||g.length!==6||g.some(r=>typeof r!=='string'||r.length!==24||/[^.#oPF^]/.test(r)))throw Error('Use uma grade 24 × 6 e apenas . # o P F ^');const valid=r===null||r===undefined?null:window.playerDesignLab.validateRules(r,g);d.grid=g.slice();d.rules=valid;}
 function restore(data){
  if(!data||typeof data!=='object'||typeof data.name!=='string'||data.name.length>80||!data.name.trim()||typeof data.goal!=='string'||data.goal.length>140||
  !Array.isArray(data.frames)||data.frames.length>8||!data.frames.every(imgOk)||[data.sketch,data.pixel].some(x=>x!==null&&!imgOk(x)))throw Error('Checkpoint incompatível');
- replaceGrid(data.grid);for(const k of ['name','goal','frames','sketch','pixel'])d[k]=clone(data[k]);
+ replaceGrid(data.grid,data.rules??null);for(const k of ['name','goal','frames','sketch','pixel'])d[k]=clone(data[k]);
 }
 function download(filename,contents,type){const a=on('a');const u=URL.createObjectURL(new Blob([contents],{type}));a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);}
 function stop(){window.playerF6.stop();window.playerF4.stop();if(active){active.parar();active=null;}}
@@ -126,6 +127,7 @@ function render(id,open=false){
  window.playerF5.attach(id,{bar,run,on,status,download});
  window.playerF4.attach(id,{bar,run,on,project,status,launch,download});
  window.playerF3.attach(id,{bar,run,on,project,download,jump,setHud:patch=>{hudPatch=clone(patch);}});
+ window.playerDesignLab?.attach(id,{bar,run,on,project,download,jump,launch,status,applyDesign:p=>{const valid=PlayerGameplayAudit.inspect(p);if(!valid.ok)throw Error(valid.errors.join('; '));replaceGrid(p.fases[0].mapa,p.regras);}});
  bar.append(status);drawer.append(bar);work.append(drawer);
 }
 window.playerDraft={supported:i=>pages.has(i),requestPlay:()=>{pending=true;},render,captureCanvas:(c,k)=>{d[k]=c.toDataURL();},restoreCanvas:(c,k)=>{if(!d[k])return;const i=new Image();i.onload=()=>{if(c.isConnected)c.getContext('2d').drawImage(i,0,0);};i.src=d[k];}};
