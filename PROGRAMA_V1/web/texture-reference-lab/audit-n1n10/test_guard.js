@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict"),{metrics,gate}=require("./guard");
+const x=Array(14).fill(.3),zero=metrics(x,x),d=metrics(x,Array(14).fill(.4));
+assert.equal(zero.total,0);assert.ok(Math.abs(d.total-.1)<1e-12);
+const record=m=>({train:{...m},hold:{...m},third:{...m}});
+assert.equal(gate(record(d),record(zero)),true);
+assert.equal(gate(record(d),record(d)),false);
+assert.equal(gate(record(d),{...record(zero),hold:{...d}}),false);
+assert.equal(gate(record(d),{...record(zero),third:{...d}}),false);
+assert.equal(gate(record(d),{...record(zero),third:{...zero,color:.13}}),false);
+assert.equal(gate(record(d),{...record(zero),third:{...zero,total:NaN}}),false);
+assert.throws(()=>metrics([1],[1]));
+console.log("9 guard checks passed");
