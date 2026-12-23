@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),D=require('../web/design-lab/core.js'),M=require('../web/mobile-lab/core.js'),A=require('../web/engines/gameplay_audit.js'),S=require('../web/engines/gameplay_smoke.js');
+require('../web/motor.js');
+const f=D.fixture(),r=D.proof(f.base,f.recipe,f.reference,{motor:globalThis.Motor,audit:A,smoke:S}),p=M.project(r.project);let n=0;
+const check=(s,fn)=>{fn();n++;console.log('PASS',s)};
+check('conserva quatro moedas e regras',()=>{assert.deepEqual(p.regras,r.project.regras);assert.deepEqual(p.fases[0].mapa,r.project.fases[0].mapa);});
+check('regras preservadas no roundtrip seguro',()=>assert.deepEqual(M.project(p),p));
+check('vitória pela meta de quatro moedas no motor nativo',()=>{const s=S.run(globalThis.Motor,A,p);assert.equal(s.runs.filter(x=>x.reason==='pegou as moedas'&&x.coins===4).length,2);});
+check('metas impossíveis são recusadas',()=>assert.throws(()=>M.project({...p,regras:{...p.regras,meta:{tipo:'moedas',n:5}}}),/Meta incompatível/));
+check('scripts de regra recusados',()=>assert.throws(()=>M.project({...p,regras:{...p.regras,script:'evil'}}),/subconjunto/));
+check('metas de evento arbitrário recusadas',()=>assert.throws(()=>M.project({...p,regras:{...p.regras,meta:{tipo:'exec',n:0}}}),/inválidas/));
+check('regra chegada conserva defaults',()=>assert.deepEqual(M.project({...p,regras:{}}).regras,{vidas:3,meta:{tipo:'chegada',n:0},tempo:0}));
+check('fixture legada sem regra continua compatível',()=>assert.deepEqual(M.project(M.fixture()),M.fixture()));
+console.log(n+'/8');
