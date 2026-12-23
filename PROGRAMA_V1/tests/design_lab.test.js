@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict');
+const C=require('../web/design-lab/core.js'),A=require('../web/engines/gameplay_audit.js'),S=require('../web/engines/gameplay_smoke.js');
+require('../web/motor.js');
+const f=C.fixture(),clone=x=>JSON.parse(JSON.stringify(x)),deps={motor:globalThis.Motor,audit:A,smoke:S};
+let n=0;function test(name,fn){fn();n++;console.log('PASS',name);}
+test('capture manual sem P/F',()=>assert.deepEqual(C.crop(f.reference,4,4,1,1),f.recipe.prefab));
+test('permissão explicitamente requerida',()=>assert.throws(()=>C.reference({...f.reference,permission:'unknown'}),/autorização/));
+test('rejeita início no prefab',()=>assert.throws(()=>C.crop(f.reference,1,4,1,1),/únicos/));
+test('rejeita área vazia',()=>assert.throws(()=>C.crop(f.reference,0,0,1,1),/componente/));
+test('instanciamento transacional preserva base',()=>{const saved=JSON.stringify(f.base);const r=C.apply(f.base,f.recipe);assert.equal(r.changes.length,3);assert.equal(r.grid[4],f.reference.grid[4]);assert.equal(JSON.stringify(f.base),saved);});
+test('conflito atômico em P',()=>{const r=clone(f.recipe);r.instances.push({x:1,y:4});const b=JSON.stringify(f.base);assert.throws(()=>C.apply(f.base,r),/Conflito/);assert.equal(JSON.stringify(f.base),b);});
+test('conflito fora de limites',()=>{const r=clone(f.recipe);r.instances[0].x=24;assert.throws(()=>C.apply(f.base,r),/fora de faixa/);});
+test('idempotência',()=>{const out=C.apply(f.base,f.recipe);assert.equal(C.apply(out.grid,f.recipe).changes.length,0);});
+test('regra moeda valida quantidade',()=>{const r=clone(f.recipe);r.rule.count=5;assert.throws(()=>C.apply(f.base,r),/excede/);});
+test('evento desconhecido recusado',()=>{const r=clone(f.recipe);r.rule.event='script';assert.throws(()=>C.apply(f.base,r),/Evento/);});
+test('rejeita propriedade de script',()=>{const r=clone(f.recipe);r.rule.code='x';assert.throws(()=>C.apply(f.base,r),/Regra/);});
+test('regra tempo exige tempo',()=>{const r=clone(f.recipe);r.rule.event='tempo';r.rule.count=0;assert.throws(()=>C.apply(f.base,r),/tempo positivo/);});
+test('meta sobreviver compila',()=>{const r=clone(f.recipe);r.rule={event:'tempo',count:0,lives:2,time:15};assert.deepEqual(C.apply(f.base,r).rules,{meta:{tipo:'tempo',n:0},vidas:2,tempo:15});});
+test('checkpoint roundtrip',()=>{const r=C.apply(f.base,f.recipe);assert.deepEqual(C.inputRules(r.rules,r.grid),r.rules);assert.throws(()=>C.inputRules({...r.rules,script:'x'},r.grid),/inválida/);});
+test('comparação antes/depois',()=>{const a=C.compare(f.reference,f.base),b=C.compare(f.reference,C.apply(f.base,f.recipe).grid);assert.equal(a.exact,141);assert.equal(b.exact,144);assert.equal(b.extra,0);});
+test('testes oficiais do motor prova real de meta de moeda',()=>{const r=C.proof(f.base,f.recipe,f.reference,deps);assert.equal(r.learned,true);assert.equal(r.candidate.runs.filter(x=>x.reason==='pegou as moedas'&&x.coins===4).length,2);assert.equal(r.baseline.runs.filter(x=>x.reason==='chegou'&&x.coins===1).length,2);assert.ok(r.deterministic&&r.idempotent);console.log('RECEIPT',JSON.stringify({changes:r.changes,metrics:r.metrics,baseline:r.baseline,candidate:r.candidate,learned:r.learned}));});
+test('resultado igual à referência inicial não é melhoria aprendida',()=>{const r=C.proof(f.reference.grid,f.recipe,f.reference,deps);assert.equal(r.learned,false);});
+test('prova bloqueada sem motor',()=>assert.throws(()=>C.proof(f.base,f.recipe,f.reference,{}),/Motores oficiais/));
+test('input malformado e grade grande recusados',()=>assert.throws(()=>C.grid(['.<script>']),/Grade/));
+test('refuta colisão em prefab não vazio',()=>{const r=clone(f.recipe);r.prefab.tiles=['^'];r.instances=[{x:0,y:5}];assert.throws(()=>C.apply(f.base,r),/Conflito/);});
+console.log(n+'/20');
