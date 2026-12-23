@@ -1,0 +1,65 @@
+{
+  "schema": "player.aprendizado.mobile/1",
+  "data": "2026-12-23",
+  "base": "604935117692465becb8edf7b75707fa676630be",
+  "candidate": true,
+  "existing": [
+    29,
+    39
+  ],
+  "newBench": "mobile-lab",
+  "tested": {
+    "javascript": {
+      "passed": 35,
+      "total": 35
+    },
+    "python": {
+      "passed": 7,
+      "total": 7,
+      "adbMock": true
+    },
+    "edgeWindows": {
+      "passed": 20,
+      "total": 21,
+      "legacyRoutes": 42,
+      "pageErrors": 0,
+      "touchVictory": true,
+      "standaloneHtmlVictory": true,
+      "apkSyntheticZipOnly": true,
+      "browserRafMedianMs": 16.7,
+      "actualCanvas": [
+        960,
+        461
+      ],
+      "networkGate": false,
+      "externalRequestCount": 75,
+      "externalOrigins": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "protectionChanged": false
+    }
+  },
+  "androidAvailable": {
+    "adb": false,
+    "emulator": false,
+    "apkanalyzer": false,
+    "commonSdkDirs": false,
+    "realApkExecuted": false
+  },
+  "limits": [
+    "Perfis ilustrativos; não OEM",
+    "Viewport 3D em CSS; jogo 2D oficial, não SO virtualizado",
+    "Sensores virtuais sem vínculo automático ao motor",
+    "Relatório importado não autenticado",
+    "Compatibilidade, bateria, GPU, Android real e iOS pendentes"
+  ],
+  "lessons": [
+    "Reaproveitar mesas 29 e 39 em vez de duplicar fluxo",
+    "Transferência de rascunho deve ser same-origin e limitada a dados validados",
+    "Área segura e eixo de resolução precisam girar juntos",
+    "Separar métrica browser de emulador físico",
+    "Nunca confundir inspeção ZIP com APK executado",
+    "Não relaxar CSP; usar observação por seletores em vez de eval no harness",
+    "Não desativar antivírus para aprovar gate de rede"
+  ]
+}
