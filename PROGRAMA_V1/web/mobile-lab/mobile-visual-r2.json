@@ -1,0 +1,1208 @@
+{
+  "checks": [
+    "nova receita Design três posições diferentes",
+    "rascunho aplicado",
+    "Design → Mobile recebeu rascunho",
+    "cinco perfis disponíveis",
+    "perfil 1 resolução",
+    "perfil 2 resolução",
+    "perfil 3 resolução",
+    "perfil 4 resolução",
+    "perfil 0 resolução",
+    "vista lateral 90",
+    "vista traseira 180",
+    "paisagem troca eixos e notch",
+    "geometria virtual paisagem",
+    "DPI inválido recusado",
+    "sensores virtuais atualizados",
+    "não inicia desligado",
+    "mudança de orientação interrompe jogo",
+    "vitória real por quatro moedas da receita nova",
+    "export HTML inclui nova meta e grade real",
+    "HTML export offline vence com quatro moedas",
+    "novo projeto importado vence por chegada",
+    "telemetria não confunde Android",
+    "inspeção indicativa sem alegar validação APK",
+    "plano APK nunca alega execução",
+    "entrada alternativa #29 preservada",
+    "42 rotas antigas preservadas",
+    "sem exceção JS de página",
+    "nenhum arquivo de projeto mudou"
+  ],
+  "pass": 28,
+  "pageerrors": [],
+  "console": [
+    {
+      "page": "design/mobile",
+      "type": "error",
+      "text": "The Content-Security-Policy directive 'frame-src' contains the keyword 'none' alongside with other source expressions. The keyword 'none' must be the only source expression in the directive value, otherwise it is ignored."
+    }
+  ],
+  "external_requests": [
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "script"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "script"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "script"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "xhr"
+    }
+  ],
+  "network_initiators": [
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "Script",
+      "initiator": "parser",
+      "initiator_hosts": [],
+      "path_tail": "main.js"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "127.0.0.1",
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "Script",
+      "initiator": "parser",
+      "initiator_hosts": [],
+      "path_tail": "main.js"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "Script",
+      "initiator": "parser",
+      "initiator_hosts": [],
+      "path_tail": "main.js"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "127.0.0.1",
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    },
+    {
+      "page": "design/mobile",
+      "host": "me.kis.v2.scr.kaspersky-labs.com",
+      "resource": "XHR",
+      "initiator": "script",
+      "initiator_hosts": [
+        "me.kis.v2.scr.kaspersky-labs.com"
+      ],
+      "path_tail": "(redacted)"
+    }
+  ],
+  "document_attribution": [
+    {
+      "page": "design",
+      "origin_source_has_kaspersky": false,
+      "received_html_has_kaspersky": true,
+      "rendered_dom_has_kaspersky": true,
+      "injected_script_hosts": []
+    },
+    {
+      "page": "mobile",
+      "origin_source_has_kaspersky": false,
+      "received_html_has_kaspersky": true,
+      "rendered_dom_has_kaspersky": true,
+      "injected_script_hosts": []
+    },
+    {
+      "page": "html-export",
+      "origin_source_has_kaspersky": false,
+      "received_html_has_kaspersky": false,
+      "rendered_dom_has_kaspersky": false,
+      "injected_script_hosts": []
+    }
+  ],
+  "http_errors": [],
+  "androidExecuted": false,
+  "physicalDevice": false,
+  "raw_zero_external_requests": false,
+  "proof_hashes": {
+    "mobile-paisagem-jogo.png": "0f98dcd5b1ed9776ef196b99ba94cc58713199f57aedbd7aae453ac8596dac69",
+    "mobile-traseira.png": "eedeec7c4228624e43ec7b866fbff5c02a0bd2bc3e33d6d3963125803df61e54",
+    "mobile-vitoria-design.png": "64179fb7b72b4e39d9ca9b6a72914bad087d569c1c3ac463efbf8ad0d9a0679f"
+  },
+  "functional_gate": "pass_limited_web",
+  "raw_network_gate": "blocked_environment_injected_requests",
+  "app_external_requests_observed": 0,
+  "app_network_attribution": "all observed external requests to Kaspersky host; 2 CDP stacks mixed loopback and Kaspersky; source files absent, received HTTP/DOM present",
+  "not_promoted": true,
+  "source_base": "086889aa02a4f647bdc2f150a6845de14257c414",
+  "external_summary": {
+    "script": 3,
+    "xhr": 72
+  }
+}

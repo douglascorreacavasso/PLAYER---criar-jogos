@@ -55,3 +55,15 @@ A prova de navegador requer Chromium/Edge já disponível, Python Playwright, es
 ## Próximas rodadas
 
 R2: homologar rede sem reduzir proteção; testes retrato/paisagem em projetos maiores e aparelhos físicos; integrar controles de sensores no contrato de jogo. R3: executar APK próprio em AVD autorizado com SDK oficial, capturar log/estado e validar vários níveis de API/ABI; sincronizar dimensão real do AVD com a visual 3D. R4: jogos 3D e mecanismo exportador Android do projeto, se já disponível no código e devidamente testado. Nenhuma promessa de emulação universal ou iOS nativo.
+
+## Rodada cumulativa R2 — Edge Windows real
+Base 086889aa02a4f647bdc2f150a6845de14257c414 (descendente de 640fb66b91de70b6da561c95a9d715161f82d306). Em Edge já instalado, perfil, temporários, download, servidor loopback e dados de teste no E:. Nenhuma instalação, execução APK ou uso de telefone real; nenhuma alteração no antivírus.
+
+- **28/28 verificações funcionais** em cenas próprias inéditas: nova receita de Design com moedas em 3, 7 e 13, importada pela Mesa 39, vitória por quatro moedas no motor oficial via toque CDP (não estado injetado); exportação HTML preserva mapa/meta e vence por quatro moedas localmente. Segundo projeto próprio importado vence por chegada.
+- Cinco perfis, rotação 3D lateral/traseira, orientação com troca de eixos/câmera, sensores virtuais, recusa de DPI inválido, tela desligada impede iniciar, mudança de orientação interrompe jogo, telemetria distingue Android, navegação #29 e 42 rotas legadas. APK sintético apenas ZIP indicativo; plano diz executed=false.
+- Capturas reais e hashes no recibo R2. Zero exceções de página/erros HTTP, nenhum arquivo de dados alterado. Favicon próprio referenciado (removeu 404). Delimitador final explícito mantém CSP existente sem redução de proteção.
+
+### Gate bruto de rede: permanece bloqueado pelo ambiente
+75 requisições externas da observação: 3 scripts e 72 XHR, **todas** para me.kis.v2.scr.kaspersky-labs.com. CDP: script main.js iniciado pelo parser; 70 XHR iniciadas por stack exclusivo do mesmo host, 2 com loopback e esse host; fonte dos documentos locais não contém domínio, corpo HTTP recebido e DOM contêm. Export HTML local sem domínio e sem requisição externa durante a prova. Não observamos requisição externa iniciada pelo código próprio, mas não declaramos zero rede do ambiente. Um aviso de sintaxe CSP frame-src permanece na resposta modificada; nenhuma configuração, licença ou proteção de Kaspersky/CSP foi desabilitada ou alterada. Não promover a homologação global pelo resultado funcional.
+
+Reproduzir com Edge/Playwright/NumPy já disponíveis (não instalar): PLAYER_MOBILE_TEST_ROOT aponta à pasta isolada E: com checkout descendente; TEMP/TMP em subpasta E:; executar python -B -X utf8 PROGRAMA_V1/tests/mobile_design_visual_edge_r2.py. Recibo sanitizado: mobile-visual-r2.json. Não há APK físico, AVD ou Android comprovado.
