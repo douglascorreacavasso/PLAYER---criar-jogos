@@ -1,0 +1,103 @@
+{
+  "schema": "player.f6.motriz/1",
+  "sourceCommit": "b7d5206a0f1d61c960220101b72b2efe4ba90fc2",
+  "fixture": "motriz-python-isolated",
+  "slug": "player-f6-limiar-regioes-fixture",
+  "versions": [
+    {
+      "version": "0.0.1",
+      "state": "candidata",
+      "approved": true,
+      "threshold": 2,
+      "checks": [
+        {
+          "prova": "Contrato válido",
+          "volume": "1 entradas · 1 saídas",
+          "ok": true,
+          "detalhe": "motor.json completo"
+        },
+        {
+          "prova": "Exemplos do contrato",
+          "volume": "3 casos",
+          "ok": true,
+          "detalhe": "acerto médio 100.0% (mínimo 100%)",
+          "valor": 1.0
+        },
+        {
+          "prova": "Saída reprodutível (mesma entrada)",
+          "volume": "3 × 2",
+          "ok": true,
+          "detalhe": "idêntica nas duas rodadas"
+        },
+        {
+          "prova": "Dados inválidos e vazios",
+          "volume": "3 casos",
+          "ok": true,
+          "detalhe": "respondeu com erro explicado"
+        },
+        {
+          "prova": "Desempenho (tempo e memória)",
+          "volume": "limite 500 ms · 512 MB",
+          "ok": true,
+          "alerta": false,
+          "detalhe": "0.00 ms por chamada · pico 0.1 MB"
+        },
+        {
+          "prova": "Estresse (300 chamadas seguidas)",
+          "volume": "300",
+          "ok": true,
+          "detalhe": "sem falha"
+        }
+      ]
+    },
+    {
+      "version": "0.0.2",
+      "state": "candidata",
+      "approved": true,
+      "threshold": 3,
+      "checks": [
+        {
+          "prova": "Contrato válido",
+          "volume": "1 entradas · 1 saídas",
+          "ok": true,
+          "detalhe": "motor.json completo"
+        },
+        {
+          "prova": "Exemplos do contrato",
+          "volume": "3 casos",
+          "ok": true,
+          "detalhe": "acerto médio 100.0% (mínimo 100%)",
+          "valor": 1.0
+        },
+        {
+          "prova": "Saída reprodutível (mesma entrada)",
+          "volume": "3 × 2",
+          "ok": true,
+          "detalhe": "idêntica nas duas rodadas"
+        },
+        {
+          "prova": "Dados inválidos e vazios",
+          "volume": "3 casos",
+          "ok": true,
+          "detalhe": "respondeu com erro explicado"
+        },
+        {
+          "prova": "Desempenho (tempo e memória)",
+          "volume": "limite 500 ms · 512 MB",
+          "ok": true,
+          "alerta": false,
+          "detalhe": "0.01 ms por chamada · pico 0.1 MB"
+        },
+        {
+          "prova": "Estresse (300 chamadas seguidas)",
+          "volume": "300",
+          "ok": true,
+          "detalhe": "sem falha"
+        }
+      ]
+    }
+  ],
+  "active": null,
+  "invalidRejected": true,
+  "trained": false
+}

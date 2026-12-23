@@ -1,0 +1,16 @@
+[
+  {
+    "id": 920006,
+    "slug": "mutant-iron-golem",
+    "model": "fixture/fixture.rmodelo.json",
+    "status": "preview",
+    "sourceSha": "30fa66f31134d78e5dd7b3551942201fc62535f8c33c526327e0221c3cb31da6",
+    "rmodeloSha": "30fa66f31134d78e5dd7b3551942201fc62535f8c33c526327e0221c3cb31da6",
+    "nodes": 3,
+    "meshes": 1,
+    "verts": 8,
+    "clips": 0,
+    "textures": [],
+    "limit": "FIXTURE AUTORAL — perfil de teste, não asset do jogo"
+  }
+]

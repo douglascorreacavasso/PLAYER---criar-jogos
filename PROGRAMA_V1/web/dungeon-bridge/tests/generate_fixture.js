@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const d=path.resolve(__dirname,'../assets'),out=d+'/fixture';
+const V=[-.3,-.3,-.3,.3,-.3,-.3,.3,.3,-.3,-.3,.3,-.3,-.3,-.3,.3,.3,-.3,.3,.3,.3,.3,-.3,.3,.3];
+const I=[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,3,7,6,3,6,2,0,4,7,0,7,3,1,2,6,1,6,5];
+const n=(nome,pai,malha,t)=>({nome,pai,t,r:[0,0,0,1],s:[1,1,1],malha});
+const m={formato:'rip-modelo/1',nome:'fixture-geometrica-autoral',pixel:true,origem:'created-by-generate_fixture.js',raizes:[0],nos:[n('base',-1,0,[0,0,0]),n('hinge',0,-1,[.5,0,0]),n('arm',1,0,[.58,0,0])],malhas:[[{v:V,n:[],uv:[],i:I,mat:0}]],mats:[{nome:'authorial solid',tex:null,cor:[.14,.65,.9,1],emissao:[0,0,0],corte:null,transp:false,duplo:false}],anims:[]};
+const raw=JSON.stringify(m);fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/fixture.rmodelo.json',raw);
+const meta={id:920006,slug:'mutant-iron-golem',model:'fixture/fixture.rmodelo.json',status:'preview',sourceSha:sha(raw),rmodeloSha:sha(raw),nodes:3,meshes:1,verts:8,clips:0,textures:[],limit:'FIXTURE AUTORAL — perfil de teste, não asset do jogo'};
+fs.writeFileSync(d+'/catalog.json',JSON.stringify([meta],null,2));
