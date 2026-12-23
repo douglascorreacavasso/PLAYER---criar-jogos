@@ -37,6 +37,7 @@ function pixel(){
 }
 const lessonCards=()=>grid(3,card('1. Introdução ao Motor',game(4)+btn('Ver mesa','c','go-1'))+card('2. Física e Mecânicas',curve('jump')+btn('Abrir laboratório','c','go-7'))+card('3. Áudio e Música',waves(1)+btn('Abrir estúdio','v','go-36')));
 function page(i){
+ if(i>42)return one('<section class="panel expansion-panel"><div class="exp-host" aria-label="Bancada nova"></div></section>');
  switch(i){
  case 1:return mapR('22% 24% 1fr','53% 1fr',[
   P(C(1,1,2,4),box('Escreva como você quer o jogo',muted('Conte a história, o cenário e as regras. Nenhuma interpretação automática nesta versão.')+'<textarea class="text story" aria-label="Rascunho visual">Um gato cruza uma cidade de caixas e encontra três lanternas.</textarea>'+btn('Gerar jogo com IA','tone'))),

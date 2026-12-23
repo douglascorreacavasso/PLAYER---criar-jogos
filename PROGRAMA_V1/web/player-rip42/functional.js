@@ -130,6 +130,6 @@ function render(id,open=false){
  window.playerDesignLab?.attach(id,{bar,run,on,project,download,jump,launch,status,applyDesign:p=>{const valid=PlayerGameplayAudit.inspect(p);if(!valid.ok)throw Error(valid.errors.join('; '));replaceGrid(p.fases[0].mapa,p.regras);}});
  bar.append(status);drawer.append(bar);work.append(drawer);
 }
-window.playerDraft={supported:i=>pages.has(i),requestPlay:()=>{pending=true;},render,captureCanvas:(c,k)=>{d[k]=c.toDataURL();},restoreCanvas:(c,k)=>{if(!d[k])return;const i=new Image();i.onload=()=>{if(c.isConnected)c.getContext('2d').drawImage(i,0,0);};i.src=d[k];}};
+window.playerDraft={getProjectSnapshot:()=>clone(project()),supported:i=>pages.has(i),requestPlay:()=>{pending=true;},render,captureCanvas:(c,k)=>{d[k]=c.toDataURL();},restoreCanvas:(c,k)=>{if(!d[k])return;const i=new Image();i.onload=()=>{if(c.isConnected)c.getContext('2d').drawImage(i,0,0);};i.src=d[k];}};
 addEventListener('pagehide',stop);window.dispatchEvent(new Event('hashchange'));
 })();
