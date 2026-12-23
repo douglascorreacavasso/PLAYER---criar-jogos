@@ -1,0 +1,75 @@
+{
+  "schema": "player.design-mobile.receipt/1",
+  "baseF6": "604935117692465becb8edf7b75707fa676630be",
+  "mobile": "607303954e7f6814ca8f7cf55553b460b79002a7",
+  "design": "0df89a63f6e44565b24cc912aadcce26ff07eb34",
+  "runtime": "Windows Edge headless, loopback, perfil separado",
+  "unit": {
+    "design": [
+      20,
+      20
+    ],
+    "mobile": [
+      35,
+      35
+    ],
+    "androidFixture": [
+      7,
+      7
+    ],
+    "cross": [
+      8,
+      8
+    ]
+  },
+  "browser": {
+    "design": {
+      "pass": 15,
+      "total": 15,
+      "jsErrors": 0,
+      "httpErrors": 0,
+      "networkGate": "not measured"
+    },
+    "mobile": {
+      "pass": 20,
+      "total": 21,
+      "jsErrors": 0,
+      "networkGate": false,
+      "observedExternalRequests": 72,
+      "externalOrigin": "Kaspersky-domain"
+    },
+    "cross": {
+      "pass": 11,
+      "total": 12,
+      "jsErrors": 0,
+      "networkGate": false,
+      "externalOrigin": "Kaspersky-domain"
+    }
+  },
+  "crossProof": {
+    "exactBefore": 141,
+    "exactAfter": 144,
+    "cells": 144,
+    "newCoins": 3,
+    "goalCoins": 4,
+    "transferFrom": 39,
+    "alternateEntry": 29,
+    "mobileTouchWin": true,
+    "exportOfflineWin": true,
+    "actualWinReason": "pegou as moedas",
+    "routes": 42,
+    "designEntries": [
+      10,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "androidExecuted": false,
+  "apkRuntimeInstalled": false,
+  "mainModified": false,
+  "installationModified": false,
+  "protectionModified": false,
+  "scope": "fixture autoral somente; nenhum dado privado ou código de terceiros; gate de rede reprovado"
+}
