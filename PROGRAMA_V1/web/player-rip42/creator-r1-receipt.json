@@ -1,0 +1,1294 @@
+{
+  "checks": [
+    "6/6 holdout A sem vitória e com alerta nativo",
+    "6/6 B vitória real, meta fixa, exata falta adicionada",
+    "abstenção posições insuficientes",
+    "controle já venceu sem alterações",
+    "abstenção limite de reparo",
+    "evento arbitrário rejeitado",
+    "testes não alteram rascunho",
+    "aplicação nativa somente explícita",
+    "rollback exato",
+    "54/54 rotas e controles preservados",
+    "dados preservados",
+    "sem erros JS/console/HTTP"
+  ],
+  "passed": 12,
+  "holdout": [
+    {
+      "A": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 117,
+              "P": 1,
+              "o": 1,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            }
+          ],
+          "win": false
+        },
+        "goal": 3,
+        "decision": "sem alteração",
+        "status": "baseline sem vitória",
+        "candidate": null,
+        "changes": [],
+        "project": null
+      },
+      "B": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 117,
+              "P": 1,
+              "o": 1,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            }
+          ],
+          "win": false
+        },
+        "goal": 3,
+        "decision": "Mantida a meta de 3; adição de 2 moedas nos espaços autorizados, sem tocar início, chegada ou terreno.",
+        "status": "candidata testada — não aplicada",
+        "candidate": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "counts": {
+              ".": 115,
+              "P": 1,
+              "o": 3,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "vitória observada",
+              "steps": 106,
+              "coins": 3
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": true
+        },
+        "changes": [
+          {
+            "x": 7,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          },
+          {
+            "x": 13,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          }
+        ],
+        "project": {
+          "nome": "Percurso autoral de moedas",
+          "dimensao": "2d",
+          "genero": "plataforma",
+          "tile": 32,
+          "faseAtual": 0,
+          "fases": [
+            {
+              "nome": "Desafio dos cristais",
+              "mapa": [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                ".P.o...o.....o.....F....",
+                "########################"
+              ]
+            }
+          ],
+          "regras": {
+            "vidas": 3,
+            "tempo": 0,
+            "meta": {
+              "tipo": "moedas",
+              "n": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "A": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 116,
+              "P": 1,
+              "o": 2,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": false
+        },
+        "goal": 4,
+        "decision": "sem alteração",
+        "status": "baseline sem vitória",
+        "candidate": null,
+        "changes": [],
+        "project": null
+      },
+      "B": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 116,
+              "P": 1,
+              "o": 2,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": false
+        },
+        "goal": 4,
+        "decision": "Mantida a meta de 4; adição de 2 moedas nos espaços autorizados, sem tocar início, chegada ou terreno.",
+        "status": "candidata testada — não aplicada",
+        "candidate": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "counts": {
+              ".": 114,
+              "P": 1,
+              "o": 4,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "vitória observada",
+              "steps": 116,
+              "coins": 4
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 3
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 3
+            }
+          ],
+          "win": true
+        },
+        "changes": [
+          {
+            "x": 11,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          },
+          {
+            "x": 15,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          }
+        ],
+        "project": {
+          "nome": "Percurso autoral de moedas",
+          "dimensao": "2d",
+          "genero": "plataforma",
+          "tile": 32,
+          "faseAtual": 0,
+          "fases": [
+            {
+              "nome": "Desafio dos cristais",
+              "mapa": [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "..P...o..o.o...o.....F..",
+                "########################"
+              ]
+            }
+          ],
+          "regras": {
+            "vidas": 3,
+            "tempo": 0,
+            "meta": {
+              "tipo": "moedas",
+              "n": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "A": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 118,
+              "P": 1,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            }
+          ],
+          "win": false
+        },
+        "goal": 4,
+        "decision": "sem alteração",
+        "status": "baseline sem vitória",
+        "candidate": null,
+        "changes": [],
+        "project": null
+      },
+      "B": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 118,
+              "P": 1,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            }
+          ],
+          "win": false
+        },
+        "goal": 4,
+        "decision": "Mantida a meta de 4; adição de 4 moedas nos espaços autorizados, sem tocar início, chegada ou terreno.",
+        "status": "candidata testada — não aplicada",
+        "candidate": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "counts": {
+              ".": 114,
+              "P": 1,
+              "o": 4,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "vitória observada",
+              "steps": 125,
+              "coins": 4
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "vitória observada",
+              "steps": 125,
+              "coins": 4
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": true
+        },
+        "changes": [
+          {
+            "x": 8,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          },
+          {
+            "x": 10,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          },
+          {
+            "x": 14,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          },
+          {
+            "x": 17,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          }
+        ],
+        "project": {
+          "nome": "Percurso autoral de moedas",
+          "dimensao": "2d",
+          "genero": "plataforma",
+          "tile": 32,
+          "faseAtual": 0,
+          "fases": [
+            {
+              "nome": "Desafio dos cristais",
+              "mapa": [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "...P....o.o...o..o..F...",
+                "########################"
+              ]
+            }
+          ],
+          "regras": {
+            "vidas": 3,
+            "tempo": 0,
+            "meta": {
+              "tipo": "moedas",
+              "n": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "A": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 117,
+              "P": 1,
+              "o": 1,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": false
+        },
+        "goal": 2,
+        "decision": "sem alteração",
+        "status": "baseline sem vitória",
+        "candidate": null,
+        "changes": [],
+        "project": null
+      },
+      "B": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 117,
+              "P": 1,
+              "o": 1,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": false
+        },
+        "goal": 2,
+        "decision": "Mantida a meta de 2; adição de 1 moedas nos espaços autorizados, sem tocar início, chegada ou terreno.",
+        "status": "candidata testada — não aplicada",
+        "candidate": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "counts": {
+              ".": 116,
+              "P": 1,
+              "o": 2,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "vitória observada",
+              "steps": 52,
+              "coins": 2
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": true
+        },
+        "changes": [
+          {
+            "x": 7,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          }
+        ],
+        "project": {
+          "nome": "Percurso autoral de moedas",
+          "dimensao": "2d",
+          "genero": "plataforma",
+          "tile": 32,
+          "faseAtual": 0,
+          "fases": [
+            {
+              "nome": "Desafio dos cristais",
+              "mapa": [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                ".P..o..o..........F.....",
+                "########################"
+              ]
+            }
+          ],
+          "regras": {
+            "vidas": 3,
+            "tempo": 0,
+            "meta": {
+              "tipo": "moedas",
+              "n": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "A": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 116,
+              "P": 1,
+              "o": 2,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            }
+          ],
+          "win": false
+        },
+        "goal": 5,
+        "decision": "sem alteração",
+        "status": "baseline sem vitória",
+        "candidate": null,
+        "changes": [],
+        "project": null
+      },
+      "B": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 116,
+              "P": 1,
+              "o": 2,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 0
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            }
+          ],
+          "win": false
+        },
+        "goal": 5,
+        "decision": "Mantida a meta de 5; adição de 3 moedas nos espaços autorizados, sem tocar início, chegada ou terreno.",
+        "status": "candidata testada — não aplicada",
+        "candidate": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "counts": {
+              ".": 113,
+              "P": 1,
+              "o": 5,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "vitória observada",
+              "steps": 152,
+              "coins": 5
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 3
+            }
+          ],
+          "win": true
+        },
+        "changes": [
+          {
+            "x": 13,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          },
+          {
+            "x": 17,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          },
+          {
+            "x": 19,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          }
+        ],
+        "project": {
+          "nome": "Percurso autoral de moedas",
+          "dimensao": "2d",
+          "genero": "plataforma",
+          "tile": 32,
+          "faseAtual": 0,
+          "fases": [
+            {
+              "nome": "Desafio dos cristais",
+              "mapa": [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "..P..o....o..o...o.o..F.",
+                "########################"
+              ]
+            }
+          ],
+          "regras": {
+            "vidas": 3,
+            "tempo": 0,
+            "meta": {
+              "tipo": "moedas",
+              "n": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "A": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 117,
+              "P": 1,
+              "o": 1,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": false
+        },
+        "goal": 3,
+        "decision": "sem alteração",
+        "status": "baseline sem vitória",
+        "candidate": null,
+        "changes": [],
+        "project": null
+      },
+      "B": {
+        "schema": "player.creator-receipt/1",
+        "baseline": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [
+              "Meta de moedas incompatível com a quantidade na fase"
+            ],
+            "counts": {
+              ".": 117,
+              "P": 1,
+              "o": 1,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 1
+            }
+          ],
+          "win": false
+        },
+        "goal": 3,
+        "decision": "Mantida a meta de 3; adição de 2 moedas nos espaços autorizados, sem tocar início, chegada ou terreno.",
+        "status": "candidata testada — não aplicada",
+        "candidate": {
+          "audit": {
+            "ok": true,
+            "errors": [],
+            "warnings": [],
+            "counts": {
+              ".": 115,
+              "P": 1,
+              "o": 3,
+              "F": 1,
+              "#": 24
+            },
+            "route": null,
+            "reachability": "não avaliada para este gênero",
+            "genre": "plataforma",
+            "phase": 0,
+            "scope": "análise estrutural; não prova jogabilidade"
+          },
+          "runs": [
+            {
+              "policy": "direita",
+              "status": "vitória observada",
+              "steps": 106,
+              "coins": 3
+            },
+            {
+              "policy": "saltos periódicos",
+              "status": "vitória observada",
+              "steps": 107,
+              "coins": 3
+            },
+            {
+              "policy": "saltos frequentes",
+              "status": "inconclusivo no limite",
+              "steps": 900,
+              "coins": 2
+            }
+          ],
+          "win": true
+        },
+        "changes": [
+          {
+            "x": 11,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          },
+          {
+            "x": 16,
+            "y": 4,
+            "from": ".",
+            "to": "o"
+          }
+        ],
+        "project": {
+          "nome": "Percurso autoral de moedas",
+          "dimensao": "2d",
+          "genero": "plataforma",
+          "tile": 32,
+          "faseAtual": 0,
+          "fases": [
+            {
+              "nome": "Desafio dos cristais",
+              "mapa": [
+                "........................",
+                "........................",
+                "........................",
+                "........................",
+                "....P...o..o....o......F",
+                "########################"
+              ]
+            }
+          ],
+          "regras": {
+            "vidas": 3,
+            "tempo": 0,
+            "meta": {
+              "tipo": "moedas",
+              "n": 3
+            }
+          }
+        }
+      }
+    }
+  ],
+  "controls": {
+    "a": {
+      "schema": "player.creator-receipt/1",
+      "baseline": {
+        "audit": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "Meta de moedas incompatível com a quantidade na fase"
+          ],
+          "counts": {
+            ".": 117,
+            "P": 1,
+            "o": 1,
+            "F": 1,
+            "#": 24
+          },
+          "route": null,
+          "reachability": "não avaliada para este gênero",
+          "genre": "plataforma",
+          "phase": 0,
+          "scope": "análise estrutural; não prova jogabilidade"
+        },
+        "runs": [
+          {
+            "policy": "direita",
+            "status": "inconclusivo no limite",
+            "steps": 900,
+            "coins": 1
+          },
+          {
+            "policy": "saltos periódicos",
+            "status": "inconclusivo no limite",
+            "steps": 900,
+            "coins": 1
+          },
+          {
+            "policy": "saltos frequentes",
+            "status": "inconclusivo no limite",
+            "steps": 900,
+            "coins": 1
+          }
+        ],
+        "win": false
+      },
+      "goal": 3,
+      "decision": "sem alteração",
+      "status": "abstenção: posições autorizadas livres insuficientes",
+      "candidate": null,
+      "changes": [],
+      "project": null
+    },
+    "b": {
+      "schema": "player.creator-receipt/1",
+      "baseline": {
+        "audit": {
+          "ok": true,
+          "errors": [],
+          "warnings": [],
+          "counts": {
+            ".": 117,
+            "P": 1,
+            "o": 1,
+            "F": 1,
+            "#": 24
+          },
+          "route": null,
+          "reachability": "não avaliada para este gênero",
+          "genre": "plataforma",
+          "phase": 0,
+          "scope": "análise estrutural; não prova jogabilidade"
+        },
+        "runs": [
+          {
+            "policy": "direita",
+            "status": "vitória observada",
+            "steps": 33,
+            "coins": 1
+          },
+          {
+            "policy": "saltos periódicos",
+            "status": "vitória observada",
+            "steps": 42,
+            "coins": 1
+          },
+          {
+            "policy": "saltos frequentes",
+            "status": "vitória observada",
+            "steps": 39,
+            "coins": 1
+          }
+        ],
+        "win": true
+      },
+      "goal": 1,
+      "decision": "sem alteração",
+      "status": "baseline venceu",
+      "candidate": null,
+      "changes": [],
+      "project": null
+    },
+    "c": {
+      "schema": "player.creator-receipt/1",
+      "baseline": {
+        "audit": {
+          "ok": true,
+          "errors": [],
+          "warnings": [
+            "Meta de moedas incompatível com a quantidade na fase"
+          ],
+          "counts": {
+            ".": 118,
+            "P": 1,
+            "F": 1,
+            "#": 24
+          },
+          "route": null,
+          "reachability": "não avaliada para este gênero",
+          "genre": "plataforma",
+          "phase": 0,
+          "scope": "análise estrutural; não prova jogabilidade"
+        },
+        "runs": [
+          {
+            "policy": "direita",
+            "status": "inconclusivo no limite",
+            "steps": 900,
+            "coins": 0
+          },
+          {
+            "policy": "saltos periódicos",
+            "status": "inconclusivo no limite",
+            "steps": 900,
+            "coins": 0
+          },
+          {
+            "policy": "saltos frequentes",
+            "status": "inconclusivo no limite",
+            "steps": 900,
+            "coins": 0
+          }
+        ],
+        "win": false
+      },
+      "goal": 7,
+      "decision": "sem alteração",
+      "status": "abstenção: falha não explicada exclusivamente por falta de moedas",
+      "candidate": null,
+      "changes": [],
+      "project": null
+    },
+    "invalid": true
+  },
+  "external_hosts": [
+    "me.kis.v2.scr.kaspersky-labs.com"
+  ],
+  "external_count": 63,
+  "proof_hashes": {
+    "antes.png": "d219b008e78ed25a2bcc94424aa871d6e5af20e7ba5a2c952c9928870ece751c",
+    "aplicada.png": "7ebe904156d3da959b8e0098e31617e52ee5d79495ac212eb9802b82be0408c9",
+    "reparo.png": "c8df7d8cd7f39679d52b0fb2525ff2fdb4e82a5712418462838763dd0c34525c"
+  },
+  "errors": [],
+  "console": [],
+  "http": [],
+  "not_promoted": true,
+  "installed": false
+}

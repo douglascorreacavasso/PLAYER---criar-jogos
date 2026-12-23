@@ -138,6 +138,7 @@ function attach(i,host){if(!host)return;const s=state(i),d=defs[i-43];host.repla
   note(right,'Sem conceder ouro/XP, executar missão ou alterar Dungeon.');
  }
  note(right,'Próximo contrato: '+d[3]);
+ globalThis.PlayerCreatorUI?.mount(i,host);
 }
 globalThis.PlayerExpansion={names,attach,download,count:names.length};
 })();

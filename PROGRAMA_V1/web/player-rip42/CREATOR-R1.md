@@ -1,0 +1,11 @@
+# PLAYER: criador especializado de percurso por moedas — candidata R1
+
+Base 0ffca3f301a280018fba4da2b08435c3d0d5e945. Integração inicial das mesas 44 (evento de vitória), 48 (prefab de moeda/posições), 54 (meta) por painel de contrato compartilhado. Os outros editores dessas mesas continuam prévias, não são compiladores genéricos. A tarefa de redesenhar 42 telas individualmente permanece aberta.
+
+Contrato estritamente declarativo: cenário autoral 24×6, uma meta inteira 1–12, uma moeda por prefab, posições explícitas, no máximo 6 adições; sem código, sem modificação do terreno, sem alteração de objetivo ou recompensas externas. As posições vazias precisam apoio inferior. Usa PlayerDesignCore.apply já existente e os motores reais PlayerGameplayAudit, Motor, PlayerGameplaySmoke; não simula sucesso. Primeiro teste não corrige; nova tentativa parte do déficit observado pela auditoria nativa, insere apenas a quantidade faltante e exige vitória observada. Abstenção se defeito não explicado por falta de moedas, posições insuficientes, limite ou nenhuma vitória em 900 passos por política. Não altera projeto sem botão explícito, permite reverter aplicação se o rascunho permaneceu igual; nenhuma gravação externa. Não é sistema geral de aprendizagem ou de missões/NPCs.
+
+## A/B e regressões
+
+Critérios fixos no script tests/player_creator_edge.py: seis mapas distintos de piso plano e metas fixas; A sem reparo, B uma tentativa declarativa, mesmos mapas/metas e políticas. Sucesso somente vitória observada no motor real preservando meta e número de mudanças exatamente igual ao déficit. A 0/6 e B 6/6; teste controle já vencia e não foi alterado. Abstenções em posições insuficientes, excesso de reparo, evento arbitrário rejeitado. A/B limitado a esta família, sem generalizar jogos complexos. 12/12 verificações reais Edge; 54 rotas preservadas, rollback exato, dados isolados intactos, zero erros console/página/HTTP. Recibo externo registra tráfego injetado se observado, sem desativar Kaspersky. Capturas antes/reparo/aplicada com hashes no recibo.
+
+Próximo: aplicar receitas de outros gêneros, compilar FSM e outras condições só após contrato validado, e manter abstenção para cenários desconhecidos. Não instalar nem promover.
