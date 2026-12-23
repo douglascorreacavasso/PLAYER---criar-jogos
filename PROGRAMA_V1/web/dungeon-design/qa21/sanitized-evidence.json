@@ -1,0 +1,1068 @@
+{
+  "schema": "qa21-public-evidence/1",
+  "status": "runtime-vetoed",
+  "offline_summary": {
+    "previous_pass": 41,
+    "previous_total": 45,
+    "current_pass": 140,
+    "current_total": 140,
+    "qa19_pure": 1858,
+    "candidate_compile_errors": 0,
+    "legacy_warnings": 14,
+    "rows": 46,
+    "runtime_approved": 0
+  },
+  "checks": [
+    {
+      "check": "prisma bounding box preserved",
+      "passed": true
+    },
+    {
+      "check": "prisma density band",
+      "passed": true
+    },
+    {
+      "check": "prisma silhouette band",
+      "passed": true
+    },
+    {
+      "check": "prisma palette proximity",
+      "passed": true
+    },
+    {
+      "check": "prisma mesh integrity",
+      "passed": true
+    },
+    {
+      "check": "tesoureiro bounding box preserved",
+      "passed": true
+    },
+    {
+      "check": "tesoureiro density band",
+      "passed": true
+    },
+    {
+      "check": "tesoureiro silhouette band",
+      "passed": true
+    },
+    {
+      "check": "tesoureiro palette proximity",
+      "passed": true
+    },
+    {
+      "check": "tesoureiro mesh integrity",
+      "passed": true
+    },
+    {
+      "check": "relogio bounding box preserved",
+      "passed": true
+    },
+    {
+      "check": "relogio density band",
+      "passed": true
+    },
+    {
+      "check": "relogio silhouette band",
+      "passed": true
+    },
+    {
+      "check": "relogio palette proximity",
+      "passed": true
+    },
+    {
+      "check": "relogio mesh integrity",
+      "passed": true
+    },
+    {
+      "check": "eco bounding box preserved",
+      "passed": true
+    },
+    {
+      "check": "eco density band",
+      "passed": true
+    },
+    {
+      "check": "eco silhouette band",
+      "passed": true
+    },
+    {
+      "check": "eco palette proximity",
+      "passed": true
+    },
+    {
+      "check": "eco mesh integrity",
+      "passed": true
+    },
+    {
+      "check": "cofre bounding box preserved",
+      "passed": true
+    },
+    {
+      "check": "cofre density band",
+      "passed": true
+    },
+    {
+      "check": "cofre silhouette band",
+      "passed": true
+    },
+    {
+      "check": "cofre palette proximity",
+      "passed": true
+    },
+    {
+      "check": "cofre mesh integrity",
+      "passed": true
+    },
+    {
+      "check": "fonte bounding box preserved",
+      "passed": true
+    },
+    {
+      "check": "fonte density band",
+      "passed": true
+    },
+    {
+      "check": "fonte silhouette band",
+      "passed": true
+    },
+    {
+      "check": "fonte palette proximity",
+      "passed": true
+    },
+    {
+      "check": "fonte mesh integrity",
+      "passed": true
+    },
+    {
+      "check": "biblioteca bounding box preserved",
+      "passed": true
+    },
+    {
+      "check": "biblioteca density band",
+      "passed": true
+    },
+    {
+      "check": "biblioteca silhouette band",
+      "passed": true
+    },
+    {
+      "check": "biblioteca palette proximity",
+      "passed": true
+    },
+    {
+      "check": "biblioteca mesh integrity",
+      "passed": true
+    },
+    {
+      "check": "alambique bounding box preserved",
+      "passed": true
+    },
+    {
+      "check": "alambique density band",
+      "passed": true
+    },
+    {
+      "check": "alambique silhouette band",
+      "passed": true
+    },
+    {
+      "check": "alambique palette proximity",
+      "passed": true
+    },
+    {
+      "check": "alambique mesh integrity",
+      "passed": true
+    },
+    {
+      "check": "corneta source size",
+      "passed": true
+    },
+    {
+      "check": "corneta area down",
+      "passed": true
+    },
+    {
+      "check": "corneta options spacing",
+      "passed": true
+    },
+    {
+      "check": "cozinha class balcao",
+      "passed": true
+    },
+    {
+      "check": "cozinha class tampo",
+      "passed": true
+    },
+    {
+      "check": "cozinha class fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha class panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha class gaveta",
+      "passed": true
+    },
+    {
+      "check": "cozinha class puxador",
+      "passed": true
+    },
+    {
+      "check": "cozinha class assento",
+      "passed": true
+    },
+    {
+      "check": "cozinha class pe",
+      "passed": true
+    },
+    {
+      "check": "cozinha class travessa",
+      "passed": true
+    },
+    {
+      "check": "cozinha class aro-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha class tampa-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha class puxador-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha class alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha class base-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha class apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha grouped cabinet/counter",
+      "passed": true
+    },
+    {
+      "check": "cozinha grouped stove + pot",
+      "passed": true
+    },
+    {
+      "check": "cozinha grouped stool x4",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint balcao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampo",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint aro-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampa-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint base-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint gaveta",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint balcao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampo",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint aro-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampa-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint base-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint gaveta",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint balcao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampo",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint aro-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampa-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint base-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint gaveta",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint balcao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampo",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint balcao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampo",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint aro-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampa-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint alca-panela",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint base-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint apoio-fogao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint gaveta",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint balcao",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint tampo",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint gaveta",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint puxador",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint assento",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint pe",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint travessa",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint assento",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint pe",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint travessa",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint assento",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint pe",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint travessa",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint assento",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint pe",
+      "passed": true
+    },
+    {
+      "check": "cozinha reserved footprint travessa",
+      "passed": true
+    },
+    {
+      "check": "corneta viewport 1280x720",
+      "passed": true
+    },
+    {
+      "check": "corneta viewport 1920x1080",
+      "passed": true
+    },
+    {
+      "check": "corneta viewport 2560x1440",
+      "passed": true
+    },
+    {
+      "check": "corneta viewport 3440x1440",
+      "passed": true
+    },
+    {
+      "check": "cozinha anatomy unchanged",
+      "passed": true
+    }
+  ],
+  "previous_failed": [
+    {
+      "check": "prisma palette proximity",
+      "passed": false,
+      "detail": "quantized UV face sample; not final shader"
+    },
+    {
+      "check": "relogio density band",
+      "passed": false,
+      "detail": "30.12 vs native 135.26; provisional 0.25x-4x"
+    },
+    {
+      "check": "cofre silhouette band",
+      "passed": false,
+      "detail": "[0.871, 0.893, 0.884]"
+    },
+    {
+      "check": "alambique silhouette band",
+      "passed": false,
+      "detail": "[0.723, 0.959, 0.64]"
+    }
+  ],
+  "items": [
+    {
+      "item": "prisma",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native rendering/animation and gameplay not executed; only offline visual candidate",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "tesoureiro",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native rendering/animation and gameplay not executed; only offline visual candidate",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "relogio",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native rendering/animation and gameplay not executed; only offline visual candidate",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "eco",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native rendering/animation and gameplay not executed; only offline visual candidate",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "cofre",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native rendering/animation and gameplay not executed; only offline visual candidate",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "fonte",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native rendering/animation and gameplay not executed; only offline visual candidate",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "biblioteca",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native rendering/animation and gameplay not executed; only offline visual candidate",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "alambique",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native rendering/animation and gameplay not executed; only offline visual candidate",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Corneta 200",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "56px candidate code builds; research/behavior and scale in game not exercised",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Corneta 500",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "56px candidate code builds; research/behavior and scale in game not exercised",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Cozinha/cafe 910005",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "all component budgets and reserved footprints pass offline for shared anatomy; actual shell/anchor/seat clearance and material need isolated integration",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Cozinha/cafe 910006",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "all component budgets and reserved footprints pass offline for shared anatomy; actual shell/anchor/seat clearance and material need isolated integration",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Cozinha/cafe 910105",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "all component budgets and reserved footprints pass offline for shared anatomy; actual shell/anchor/seat clearance and material need isolated integration",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Cozinha/cafe 910106",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": true,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "all component budgets and reserved footprints pass offline for shared anatomy; actual shell/anchor/seat clearance and material need isolated integration",
+      "offline_verdict": "SIM",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Mesa 4 lugares",
+      "measured_native": true,
+      "geometry_candidate": true,
+      "geometry_pre_gate": false,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "native Camping Spot measured, candidate seating predicate only, team/state side effects unproved",
+      "offline_verdict": "NAO - sem prova suficiente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Auto reorganizacao",
+      "geometry_candidate": false,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "1272 pure QA20 cases; transaction native and day ledger not bound",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Mente coletiva",
+      "geometry_candidate": false,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "contract tested; actual hero group/energy/Panic and coordination not tested",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Motor neural layout/monstros/herois",
+      "geometry_candidate": false,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "holdout synthetic and real weights; no native action integration",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "Aprendizado hereditario de ondas",
+      "geometry_candidate": false,
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "synthetic isolated proof; no real hero survival wave",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910001 Caveirona",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910002 Porta do Ás",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910003 Café isométrico",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910004 Café isométrico (sem paredes)",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910012 Corredor das Portas",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910013 Corredor de Casa",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910007 Corredor da Nave",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910008 Corredor de Hotel",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910009 Corredor Futurista 2019",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910010 Corredor Futurista",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910014 Pizzaria FNAF",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910015 Corredor classico - nivel 1",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910016 Corredor tecnologico",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910017 Hospital",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910018 Tunel sci-fi",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "910019 Corredor sci-fi compacto",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "source present, no QA21 native visual A/B or gameplay proof",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920001 Kraken",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "installed config present only; full visual/native validation pending",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920002 Tubarão",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "installed config present only; full visual/native validation pending",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920003 Arquiteto do Espelho",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "installed config present only; full visual/native validation pending",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920004 Ender Girl",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "QA17 candidate config only; no QA21 A/B gameplay or native style approval",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920005 Hay Golem",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "QA17 candidate config only; no QA21 A/B gameplay or native style approval",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920006 Mutant Iron Golem",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "QA17 candidate config only; no QA21 A/B gameplay or native style approval",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920007 Dragon",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "QA17 candidate config only; no QA21 A/B gameplay or native style approval",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920008 Scrap Robot",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "QA17 candidate config only; no QA21 A/B gameplay or native style approval",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920009 Titan Speakerman",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "QA17 candidate config only; no QA21 A/B gameplay or native style approval",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920010 Train Cho Cho Charles",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "QA17 candidate config only; no QA21 A/B gameplay or native style approval",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    },
+    {
+      "item": "920011 Zitra – Robô Gato",
+      "runtime": false,
+      "verdict": "NAO",
+      "reason": "QA17 candidate config only; no QA21 A/B gameplay or native style approval",
+      "offline_verdict": "NAO - nao avaliado visualmente",
+      "runtime_verdict": "NAO - sem execucao isolada"
+    }
+  ],
+  "learning": [
+    {
+      "rule": "Native visual reference compulsory",
+      "previous": "unmeasured QA20 visual claim",
+      "new": "measure native bbox, silhouette, triangles/surface and palette before certifying",
+      "evidence": "native resources.assets MeshFilter and UV sample",
+      "trained_neural": false
+    },
+    {
+      "rule": "Circular gameplay controls",
+      "previous": 92,
+      "new": 56,
+      "evidence": "actual native research 60, pause 40, build 80; candidate 56",
+      "trained_neural": false
+    },
+    {
+      "rule": "Physical shell unchanged",
+      "previous": "imported dense room geometry",
+      "new": "separate interior candidate with fixed anatomy; no runtime clearance claim",
+      "evidence": "63357 source triangles vs separately measured new interior",
+      "trained_neural": false
+    },
+    {
+      "rule": "Quatro falhas must close before pre-approval",
+      "previous": "Prisma palette, Relogio density, Cofre and Alambique silhouette failed",
+      "new": "palette warm calibrated, actual clock markers, less solid chest/machine silhouettes; fixed pre-gate thresholds unchanged",
+      "evidence": "veto-round1.json and current pre-gates",
+      "trained_neural": false
+    },
+    {
+      "rule": "Compare furniture compositions, never whole shell with only interior",
+      "previous": "63357 vs interior-only ambiguous",
+      "new": "16 approximate class comparisons and 3 grouped station budgets with 74 footprint checks",
+      "evidence": "kitchen-composition.json, kitchen-groups.json, kitchen-placement.json",
+      "trained_neural": false
+    }
+  ],
+  "source_test_receipt": {
+    "actual_project_store_save": true,
+    "readback": true,
+    "qa20_revision": 3,
+    "qa21_revision": 2,
+    "isolated_test_store": true,
+    "autonomous_generation": false,
+    "neural_training": false,
+    "private_full_checklist_sha256": "c3785b86a638a4b165cdcbcfd4566af3de8d09f7a550f1e4ac54bb0b3b7e7af6"
+  },
+  "candidate_build_sha256": "16E64C614CC3A0D49DA174272714FFEC3412D6F1B1362D4FBA0C0BE83D1DA54F",
+  "catalog_sha256": "6bc00810bb2def0c1f74b9674cc3d2d54d2bb08ef450e2be7eaf1e676ed622f5",
+  "comparison_scope": "approximate native metrics and offline authored geometry; no live shader, animation, UI or gameplay execution; private references excluded"
+}

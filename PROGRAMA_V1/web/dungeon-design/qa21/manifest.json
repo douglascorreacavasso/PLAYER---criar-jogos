@@ -1,0 +1,26 @@
+{
+  "interior_recipe.py": {
+    "sha256": "d5aa75c4e78585cb38742f6d338b65505b20d80e5466b6edd79d18cd4314ca94",
+    "bytes": 3765
+  },
+  "Modos.cs": {
+    "sha256": "4b085fe22b32188e29699962e86a28247e18711e04fda5f5c9c8c7fda15c14b7",
+    "bytes": 21074
+  },
+  "player-dungeon-catalog.json": {
+    "sha256": "6bc00810bb2def0c1f74b9674cc3d2d54d2bb08ef450e2be7eaf1e676ed622f5",
+    "bytes": 62721
+  },
+  "Q19CatalogData.cs": {
+    "sha256": "09c7592c8d55501a05875bdaae4e3309fb6bf95cab69560e2a85059eefa13ab9",
+    "bytes": 3721
+  },
+  "README.md": {
+    "sha256": "a3e028400bdec917ecf7b1e55317768a6c1b17a902bd8ab9f28e6d3979e092cc",
+    "bytes": 2351
+  },
+  "sanitized-evidence.json": {
+    "sha256": "10f4daec33730996bb2d347e5154659a5a9f5d783f36779a168bdd1e09e69bfe",
+    "bytes": 31225
+  }
+}

@@ -1,0 +1,19 @@
+using System;using System.Collections.Generic;using System.Linq;using System.IO;using Newtonsoft.Json.Linq;using PlayerDungeonDesign;
+namespace RipMod {public static class Q19CatalogData{
+public const string Pin="6bc00810bb2def0c1f74b9674cc3d2d54d2bb08ef450e2be7eaf1e676ed622f5";public const string EcoName="player-autoral-eco-orbe",FonteName="player-autoral-fonte-agilidade";public static Dictionary<string,JObject> Parse(byte[] bytes){var models=new Dictionary<string,JObject>();
+  if(!ReviewContracts.VerifyPinnedBytes(bytes,Pin))throw new InvalidDataException("catalog hash");var j=JObject.Parse(System.Text.Encoding.UTF8.GetString(bytes));if((string)j["schema"]!=ReviewContracts.Schema||(int)j["version"]!=1||(string)j["target"]!="native-review-only")throw new InvalidDataException("schema");
+  var c=(JArray)j["catalog"];var a=(JArray)j["assets"];if(c.Count!=8||a.Count!=8||c.Select(x=>(int)x["id"]).Distinct().Count()!=8||a.Select(x=>(int)x["id"]).Distinct().Count()!=8)throw new InvalidDataException("ids");
+  foreach(int id in new[]{Q19Rules.Eco,Q19Rules.Fonte}){var spec=c.Single(x=>(int)x["id"]==id);var asset=a.Single(x=>(int)x["id"]==id);var idName=id==Q19Rules.Eco?EcoName:FonteName;var m=(JObject)asset["rmodelo"];
+   if((string)spec["authority"]!="native-review-only"||(string)spec["mechanic"]!="sequence"||(string)spec["kind"]!=(id==Q19Rules.Eco?"monster":"machine")||(int)spec["window"]!=Q19Rules.Window(id)||(int)spec["cooldown"]!=Q19Rules.Cooldown(id)||(int)spec["maxGold"]!=Q19Rules.Gold(id)||!spec["pattern"].Select(x=>(string)x).SequenceEqual(Q19Rules.Pattern(id).Select(x=>x==1?"right":"left"))||!ValidateModel(m,idName))throw new InvalidDataException("spec/model");models.Add(idName,m);}
+return models;}
+ static bool Num(JToken x,float max){var n=(float)x;return Q19Rules.Finite(n)&&Math.Abs(n)<=max;}
+ static bool Vec(JToken t,int count,float max)=>t is JArray a&&a.Count==count&&a.All(x=>Num(x,max));
+ static bool ValidateModel(JObject m,string name){if((string)m["formato"]!="rip-modelo/1"||(string)m["nome"]!=name||(string)m["origem"]!="PLAYER QA21 geometria autoral, calibrada por metricas privadas")return false;var ns=(JArray)m["nos"];var ms=(JArray)m["malhas"];var mats=(JArray)m["mats"];if(ns.Count<1||ns.Count>32||ms.Count<1||ms.Count>16||mats.Count<1||mats.Count>16)return false;
+  for(int i=0;i<ns.Count;i++){var n=ns[i];int p=(int)n["pai"],mi=(int)n["malha"];if(p>=i||p< -1||mi< -1||mi>=ms.Count||!Vec(n["t"],3,10)||!Vec(n["r"],4,1.001f)||!Vec(n["s"],3,4)||n["s"].Any(x=>(float)x<=0)||Math.Abs(n["r"].Sum(x=>(float)x*(float)x)-1)>.002f)return false;}
+  if(!m["raizes"].Select(x=>(int)x).SequenceEqual(Enumerable.Range(0,ns.Count).Where(i=>(int)ns[i]["pai"]==-1)))return false;
+  foreach(var mat in mats)if(mat["tex"]==null||mat["tex"].Type!=JTokenType.Null||!Vec(mat["cor"],4,1)||!Vec(mat["emissao"],3,1))return false;
+  foreach(var mesh in ms)foreach(var pr in mesh){var v=(JArray)pr["v"];var ix=(JArray)pr["i"];int mi=(int)pr["mat"];if(v.Count<9||v.Count>3000||v.Count%3!=0||v.Any(x=>!Num(x,10))||ix.Count<3||ix.Count>10000||ix.Count%3!=0||ix.Any(x=>(int)x<0||(int)x>=v.Count/3)||mi<0||mi>=mats.Count)return false;}
+  foreach(var anim in (JArray)m["anims"]){float dur=(float)anim["dur"];if(dur<=0||dur>10||!Q19Rules.Finite(dur))return false;foreach(var k in (JArray)anim["canais"]){int ni=(int)k["no"];string type=(string)k["tipo"];var ts=k["tempos"].Select(x=>(float)x).ToArray();var vs=(JArray)k["valores"];if(ni<0||ni>=ns.Count||!(type=="r"||type=="t"||type=="s")||ts.Length<1||ts.Length>100||ts.Any(x=>!Q19Rules.Finite(x)||x<0||x>dur)||ts.Zip(ts.Skip(1),(a,b)=>b<=a).Any(x=>x)||vs.Count!=ts.Length*(type=="r"?4:3)||vs.Any(x=>!Num(x,10)))return false;}}
+  return true;
+ }
+}}
