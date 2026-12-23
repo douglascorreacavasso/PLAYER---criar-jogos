@@ -1,0 +1,74 @@
+{
+  "schema": "player-dungeon-design-proof/1",
+  "checks": 741,
+  "models": 8,
+  "baselineType": "synthetic-repeated-action-vs-correct-sequence",
+  "outcomes": {
+    "920100": {
+      "baselineGold": 0,
+      "solvedGold": 12,
+      "effects": [
+        "gold",
+        "focus"
+      ]
+    },
+    "920101": {
+      "baselineGold": 0,
+      "solvedGold": 18,
+      "effects": [
+        "gold"
+      ]
+    },
+    "920102": {
+      "baselineGold": 0,
+      "solvedGold": 16,
+      "effects": [
+        "gold",
+        "speed"
+      ]
+    },
+    "920103": {
+      "baselineGold": 0,
+      "solvedGold": 14,
+      "effects": [
+        "gold",
+        "focus"
+      ]
+    },
+    "930100": {
+      "baselineGold": 0,
+      "solvedGold": 20,
+      "effects": [
+        "gold"
+      ]
+    },
+    "930101": {
+      "baselineGold": 0,
+      "solvedGold": 3,
+      "effects": [
+        "gold",
+        "speed"
+      ]
+    },
+    "930102": {
+      "baselineGold": 0,
+      "solvedGold": 6,
+      "effects": [
+        "gold",
+        "focus"
+      ]
+    },
+    "930103": {
+      "baselineGold": 0,
+      "solvedGold": 8,
+      "effects": [
+        "gold",
+        "speed"
+      ]
+    }
+  },
+  "globalGoldBudgetConfirmed": 240,
+  "seededCases": 120,
+  "gameplayRuntime": "not-tested",
+  "bridgeBlob": "65b816846b671629f8a93f869e327105c31c4bec"
+}

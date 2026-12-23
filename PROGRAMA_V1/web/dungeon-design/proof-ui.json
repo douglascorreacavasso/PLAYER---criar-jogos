@@ -1,0 +1,5 @@
+{
+  "checks": 16,
+  "renderedFacesInStub": 180,
+  "mode": "Node DOM/canvas shim, no real browser or Unity"
+}
