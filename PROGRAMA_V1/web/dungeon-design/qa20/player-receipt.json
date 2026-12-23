@@ -1,0 +1,31 @@
+{
+  "schema": "player-native-project-store-receipt/1",
+  "saved": true,
+  "readback": true,
+  "actual_player_project_store": true,
+  "profile": "isolated-E",
+  "project": {
+    "id": "dungeon-tycoon-player-qa20",
+    "nome": "Dungeon Tycoon - desafio PLAYER QA20",
+    "description": "Cornetas, auto-organizacao, mente coletiva, mesas e aprendizado. Candidato offline; Unity nao executado.",
+    "authority": "manual-source-assisted-player",
+    "origin": "candidate/player-dungeon-design-qa18-r1",
+    "tests": {
+      "player_workshop": 741,
+      "qa20_pure": 1272,
+      "unity": false,
+      "compiled_native": true
+    },
+    "status": "candidate-only",
+    "blocked": [
+      "native-layout-transaction",
+      "native-group-energy-and-panic",
+      "native-persistent-day-ledger-binding",
+      "isolated-profile"
+    ],
+    "_rev": 2,
+    "salvo_em": "2026-12-23 16:36:41"
+  },
+  "autonomous_generation": false,
+  "proof_source_sha256": "ebf71e9e6abf18180628ab48691d6d74cdd6fd08140bc9c7b0454cf65ff0c789"
+}

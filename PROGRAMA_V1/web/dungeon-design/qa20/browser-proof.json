@@ -1,0 +1,9 @@
+{
+  "browser": "Edge headless isolated context",
+  "checks": 17,
+  "fourth_denied": true,
+  "distinct_stage_hashes": 4,
+  "js_errors": [],
+  "unity": false,
+  "input": "C# synthetic proof scenario"
+}
