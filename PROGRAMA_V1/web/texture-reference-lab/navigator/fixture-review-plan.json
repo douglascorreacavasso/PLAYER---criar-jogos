@@ -1,0 +1,157 @@
+{
+  "schema": "player-corridor-review-plan-v1",
+  "levels": {
+    "1": {
+      "level": 1,
+      "reference_id": "synthetic-fixture",
+      "choices": {
+        "floor": {
+          "id": "fixture-stone-1",
+          "recipe": {
+            "schema": 2,
+            "detail": 0.72,
+            "relief": 0.6,
+            "strokes": [],
+            "kind": "stone",
+            "level": 1,
+            "seed": 123,
+            "cols": 7,
+            "rows": 10,
+            "joint": 0.045,
+            "irregular": 0.25,
+            "wear": 0.2,
+            "moss": 0.15,
+            "wet": 0.1,
+            "rough": 0.83,
+            "metal": 0,
+            "color": "#b6a88f"
+          },
+          "source_id": "synthetic-fixture",
+          "review_status": "synthetic QA only"
+        }
+      }
+    },
+    "3": {
+      "level": 3,
+      "reference_id": "synthetic-fixture",
+      "choices": {
+        "floor": {
+          "id": "fixture-stone-3",
+          "recipe": {
+            "schema": 2,
+            "detail": 0.72,
+            "relief": 0.6,
+            "strokes": [],
+            "kind": "stone",
+            "level": 3,
+            "seed": 123,
+            "cols": 7,
+            "rows": 10,
+            "joint": 0.045,
+            "irregular": 0.25,
+            "wear": 0.2,
+            "moss": 0.15,
+            "wet": 0.1,
+            "rough": 0.83,
+            "metal": 0,
+            "color": "#b6a88f"
+          },
+          "source_id": "synthetic-fixture",
+          "review_status": "synthetic QA only"
+        }
+      }
+    },
+    "5": {
+      "level": 5,
+      "reference_id": "synthetic-fixture",
+      "choices": {
+        "floor": {
+          "id": "fixture-stone-5",
+          "recipe": {
+            "schema": 2,
+            "detail": 0.72,
+            "relief": 0.6,
+            "strokes": [],
+            "kind": "stone",
+            "level": 5,
+            "seed": 123,
+            "cols": 7,
+            "rows": 10,
+            "joint": 0.045,
+            "irregular": 0.25,
+            "wear": 0.2,
+            "moss": 0.15,
+            "wet": 0.1,
+            "rough": 0.83,
+            "metal": 0,
+            "color": "#b6a88f"
+          },
+          "source_id": "synthetic-fixture",
+          "review_status": "synthetic QA only"
+        }
+      }
+    },
+    "8": {
+      "level": 8,
+      "reference_id": "synthetic-fixture",
+      "choices": {
+        "floor": {
+          "id": "fixture-stone-8",
+          "recipe": {
+            "schema": 2,
+            "detail": 0.72,
+            "relief": 0.6,
+            "strokes": [],
+            "kind": "stone",
+            "level": 8,
+            "seed": 123,
+            "cols": 7,
+            "rows": 10,
+            "joint": 0.045,
+            "irregular": 0.25,
+            "wear": 0.2,
+            "moss": 0.15,
+            "wet": 0.1,
+            "rough": 0.83,
+            "metal": 0,
+            "color": "#b6a88f"
+          },
+          "source_id": "synthetic-fixture",
+          "review_status": "synthetic QA only"
+        }
+      }
+    },
+    "10": {
+      "level": 10,
+      "reference_id": "synthetic-fixture",
+      "choices": {
+        "floor": {
+          "id": "fixture-stone-10",
+          "recipe": {
+            "schema": 2,
+            "detail": 0.72,
+            "relief": 0.6,
+            "strokes": [],
+            "kind": "stone",
+            "level": 10,
+            "seed": 123,
+            "cols": 7,
+            "rows": 10,
+            "joint": 0.045,
+            "irregular": 0.25,
+            "wear": 0.2,
+            "moss": 0.15,
+            "wet": 0.1,
+            "rough": 0.83,
+            "metal": 0,
+            "color": "#b6a88f"
+          },
+          "source_id": "synthetic-fixture",
+          "review_status": "synthetic QA only"
+        }
+      }
+    }
+  },
+  "scope": "synthetic fixture, no private references or user-derived parameters",
+  "private_reference_images_embedded": false
+}
