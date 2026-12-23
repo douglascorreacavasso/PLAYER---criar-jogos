@@ -1,0 +1,10 @@
+"use strict";
+const fs=require("fs"),path=require("path"),os=require("os"),crypto=require("crypto");
+const [native,q]=process.argv.slice(2);
+const T=require(path.join(native,"texturas_core.js")),P=require(path.join(native,"texture_png.js"));
+(async()=>{if(os.freemem()<6*1024**3)throw Error("resource gate: free RAM below 6GiB");os.setPriority(0,os.constants.priority.PRIORITY_BELOW_NORMAL);
+ const start=Date.now(),p=T.preset("stone",10,42),size=8192;let progress=0;
+ const x=await P.encode(T,p,size,"height",{rows:8,onProgress:(y)=>{if(y-progress>=1024){progress=y;console.log(y+"/"+size)}}});
+ const f=path.join(q,"native-N10-height-8192.png"),b=Buffer.concat(x.parts.map(x=>Buffer.from(x)));fs.writeFileSync(f,b);
+ fs.writeFileSync(path.join(q,"native-8k-test.json"),JSON.stringify({map:"height",level:10,kind:"stone",size:x.width,bytes:b.length,elapsed_seconds:(Date.now()-start)/1000,sha256:crypto.createHash("sha256").update(b).digest("hex"),native:true,scope:"procedural map only, not scan or cinematic"},null,2));
+ console.log("done",b.length);})().catch(e=>{console.error(e);process.exitCode=1});
