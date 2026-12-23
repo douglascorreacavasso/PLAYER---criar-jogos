@@ -1,0 +1,8 @@
+# PLAYER - corredor naveg�vel A/B e auditoria
+Exportar: python build_navigator.py WEB_LAB_DIR MANIFEST_JSON OUTPUT_HTML. O gerador reutiliza o renderer R2 expl�cito do corredor (WebGL, material e geometria-base), substitui apenas o controlador de revis�o e produz HTML offline autocontido. O manifesto de propostas � privado e nunca entra no Git; schema player-corridor-review-plan-v1, n�veis 1/3/5/8/10, choices por superf�cie com id e recipe procedural pr�pria. Sem refer�ncia raw, voxel ou strokes incorporados.
+- 5 n�veis reais, mesma c�mera, luz, controles e geometria-base. Baseline � esquerda, candidata naveg�vel � direita, refer�ncia opcional por input local. N�vel e superf�cie identificados, feedback JSON, movimento por teclas e bot�es e reset.
+- 9 superf�cies, 42 tri�ngulos nos n�veis N1/N3/N5, 54.432 N8/N10. Mapas de pr�via at� 256px.
+- A/B alterou pixels em todos os n�veis e a navega��o alterou as duas vistas; reset pixel-exato. Zero erros JS e zero requisi��es externas observadas no teste isolado.
+- As propostas s�o aceitas pelo descritor em treino/holdout, N�O por veredito humano. O resultado n�o reproduz geometria da imagem: N1 n�o possui juntas modeladas da refer�ncia; N3 sem arco e tochas/lightmap real; N5 sem reflexo de piso molhado e luz de claraboia; N8 padr�o irregular mas sem realismo medido/arquitetura; N10 sem scan, GI, path tracing ou visual cinematogr�fico.
+- N�o repetir automaticamente os mesmos 236 itens. Novo lote somente ao adicionar refer�ncias autorizadas, receber feedback ou testar hip�tese nova. A exporta��o preserva originais, n�o escreve saves nem muda programas de produ��o.
+
