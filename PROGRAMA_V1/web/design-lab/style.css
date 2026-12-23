@@ -7,3 +7,5 @@
 .design-lab canvas{width:100%;height:auto;image-rendering:pixelated;background:#101925;cursor:crosshair}
 .design-lab canvas[hidden]{display:none}.design-lab pre{font:11px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1722;padding:5px;border-radius:4px;margin:0;color:#bbebff}
 @media(max-width:560px){.design-columns{grid-template-columns:1fr}}
+
+.design-lab .motriz-contour-panel{flex-basis:100%;min-width:0;padding:8px;background:#162533;border:1px solid #2b4358;border-radius:6px}.motriz-contour-panel summary{cursor:pointer;color:#82e2f0;font-weight:600}.motriz-contour-panel label{margin-top:5px}.motriz-contour-panel button{margin:5px 0}.motriz-contour-panel canvas{border:1px solid #34546b}.motriz-contour-panel pre{margin-top:5px}

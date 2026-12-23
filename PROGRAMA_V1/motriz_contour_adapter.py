@@ -10,7 +10,7 @@ def measure(b):
     if type(w)!=int or type(h)!=int or not 16<=w<=128 or not 16<=h<=128 or not isinstance(p,list) or len(p)!=w*h or any(type(x)!=int or x not in (0,255) for x in p):
         raise ValueError('Raster binário 16–128 px inválido')
     try:
-        if hashlib.sha256(Path(__file__).with_name('motriz_contour_native.py').read_bytes()).hexdigest()!=PIN:
+        if hashlib.sha256(Path(__file__).with_name('motriz_contour_native.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest()!=PIN:
             raise RuntimeError('Integridade do motor não conferida')
         import numpy as np
         from motriz_contour_native import executar

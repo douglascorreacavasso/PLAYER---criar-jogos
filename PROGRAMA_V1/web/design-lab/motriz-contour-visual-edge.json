@@ -1,0 +1,116 @@
+{
+  "checks": [
+    "motor checkout Windows hash LF canônico",
+    "CRLF real do checkout exercitado",
+    "não envia no carregamento/edição",
+    "default off / 503 e caixa preservada",
+    "galeria em C API http 200",
+    "galeria em C baseline",
+    "galeria em C área",
+    "galeria em C furos",
+    "galeria em C grade preservada",
+    "cruz central API http 200",
+    "cruz central baseline",
+    "cruz central área",
+    "cruz central furos",
+    "cruz central grade preservada",
+    "anel assimétrico API http 200",
+    "anel assimétrico baseline",
+    "anel assimétrico área",
+    "anel assimétrico furos",
+    "anel assimétrico grade preservada",
+    "dois blocos API http 200",
+    "dois blocos baseline",
+    "dois blocos área",
+    "dois blocos furos",
+    "dois blocos grade preservada",
+    "cantos ambíguos API http 200",
+    "cantos ambíguos baseline",
+    "cantos ambíguos abstém",
+    "cantos ambíguos grade preservada",
+    "uma chamada por clique",
+    "repetição idêntica",
+    "rollback desativa B",
+    "sem erro JS",
+    "sem erro inesperado de console",
+    "HTTP erros só 503 planejados",
+    "Edge real headless",
+    "dados/arquivos preservados"
+  ],
+  "pass": 36,
+  "cases": [
+    {
+      "case": "galeria em C",
+      "baseline": 400,
+      "measured": 208,
+      "result": "A: 400 px² (caixa) | B: 208 px² (maior objeto)\nÁrea marcada: 208 px² | Cobertura 100.0% | Furos: 0\nMOTRIZ 0.1.1 · pixel_corners · sem edição automática."
+    },
+    {
+      "case": "cruz central",
+      "baseline": 400,
+      "measured": 144,
+      "result": "A: 400 px² (caixa) | B: 144 px² (maior objeto)\nÁrea marcada: 144 px² | Cobertura 100.0% | Furos: 0\nMOTRIZ 0.1.1 · pixel_corners · sem edição automática."
+    },
+    {
+      "case": "anel assimétrico",
+      "baseline": 400,
+      "measured": 272,
+      "result": "A: 400 px² (caixa) | B: 272 px² (maior objeto)\nÁrea marcada: 272 px² | Cobertura 100.0% | Furos: 1\nMOTRIZ 0.1.1 · pixel_corners · sem edição automática."
+    },
+    {
+      "case": "dois blocos",
+      "baseline": 352,
+      "measured": 128,
+      "result": "A: 352 px² (caixa) | B: 128 px² (maior objeto)\nÁrea marcada: 192 px² | Cobertura 66.7% | Furos: 0\nMOTRIZ 0.1.1 · pixel_corners · sem edição automática."
+    },
+    {
+      "case": "cantos ambíguos",
+      "baseline": 384,
+      "measured": null,
+      "result": "A: 384 px². B: abstém (abster_topologia). Nenhuma forma aplicada."
+    }
+  ],
+  "responses": [
+    503,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    503
+  ],
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "http_errors": [
+    {
+      "status": 503,
+      "path": "/api/player/motriz/contour"
+    },
+    {
+      "status": 503,
+      "path": "/api/player/motriz/contour"
+    }
+  ],
+  "pageerrors": [],
+  "browser": "Microsoft Edge installed headless",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "native_http": true,
+  "scope": "author_raster_only",
+  "installed": false,
+  "promotion": "candidate_visual_gate_limited",
+  "screenshots": {
+    "abstencao-real-edge.png": "08c1986b11ba34f7a7117c0273ccf942d56b2c6e3e213c3699979e0966c81a64",
+    "bancada-real-edge.png": "c2dd71321ff4fac5dea09d454448b18d5569be20384205e14310f237c2ae98d4",
+    "contorno-real-edge.png": "4fcb72fa1e7f7b7293f87bf206ad86fb2ca1959481270be0c165712a239c8410"
+  }
+}

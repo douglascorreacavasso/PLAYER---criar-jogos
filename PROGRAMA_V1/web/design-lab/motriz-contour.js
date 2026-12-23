@@ -14,12 +14,12 @@
  }
  function attach(host,{readGrid}){
   const n=(tag,t,parent=host)=>{const e=document.createElement(tag);if(t)e.textContent=t;parent.append(e);return e;};
-  const section=n('details','');section.className='design-columns';n('summary','MOTRIZ · silhueta do componente (candidato opcional)',section);
+  const section=n('details','');section.className='motriz-contour-panel';n('summary','MOTRIZ · silhueta do componente (candidato opcional)',section);
   n('p','Raster da grade editada no PLAYER. A: caixa de seleção. B: contorno do maior objeto. Não analisa fotos, vídeos nem forma física; não aplica alterações.',section);
   const l=n('label','Componente para medir ',section),sel=n('select','',l);sel.setAttribute('aria-label','Componente MOTRIZ');
   for(const k of ['#','o','^','P','F']){const v=n('option',k,sel);v.value=k;}
   const button=n('button','Medir silhueta A/B',section);button.className='btn';button.type='button';
-  const canvas=n('canvas','',section);canvas.hidden=true;canvas.style.width='100%';canvas.style.imageRendering='pixelated';
+  const canvas=n('canvas','',section);canvas.hidden=true;canvas.setAttribute('aria-label','Silhueta do componente com caixa e contorno');canvas.style.width='100%';canvas.style.imageRendering='pixelated';
   const out=n('pre','Não executado.',section);out.className='motriz-contour-result';out.setAttribute('aria-live','polite');
   let rev=0; const reset=()=>{rev++;canvas.hidden=true;out.textContent='Grade/componente alterado; meça novamente.';};
   sel.addEventListener('change',reset);host.querySelector('textarea')?.addEventListener('input',reset);
