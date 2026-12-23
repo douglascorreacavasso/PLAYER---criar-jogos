@@ -31,6 +31,15 @@ function project(p){
  const q={nome:p.nome,dimensao:p.dimensao,genero:p.genero,tile,faseAtual:0,fases:[{nome:typeof phase.nome==='string'?phase.nome.slice(0,140):'Fase',mapa:phase.mapa.slice()}]};
  if(p.sprites?.jogador?.quadros){let count=0;const quadros={};for(const k of ['parado','andar','pular'])if(p.sprites.jogador.quadros[k]!==undefined){const ar=p.sprites.jogador.quadros[k];if(!Array.isArray(ar)||ar.length>8||!ar.every(x=>typeof x==='string'&&x.length<300000&&/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(x)))throw Error('Somente quadros PNG locais, até 8 por animação');count+=ar.length;quadros[k]=ar.slice();}if(count>24)throw Error('Limite de quadros');q.sprites={jogador:{fps:8,quadros}};}
  if(p.hud&&typeof p.hud==='object'){const hud={};for(const k of ['pontos','vida','tempo','tema','posicao'])if(typeof p.hud[k]==='string'&&/^[a-z0-9_-]{1,40}$/i.test(p.hud[k]))hud[k]=p.hud[k];q.hud=hud;}
+ // O rascunho Design usa regras declarativas do Motor, não scripts.
+ if(p.regras!==undefined){
+  const r=p.regras;if(!r||typeof r!=='object'||Array.isArray(r)||Object.keys(r).some(k=>!['vidas','meta','tempo'].includes(k)))throw Error('Regras fora do subconjunto móvel');
+  const vidas=r.vidas??3,tempo=r.tempo??0,m=r.meta??{tipo:'chegada',n:0},n=m?.n??0;
+  if(!m||typeof m!=='object'||Array.isArray(m)||Object.keys(m).some(k=>!['tipo','n'].includes(k))||!['chegada','moedas','tempo'].includes(m.tipo)||!Number.isInteger(vidas)||vidas<1||vidas>20||!Number.isInteger(tempo)||tempo<0||tempo>600||!Number.isInteger(n)||n<0)throw Error('Regras declarativas inválidas');
+  const coins=phase.mapa.join('').split('o').length-1;
+  if((m.tipo==='moedas'&&(n<1||n>coins))||(m.tipo==='tempo'&&tempo<1)||(m.tipo!=='moedas'&&n!==0))throw Error('Meta incompatível com o mapa ou tempo');
+  q.regras={vidas,meta:{tipo:m.tipo,n},tempo};
+ }
  // Dados executáveis e configurações de rede são descartados; a banca usa somente este subconjunto.
  return q;
 }
