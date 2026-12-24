@@ -1,0 +1,209 @@
+{
+  "schema": "player-qa23-station-review-proof/1",
+  "scope": "single station proposal; no whole kitchen equivalence or runtime",
+  "base": "QA22 horn candidate unchanged",
+  "preregister_sha256": "f140a3bc60975edcc13224540173e3114794c04fe80348f3ab0e175024600f85",
+  "authorial_proposal_sha256": "738ef3ae739e2c86fceb857bfa0696db4335cbf5926ecb242f4afd97b12e6115",
+  "recipe_sha256": "82129b2e0385ef142e49297dd3438b87d9356d9062316a2f793f5ad583897230",
+  "actual_player_mesh_core": {
+    "actualPlayerMeshCore": true,
+    "components": [
+      {
+        "name": "fogao-pedra-chanfrada",
+        "faces": 44,
+        "vertices": 24,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "panela-oca-facetada",
+        "faces": 108,
+        "vertices": 56,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "aro-metalico-chanfrado",
+        "faces": 64,
+        "vertices": 32,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "caldo-visivel",
+        "faces": 28,
+        "vertices": 16,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "ingrediente-laranja",
+        "faces": 12,
+        "vertices": 8,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "ingrediente-verde",
+        "faces": 12,
+        "vertices": 8,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "alca-metal-E",
+        "faces": 32,
+        "vertices": 16,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "alca-metal-D",
+        "faces": 32,
+        "vertices": 16,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "apoio-queimador-E",
+        "faces": 12,
+        "vertices": 8,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "apoio-queimador-D",
+        "faces": 12,
+        "vertices": 8,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      },
+      {
+        "name": "cabo-colher",
+        "faces": 12,
+        "vertices": 8,
+        "ok": true,
+        "closed": true,
+        "degenerate": 0,
+        "nonManifold": 0,
+        "winding": 0,
+        "solid": true,
+        "reason": null
+      }
+    ],
+    "totalTriangles": 368,
+    "allClosed": true,
+    "zeroDegenerate": true
+  },
+  "matched_render": {
+    "old_station_triangles": 160,
+    "new_station_triangles": 368,
+    "native_analogue_triangles": 804,
+    "same_envelope": true,
+    "old_bbox_span": [
+      0.5087329914000001,
+      0.2925000000000001,
+      0.17799381600000003
+    ],
+    "new_bbox_span": [
+      0.5087329914,
+      0.2755248109,
+      0.177993816
+    ],
+    "old_pot_height_width": 1.5376051633519423,
+    "new_pot_height_width": 0.9337019995293758,
+    "native_analogue_height_width": 0.9635444963598827,
+    "new_closer_ratio": true,
+    "pot_diameter_fraction_depth": 0.8799999995505461,
+    "candidate_visible_soup_pixels": 2244,
+    "candidate_visible_soup_iso_pixels": 551,
+    "candidate_visible_ingredients_pixels": 221,
+    "before_open_soup": false,
+    "after_open_soup": true,
+    "candidate_no_textures": true,
+    "render": "orthographic triangle raster with z-buffer matched A/B; native prior image analogue separately; no Unity",
+    "clearance": {
+      "soup_radial_gap": 0.005403892247376585,
+      "soup_polygon_apothem_gap": 0.004992545443247646,
+      "soup_below_rim": 0.014624999999999999,
+      "support_min_clearance_from_outer_pot": 0.007420562147500011,
+      "supports_inside_old_envelope": true,
+      "method": "actual ring coordinates and aligned convex polygons; intentionally attached handles and utensil/ingredient contact not assembly-wide collision certification"
+    }
+  },
+  "parser": {
+    "valid_triangles": 368,
+    "negative_rejections": 6,
+    "checks_pass": 7,
+    "runtime_hook": false,
+    "compile_errors": 0,
+    "compile_warnings": 0
+  },
+  "mod_compile": {
+    "errors": 0,
+    "preexisting_warnings": 14,
+    "warning_identities_equal": true,
+    "candidate_binary_sha256": "95760c746b23abb6a33e711e026833706ae4b9701b5b75c09ae282beb6e6ced3",
+    "qa22_cs_sources_byte_identical": 27,
+    "runtime_hook_absent": true,
+    "qa21_kitchen_pin_preserved": true
+  },
+  "root_review": "approved visual improvement of open pot / station only; countertop remains dark and empty, not equivalent native kitchen, no runtime",
+  "first_revision": "344 triangles, top soup visible; iso soup obscured, self-review correction level plus two supports 24 tris; first private comparison preserved",
+  "next_diagnostic": "furnishing composition/counter material readability and native room transform/collision in a separate authorized runtime; not approved by this station gate",
+  "installed_changed": false,
+  "game_started": false,
+  "autonomous_generation": false,
+  "training": false,
+  "overall_result": "REPROVADO"
+}
