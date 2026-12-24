@@ -1,0 +1,21 @@
+{
+  "program": "PLAYER",
+  "checks": {
+    "native_fit_all_attempts": true,
+    "statistical_gate_is_not_authorization": true,
+    "all_attempts_including_losers_accessible": true,
+    "21_development_proposals_no_holdout": true,
+    "no_output_images_or_production_write": true
+  },
+  "passed": 5,
+  "total": 5,
+  "source_pins": {
+    "auto_texture_lab.js": {
+      "before": "b28db1b4007ae63c586777ca44293fa1d92246aed48bca329c147ab57c15208a",
+      "after": "4133ea8d05d9282da6444b3c27c7ac8705d93f01474c8deb365ecc74034de400"
+    }
+  },
+  "original_files_unchanged": true,
+  "candidate_only": true,
+  "no_promotion": true
+}
