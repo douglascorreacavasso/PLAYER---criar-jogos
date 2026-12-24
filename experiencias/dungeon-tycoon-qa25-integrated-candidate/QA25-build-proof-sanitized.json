@@ -1,0 +1,21 @@
+{
+  "schema": "player.qa25.compile-receipt/1",
+  "dll_sha256": "1b326f715f3d2e08d84ff6f1f08d9bd941feb27057d1b486bdeac7df60ead8b1",
+  "dll_bytes": 459264,
+  "compile_errors": 0,
+  "warnings": 14,
+  "all_preexisting_warning_identity": true,
+  "unchanged_source_files": 28,
+  "changed_source_files": [
+    "Q21Kitchen.cs",
+    "RipMod.dungeon-tycoon-caveira-as.csproj"
+  ],
+  "only_selector_line_and_resource": true,
+  "source_callbacks_preserved": true,
+  "actual_player_mesh_core_solid_parts": 89,
+  "embedded_resource_exact": true,
+  "runtime": false,
+  "game_installed": false,
+  "unity_started": false,
+  "game_save_touched": false
+}
