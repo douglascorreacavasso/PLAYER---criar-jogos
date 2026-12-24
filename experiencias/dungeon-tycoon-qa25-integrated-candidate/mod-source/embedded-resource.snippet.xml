@@ -1,0 +1,2 @@
+<!-- Add this single item to existing local mod csproj. Preserve all native references. -->
+<ItemGroup><EmbeddedResource Include="player-autoral-qa25-kitchen.rmodelo.json" LogicalName="RipMod.QA25.Kitchen" /></ItemGroup>
