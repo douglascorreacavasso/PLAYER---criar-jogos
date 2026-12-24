@@ -1,0 +1,1 @@
+  if(Environment.GetCommandLineArgs().Contains("-ripQA27Preview")){yield return Etapa("QA27 native preview diagnostic",()=>Q27Preview.Run(this),100);yield return Fim();yield break;}
