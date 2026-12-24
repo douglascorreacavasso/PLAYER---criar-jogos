@@ -1,0 +1,5 @@
+# QA45 — visual e gameplay nativos (reprovado)
+
+Em cópia Unity isolada, fixture de progressão (não partida original), build QA45 sem injeções de falha no mecanismo de expansão. Resultado bruto 29/31. 26/26 itens registrados, 25 na loja; 910003 é legado oculto no cadastro, porém a asserção bruta da loja não foi reinterpretada como aprovada. Seis módulos 910120–125 simultâneos, 12/12 portas protegidas, baú/spawner aceitos. Inimigo real e dois heróis instanciados. 35 amostras / 35s: heróis ativos em duas, 8,02 unidades de deslocamento, zero entradas observadas em módulos. Não distingue janela insuficiente de rota inadequada. Não aprovado para promoção.
+
+Oito capturas nativas privadas (sem publicação de arte de terceiros); presença do objeto nos pixels 2,3%, 2,6%, 4,7%, 0,6%, 2,2%, 2,5%, inimigo 1,0%. Isso prova presença, não qualidade estética. Tempo total externo 80,87s, RAM mínima 11,57 GiB, zero erros/bloqueios inesperados. DLL da arena e preferências restauradas; nenhum save pessoal aberto ou modificado. Próximo teste: oportunidade verificável de heróis ativos, rotas e visitas sem alterar as regras, verificar estética. Nenhuma instalação.
