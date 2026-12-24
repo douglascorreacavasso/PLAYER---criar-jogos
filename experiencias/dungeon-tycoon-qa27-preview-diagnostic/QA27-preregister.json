@@ -1,0 +1,55 @@
+{
+  "scope": "source-only diagnostic; no compile, game, install or save; no behavior change",
+  "baseline_files": 35,
+  "unchanged": 34,
+  "changed": {
+    "Arena.cs": [
+      "3fe0e6f937f8d47ad713b45eaa87b72586f403dc4b6f986b09c92e39cbd94d51",
+      "dd456cdd4b0e6ba73b9f16a70eab714beb434e2c9b43eee5042e6933db2585b1"
+    ],
+    "Q27Preview.cs": "8c78f11cc79ac1c7e8962981e9689b866fb961e848f9e3af8e08bfe87745c598"
+  },
+  "entry": "-ripArena <fresh> -ripConstrucao -ripQA27Preview",
+  "fixtures": [
+    910005,
+    910013
+  ],
+  "cases": [
+    "shared-match",
+    "isolated-free",
+    "overlap",
+    "out-of-grid",
+    "shared-wrong-door"
+  ],
+  "frames": [
+    "instant",
+    "frame1",
+    "frame2"
+  ],
+  "expected": {
+    "shared-match": [
+      true,
+      true
+    ],
+    "isolated-free": [
+      null,
+      true
+    ],
+    "overlap": [
+      false,
+      false
+    ],
+    "out-of-grid": [
+      false,
+      false
+    ],
+    "shared-wrong-door": [
+      false,
+      null
+    ]
+  },
+  "unresolved": "free terrain with Encaixe=true and wrong-door with Encaixe=false observational; not rated green",
+  "no_gameplay_changes": true,
+  "compile": "NOT RUN",
+  "runtime": "NOT RUN"
+}
