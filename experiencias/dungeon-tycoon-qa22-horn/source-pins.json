@@ -1,0 +1,8 @@
+{
+  "base": "local QA21 R13 offline source; previous GitHub QA21 branch preserved",
+  "base_modos_sha256": "4b085fe22b32188e29699962e86a28247e18711e04fda5f5c9c8c7fda15c14b7",
+  "candidate_modos_sha256": "55a1ce36b6197b4299906b0230cfb358a7f65d4838996f30ac1a013a5be16bfd",
+  "patch_sha256": "7974d5ef2349d3cb6efbab73b5d04dda80a648e7b224d45cb197a19e864b17bb",
+  "patch_reversible": true,
+  "all_other_original_cs_identical": true
+}
