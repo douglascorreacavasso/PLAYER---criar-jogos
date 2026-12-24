@@ -1,0 +1,1 @@
+  if(Environment.GetCommandLineArgs().Contains("-ripQA30Hotel")){yield return Etapa("QA30 hotel native slot diagnostics",()=>Q30Hotel.Run(this),100);yield return Fim();yield break;}
