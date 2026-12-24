@@ -1,0 +1,91 @@
+{
+  "scope": "pure C# guard + full plugin compile using native assembly references; Unity gameplay not executed",
+  "baseline_commit": "53ade9a7e19d0af1507e5aa137fbafe065f776e7",
+  "baseline_plugin_sha256": "c4f4fcc88de00c5af51ed3757884fcb3ac18d14fa9e9814756c70725628d59a3",
+  "baseline_plugin_unchanged": true,
+  "baseline_source_Q44Expansion_sha256": "5905875c46983a09a67fddd87ae8c67742f1720b6c45011de58f710ac8051188",
+  "existing_source_files_identical": 54,
+  "existing_source_files_changed": [
+    "Q44Expansion.cs"
+  ],
+  "new_guard": "Q45ExpansionRetryGate.cs",
+  "candidate_plugin_sha256": "45d226753f749652a285f5f3207fa76fa74d22ebf2c47b4418cf7ace5bc46e19",
+  "candidate_build": {
+    "sdk": "10.0.301",
+    "errors": 0,
+    "warnings": 15,
+    "elapsed_seconds": 3.37,
+    "exit": 0
+  },
+  "fixture": {
+    "passed": 11,
+    "total": 11,
+    "checks": [
+      {
+        "name": "fresh gate, missing floor is not terminal",
+        "passed": true
+      },
+      {
+        "name": "identity control",
+        "passed": true
+      },
+      {
+        "name": "transient waits do not poison recovery (30 min simulated at 2s)",
+        "passed": true
+      },
+      {
+        "name": "deterministic rejection blocks retry for 60 min simulated",
+        "passed": true
+      },
+      {
+        "name": "first cause preserved",
+        "passed": true
+      },
+      {
+        "name": "new world can progress, identity not Equals",
+        "passed": true
+      },
+      {
+        "name": "successful rollback scopes stop to affected floor",
+        "passed": true
+      },
+      {
+        "name": "global hard-stop blocks 120 min simulated across three session floors",
+        "passed": true
+      },
+      {
+        "name": "hard-stop works even before floor initialization",
+        "passed": true
+      },
+      {
+        "name": "first hard cause immutable",
+        "passed": true
+      },
+      {
+        "name": "restart creates new candidate process gate",
+        "passed": true
+      }
+    ],
+    "simulated_tick_period_s": 2,
+    "transient_ticks": 900,
+    "world_rejected_ticks": 1800,
+    "hard_stop_ticks": 3600,
+    "simulated_minutes": 210
+  },
+  "files_sha256": {
+    "src/Q44Expansion.cs": "23667ce730850ec7292f81c4e7195e691b99e57e42dfa0eba9f1bdb696d98f52",
+    "src/Q45ExpansionRetryGate.cs": "8de8586ba73a5e89bd345d7f26c91e2dd9c6ba1a9292f213d20a7a4a00d79a45",
+    "tests/Program.cs": "b78189bb90a2d34a653b8159f2eb2a14e01e019657cf196d5db714ad368aa438",
+    "tests/GateTests.csproj": "6d863e75dee8318e21eef50e3571f4aa283881efcabf29d582fc2e94316bf528",
+    "tests/NuGet.Config": "d240b9affa63e3d05d49f0463bc05947ed2ff1d6c97159e1a4ce73fec946d5ef"
+  },
+  "game_executed": false,
+  "installation_changed": false,
+  "saves_opened": false,
+  "limits": [
+    "Tick integration compiled only, not executed in Unity",
+    "No rollback fault was injected into native graph",
+    "No visual or gameplay approval",
+    "No installation or DLL publication"
+  ]
+}
