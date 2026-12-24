@@ -1,0 +1,31 @@
+{
+  "schema": "player.qa25.native-guard-proof/1",
+  "checks": {
+    "exact_anatomia_910005": true,
+    "exact_anatomia_910006": true,
+    "clone_910105": true,
+    "clone_910106": true,
+    "wrong_id_rejected": true,
+    "cross_anatomia_rejected": true,
+    "anatomia_changed_rejected": true,
+    "valid_composed_model": true,
+    "wrong_hash_rejected": true,
+    "malformed_rejected": true,
+    "texture_rejected": true,
+    "bounds_rejected": true,
+    "index_rejected": true,
+    "root_rejected": true,
+    "budget_rejected": true,
+    "duplicate_material_rejected": true,
+    "wrong_name_rejected": true,
+    "normal_array_rejected": true,
+    "monotone_sampled_warp": true,
+    "reversed_warp_rejected": true,
+    "nan_warp_rejected": true,
+    "off_grid_rejected": true,
+    "embedded_resource_exact": true
+  },
+  "passed": 23,
+  "scope": "actual guard and embedded PE resource; synthetic monotonic delegates, no Unity runtime",
+  "runtime": false
+}
