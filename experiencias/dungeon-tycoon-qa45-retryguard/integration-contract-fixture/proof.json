@@ -1,0 +1,113 @@
+{
+  "scope": "Windows .NET contract fixture; executed exact Q44Expansion source methods against minimal synthetic Unity/A* contracts; not Unity game runtime",
+  "baseline": {
+    "source_sha256": "5905875c46983a09a67fddd87ae8c67742f1720b6c45011de58f710ac8051188",
+    "fixture_dll_sha256": "7c1e4f63cdc1288fe726a21174e464207f0272da016a9cf488daa5e2cd5fe2f4",
+    "pass": 8,
+    "total": 13,
+    "exit": 1
+  },
+  "candidate": {
+    "source_sha256": "23667ce730850ec7292f81c4e7195e691b99e57e42dfa0eba9f1bdb696d98f52",
+    "fixture_dll_sha256": "ecd9ad1e7089e8a9c20638391787785a903d86af8c5079307404bfde37054280",
+    "pass": 13,
+    "total": 13,
+    "exit": 0
+  },
+  "compilation": {
+    "both_errors": 0,
+    "both_warnings": 0
+  },
+  "checks": [
+    {
+      "name": "actual Tick waits for actor quiescence",
+      "qa44": true,
+      "qa45": true
+    },
+    {
+      "name": "actual Apply expands after wait; old cell retained",
+      "qa44": true,
+      "qa45": true
+    },
+    {
+      "name": "old graph fields restored after successful expansion",
+      "qa44": true,
+      "qa45": true
+    },
+    {
+      "name": "first research once",
+      "qa44": true,
+      "qa45": true
+    },
+    {
+      "name": "actual Tick rejects deterministic incompatible layout",
+      "qa44": true,
+      "qa45": true
+    },
+    {
+      "name": "1800 actual Tick calls do not re-enter rejected layout",
+      "qa44": false,
+      "qa45": true
+    },
+    {
+      "name": "direct Apply uses same local obstruction",
+      "qa44": false,
+      "qa45": true
+    },
+    {
+      "name": "new floor reference can expand after local rejection",
+      "qa44": true,
+      "qa45": true
+    },
+    {
+      "name": "injected Scan failure invokes real rollback and restores fixture state",
+      "qa44": true,
+      "qa45": true
+    },
+    {
+      "name": "actual Tick will not replay after successful rollback",
+      "qa44": false,
+      "qa45": true
+    },
+    {
+      "name": "fresh floor resumes after successful rollback",
+      "qa44": true,
+      "qa45": true
+    },
+    {
+      "name": "injected rollback Scan failure reaches real catch and hard-stop",
+      "qa44": false,
+      "qa45": true
+    },
+    {
+      "name": "3600 actual Tick calls across three new floors + direct Apply respect process latch",
+      "qa44": false,
+      "qa45": true
+    }
+  ],
+  "fixture_files": {
+    "Stubs.cs": {
+      "sha256": "24682232dce3bf8402f5b50420e065607d0bd9f98883dfc0d6759a2576dbc943",
+      "same_baseline": true
+    },
+    "Program.cs": {
+      "sha256": "9038ccbdb4be7bfed44ac8a669d96bd6014c33d71ef96a9ce0065a2553a52a5c",
+      "same_baseline": true
+    },
+    "Fixture.csproj": {
+      "sha256": "ff793fb262c011abb4bc9d8ffb3d74553778bbe6a2827236cf72e741bce01ac7",
+      "same_baseline": true
+    },
+    "NuGet.Config": {
+      "sha256": "d240b9affa63e3d05d49f0463bc05947ed2ff1d6c97159e1a4ce73fec946d5ef",
+      "same_baseline": true
+    }
+  },
+  "actual_game": false,
+  "initial_native_preflight": {
+    "available_gib": 9.13997,
+    "minimum_gib": 10,
+    "stopped": true
+  },
+  "note": "same fixture and exact source; scan fault injected in stub, not corruption of actual native graph. 1800 and 3600 Tick calls are logical; no actual elapsed gameplay minutes."
+}
