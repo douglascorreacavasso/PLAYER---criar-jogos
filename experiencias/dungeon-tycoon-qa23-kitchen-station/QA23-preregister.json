@@ -1,0 +1,21 @@
+{
+  "scope": "one first stove+pot station prototype, no room replacement, no native runtime",
+  "comparison": "existing own QA21 10 pieces/160 triangles, old envelope local; native cauldron 804 triangles, 2 parts, normalized analog only, not equivalent room scale",
+  "gate": {
+    "triangle_range": [
+      200,
+      400
+    ],
+    "max_native_comparator_triangles": 804,
+    "contains_footprint": true,
+    "same_old_bbox_limit_all_axes": true,
+    "closed_components_player_assertSolid": true,
+    "degenerate_faces_zero": true,
+    "open_cavity_and_visible_soup": true,
+    "pot_diameter_fraction_depth_min": 0.8,
+    "old_pot_height_width_ratio_closer_to_native_analogue": true,
+    "no_textures": true,
+    "all_qa22_source_unchanged": true
+  },
+  "visual": "private native existing comparator + own before/after matched orthographic camera; no new game render"
+}
