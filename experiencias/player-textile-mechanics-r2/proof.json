@@ -1,0 +1,1053 @@
+{
+  "scope": "authored planar geometry, no calibrated real cloth or APK",
+  "seed": 202612241248,
+  "holdout_count": 16,
+  "checks": {
+    "zero_exact": true,
+    "same_shape": true,
+    "finite": true,
+    "deterministic": true,
+    "radius_invariance": true,
+    "dye_material_identity": true,
+    "invalid_nan": true,
+    "invalid_range": true
+  },
+  "summary": {
+    "bounded": {
+      "passed_cases": 16,
+      "gates": {
+        "median_reduced": 16,
+        "p95_reduced": 16,
+        "same_sign": 16,
+        "differential_retained": 16,
+        "no_inversion": 16,
+        "no_boundary_crossing": 16,
+        "target_motion_retained": 16
+      },
+      "median_of_r1_style_edge_medians": 0.2230862846564856,
+      "median_differential_ratio": 0.6087640029505343
+    },
+    "solver": {
+      "passed_cases": 0,
+      "gates": {
+        "median_reduced": 16,
+        "p95_reduced": 16,
+        "same_sign": 16,
+        "differential_retained": 0,
+        "no_inversion": 16,
+        "no_boundary_crossing": 13,
+        "target_motion_retained": 9
+      },
+      "median_of_r1_style_edge_medians": 0.014374083117613151,
+      "median_differential_ratio": 0.06660247304333945
+    },
+    "r1": {
+      "median_of_r1_style_edge_medians": 0.35826824762135623
+    }
+  },
+  "r1_reference_amount_0_7": {
+    "grid": 41,
+    "amount": 0.7,
+    "pivot": [
+      0,
+      0
+    ],
+    "r1": {
+      "median": 0.38410730508462354,
+      "p95": 1.3447584424268093,
+      "max": 2.112256224948323,
+      "inverted": 0,
+      "target_retention": 1,
+      "target_rmse": 0,
+      "r1_median": 0.37492689884112074,
+      "boundary_crossings": 0,
+      "differential_rad": 1.491996978795621
+    },
+    "bounded": {
+      "median": 0.25613378594204006,
+      "p95": 0.43519303721843394,
+      "max": 0.45891678349091536,
+      "inverted": 0,
+      "target_retention": 1.040286653494168,
+      "target_rmse": 0.23769270236696205,
+      "r1_median": 0.2554984829030875,
+      "boundary_crossings": 0,
+      "differential_rad": 0.9116345903553909
+    },
+    "solver": {
+      "median": 0.022996672673255114,
+      "p95": 0.06945126886478473,
+      "max": 0.2394822362998038,
+      "inverted": 0,
+      "target_retention": 0.9355205815127264,
+      "target_rmse": 0.2724603163334655,
+      "r1_median": 0.02266536648443851,
+      "boundary_crossings": 1,
+      "differential_rad": 0.13839380459333575
+    },
+    "bounded_gates": {
+      "median_reduced": true,
+      "p95_reduced": true,
+      "same_sign": true,
+      "differential_retained": true,
+      "no_inversion": true,
+      "no_boundary_crossing": true,
+      "target_motion_retained": true
+    },
+    "solver_gates": {
+      "median_reduced": true,
+      "p95_reduced": true,
+      "same_sign": true,
+      "differential_retained": false,
+      "no_inversion": true,
+      "no_boundary_crossing": false,
+      "target_motion_retained": true
+    }
+  },
+  "holdout": [
+    {
+      "grid": 50,
+      "amount": 0.7691527147904342,
+      "pivot": [
+        -0.04747652957077175,
+        0.10360391185470666
+      ],
+      "r1": {
+        "median": 0.4687676954701329,
+        "p95": 1.615301717501003,
+        "max": 2.2973047287917674,
+        "inverted": 0,
+        "target_retention": 1.0000000000000002,
+        "target_rmse": 0,
+        "r1_median": 0.4655073538390814,
+        "boundary_crossings": 0,
+        "differential_rad": 1.6783256075770956
+      },
+      "bounded": {
+        "median": 0.27989000170370304,
+        "p95": 0.4860773081640495,
+        "max": 0.5108061214520516,
+        "inverted": 0,
+        "target_retention": 1.023349311744643,
+        "target_rmse": 0.2638888557815249,
+        "r1_median": 0.28009181821481943,
+        "boundary_crossings": 0,
+        "differential_rad": 1.0110263177964554
+      },
+      "solver": {
+        "median": 0.017215034147347374,
+        "p95": 0.06220594463336689,
+        "max": 0.24241033318494742,
+        "inverted": 0,
+        "target_retention": 0.638437919159473,
+        "target_rmse": 0.6137915121104558,
+        "r1_median": 0.01676331765774164,
+        "boundary_crossings": 1,
+        "differential_rad": 0.12147427734988736
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": false,
+        "target_motion_retained": false
+      }
+    },
+    {
+      "grid": 49,
+      "amount": -0.4629481007999382,
+      "pivot": [
+        -0.07936592795968844,
+        0.045502212755125976
+      ],
+      "r1": {
+        "median": 0.27811788671886384,
+        "p95": 0.7958974620041183,
+        "max": 1.1213704711173738,
+        "inverted": 0,
+        "target_retention": 1,
+        "target_rmse": 0,
+        "r1_median": 0.276385226886268,
+        "boundary_crossings": 0,
+        "differential_rad": -0.9840122220527401
+      },
+      "bounded": {
+        "median": 0.1736144563491997,
+        "p95": 0.2735031990581982,
+        "max": 0.28537519337316475,
+        "inverted": 0,
+        "target_retention": 1.0732917259752977,
+        "target_rmse": 0.15278867344341973,
+        "r1_median": 0.17287788989939545,
+        "boundary_crossings": 0,
+        "differential_rad": -0.5951397786978783
+      },
+      "solver": {
+        "median": 0.015378924893400425,
+        "p95": 0.055302695091042124,
+        "max": 0.24957971218309605,
+        "inverted": 0,
+        "target_retention": 0.9662985218539988,
+        "target_rmse": 0.1543123550390721,
+        "r1_median": 0.015090896283178279,
+        "boundary_crossings": 0,
+        "differential_rad": -0.11918615599055138
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    },
+    {
+      "grid": 45,
+      "amount": 0.5980301396770296,
+      "pivot": [
+        0.2172801897661534,
+        -0.18858439953607797
+      ],
+      "r1": {
+        "median": 0.34562067076604097,
+        "p95": 1.3218308944974193,
+        "max": 2.3196019225077973,
+        "inverted": 0,
+        "target_retention": 1,
+        "target_rmse": 0,
+        "r1_median": 0.3423504200678884,
+        "boundary_crossings": 0,
+        "differential_rad": 1.266471871286264
+      },
+      "bounded": {
+        "median": 0.2230933127992496,
+        "p95": 0.36498393461193185,
+        "max": 0.38151744441636937,
+        "inverted": 0,
+        "target_retention": 1.0953842534495635,
+        "target_rmse": 0.34800356788519315,
+        "r1_median": 0.222322584096716,
+        "boundary_crossings": 0,
+        "differential_rad": 0.7783788081353262
+      },
+      "solver": {
+        "median": 0.014127058683782057,
+        "p95": 0.0748943908995416,
+        "max": 0.28077778007142795,
+        "inverted": 0,
+        "target_retention": 0.571140952633937,
+        "target_rmse": 0.5358978161265021,
+        "r1_median": 0.013657269952048023,
+        "boundary_crossings": 0,
+        "differential_rad": 0.0779395232273723
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": false
+      }
+    },
+    {
+      "grid": 36,
+      "amount": -0.19692146349849693,
+      "pivot": [
+        -0.17551095035316483,
+        -0.08418577153800466
+      ],
+      "r1": {
+        "median": 0.12214490863861172,
+        "p95": 0.30628012601800586,
+        "max": 0.42125930148588075,
+        "inverted": 0,
+        "target_retention": 1.0000000000000002,
+        "target_rmse": 0,
+        "r1_median": 0.11978333744798847,
+        "boundary_crossings": 0,
+        "differential_rad": -0.4084670312563714
+      },
+      "bounded": {
+        "median": 0.07561269729251396,
+        "p95": 0.10976979199509149,
+        "max": 0.11434067416448124,
+        "inverted": 0,
+        "target_retention": 1.110551501032712,
+        "target_rmse": 0.08940574274299162,
+        "r1_median": 0.07494192578987313,
+        "boundary_crossings": 0,
+        "differential_rad": -0.25070202139784703
+      },
+      "solver": {
+        "median": 0.0050565700113227585,
+        "p95": 0.02222852355998565,
+        "max": 0.09362435788029622,
+        "inverted": 0,
+        "target_retention": 0.9126891936223154,
+        "target_rmse": 0.08198818954494316,
+        "r1_median": 0.004889574712126921,
+        "boundary_crossings": 0,
+        "differential_rad": -0.02927249547670885
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    },
+    {
+      "grid": 32,
+      "amount": 0.7039843741185801,
+      "pivot": [
+        -0.0636681320240643,
+        -0.012516459971839589
+      ],
+      "r1": {
+        "median": 0.3920290552344592,
+        "p95": 1.357703659687005,
+        "max": 2.134906655376021,
+        "inverted": 0,
+        "target_retention": 1.0000000000000002,
+        "target_rmse": 0,
+        "r1_median": 0.38436880307786714,
+        "boundary_crossings": 0,
+        "differential_rad": 1.4956457133041356
+      },
+      "bounded": {
+        "median": 0.26178762367822095,
+        "p95": 0.4403017650636978,
+        "max": 0.46218175784383675,
+        "inverted": 0,
+        "target_retention": 1.038507846255609,
+        "target_rmse": 0.23926003773435173,
+        "r1_median": 0.26136053953506544,
+        "boundary_crossings": 0,
+        "differential_rad": 0.9071869559224253
+      },
+      "solver": {
+        "median": 0.016240318465046366,
+        "p95": 0.053453139291904345,
+        "max": 0.18069936133353692,
+        "inverted": 0,
+        "target_retention": 0.9403495510680443,
+        "target_rmse": 0.28241288446457213,
+        "r1_median": 0.01589096777374932,
+        "boundary_crossings": 0,
+        "differential_rad": 0.08206820698776873
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    },
+    {
+      "grid": 53,
+      "amount": -0.9465886465352882,
+      "pivot": [
+        -0.18310110573692623,
+        -0.09392200277298476
+      ],
+      "r1": {
+        "median": 0.6249742470243081,
+        "p95": 2.0215106901138378,
+        "max": 2.6903704414007774,
+        "inverted": 0,
+        "target_retention": 0.9999999999999998,
+        "target_rmse": 0,
+        "r1_median": 0.6183122329154167,
+        "boundary_crossings": 0,
+        "differential_rad": -1.9845750647943936
+      },
+      "bounded": {
+        "median": 0.34818092550577506,
+        "p95": 0.6194366454089237,
+        "max": 0.644485760436069,
+        "inverted": 0,
+        "target_retention": 0.9545764886831029,
+        "target_rmse": 0.43579379759814907,
+        "r1_median": 0.34742024229700574,
+        "boundary_crossings": 0,
+        "differential_rad": -1.2186720236635444
+      },
+      "solver": {
+        "median": 0.02019429531780309,
+        "p95": 0.07396867624878607,
+        "max": 0.3141091788869408,
+        "inverted": 0,
+        "target_retention": 0.26646262241777807,
+        "target_rmse": 0.9848763053253885,
+        "r1_median": 0.019806708150694963,
+        "boundary_crossings": 1,
+        "differential_rad": -0.11175764470304173
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": false,
+        "target_motion_retained": false
+      }
+    },
+    {
+      "grid": 50,
+      "amount": 0.7023545564333515,
+      "pivot": [
+        -0.20157635695316242,
+        0.03819984581532085
+      ],
+      "r1": {
+        "median": 0.4257189067597654,
+        "p95": 1.5187410160733374,
+        "max": 2.472478912006889,
+        "inverted": 0,
+        "target_retention": 1.0000000000000002,
+        "target_rmse": 0,
+        "r1_median": 0.4237843580263957,
+        "boundary_crossings": 0,
+        "differential_rad": 1.48976589341018
+      },
+      "bounded": {
+        "median": 0.2653574800203406,
+        "p95": 0.4421646179309811,
+        "max": 0.4596618746783947,
+        "inverted": 0,
+        "target_retention": 1.0511800840221535,
+        "target_rmse": 0.30390670797943825,
+        "r1_median": 0.2652808137591922,
+        "boundary_crossings": 0,
+        "differential_rad": 0.9154504046489766
+      },
+      "solver": {
+        "median": 0.015419314779406501,
+        "p95": 0.05172477379976859,
+        "max": 0.24327844539738608,
+        "inverted": 0,
+        "target_retention": 0.4654302903502359,
+        "target_rmse": 0.7067743967027903,
+        "r1_median": 0.015095671287107315,
+        "boundary_crossings": 1,
+        "differential_rad": 0.08558890816215836
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": false,
+        "target_motion_retained": false
+      }
+    },
+    {
+      "grid": 48,
+      "amount": -0.655827771500581,
+      "pivot": [
+        0.08305786830800724,
+        -0.17577970931342501
+      ],
+      "r1": {
+        "median": 0.37593605176802214,
+        "p95": 1.4593582458588017,
+        "max": 2.129017723407893,
+        "inverted": 0,
+        "target_retention": 1.0000000000000002,
+        "target_rmse": 0,
+        "r1_median": 0.37418607517482405,
+        "boundary_crossings": 0,
+        "differential_rad": -1.4132123614019492
+      },
+      "bounded": {
+        "median": 0.25216454017850837,
+        "p95": 0.4112204755208386,
+        "max": 0.42858864130440466,
+        "inverted": 0,
+        "target_retention": 1.066180780501861,
+        "target_rmse": 0.2976561707915441,
+        "r1_median": 0.25063592533541956,
+        "boundary_crossings": 0,
+        "differential_rad": -0.8592638138507083
+      },
+      "solver": {
+        "median": 0.017108517602703266,
+        "p95": 0.07147278732226557,
+        "max": 0.322591840128436,
+        "inverted": 0,
+        "target_retention": 0.5768481721100658,
+        "target_rmse": 0.5803820890620438,
+        "r1_median": 0.01690333092151919,
+        "boundary_crossings": 0,
+        "differential_rad": -0.12852175203476301
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": false
+      }
+    },
+    {
+      "grid": 45,
+      "amount": 0.384416142379562,
+      "pivot": [
+        0.12087248192451336,
+        0.0036095935548059455
+      ],
+      "r1": {
+        "median": 0.2144820728091401,
+        "p95": 0.6693669192412326,
+        "max": 1.1365763565568079,
+        "inverted": 0,
+        "target_retention": 1,
+        "target_rmse": 0,
+        "r1_median": 0.21161439383345493,
+        "boundary_crossings": 0,
+        "differential_rad": 0.8180770504486583
+      },
+      "bounded": {
+        "median": 0.14315860857082663,
+        "p95": 0.2214991527672244,
+        "max": 0.23327710008794122,
+        "inverted": 0,
+        "target_retention": 1.0924975441090323,
+        "target_rmse": 0.15101540100893562,
+        "r1_median": 0.14298645789460612,
+        "boundary_crossings": 0,
+        "differential_rad": 0.49656189222511316
+      },
+      "solver": {
+        "median": 0.010896493523103512,
+        "p95": 0.05085343174947454,
+        "max": 0.2039691018708486,
+        "inverted": 0,
+        "target_retention": 0.9486658331969099,
+        "target_rmse": 0.14500978809909365,
+        "r1_median": 0.010656903528806216,
+        "boundary_crossings": 0,
+        "differential_rad": 0.07377707210480745
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    },
+    {
+      "grid": 45,
+      "amount": -0.752178922478745,
+      "pivot": [
+        0.18498727156986164,
+        0.016857121813498938
+      ],
+      "r1": {
+        "median": 0.4479729173446383,
+        "p95": 1.6449102492154235,
+        "max": 2.6868486859706606,
+        "inverted": 0,
+        "target_retention": 1,
+        "target_rmse": 0,
+        "r1_median": 0.4441401256575689,
+        "boundary_crossings": 0,
+        "differential_rad": -1.5890947117844336
+      },
+      "bounded": {
+        "median": 0.2755677710804816,
+        "p95": 0.4808136626697774,
+        "max": 0.4981428288604526,
+        "inverted": 0,
+        "target_retention": 1.0373316609054348,
+        "target_rmse": 0.3288883582649739,
+        "r1_median": 0.2755677710804816,
+        "boundary_crossings": 0,
+        "differential_rad": -0.9694589636664592
+      },
+      "solver": {
+        "median": 0.019241506842628597,
+        "p95": 0.06741410266773715,
+        "max": 0.29826731918508154,
+        "inverted": 0,
+        "target_retention": 0.5584295593212069,
+        "target_rmse": 0.6725851731342063,
+        "r1_median": 0.018680803079186514,
+        "boundary_crossings": 0,
+        "differential_rad": -0.07137711911558764
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": false
+      }
+    },
+    {
+      "grid": 44,
+      "amount": 0.30564523310782177,
+      "pivot": [
+        0.02221127029641287,
+        -0.1513307311316795
+      ],
+      "r1": {
+        "median": 0.1738079071424612,
+        "p95": 0.5487911124872414,
+        "max": 0.8320421258311677,
+        "inverted": 0,
+        "target_retention": 1,
+        "target_rmse": 0,
+        "r1_median": 0.1714523495239989,
+        "boundary_crossings": 0,
+        "differential_rad": 0.6489235644279281
+      },
+      "bounded": {
+        "median": 0.11729199406382862,
+        "p95": 0.175433610377191,
+        "max": 0.1835920490716736,
+        "inverted": 0,
+        "target_retention": 1.096983719674689,
+        "target_rmse": 0.12721681572386745,
+        "r1_median": 0.11604097172491268,
+        "boundary_crossings": 0,
+        "differential_rad": 0.39608986448078976
+      },
+      "solver": {
+        "median": 0.007878758019374876,
+        "p95": 0.04398620704297591,
+        "max": 0.1599819547137451,
+        "inverted": 0,
+        "target_retention": 0.9396560271727956,
+        "target_rmse": 0.11862695974072,
+        "r1_median": 0.0076461277499095814,
+        "boundary_crossings": 0,
+        "differential_rad": 0.08619058946393032
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    },
+    {
+      "grid": 43,
+      "amount": -0.42895936601486906,
+      "pivot": [
+        0.22622159581272197,
+        -0.22612900374007874
+      ],
+      "r1": {
+        "median": 0.2771314046567328,
+        "p95": 0.9848724790971366,
+        "max": 1.562407939454093,
+        "inverted": 0,
+        "target_retention": 0.9999999999999999,
+        "target_rmse": 0,
+        "r1_median": 0.273976023435732,
+        "boundary_crossings": 0,
+        "differential_rad": -0.9217649158970762
+      },
+      "bounded": {
+        "median": 0.1670847856256208,
+        "p95": 0.25782160779994145,
+        "max": 0.26745452663725344,
+        "inverted": 0,
+        "target_retention": 1.1411566387678618,
+        "target_rmse": 0.284295658962721,
+        "r1_median": 0.16575006818126942,
+        "boundary_crossings": 0,
+        "differential_rad": -0.5655190951107533
+      },
+      "solver": {
+        "median": 0.011813188000795283,
+        "p95": 0.058957469713075854,
+        "max": 0.3214009411306843,
+        "inverted": 0,
+        "target_retention": 0.6702882389393822,
+        "target_rmse": 0.3388675586835325,
+        "r1_median": 0.011642568605264803,
+        "boundary_crossings": 0,
+        "differential_rad": -0.05063365021823074
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": false
+      }
+    },
+    {
+      "grid": 34,
+      "amount": 0.8496919584391402,
+      "pivot": [
+        -0.03658113557850018,
+        0.1470159085932308
+      ],
+      "r1": {
+        "median": 0.5128442779245601,
+        "p95": 1.8878697600056618,
+        "max": 2.510164547676872,
+        "inverted": 0,
+        "target_retention": 1,
+        "target_rmse": 0,
+        "r1_median": 0.5079786844116301,
+        "boundary_crossings": 0,
+        "differential_rad": 1.8730846785618775
+      },
+      "bounded": {
+        "median": 0.30814383234972814,
+        "p95": 0.5465783031769158,
+        "max": 0.5725457797874955,
+        "inverted": 0,
+        "target_retention": 0.9972353795085533,
+        "target_rmse": 0.32614496286547234,
+        "r1_median": 0.3083663053854586,
+        "boundary_crossings": 0,
+        "differential_rad": 1.110031420202282
+      },
+      "solver": {
+        "median": 0.019516685247112586,
+        "p95": 0.06356628061624917,
+        "max": 0.2077682303312719,
+        "inverted": 0,
+        "target_retention": 0.9639021625113181,
+        "target_rmse": 0.3523516908401398,
+        "r1_median": 0.019164572714851058,
+        "boundary_crossings": 0,
+        "differential_rad": 0.103434759023878
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    },
+    {
+      "grid": 53,
+      "amount": -0.175338913464636,
+      "pivot": [
+        -0.0664561708288024,
+        0.11983341431021075
+      ],
+      "r1": {
+        "median": 0.10841287779479825,
+        "p95": 0.27299993974868203,
+        "max": 0.3615539878575116,
+        "inverted": 0,
+        "target_retention": 1,
+        "target_rmse": 0,
+        "r1_median": 0.10657746838117244,
+        "boundary_crossings": 0,
+        "differential_rad": -0.3845267010993614
+      },
+      "bounded": {
+        "median": 0.06559638678858842,
+        "p95": 0.09583821308355367,
+        "max": 0.10098413486233881,
+        "inverted": 0,
+        "target_retention": 1.1097468093583753,
+        "target_rmse": 0.0668790900536506,
+        "r1_median": 0.06546555225800743,
+        "boundary_crossings": 0,
+        "differential_rad": -0.23041990882718766
+      },
+      "solver": {
+        "median": 0.0068699093461826455,
+        "p95": 0.02542992568413875,
+        "max": 0.0803993205272795,
+        "inverted": 0,
+        "target_retention": 0.9560921725926159,
+        "target_rmse": 0.0646151398214858,
+        "r1_median": 0.006770979827301016,
+        "boundary_crossings": 0,
+        "differential_rad": -0.05133649994974765
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    },
+    {
+      "grid": 31,
+      "amount": 0.6134448984150151,
+      "pivot": [
+        -0.06671511188247206,
+        0.12177709306972065
+      ],
+      "r1": {
+        "median": 0.3802447478901388,
+        "p95": 1.2153157331923885,
+        "max": 1.7355534828120311,
+        "inverted": 0,
+        "target_retention": 1,
+        "target_rmse": 0,
+        "r1_median": 0.3744577444313718,
+        "boundary_crossings": 0,
+        "differential_rad": 1.346817009663326
+      },
+      "bounded": {
+        "median": 0.2238002008178634,
+        "p95": 0.3731881688128907,
+        "max": 0.39341513757697233,
+        "inverted": 0,
+        "target_retention": 1.0619000216866177,
+        "target_rmse": 0.21886515320383781,
+        "r1_median": 0.2238499852162552,
+        "boundary_crossings": 0,
+        "differential_rad": 0.8172005315676344
+      },
+      "solver": {
+        "median": 0.012218649533200732,
+        "p95": 0.03944032329762789,
+        "max": 0.12798995090306764,
+        "inverted": 0,
+        "target_retention": 0.9203854350225752,
+        "target_rmse": 0.2596592207592812,
+        "r1_median": 0.011905454347252153,
+        "boundary_crossings": 0,
+        "differential_rad": 0.05969773043052951
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    },
+    {
+      "grid": 44,
+      "amount": -0.18136082462119008,
+      "pivot": [
+        -0.09632495424781848,
+        -0.014546783114724515
+      ],
+      "r1": {
+        "median": 0.10875446907837749,
+        "p95": 0.2750723822772594,
+        "max": 0.39852908666438513,
+        "inverted": 0,
+        "target_retention": 0.9999999999999999,
+        "target_rmse": 0,
+        "r1_median": 0.10763762558065548,
+        "boundary_crossings": 0,
+        "differential_rad": -0.3831012299288121
+      },
+      "bounded": {
+        "median": 0.0696014939637859,
+        "p95": 0.10013108325116207,
+        "max": 0.10432179173993728,
+        "inverted": 0,
+        "target_retention": 1.095820133272849,
+        "target_rmse": 0.06771718684075326,
+        "r1_median": 0.06876079484292769,
+        "boundary_crossings": 0,
+        "differential_rad": -0.23350260692525215
+      },
+      "solver": {
+        "median": 0.005464396252291115,
+        "p95": 0.021374858025733575,
+        "max": 0.09544273739374831,
+        "inverted": 0,
+        "target_retention": 0.9439262794073298,
+        "target_rmse": 0.06508547363110073,
+        "r1_median": 0.005371229589875015,
+        "boundary_crossings": 0,
+        "differential_rad": -0.03707445294843914
+      },
+      "bounded_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": true,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      },
+      "solver_gates": {
+        "median_reduced": true,
+        "p95_reduced": true,
+        "same_sign": true,
+        "differential_retained": false,
+        "no_inversion": true,
+        "no_boundary_crossing": true,
+        "target_motion_retained": true
+      }
+    }
+  ]
+}
