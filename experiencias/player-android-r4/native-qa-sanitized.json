@@ -1,0 +1,371 @@
+{
+  "schema": "PLAYER-ANDROID-R4-QA",
+  "base": "086889aa02a4f647bdc2f150a6845de14257c414",
+  "test": "Windows real native AOSP; author APK only",
+  "checks": [
+    {
+      "check": "PLAYER page served",
+      "ok": true
+    },
+    {
+      "check": "preflight allows native",
+      "ok": true
+    },
+    {
+      "check": "verified real Android boot",
+      "ok": true
+    },
+    {
+      "check": "store explicitly denied",
+      "ok": true
+    },
+    {
+      "check": "APK manifest/signature and digest verified",
+      "ok": true
+    },
+    {
+      "check": "native install",
+      "ok": true
+    },
+    {
+      "check": "app list contains fixture",
+      "ok": true
+    },
+    {
+      "check": "native launch",
+      "ok": true
+    },
+    {
+      "check": "native uninstall",
+      "ok": true
+    },
+    {
+      "check": "fixture no longer listed",
+      "ok": true
+    },
+    {
+      "check": "experience receipts observed",
+      "ok": true
+    },
+    {
+      "check": "managed teardown",
+      "ok": true
+    }
+  ],
+  "passed": 12,
+  "receipts": [
+    {
+      "action": "managed-preflight",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "ready-to-create-managed-avd",
+        "blockers": [],
+        "tools": {
+          "adb": true,
+          "emulator": true,
+          "avdmanager": true,
+          "sdkmanager": true,
+          "apkanalyzer": true,
+          "apksigner": true
+        },
+        "adb_version_probe_verified": true,
+        "host_abi": "x86_64",
+        "image": {
+          "package": "system-images;android-35;default;x86_64",
+          "api": 35,
+          "abi": "x86_64"
+        },
+        "acceleration": "available",
+        "existing_sdk_license_file_detected": true,
+        "license_acceptance_verified": false,
+        "free_ram_gib": 16.4,
+        "free_disk_gib": 499.49,
+        "budget": {
+          "ram_mb": 2048,
+          "cores": 2,
+          "data_partition_mb": 1536,
+          "minimum_free_disk_gib": 12,
+          "session_cache_cap_gib": 8
+        },
+        "provision_plan": {
+          "packages": [
+            "emulator",
+            "platform-tools",
+            "cmdline-tools;19.0",
+            "build-tools;36.0.0",
+            "system-images;android-35;default;x86_64"
+          ],
+          "sdkmanager_required": true,
+          "missing_components": false,
+          "download_automatic": false,
+          "license_acceptance_automatic": false,
+          "google_play": false,
+          "requires_official_sdkmanager_catalog_and_current_license_confirmation": true
+        },
+        "android_real_transport": false
+      }
+    },
+    {
+      "action": "managed-start",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "project": "native-qa",
+        "seq": 1,
+        "action": "managed-start",
+        "state": "verified-avd",
+        "android_real_transport": true,
+        "sdk": "35",
+        "google_play": false,
+        "budget": {
+          "ram_mb": 2048,
+          "cores": 2,
+          "data_partition_mb": 1536,
+          "minimum_free_disk_gib": 12,
+          "session_cache_cap_gib": 8
+        }
+      }
+    },
+    {
+      "action": "store-search",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "aosp-apk-only-no-store"
+      }
+    },
+    {
+      "action": "stage",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "staged-not-installed",
+        "apk": {
+          "id": "e8ff4e8f1f34050d01d1f539",
+          "package": "com.player.lab.fixture",
+          "sha256": "eaa8918fc9d5331ae4cd24ed3e699b905661bcfe4f89fa57d2670a8a0d10b8ea",
+          "signers": [
+            "6c780ba7ab23e2e9379714aa731a0d058dad9c6ad2cf6773350e051b915fc367"
+          ],
+          "size": 8595,
+          "authorization": "operator-declared-authorized",
+          "signature_validated": true,
+          "publisher_identity_verified": false
+        }
+      }
+    },
+    {
+      "action": "install",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "99d04ad362bec963e71014b0",
+        "seq": 3,
+        "action": "install",
+        "state": "verified-installed",
+        "utc_epoch": 1798123746,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.fixture",
+        "apk_sha256": "eaa8918fc9d5331ae4cd24ed3e699b905661bcfe4f89fa57d2670a8a0d10b8ea",
+        "signers": [
+          "6c780ba7ab23e2e9379714aa731a0d058dad9c6ad2cf6773350e051b915fc367"
+        ],
+        "android_real_transport": true,
+        "temporary_apk_removed": true
+      }
+    },
+    {
+      "action": "list",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "verified-list",
+        "apps": [
+          {
+            "package": "com.player.lab.fixture",
+            "temporary_managed": true,
+            "preexisting": false,
+            "eligible_store_adoption": false
+          }
+        ],
+        "store_available": false,
+        "android_real_transport": true
+      }
+    },
+    {
+      "action": "launch",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "99d04ad362bec963e71014b0",
+        "seq": 4,
+        "action": "launch",
+        "state": "started",
+        "utc_epoch": 1798123748,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.fixture",
+        "android_real_transport": true,
+        "notice": "Início observado pelo ADB; não prova jogabilidade."
+      }
+    },
+    {
+      "action": "uninstall",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "99d04ad362bec963e71014b0",
+        "seq": 5,
+        "action": "uninstall",
+        "state": "verified-removed",
+        "utc_epoch": 1798123749,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.fixture",
+        "android_real_transport": true
+      }
+    },
+    {
+      "action": "list",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "verified-list",
+        "apps": [],
+        "store_available": false,
+        "android_real_transport": true
+      }
+    },
+    {
+      "action": "receipts",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "session-receipts",
+        "receipts": [
+          {
+            "schema": "player.android.runtime/1",
+            "project": "native-qa",
+            "seq": 1,
+            "action": "managed-start",
+            "state": "verified-avd",
+            "android_real_transport": true,
+            "sdk": "35",
+            "google_play": false,
+            "budget": {
+              "ram_mb": 2048,
+              "cores": 2,
+              "data_partition_mb": 1536,
+              "minimum_free_disk_gib": 12,
+              "session_cache_cap_gib": 8
+            }
+          },
+          {
+            "schema": "player.android.runtime/1",
+            "session": "99d04ad362bec963e71014b0",
+            "seq": 1,
+            "action": "connect",
+            "state": "verified-avd",
+            "utc_epoch": 1798123743,
+            "transport_kind": "adb-sdk",
+            "sdk": "35",
+            "apps_count": 0,
+            "android_real_transport": true
+          },
+          {
+            "schema": "player.android.runtime/1",
+            "session": "99d04ad362bec963e71014b0",
+            "seq": 2,
+            "action": "stage",
+            "state": "staged-not-installed",
+            "utc_epoch": 1798123744,
+            "transport_kind": "adb-sdk",
+            "package": "com.player.lab.fixture",
+            "apk_sha256": "eaa8918fc9d5331ae4cd24ed3e699b905661bcfe4f89fa57d2670a8a0d10b8ea",
+            "signature_validated": true,
+            "android_real_transport": false
+          },
+          {
+            "schema": "player.android.runtime/1",
+            "session": "99d04ad362bec963e71014b0",
+            "seq": 3,
+            "action": "install",
+            "state": "verified-installed",
+            "utc_epoch": 1798123746,
+            "transport_kind": "adb-sdk",
+            "package": "com.player.lab.fixture",
+            "apk_sha256": "eaa8918fc9d5331ae4cd24ed3e699b905661bcfe4f89fa57d2670a8a0d10b8ea",
+            "signers": [
+              "6c780ba7ab23e2e9379714aa731a0d058dad9c6ad2cf6773350e051b915fc367"
+            ],
+            "android_real_transport": true,
+            "temporary_apk_removed": true
+          },
+          {
+            "schema": "player.android.runtime/1",
+            "session": "99d04ad362bec963e71014b0",
+            "seq": 4,
+            "action": "launch",
+            "state": "started",
+            "utc_epoch": 1798123748,
+            "transport_kind": "adb-sdk",
+            "package": "com.player.lab.fixture",
+            "android_real_transport": true,
+            "notice": "Início observado pelo ADB; não prova jogabilidade."
+          },
+          {
+            "schema": "player.android.runtime/1",
+            "session": "99d04ad362bec963e71014b0",
+            "seq": 5,
+            "action": "uninstall",
+            "state": "verified-removed",
+            "utc_epoch": 1798123749,
+            "transport_kind": "adb-sdk",
+            "package": "com.player.lab.fixture",
+            "android_real_transport": true
+          }
+        ],
+        "notice": "Nenhum frame ou dado pessoal persistido nos recibos."
+      }
+    },
+    {
+      "action": "managed-stop",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "project": "native-qa",
+        "seq": 2,
+        "action": "managed-stop",
+        "state": "private-session-removed",
+        "remaining_cache_sdk_preserved": true
+      }
+    }
+  ],
+  "cleanup": {
+    "schema": "player.android.runtime/1",
+    "project": "native-qa",
+    "seq": 2,
+    "action": "managed-stop",
+    "state": "private-session-removed",
+    "remaining_cache_sdk_preserved": true
+  },
+  "non_mobile_sha_identical": 187,
+  "component_versions": {
+    "build_tools": "36.0.0",
+    "whpx": "10.0.19045",
+    "emulator": "37.3.10",
+    "sdk_bytes": 3233695475,
+    "adb": "37.0.3",
+    "aosp": "35 default x86_64 rev2",
+    "cmdline_tools": "19.0"
+  },
+  "prior_attempts": [
+    "external avdmanager SDK missing image",
+    "conflicting legacy ANDROID_SDK_HOME",
+    "host-qualified ADB listener unsupported",
+    "SDK missing platform-tools",
+    "partition limit",
+    "apkanalyzer requires build-tools",
+    "temporarily locked emulator log"
+  ]
+}

@@ -22,7 +22,7 @@ function drawProfile(){
  if(!game){const ratio=Math.min(1,960/viewport.canvasWidth,540/viewport.canvasHeight);canvas.width=Math.max(160,Math.round(viewport.canvasWidth*ratio));canvas.height=Math.max(120,Math.round(viewport.canvasHeight*ratio));}
  metrics();
 }
-function configure(next,orient){if(game){stop();status('Perfil alterado; inicie o jogo novamente.');}p=C.profile(next);landscape=orient;drawProfile();}
+function configure(next,orient){const verified=C.profile(next);if(game){stop();status('Perfil alterado; inicie o jogo novamente.');}p=verified;landscape=orient;drawProfile();}
 function fpsTick(t){if(last&&t>last&&t-last<500){frames.push(t-last);if(frames.length>120)frames.shift();}last=t;raf=requestAnimationFrame(fpsTick);}
 function metrics(){if(!viewport)return;const median=C.median(frames),data={'Perfil':p.name,'Modo':landscape?'Paisagem':'Retrato','Resolução virtual':viewport.pxWidth+' × '+viewport.pxHeight+' px','DPI virtual':String(p.dpi),'Área lógica':Math.round(viewport.dpWidth)+' × '+Math.round(viewport.dpHeight)+' dp','Área segura':Math.round(viewport.safeWidthDp)+' × '+Math.round(viewport.safeHeightDp)+' dp','Canvas real':canvas.width+' × '+canvas.height+' px','RAF navegador':median?(1000/median).toFixed(1)+' fps':'Aguardando','Entradas touch':String(touch),'Android':'Não executado pela banca'};
  const dl=$('metrics');dl.replaceChildren();for(const [k,v] of Object.entries(data))dl.append(mk('dt',k),mk('dd',v));}

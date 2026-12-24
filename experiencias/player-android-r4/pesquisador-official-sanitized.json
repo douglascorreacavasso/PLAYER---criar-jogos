@@ -1,0 +1,47 @@
+{
+  "engine": "PESQUISADOR_CAMADA_V3_2026-11-22",
+  "direct_apk_verified": false,
+  "commit": "fe2e25ea3b419ac6d2a3bc47e398724a6ebd5bfd",
+  "downloaded_apks": 0,
+  "queries": [
+    {
+      "status": 200,
+      "sha256": "1a9e2792f05bb9e05141a8ddd00ac1ccabb2fd0b51c1bf563f7c01fd28013227",
+      "url": "https://www.crazylabs.com/games",
+      "bytes": 145804,
+      "decision": "lido"
+    },
+    {
+      "status": 200,
+      "sha256": "afe46afdc99c121153b232203e53f8c63a7cb639205647cff74969a40b2bb274",
+      "url": "https://www.crazylabs.com/testimonials/tie-dye-story",
+      "bytes": 20387,
+      "decision": "lido"
+    },
+    {
+      "status": 200,
+      "sha256": "f3b905f5785d6c88e3f663d215d1aeac877703d2004f7968184cab299bf0926b",
+      "url": "https://www.tap-nation.io/games/sneaker-art/",
+      "bytes": 14969,
+      "decision": "lido"
+    },
+    {
+      "status": 200,
+      "sha256": "04f571244ee7ad4da106beb9829b93f0cf00f0be351af569fa283104eac3a364",
+      "url": "https://play.google.com/store/apps/details?id=com.crazylabs.tie.dye.art",
+      "bytes": 1361306,
+      "decision": "lido"
+    },
+    {
+      "status": 200,
+      "sha256": "3c5b6e8bffcffdc5286363b4c438b8fe8da441b3f92b51ff72c01c54be2613b6",
+      "url": "https://play.google.com/store/apps/details?id=com.majorfrank.sneakerart",
+      "bytes": 1370012,
+      "decision": "lido"
+    }
+  ],
+  "authorized_apps": [
+    "Tie Dye com.crazylabs.tie.dye.art: store only",
+    "Sneaker Art com.majorfrank.sneakerart: Play/App Store/Amazon only"
+  ]
+}
