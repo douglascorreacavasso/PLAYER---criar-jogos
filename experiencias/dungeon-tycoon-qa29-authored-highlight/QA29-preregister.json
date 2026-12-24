@@ -1,0 +1,36 @@
+{
+  "scope": "authored room preview-only world position correction; no compile or runtime; no game install/save or geometry changes",
+  "baseline_commit": "ebf2e47ba4cd49365b596c4145f4fc6999dc1d5e",
+  "baseline_files": 37,
+  "unchanged": 36,
+  "changed": {
+    "Arena.cs": [
+      "81a8d8aa751a6e77153a41c14add0bbf41e01f7691f39e33587c0905f242eac7",
+      "5c43a800738946e2cc91122029661f53b16d260cb140b9233847e12e78944967"
+    ],
+    "Q29Highlight.cs": "994ad8865ab85ec11cc6347c8d76fa21b35bd6a104f024aa6067eb0128372530",
+    "Q29Preview.cs": "665df959ebadb6abf6259417a034c537ae6d22fdc579bddcdc63d159b0544338"
+  },
+  "entry": "-ripArena <fresh> -ripConstrucao -ripQA29Preview -ripSeed 28",
+  "fixture_count_max": 25,
+  "baseline_scope": {
+    "native_exact_and_validity": 23,
+    "valid_shared": 11,
+    "negative": 12,
+    "untestable": [
+      "cafe 180 shared-positive",
+      "house 0 shared-under-three"
+    ],
+    "known_ordinary_highlight_center_error": {
+      "0": 0,
+      "90": 5,
+      "180": 7.071068,
+      "270": 5
+    }
+  },
+  "hypothesis": "0.1 max error for registered authored in-bounds room only, including invalid overlap/free/wrong door; original native validity remains unchanged; no projection outside bounds; native ordinary baseline retained tolerance .02; invariants Y/rotation/scale/material/color/tooltip/selection/prefab/pose",
+  "negative_scope": "ordinary room and out-of-grid authored must not produce patch receipt; missing geometry or real floor hit explicitly UNTESTABLE; no forced pass",
+  "no_user_semantic_changes": true,
+  "compile": "NOT RUN",
+  "runtime": "NOT RUN"
+}
