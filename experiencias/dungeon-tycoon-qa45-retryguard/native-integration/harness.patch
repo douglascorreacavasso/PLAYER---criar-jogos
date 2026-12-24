@@ -1,0 +1,30 @@
+--- a/Q44Expansion.cs
++++ b/Q44Expansion.cs
+@@ -88,7 +88,7 @@
+    var far=floor.GetWorldPosition(new Vector2Int(target-1,target-1))+new Vector3(.5f,20f,.5f);
+    if(!preload&&!Physics.RaycastAll(far,Vector3.down,40f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Collide).Any(h=>h.collider!=null&&h.collider.GetComponentInParent<Grid>()==floor&&h.normal.y>.9f&&floor.ToGridPosition(h.point)==new Vector2Int(target-1,target-1)))throw new InvalidOperationException("physical new floor ray");
+    // Expand the existing native graph by the same positive-world extension and retain every old node's values.
+-   graphChanged=true;graph.center=gc+new Vector3(dif*.5f,0,dif*.5f);graph.SetDimensions(gw+dif,gd+dif,1f);astar.Scan(graph);
++   graphChanged=true;graph.center=gc+new Vector3(dif*.5f,0,dif*.5f);graph.SetDimensions(gw+dif,gd+dif,1f);astar.Scan(graph);Q45NativeGateTest.AfterNativeScan(floor);
+    int matched=0;int restoredWalkability=0;
+    bool IsNew(Vector3 wp)=>wp.x>=x0&&wp.x<x0+target&&wp.z>=z0&&wp.z<z0+target&&(wp.x>=x0+old||wp.z>=z0+old);
+    var protectedNodes=new Dictionary<Int3,Tuple<uint,uint,bool,bool,int>>();
+@@ -109,7 +109,7 @@
+    Failure=ex.GetType().Name+":"+ex.Message;Pending=false;
+    try{
+     foreach(var st in strips)if(st!=null){st.SetActive(false);UnityEngine.Object.Destroy(st);}floor.cells=oldCells;floor.gridWidth=floor.gridHeight=old;render.bounds=rb;Physics.SyncTransforms();
+-    if(graphChanged){graph.center=gc;graph.SetDimensions(gw,gd,1f);astar.Scan(graph);astar.AddWorkItem(()=>{graph.GetNodes(n=>{if(saved.TryGetValue(n.position,out var v)){n.Tag=v.Item1;n.Penalty=v.Item2;n.Walkable=v.Item3;((GridNode)n).WalkableErosion=v.Item4;}});for(int x=0;x<graph.width;x++)for(int z=0;z<graph.depth;z++)graph.CalculateConnections(x,z);graph.GetNodes(n=>{if(saved.TryGetValue(n.position,out var v))for(int d=0;d<8;d++)((GridNode)n).SetConnectionInternal(d,(v.Item5&(1<<d))!=0);});astar.FloodFill();});astar.FlushWorkItems();}
++    if(graphChanged){graph.center=gc;graph.SetDimensions(gw,gd,1f);Q45NativeGateTest.BeforeRollbackScan(floor);astar.Scan(graph);astar.AddWorkItem(()=>{graph.GetNodes(n=>{if(saved.TryGetValue(n.position,out var v)){n.Tag=v.Item1;n.Penalty=v.Item2;n.Walkable=v.Item3;((GridNode)n).WalkableErosion=v.Item4;}});for(int x=0;x<graph.width;x++)for(int z=0;z<graph.depth;z++)graph.CalculateConnections(x,z);graph.GetNodes(n=>{if(saved.TryGetValue(n.position,out var v))for(int d=0;d<8;d++)((GridNode)n).SetConnectionInternal(d,(v.Item5&(1<<d))!=0);});astar.FloodFill();});astar.FlushWorkItems();}
+     cv.Field("xMax").SetValue(xmax);cv.Field("zMax").SetValue(zmax);cv.Field("maxZoom").SetValue(zoom);
+     RetryGate.StopWorld(floor,Failure);
+    }catch(Exception rollback){Failure+=";ROLLBACK "+rollback.GetType().Name;RetryGate.StopProcess(Failure);UnityEngine.Debug.LogError("PLAYER QA45 rollback failed; restart candidate required "+Failure);}
+--- a/Arena.cs
++++ b/Arena.cs
+@@ -79,6 +79,7 @@
+   if(Environment.GetCommandLineArgs().Contains("-ripQA31Hotel")||Environment.GetCommandLineArgs().Contains("-ripQA37Hotel")){yield return Etapa("QA31 historical hotel geometry diagnostic",()=>Q31Hotel.Run(this),100);yield return Fim();yield break;}
+   if(Environment.GetCommandLineArgs().Contains("-ripQA30Hotel")){yield return Etapa("QA30 hotel native slot diagnostics",()=>Q30Hotel.Run(this),100);yield return Fim();yield break;}
+   if(args.Contains("-ripQA44Hall")||args.Contains("-ripQA44Tech")||args.Contains("-ripQA44Modules")||args.Contains("-ripQA44Hall200")||args.Contains("-ripQA44HallConnector")||args.Contains("-ripQA44LastModule")||args.Contains("-ripQA44Modules200")){yield return Etapa("QA44 full and modular room fixtures",()=>Q44Rooms.Run(this),170);yield return Fim();yield break;}
++  if(args.Contains("-ripQA45Local")||args.Contains("-ripQA45Rollback")||args.Contains("-ripQA45Hard")){yield return Etapa("QA45 native retry gate fixture",()=>Q45NativeGateTest.Run(this),175);yield return Fim();yield break;}
+   if(args.Contains("-ripQA44Regression")){yield return Etapa("QA44 prior room regression",()=>Q39Rooms.Run(this),180);yield return Fim();yield break;}
+   if(args.Contains("-ripQA44Persist")){yield return Etapa("QA44 native save and reload",()=>Q44Persistence.Run(this),180);yield return Fim();yield break;}
+   if(args.Contains("-ripQA44Test")){yield return Etapa("QA44 expansion/native research",()=>Q44NativeTest.Run(this),150);yield return Fim();yield break;}

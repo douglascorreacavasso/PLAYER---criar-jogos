@@ -1,0 +1,280 @@
+{
+  "scope": "3 native Unity construction-only isolated arena runs, dedicated instrumented test DLL; not full gameplay or aesthetic validation",
+  "all_passed": 44,
+  "total": 44,
+  "new_specific_check_instances": 26,
+  "standard_start_guards": 18,
+  "native_runs": [
+    {
+      "mode": "-ripQA45Local",
+      "seed": 178345,
+      "elapsed_s": 52.29,
+      "min_ram_gib": 12.15,
+      "passed": 15,
+      "total": 15,
+      "qa45_count": 9,
+      "proofs": [
+        {
+          "name": "menu principal",
+          "ok": true
+        },
+        {
+          "name": "itens no catálogo",
+          "ok": true
+        },
+        {
+          "name": "monstros no catálogo",
+          "ok": true
+        },
+        {
+          "name": "jogo novo",
+          "ok": true
+        },
+        {
+          "name": "seed QA",
+          "ok": true
+        },
+        {
+          "name": "guard Explore compatível",
+          "ok": true
+        },
+        {
+          "name": "QA45 native first stage",
+          "ok": true
+        },
+        {
+          "name": "QA45 native second researched",
+          "ok": true
+        },
+        {
+          "name": "QA45 terminal grid and previous cells",
+          "ok": true
+        },
+        {
+          "name": "QA45 deterministic stop",
+          "ok": true
+        },
+        {
+          "name": "QA45 actual host interval no retry",
+          "ok": true
+        },
+        {
+          "name": "QA45 native direct Apply blocked",
+          "ok": true
+        },
+        {
+          "name": "QA45 isolated synthetic save",
+          "ok": true
+        },
+        {
+          "name": "QA45 fresh native floor after synthetic reload",
+          "ok": true
+        },
+        {
+          "name": "QA45 preserved research IDs",
+          "ok": true
+        }
+      ],
+      "errors": 0,
+      "blocked": 0,
+      "exit": 0,
+      "save_isolated": true,
+      "original_save_hashes_unchanged": true,
+      "original_dll_unchanged": true,
+      "prefs_equal": true,
+      "native_save_files": 1,
+      "planned_hard_stop_log": false,
+      "receipt_sha256": "754d33efe6f86bce08e3b131ea023845e779958e7feec06694d81033010ae4b8",
+      "dll_sha256": "e6bad7e90ca85d1a5a8c8a583f983cd9568cad51087768a33ceb14c7d78bc5c8"
+    },
+    {
+      "mode": "-ripQA45Rollback",
+      "seed": 178346,
+      "elapsed_s": 25.63,
+      "min_ram_gib": 12.2,
+      "passed": 15,
+      "total": 15,
+      "qa45_count": 9,
+      "proofs": [
+        {
+          "name": "menu principal",
+          "ok": true
+        },
+        {
+          "name": "itens no catálogo",
+          "ok": true
+        },
+        {
+          "name": "monstros no catálogo",
+          "ok": true
+        },
+        {
+          "name": "jogo novo",
+          "ok": true
+        },
+        {
+          "name": "seed QA",
+          "ok": true
+        },
+        {
+          "name": "guard Explore compatível",
+          "ok": true
+        },
+        {
+          "name": "QA45 native first stage",
+          "ok": true
+        },
+        {
+          "name": "QA45 native second researched",
+          "ok": true
+        },
+        {
+          "name": "QA45 terminal grid and previous cells",
+          "ok": true
+        },
+        {
+          "name": "QA45 actual scan fault and successful rollback",
+          "ok": true
+        },
+        {
+          "name": "QA45 native graph and bounds restored",
+          "ok": true
+        },
+        {
+          "name": "QA45 exact native graph restoration",
+          "ok": true
+        },
+        {
+          "name": "QA45 camera and native rooms restored",
+          "ok": true
+        },
+        {
+          "name": "QA45 native host does not replay successful rollback",
+          "ok": true
+        },
+        {
+          "name": "QA45 local Apply stop after rollback",
+          "ok": true
+        }
+      ],
+      "errors": 0,
+      "blocked": 0,
+      "exit": 0,
+      "save_isolated": true,
+      "original_save_hashes_unchanged": true,
+      "original_dll_unchanged": true,
+      "prefs_equal": true,
+      "native_save_files": 0,
+      "planned_hard_stop_log": false,
+      "receipt_sha256": "fe276994a79678b6b7553dce87e39969cfea74c8858539fdd8f6f16b329b899b",
+      "dll_sha256": "e6bad7e90ca85d1a5a8c8a583f983cd9568cad51087768a33ceb14c7d78bc5c8"
+    },
+    {
+      "mode": "-ripQA45Hard",
+      "seed": 178347,
+      "elapsed_s": 25.69,
+      "min_ram_gib": 12.23,
+      "passed": 14,
+      "total": 14,
+      "qa45_count": 8,
+      "proofs": [
+        {
+          "name": "menu principal",
+          "ok": true
+        },
+        {
+          "name": "itens no catálogo",
+          "ok": true
+        },
+        {
+          "name": "monstros no catálogo",
+          "ok": true
+        },
+        {
+          "name": "jogo novo",
+          "ok": true
+        },
+        {
+          "name": "seed QA",
+          "ok": true
+        },
+        {
+          "name": "guard Explore compatível",
+          "ok": true
+        },
+        {
+          "name": "QA45 native first stage",
+          "ok": true
+        },
+        {
+          "name": "QA45 native second researched",
+          "ok": true
+        },
+        {
+          "name": "QA45 terminal grid and previous cells",
+          "ok": true
+        },
+        {
+          "name": "QA45 injected native and rollback fault",
+          "ok": true
+        },
+        {
+          "name": "QA45 process latch cross-identity",
+          "ok": true
+        },
+        {
+          "name": "QA45 host no retry after failed rollback",
+          "ok": true
+        },
+        {
+          "name": "QA45 direct Apply cannot retry fault",
+          "ok": true
+        },
+        {
+          "name": "QA45 hard-fault fixture did not save",
+          "ok": true
+        }
+      ],
+      "errors": 0,
+      "blocked": 0,
+      "exit": 0,
+      "save_isolated": true,
+      "original_save_hashes_unchanged": true,
+      "original_dll_unchanged": true,
+      "prefs_equal": true,
+      "native_save_files": 0,
+      "planned_hard_stop_log": true,
+      "receipt_sha256": "34f479e744ef7685fbb69321fb5639f95d6921c76e43ec463399aecefd2e00ba",
+      "dll_sha256": "e6bad7e90ca85d1a5a8c8a583f983cd9568cad51087768a33ceb14c7d78bc5c8"
+    }
+  ],
+  "game_running_after": false,
+  "isolated_runtime_qa44_restored": true,
+  "graph_restoration_nodes": 27000,
+  "production_qa45_dll_sha256": "45d226753f749652a285f5f3207fa76fa74d22ebf2c47b4418cf7ace5bc46e19",
+  "harness_dll_sha256": "e6bad7e90ca85d1a5a8c8a583f983cd9568cad51087768a33ceb14c7d78bc5c8",
+  "source_hashes_before_harness": {
+    "Q44Expansion.cs": "23667ce730850ec7292f81c4e7195e691b99e57e42dfa0eba9f1bdb696d98f52",
+    "Arena.cs": "ff332a94218cbe814a72076cf3862dd8e2bd257fb0f14d5b48ac2fb339159823",
+    "Q45ExpansionRetryGate.cs": "8de8586ba73a5e89bd345d7f26c91e2dd9c6ba1a9292f213d20a7a4a00d79a45"
+  },
+  "source_hashes_test_harness": {
+    "Q44Expansion.cs": "28fac3d088290ad80610562845991c1ba82428a9f43062163a0d00afe02e6b4a",
+    "Arena.cs": "72002fb16023186589893cb0afe3d71c3087efc37d741b6966d92d2e87c8f1e5",
+    "Q45ExpansionRetryGate.cs": "8de8586ba73a5e89bd345d7f26c91e2dd9c6ba1a9292f213d20a7a4a00d79a45",
+    "Q45NativeGateTest.cs": "365c4b80a000cab290ca68233e83c450d8ef2cf1265bd56cfb033d397f1b5c8a"
+  },
+  "initial_ram_guard": {
+    "minimum_gib": 10,
+    "initial_attempt_refused": 9.14,
+    "ram_after_user_authorized_opera_exit": 14.52,
+    "ongoing_stop_below_gib": 8
+  },
+  "limits": [
+    "new local synthetic save/reload proves a genuine new floor after local obstruction",
+    "process hard latch checked against new object identity and actual same-floor host/direct Apply; not attempted to load another world after failed rollback",
+    "the second fault was injected before rollback Scan, intentionally inside a synthetic arena, no save on hard failure",
+    "research visit progress injected, actors absent and construction-only; no real user's gameplay or aesthetics",
+    "test DLL distinct, not shipped; production QA45 DLL compiled and unchanged"
+  ]
+}
