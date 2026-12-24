@@ -1,0 +1,313 @@
+{
+  "engine": "PESQUISADOR_CAMADA_V3_2026-11-22",
+  "source_commit": "fe2e25ea3b419ac6d2a3bc47e398724a6ebd5bfd",
+  "scope": "HTML metadata only, not screenshots verified or image bytes fetched",
+  "items": [
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 174408,
+      "sha256": "fe4af4df9499932f2e88f1a69a2cb2d45dead34b93d2e7908b4bd6358614d5ef",
+      "title": "Sneaker Art SAME",
+      "page": "https://www.crazygames.com/game/sneaker-art-rvf",
+      "official_page_preview_metadata": [
+        "https://imgs.crazygames.com/sneaker-art-rvf_16x9/20250331082440/sneaker-art-rvf_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"
+      ],
+      "og_title": [
+        "🎮 Sneaker Art 🕹️ Play on CrazyGames"
+      ]
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 370548,
+      "sha256": "c1bf5ae792cf53dd5723388c1ec3abccc17676736abe50dfec0049d5e5168b95",
+      "title": "Phone CASE DIY alternative",
+      "page": "https://poki.com/en/g/phone-case-diy",
+      "official_page_preview_metadata": [
+        "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/d6d2aeb2ab0b28dd41a88fa1fb2b3d4b/phone-case-diy-logo.png"
+      ],
+      "og_title": [
+        "Phone CASE DIY - Play Online for Free! | Poki"
+      ]
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 165205,
+      "sha256": "d503ebc424cd504246a850da18964ce5a8273d8d16efba411f81a259f60e586f",
+      "title": "Gownmaker",
+      "page": "https://www.crazygames.com/game/gownmaker",
+      "official_page_preview_metadata": [
+        "https://imgs.crazygames.com/gownmaker_16x9/20261223080209/gownmaker_16x9-cover.jpg?metadata=none&quality=100&width=1200&height=630&fit=crop"
+      ],
+      "og_title": [
+        "🎮 Gownmaker 🕹️ Play on CrazyGames"
+      ]
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 350099,
+      "sha256": "635d35f08d9570d0e19f634263c1c56e8b4a5dee8d80e2576cee209cfa42f7e2",
+      "title": "Diva Bracelet Studio",
+      "page": "https://poki.com/en/g/diva-bracelet-studio",
+      "official_page_preview_metadata": [
+        "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/3f918c5cb33458158877d85b5fcec65b/diva-bracelet-studio-logo.jfif"
+      ],
+      "og_title": [
+        "Diva Bracelet Studio - Play Online for Free! | Poki"
+      ]
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 339683,
+      "sha256": "80247dbff9ac17c6b780a98dc25dd6d40fb65bedad4b4eab0a45f54930471e1b",
+      "title": "Toy Repair Shop",
+      "page": "https://poki.com/en/g/toy-repair-shop",
+      "official_page_preview_metadata": [
+        "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/1e94916512db5a51d8913c630f4593bf/toy-repair-shop-logo.png"
+      ],
+      "og_title": [
+        "Toy Repair Shop - Play Online for Free! | Poki"
+      ]
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 170532,
+      "sha256": "49629ef722cdd3b1e10cf183476752aadda064fa1565bc6858454dd8a04aa102",
+      "title": "Pottery Master",
+      "page": "https://www.crazygames.com/game/pottery-master",
+      "official_page_preview_metadata": [
+        "https://imgs.crazygames.com/pottery-master_16x9/20250515024518/pottery-master_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"
+      ],
+      "og_title": [
+        "🎮 Pottery Master 🕹️ Play on CrazyGames"
+      ]
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 328975,
+      "sha256": "0843c7fd93452627c84f4c98231cf173768dd04349b0abd0761031f8f069ee11",
+      "title": "Woodturning Simulator alternative",
+      "page": "https://poki.com/en/g/woodturning-simulator",
+      "official_page_preview_metadata": [
+        "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/f8345d7b7294b044294a3a9cb1ee1b32/woodturning-simulator-logo.png"
+      ],
+      "og_title": [
+        "Woodturning Simulator - Play Online for Free! | Poki"
+      ]
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 43630,
+      "sha256": "9036466f0b35b23ae87794e08e9d0bd4b7b416ebc6a4321926de7f7ba7afc63e",
+      "title": "The Gilded Needle",
+      "page": "https://playogames.itch.io/the-gilded-needle",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzMwNTA2NjM5LmpwZw==/original/IQLxj0.jpg"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 27255,
+      "sha256": "ce751f0f1507b194f2d14f802c20e22874e25c7ca8177a48b508ba8de645b2aa",
+      "title": "Trinket Charms",
+      "page": "https://zandar20.itch.io/trinket-charms",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzMwNDQyNDczLnBuZw==/original/osGEt3.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 23043,
+      "sha256": "86735ec3156285046db23119aaa1dfc8456437ad05c20d7967d2f7f0f903079a",
+      "title": "Stitch Atelier",
+      "page": "https://k-games-jp.itch.io/stitch-atelier",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzMxNzI5MDEwLnBuZw==/original/%2FwQWuN.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 21495,
+      "sha256": "28ccf7000c32f288f8d2141f2aeafb333ed72c27402bbcdba5e709b7ea1b6667",
+      "title": "Sheepweaver",
+      "page": "https://literalists.itch.io/sheepweaver",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzIyMzQ3MzM4LnBuZw==/original/I0kdos.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 115273,
+      "sha256": "e8b3b5813a75479fab5d6862a366cd9f61b24b9db24a9fa5e7405553dceab17d",
+      "title": "Sweatermaker",
+      "page": "https://cutegamesclub.itch.io/sweatermaker",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzI0MTIzMDQ0LnBuZw==/original/tLM510.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 25122,
+      "sha256": "ffa9f93d899e04d640231a47bed8382aa0e2e9c71367f0f69c96163806a203dd",
+      "title": "PotCraft",
+      "page": "https://soniseli.itch.io/potcraft",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzMxOTkxOTA1LnBuZw==/original/Ti8R9L.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 29089,
+      "sha256": "afca2a9abc9b157012b7894700e1947ccdf450a96761853213548615ccdf32a4",
+      "title": "PRINTLOVE",
+      "page": "https://printlove.itch.io/printlove",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzMxNTI1MzgzLnBuZw==/original/c0oVVs.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 27535,
+      "sha256": "1fa724115afa8361028f4fde9be299529c14683767e4ac5d9a3ed9ab4808a4b3",
+      "title": "3D Print Simulator",
+      "page": "https://salmoniks.itch.io/3d-print-simulator",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzE5MDY0NTkzLnBuZw==/original/nwFARu.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 26841,
+      "sha256": "2cee5f24ddae9ff55616d1c67549c6a58f7e3d25f765d051c8cfb3c1199ab6ed",
+      "title": "Overcycled",
+      "page": "https://pothencial.itch.io/overcycled",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzE1MjUxOTMyLnBuZw==/original/HbWTew.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 22042,
+      "sha256": "4e7c87f8addae6ca1c101f8c9aa90180829c6701610f1d10ef7b8f501a17ca69",
+      "title": "Scraps Please",
+      "page": "https://4lrick.itch.io/scraps-please",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzI1MDc4Nzk3LnBuZw==/original/SEya5J.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 24749,
+      "sha256": "a396b493bc2418cd72f1e0103e14b7745dc7b50c4baa12c74cddbfaf7ab21a01",
+      "title": "Stained Glass Studio",
+      "page": "https://tinrenf.itch.io/stained-glass-studio",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzMyNjg4OTkwLnBuZw==/original/OkywRQ.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 27359,
+      "sha256": "43fa3a58d31a722b008bad538486469a607f9023d552f94ed2108f61daac9d9b",
+      "title": "Vetro Vivo",
+      "page": "https://odash.itch.io/vetro-vivo",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzM0MjkxNDE5LnBuZw==/original/EiSgt6.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 23884,
+      "sha256": "d05a5976e334c80c98b6f5f6fa2e0a4a76a62a4093991abd64e298472686771c",
+      "title": "The Origami Messenger",
+      "page": "https://madixio.itch.io/the-origami-messenger",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzE5NzA5MzQzLnBuZw==/original/P%2FhgBQ.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 30579,
+      "sha256": "fb68090efeee668e18bc90974e711c5d96471c63f2a03eb36c12d68c5a68ed1a",
+      "title": "Kerzenzieher",
+      "page": "https://penguin-psychiatry.itch.io/kerzenzieher",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzM0MzYzMzUzLnBuZw==/original/CXmbn3.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 24660,
+      "sha256": "52208b04d2aba25ad6e1a969c0ba45cd54194124db096ad6db7f87f7eac96f9c",
+      "title": "Tallow Dip",
+      "page": "https://hedrosgames.itch.io/tallow-dip",
+      "official_page_preview_metadata": [
+        "https://img.itch.zone/aW1nLzI5NDcyMjg5LnBuZw==/original/aTU5MV.png"
+      ],
+      "og_title": []
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 131836,
+      "sha256": "6ef0dc96dfd1931ffdf3c4b733afce2cf2a070de449c5486bd64d27984f82542",
+      "title": "Origami Simulator",
+      "page": "https://origamisimulator.org/",
+      "official_page_preview_metadata": [
+        "https://origamisimulator.org/assets/doc/strain.jpg"
+      ],
+      "og_title": [
+        "Origami Simulator "
+      ]
+    },
+    {
+      "decisao": "lido",
+      "status": 200,
+      "bytes": 301029,
+      "sha256": "6fb0f8cdb74f854885d04b66dd9ac5c9d0adfaffe34c03a1430fa32d295e40fb",
+      "title": "Whittler Bench",
+      "page": "https://satisfyinggame.com/wood-carving-game",
+      "official_page_preview_metadata": [
+        "https://satisfyinggame.com/_a/wood-carving-game-cover.315d446dd7.jpg"
+      ],
+      "og_title": [
+        "Wood Carving Game Online — Free Lathe & Whittling Sim"
+      ]
+    }
+  ]
+}
