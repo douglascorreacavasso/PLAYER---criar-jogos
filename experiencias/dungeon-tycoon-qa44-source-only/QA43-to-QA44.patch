@@ -1,0 +1,1106 @@
+--- QA43/Arena.cs
++++ QA44/Arena.cs
+@@ -1,310 +1,315 @@
+-// Gerado pelo RIP (core/mod-unity-arena.js). Só entra em ação quando o RIP abre o jogo com -ripArena <pasta>.
+-using System; using System.Collections; using System.Collections.Generic; using System.IO; using System.Linq; using System.Reflection;
+-using BepInEx; using HarmonyLib; using UnityEngine; using Newtonsoft.Json.Linq;
+-
+-namespace RipMod {
+-using GridObjects = Pooling.GridObjects;
+-/* Saves da cópia ficam na pasta da cópia: um save com itens do mod trava o jogo original (que não conhece os ids). */
+-public static class SavesIsolados {
+- public static string Pasta;
+- public static void Ligar(Harmony h){
+-  var t=AccessTools.TypeByName("LHSaveLoadManager"); var m=t!=null?AccessTools.PropertyGetter(t,"savesPath"):null; if(m==null) return;
+-  var raiz=Path.GetFullPath(Path.Combine(Application.dataPath,".."));
+-  if(Arena.Ativa) Pasta=Path.Combine(Arena.Pasta,"saves");
+-  else {
+-   Pasta=Path.Combine(raiz,"RIP_saves");
+-   if(!Directory.Exists(Pasta)){ Directory.CreateDirectory(Pasta); var o=Path.Combine(Application.persistentDataPath,"saves"); if(Directory.Exists(o)) foreach(var f in Directory.GetFiles(o)) File.Copy(f,Path.Combine(Pasta,Path.GetFileName(f)),false); }
+-  }
+-  Directory.CreateDirectory(Pasta);
+-  h.Patch(m,new HarmonyMethod(typeof(SavesIsolados),"Trocar"));
+-  Plugin.Log.LogInfo("RIP: saves da cópia em "+Pasta);
+- }
+- static bool Trocar(ref string __result){ __result=Pasta; return false; }
+-}
+-
+-// Pure policy, also compiled by the standalone unit test.
+-public sealed class BarreiraArena {
+- public string Causa {get;private set;}
+- public bool Bloqueada {get{return Causa!=null;}}
+- public void Bloquear(string causa){if(!Bloqueada)Causa=string.IsNullOrWhiteSpace(causa)?"contexto inseguro":causa;}
+- public bool Quiescencia(int ativos,int callbacks,string fonte){if(ativos<0||callbacks<0){Bloquear(fonte+": estado desconhecido");return false;}if(ativos>0||callbacks>0)Bloquear(fonte+": "+ativos+" atores ativos; "+callbacks+" callbacks pendentes");return !Bloqueada;}
+- public bool Tentar<T>(System.Func<T> criar,out T corpo){if(Bloqueada){corpo=default(T);return false;}corpo=criar();return true;}
+-}
+-public class Arena : MonoBehaviour {
+- static string _p; static bool _l;
+- public static string Pasta { get { if(!_l){ _l=true; var a=Environment.GetCommandLineArgs(); int i=Array.IndexOf(a,"-ripArena"); if(i>=0&&i+1<a.Length) _p=a[i+1]; } return _p; } }
+- public static bool Ativa { get { return !string.IsNullOrEmpty(Pasta); } }
+- public static bool SomenteComportamento { get { return Ativa&&Environment.GetCommandLineArgs().Contains("-ripComportamento"); } }
+- public static bool SomenteConstrucao { get { return Ativa&&Environment.GetCommandLineArgs().Contains("-ripConstrucao"); } }
+- readonly BarreiraArena barreira=new BarreiraArena(); readonly JArray bloqueadas=new JArray();
+- readonly JArray provas=new JArray(), erros=new JArray(), fotos=new JArray(), notas=new JArray(); string etapa="início"; bool falhaFatal; float t0;
+- readonly HashSet<string> vistos=new HashSet<string>(); Room sala; readonly Dictionary<int,GridObject> feitos=new Dictionary<int,GridObject>(); Dictionary<int,int> posses;
+-
+- public static void Ligar(){ Directory.CreateDirectory(Pasta); var g=new GameObject("RIP_Arena"); g.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(g); g.AddComponent<Arena>(); }
+- void Awake(){ t0=Time.realtimeSinceStartup; Application.runInBackground=true; Application.targetFrameRate=60; QualitySettings.vSyncCount=0; Application.logMessageReceived+=Ouvir; Gravar(false); }
+- void Start(){ StartCoroutine(Tudo()); }
+- void Ouvir(string msg,string pilha,LogType tipo){
+-  if(tipo!=LogType.Exception&&tipo!=LogType.Assert&&!(tipo==LogType.Error&&msg.Contains("RIP"))) return;
+-  var k=msg+"|"+(pilha??"").Split('\n')[0]; if(!vistos.Add(k)||erros.Count>60) return;
+-  erros.Add(new JObject{["etapa"]=etapa,["msg"]=msg,["pilha"]=(pilha??"").Trim(),["doMod"]=(pilha??"").Contains("RipMod")||msg.Contains("RIP")}); if(tipo==LogType.Exception&&(pilha??"").Contains("<Explore>b__2"))Bloquear("exceção nativa Explore: contexto assíncrono não íntegro"); Gravar(false);
+- }
+- /* provas que outros arquivos do mod acrescentam (cômodos, modos...) */
+- public class Extra { public string Nome; public float Limite; public Func<Arena,IEnumerator> Corpo; }
+- public static readonly List<Extra> Antes=new List<Extra>(), Final=new List<Extra>(); public int Extras; public void Feito(int id,GridObject g){ feitos[id]=g; } public GridObject NaSala(GridObject g){ return PorNaSala(g); }
+- public bool Quiescencia(int ativos,int callbacks,string fonte){bool ok=barreira.Quiescencia(ativos,callbacks,fonte);if(!ok)Gravar(false);return ok;}
+- public void Bloquear(string causa){barreira.Bloquear(causa);Gravar(false);}
+- void Bloqueada(string nome){bloqueadas.Add(new JObject{["etapa"]=nome,["status"]="BLOQUEADO",["causa"]=barreira.Causa});Plugin.Log.LogWarning("ARENA BLOQUEADO "+nome+" — "+barreira.Causa);Gravar(false);}
+- public void Prova(bool ok,string nome,string det){ provas.Add(new JObject{["etapa"]=etapa,["nome"]=nome,["ok"]=ok,["detalhe"]=det}); Plugin.Log.LogInfo("ARENA "+(ok?"OK ":"FALHOU ")+nome+" · "+det); Gravar(false); }
+- public void Nota(string s){ notas.Add(s); Plugin.Log.LogInfo("ARENA nota · "+s); }
+- void Gravar(bool fim){
+-  try{ var o=new JObject{["schema"]="rip-arena/1",["fim"]=fim,["etapa"]=etapa,["segundos"]=Time.realtimeSinceStartup-t0,["provas"]=provas,["erros"]=erros,["fotos"]=fotos,["notas"]=notas,["bloqueadas"]=bloqueadas,["causaBloqueio"]=barreira.Causa};
+-   var f=Path.Combine(Pasta,"arena-relatorio.json"); File.WriteAllText(f+".tmp",o.ToString()); if(File.Exists(f)) File.Delete(f); File.Move(f+".tmp",f); }catch{}
+- }
+- IEnumerator Etapa(string nome,Func<IEnumerator> criar,float limite){
+-  etapa=nome; IEnumerator corpo; if(!barreira.Tentar(criar,out corpo)){Bloqueada(nome);yield break;} Gravar(false); float ini=Time.realtimeSinceStartup;
+-  while(true){ if(barreira.Bloqueada)yield break; bool tem; try{ tem=corpo.MoveNext(); }catch(Exception e){ erros.Add(new JObject{["etapa"]=nome,["msg"]=e.GetType().Name+": "+e.Message,["pilha"]=e.StackTrace,["doMod"]=true}); Prova(false,nome,"quebrou: "+e.GetType().Name+": "+e.Message); Bloquear(nome+": exceção"); yield break; }
+-   if(!tem||barreira.Bloqueada) yield break;
+-   if(Time.realtimeSinceStartup-ini>limite){ Prova(false,nome,"passou de "+limite+" s sem terminar"); Bloquear(nome+": timeout"); yield break; }
+-   yield return corpo.Current; }
+- }
+- static bool EmJogo { get { return GameManager.state.ToString()=="IN_GAME"&&Game.Instance!=null&&Player.Instance!=null; } }
+- public static object Pausa(float s){ return new WaitForSecondsRealtime(s); }
+-
+- IEnumerator Tudo(){
+-  yield return Etapa("menu principal",()=>Menu(),90); if(falhaFatal||GameManager.state.ToString()!="MAIN_MENU"){ if(!provas.Any(p=>(string)p["nome"]=="menu principal"&&!(bool)p["ok"])) Prova(false,"menu principal","o jogo não chegou ao menu"); yield return Fim(); yield break; }
++// Gerado pelo RIP (core/mod-unity-arena.js). Só entra em ação quando o RIP abre o jogo com -ripArena <pasta>.
++using System; using System.Collections; using System.Collections.Generic; using System.IO; using System.Linq; using System.Reflection;
++using BepInEx; using HarmonyLib; using UnityEngine; using Newtonsoft.Json.Linq;
++
++namespace RipMod {
++using GridObjects = Pooling.GridObjects;
++/* Saves da cópia ficam na pasta da cópia: um save com itens do mod trava o jogo original (que não conhece os ids). */
++public static class SavesIsolados {
++ public static string Pasta;
++ public static void Ligar(Harmony h){
++  var t=AccessTools.TypeByName("LHSaveLoadManager"); var m=t!=null?AccessTools.PropertyGetter(t,"savesPath"):null; if(m==null) return;
++  var raiz=Path.GetFullPath(Path.Combine(Application.dataPath,".."));
++  if(Arena.Ativa) Pasta=Path.Combine(Arena.Pasta,"saves");
++  else {
++   Pasta=Path.Combine(raiz,"RIP_saves");
++   if(!Directory.Exists(Pasta)){ Directory.CreateDirectory(Pasta); var o=Path.Combine(Application.persistentDataPath,"saves"); if(Directory.Exists(o)) foreach(var f in Directory.GetFiles(o)) File.Copy(f,Path.Combine(Pasta,Path.GetFileName(f)),false); }
++  }
++  Directory.CreateDirectory(Pasta);
++  h.Patch(m,new HarmonyMethod(typeof(SavesIsolados),"Trocar"));
++  Plugin.Log.LogInfo("RIP: saves da cópia em "+Pasta);
++ }
++ static bool Trocar(ref string __result){ __result=Pasta; return false; }
++}
++
++// Pure policy, also compiled by the standalone unit test.
++public sealed class BarreiraArena {
++ public string Causa {get;private set;}
++ public bool Bloqueada {get{return Causa!=null;}}
++ public void Bloquear(string causa){if(!Bloqueada)Causa=string.IsNullOrWhiteSpace(causa)?"contexto inseguro":causa;}
++ public bool Quiescencia(int ativos,int callbacks,string fonte){if(ativos<0||callbacks<0){Bloquear(fonte+": estado desconhecido");return false;}if(ativos>0||callbacks>0)Bloquear(fonte+": "+ativos+" atores ativos; "+callbacks+" callbacks pendentes");return !Bloqueada;}
++ public bool Tentar<T>(System.Func<T> criar,out T corpo){if(Bloqueada){corpo=default(T);return false;}corpo=criar();return true;}
++}
++public class Arena : MonoBehaviour {
++ static string _p; static bool _l;
++ public static string Pasta { get { if(!_l){ _l=true; var a=Environment.GetCommandLineArgs(); int i=Array.IndexOf(a,"-ripArena"); if(i>=0&&i+1<a.Length) _p=a[i+1]; } return _p; } }
++ public static bool Ativa { get { return !string.IsNullOrEmpty(Pasta); } }
++ public static bool SomenteComportamento { get { return Ativa&&Environment.GetCommandLineArgs().Contains("-ripComportamento"); } }
++ public static bool SomenteConstrucao { get { return Ativa&&Environment.GetCommandLineArgs().Contains("-ripConstrucao"); } }
++ readonly BarreiraArena barreira=new BarreiraArena(); readonly JArray bloqueadas=new JArray();
++ readonly JArray provas=new JArray(), erros=new JArray(), fotos=new JArray(), notas=new JArray(); string etapa="início"; bool falhaFatal; float t0;
++ readonly HashSet<string> vistos=new HashSet<string>(); Room sala; readonly Dictionary<int,GridObject> feitos=new Dictionary<int,GridObject>(); Dictionary<int,int> posses;
++
++ public static void Ligar(){ Directory.CreateDirectory(Pasta); var g=new GameObject("RIP_Arena"); g.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(g); g.AddComponent<Arena>(); }
++ void Awake(){ t0=Time.realtimeSinceStartup; Application.runInBackground=true; Application.targetFrameRate=60; QualitySettings.vSyncCount=0; Application.logMessageReceived+=Ouvir; Gravar(false); }
++ void Start(){ StartCoroutine(Tudo()); }
++ void Ouvir(string msg,string pilha,LogType tipo){
++  if(tipo!=LogType.Exception&&tipo!=LogType.Assert&&!(tipo==LogType.Error&&msg.Contains("RIP"))) return;
++  var k=msg+"|"+(pilha??"").Split('\n')[0]; if(!vistos.Add(k)||erros.Count>60) return;
++  erros.Add(new JObject{["etapa"]=etapa,["msg"]=msg,["pilha"]=(pilha??"").Trim(),["doMod"]=(pilha??"").Contains("RipMod")||msg.Contains("RIP")}); if(tipo==LogType.Exception&&(pilha??"").Contains("<Explore>b__2"))Bloquear("exceção nativa Explore: contexto assíncrono não íntegro"); Gravar(false);
++ }
++ /* provas que outros arquivos do mod acrescentam (cômodos, modos...) */
++ public class Extra { public string Nome; public float Limite; public Func<Arena,IEnumerator> Corpo; }
++ public static readonly List<Extra> Antes=new List<Extra>(), Final=new List<Extra>(); public int Extras; public void Feito(int id,GridObject g){ feitos[id]=g; } public GridObject NaSala(GridObject g){ return PorNaSala(g); }
++ public bool Quiescencia(int ativos,int callbacks,string fonte){bool ok=barreira.Quiescencia(ativos,callbacks,fonte);if(!ok)Gravar(false);return ok;}
++ public void Bloquear(string causa){barreira.Bloquear(causa);Gravar(false);}
++ void Bloqueada(string nome){bloqueadas.Add(new JObject{["etapa"]=nome,["status"]="BLOQUEADO",["causa"]=barreira.Causa});Plugin.Log.LogWarning("ARENA BLOQUEADO "+nome+" — "+barreira.Causa);Gravar(false);}
++ public void Prova(bool ok,string nome,string det){ provas.Add(new JObject{["etapa"]=etapa,["nome"]=nome,["ok"]=ok,["detalhe"]=det}); Plugin.Log.LogInfo("ARENA "+(ok?"OK ":"FALHOU ")+nome+" · "+det); Gravar(false); }
++ public void Nota(string s){ notas.Add(s); Plugin.Log.LogInfo("ARENA nota · "+s); }
++ void Gravar(bool fim){
++  try{ var o=new JObject{["schema"]="rip-arena/1",["fim"]=fim,["etapa"]=etapa,["segundos"]=Time.realtimeSinceStartup-t0,["provas"]=provas,["erros"]=erros,["fotos"]=fotos,["notas"]=notas,["bloqueadas"]=bloqueadas,["causaBloqueio"]=barreira.Causa};
++   var f=Path.Combine(Pasta,"arena-relatorio.json"); File.WriteAllText(f+".tmp",o.ToString()); if(File.Exists(f)) File.Delete(f); File.Move(f+".tmp",f); }catch{}
++ }
++ IEnumerator Etapa(string nome,Func<IEnumerator> criar,float limite){
++  etapa=nome; IEnumerator corpo; if(!barreira.Tentar(criar,out corpo)){Bloqueada(nome);yield break;} Gravar(false); float ini=Time.realtimeSinceStartup;
++  while(true){ if(barreira.Bloqueada)yield break; bool tem; try{ tem=corpo.MoveNext(); }catch(Exception e){ erros.Add(new JObject{["etapa"]=nome,["msg"]=e.GetType().Name+": "+e.Message,["pilha"]=e.StackTrace,["doMod"]=true}); Prova(false,nome,"quebrou: "+e.GetType().Name+": "+e.Message); Bloquear(nome+": exceção"); yield break; }
++   if(!tem||barreira.Bloqueada) yield break;
++   if(Time.realtimeSinceStartup-ini>limite){ Prova(false,nome,"passou de "+limite+" s sem terminar"); Bloquear(nome+": timeout"); yield break; }
++   yield return corpo.Current; }
++ }
++ static bool EmJogo { get { return GameManager.state.ToString()=="IN_GAME"&&Game.Instance!=null&&Player.Instance!=null; } }
++ public static object Pausa(float s){ return new WaitForSecondsRealtime(s); }
++
++ IEnumerator Tudo(){
++  yield return Etapa("menu principal",()=>Menu(),90); if(falhaFatal||GameManager.state.ToString()!="MAIN_MENU"){ if(!provas.Any(p=>(string)p["nome"]=="menu principal"&&!(bool)p["ok"])) Prova(false,"menu principal","o jogo não chegou ao menu"); yield return Fim(); yield break; }
+   if(Environment.GetCommandLineArgs().Contains("-ripQA42PhotoReload")){yield return Etapa("QA42 isolated synthetic reload visual only",()=>Q42VisualReload.Run(this),120);yield return Fim();yield break;}
+-  yield return Etapa("jogo novo",()=>Novo(),90); if(!EmJogo){ Prova(false,"jogo novo","a partida não começou"); yield return Fim(); yield break; }
+-  var args=Environment.GetCommandLineArgs();int xi=Array.IndexOf(args,"-ripSeed"),seed=0;if(xi>=0&&xi+1<args.Length&&int.TryParse(args[xi+1],out seed)){UnityEngine.Random.InitState(seed);Prova(true,"seed QA",seed.ToString());}
+-  Prova(P_ExploreNulo.Pronto,"guard Explore compatível","padrão IL validado="+P_ExploreNulo.Pronto);if(!P_ExploreNulo.Pronto)Bloquear("guard Explore incompatível; código nativo não alterado");
+-  if(Environment.GetCommandLineArgs().Contains("-ripQA31Hotel")||Environment.GetCommandLineArgs().Contains("-ripQA37Hotel")){yield return Etapa("QA31 historical hotel geometry diagnostic",()=>Q31Hotel.Run(this),100);yield return Fim();yield break;}
+-  if(Environment.GetCommandLineArgs().Contains("-ripQA30Hotel")){yield return Etapa("QA30 hotel native slot diagnostics",()=>Q30Hotel.Run(this),100);yield return Fim();yield break;}
++  yield return Etapa("jogo novo",()=>Novo(),90); if(!EmJogo){ Prova(false,"jogo novo","a partida não começou"); yield return Fim(); yield break; }
++  var args=Environment.GetCommandLineArgs();int xi=Array.IndexOf(args,"-ripSeed"),seed=0;if(xi>=0&&xi+1<args.Length&&int.TryParse(args[xi+1],out seed)){UnityEngine.Random.InitState(seed);Prova(true,"seed QA",seed.ToString());}
++  Prova(P_ExploreNulo.Pronto,"guard Explore compatível","padrão IL validado="+P_ExploreNulo.Pronto);if(!P_ExploreNulo.Pronto)Bloquear("guard Explore incompatível; código nativo não alterado");
++  if(Environment.GetCommandLineArgs().Contains("-ripQA31Hotel")||Environment.GetCommandLineArgs().Contains("-ripQA37Hotel")){yield return Etapa("QA31 historical hotel geometry diagnostic",()=>Q31Hotel.Run(this),100);yield return Fim();yield break;}
++  if(Environment.GetCommandLineArgs().Contains("-ripQA30Hotel")){yield return Etapa("QA30 hotel native slot diagnostics",()=>Q30Hotel.Run(this),100);yield return Fim();yield break;}
++  if(args.Contains("-ripQA44Hall")||args.Contains("-ripQA44Tech")||args.Contains("-ripQA44Modules")||args.Contains("-ripQA44Hall200")||args.Contains("-ripQA44HallConnector")||args.Contains("-ripQA44LastModule")||args.Contains("-ripQA44Modules200")){yield return Etapa("QA44 full and modular room fixtures",()=>Q44Rooms.Run(this),170);yield return Fim();yield break;}
++  if(args.Contains("-ripQA44Regression")){yield return Etapa("QA44 prior room regression",()=>Q39Rooms.Run(this),180);yield return Fim();yield break;}
++  if(args.Contains("-ripQA44Persist")){yield return Etapa("QA44 native save and reload",()=>Q44Persistence.Run(this),180);yield return Fim();yield break;}
++  if(args.Contains("-ripQA44Test")){yield return Etapa("QA44 expansion/native research",()=>Q44NativeTest.Run(this),150);yield return Fim();yield break;}
++  if(args.Contains("-ripQA44Probe")){yield return Etapa("QA44 native inspection",()=>Q44Probe.Run(this),100);yield return Fim();yield break;}
+   if(args.Contains("-ripQA43Composite106")){yield return Etapa("QA43 single composite native ray",()=>Q43Visual.Run(this),175);yield return Fim();yield break;}
+-  if(args.Contains("-ripQA41Basic")){yield return Etapa("QA41 basic objects visual only",()=>QA41Basic(),120);yield return Fim();yield break;}
+-  if(args.Contains("-ripQA41RoomsA")||args.Contains("-ripQA41RoomsB")||args.Contains("-ripQA41Composites")){yield return Etapa("QA41 focused visual rooms",()=>Q41Visual.Run(this),190);yield return Fim();yield break;}
+-  if(args.Contains("-ripQA40Visual")){yield return Etapa("QA40 single offscreen visual proof",()=>Q40Visual.Run(this),100);yield return Fim();yield break;}
+-  if(args.Contains("-ripQA39DeleteAll")||args.Contains("-ripQA39CatalogClassic")){yield return Etapa("QA39 native isolated room fixtures",()=>Q39Rooms.Run(this),150);yield return Fim();yield break;}
+-  if(args.Contains("-ripQA38Preview")){yield return Etapa("QA38 seven historical rooms native ray",()=>Q38Preview.Run(this),130);yield return Fim();yield break;}
+-  if(Environment.GetCommandLineArgs().Contains("-ripQA29Preview")){yield return Etapa("QA29 authored highlight correction gate",()=>Q29Preview.Run(this),100);yield return Fim();yield break;}
+-  if(Environment.GetCommandLineArgs().Contains("-ripQA28Preview")){yield return Etapa("QA28 native cursor and highlight diagnostic",()=>Q28Preview.Run(this),100);yield return Fim();yield break;}
+-  if(Environment.GetCommandLineArgs().Contains("-ripQA27Preview")){yield return Etapa("QA27 native preview diagnostic",()=>Q27Preview.Run(this),100);yield return Fim();yield break;}
+-  if(args.Contains("-ripQA35DeleteOnly")){yield return Etapa("QA35 protected delete isolated",()=>SalasArena.FocoQA26(this),100);yield return Fim();yield break;}
+-  if(args.Contains("-ripQA35ReloadOnly")||args.Contains("-ripQA35DeleteAfterReload")){yield return Etapa("QA35 non-destructive native construction",()=>SalasArena.FocoQA26(this),100);yield return Etapa("QA35 isolated native reload",()=>SalasArena.FocoQA26Reload(this),120);yield return Fim();yield break;}
+-  if(args.Contains("-ripQA35OrdinaryDelete")){yield return Etapa("QA35 ordinary door delete isolated",()=>Q30Hotel.Run(this),100);yield return Fim();yield break;}
+-  if(Environment.GetCommandLineArgs().Contains("-ripQA26Door")){yield return Etapa("QA26 native fixed door creation",()=>SalasArena.FocoQA26(this),100);yield return Etapa("QA26 native save and reload",()=>SalasArena.FocoQA26Reload(this),120);yield return Fim();yield break;}
+-  yield return Etapa("catálogo e loja",()=>Loja(),40);
+-  yield return Etapa("monstros grátis",()=>Gratis(),20);
+-  yield return Etapa("construir itens",()=>Construir(),90);
+-  if(!SomenteConstrucao&&!SomenteComportamento) yield return Etapa("caveirona morde",()=>Morder(),40); else Nota("escopo independente: sem heróis/combate, nenhuma prova de mordida/assento/transporte/modo ativo atribuída");
+-  yield return Etapa("porta vestida",()=>Porta(),30);
+-  foreach(var x in Antes) yield return Etapa(x.Nome,()=>x.Corpo(this),x.Limite);
+-  if(SomenteConstrucao){var vivos=Game.Instance.heroes.Count(h=>h!=null);Prova(vivos==0,"escopo construcao sem herois",vivos+" atores ativos");Quiescencia(vivos,0,"escopo construção antes de save");var esperados=Itens.NaLoja.Select(i=>i.Id).ToArray();var reais=Dungeon.Instance.objects.all.Where(g=>g!=null&&g.isBuilt&&Itens.PorId.ContainsKey(g.info.id)).Select(g=>g.info.id).Distinct().ToArray();var faltam=esperados.Except(reais).ToArray();Prova(faltam.Length==0,"todos objetos visiveis construidos",(esperados.Length-faltam.Length)+" de "+esperados.Length+"; faltam IDs "+string.Join(",",faltam));} else if(!SomenteComportamento) yield return Etapa("monstros em combate",()=>Combate(),300);
+-  if(SomenteComportamento){Nota("Escopo comportamento: fixture inicial de quatro guerreiros; nenhuma limpeza forçada, combate e estresse ativo fora do escopo");Quiescencia(Game.Instance.heroes.Count(h=>h!=null),0,"antes de salvar no escopo comportamento");}
+-  yield return Etapa("painéis",()=>Paineis(),30);
+-  yield return Etapa("salvar e carregar",()=>Salvar(),150);
+-  foreach(var x in Final) yield return Etapa(x.Nome,()=>x.Corpo(this),x.Limite);
+-  yield return Fim();
+- }
+- IEnumerator Fim(){ etapa="fim"; Gravar(true); yield return Pausa(0.5f); Application.logMessageReceived-=Ouvir; Application.Quit(); yield return Pausa(3f); System.Diagnostics.Process.GetCurrentProcess().Kill(); }
+-
+- IEnumerator Menu(){
+-  while(GameManager.state.ToString()!="MAIN_MENU") yield return Pausa(0.25f);
+-  int n=Itens.Lista.Count(i=>GridObjects.byID!=null&&GridObjects.byID.ContainsKey(i.Id)&&GridObjects.availableContent!=null&&GridObjects.availableContent.Any(g=>g!=null&&g.info.id==i.Id));
+-  Prova(true,"menu principal","o jogo carregou inteiro e chegou ao menu");
+-  Prova(n==Itens.Lista.Length,"itens no catálogo",n+" de "+Itens.Lista.Length+" itens registrados depois da revalidação do jogo");
+-  int m=Modelos.Monstros.Count(x=>Pooling.Monsters.byID.ContainsKey(x.Id)&&Pooling.Monsters.availableContent.Any(y=>y!=null&&y.id==x.Id));
+-  Prova(m==Modelos.Monstros.Count,"monstros no catálogo",m+" de "+Modelos.Monstros.Count);
+- }
+- IEnumerator Novo(){
+-  var d=new Game.GameData(); d.scene=Pooling.Scenes.byId.Keys.OrderBy(k=>k).First(); d.tutorial=false;
+-  GameManager.Instance.LoadGame(d,"Arena do RIP");
+-  while(!EmJogo) yield return Pausa(0.25f);
+-  yield return Pausa(2.5f); Prova(true,"jogo novo","partida nova em jogo (cenário "+d.scene+")");
+-  sala=Dungeon.Instance.objects.rooms.FirstOrDefault(r=>r!=null); Nota("sala inicial: "+(sala!=null?sala.size.ToString():"nenhuma"));
+-  yield return Foto("01-jogo-novo",sala!=null?sala.gameObject:null,1.2f);
+- }
+- IEnumerator Loja(){
+-  Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.5f);
+-  var bm=Game.Instance.ui.buildMenu; bm.gameObject.SetActive(true); yield return null; yield return null;
+-  foreach(var it in Itens.NaLoja){
+-   GridObject g; if(!GridObjects.byID.TryGetValue(it.Id,out g)){ Prova(false,"loja: "+it.Nome,"não está no catálogo"); continue; }
+-   AccessTools.Method(typeof(BuildMenu),"SetCategory").Invoke(bm,new object[]{g.info.category}); yield return null;
+-   bool achou=false; string preco="";
+-   foreach(var b in (IEnumerable)Traverse.Create(bm).Field("buttons").GetValue()){ var bt=b as Component; if(bt==null) continue; var tr=Traverse.Create(b); var rg=tr.Field("relatedGridObject").GetValue<GridObject>(); if(rg==null||rg.info.id!=it.Id) continue; var tx=tr.Field("objectName").GetValue(); var nm=tx!=null?(string)Traverse.Create(tx).Property("text").GetValue():""; achou=nm==it.Nome&&g.info.icon!=null; preco=g.info.price+" moedas, nome \""+nm+"\""; }
+-   Prova(achou&&g.info.price==it.Preco,"loja: "+it.Nome,achou?preco:"o botão não apareceu na aba "+g.info.category);
+-  }
+- }
+- static Dictionary<int,int> Contar(){ return Player.Instance.monsters.all.Where(x=>x!=null).GroupBy(x=>x.id).ToDictionary(x=>x.Key,x=>x.Count()); }
+- IEnumerator Gratis(){
+-  yield return Pausa(2.5f); posses=Contar();
+-  foreach(var m in Modelos.Monstros){ int q; posses.TryGetValue(m.Id,out q); var s=Player.Instance.monsters.all.FirstOrDefault(x=>x!=null&&x.id==m.Id); Prova(q==1&&s!=null&&s.moneyUpkeep==0&&s.soulUpkeep==0,"grátis: "+m.Nome,q+" na coleção desde o início, manutenção "+(s!=null?s.moneyUpkeep+" moedas / "+s.soulUpkeep+" almas":"?")); }
+- }
+- /* ---------- construção ---------- */
+- static Grid Chao { get { return Dungeon.Instance.objects.grid; } }
+- static List<Vector2Int> Ocupa(Vector2Int p,Vector2Int s,Quaternion q,bool inwall){ return Preview.Position.GetOccupiedCells(p,s,q,inwall).Item1; }
+- bool Vaga(Room r,GridObject g,out Vector2Int onde,out Quaternion rot){
+-  var cel=new HashSet<Vector2Int>(r.cells.Select(c=>c.GetPosition()));
+-  var centro=new Vector2((float)cel.Average(c=>c.x),(float)cel.Average(c=>c.y));
+-  foreach(var p in cel.OrderBy(c=>((Vector2)c-centro).sqrMagnitude)) foreach(var ang in new[]{0f,90f}){ var q=Quaternion.Euler(0,ang,0); var oc=Ocupa(p,g.size,q,false); if(oc.Count==0) continue;
+-   if(oc.All(o=>cel.Contains(o)&&Chao.IsInGrid(o)&&Preview.Room.IsInsideRoom(Chao,o)&&Chao.GetCellFromGridPosition(o).cellObject==null)){ onde=p; rot=q; return true; } }
+-  onde=default(Vector2Int); rot=Quaternion.identity; return false;
+- }
+- GridObject Por(GridObject modelo,Vector2Int p,Quaternion q){ var g=Chao.BuildObject(modelo,p,q,true); if(g!=null&&!Dungeon.Instance.objects.all.Contains(g)) Dungeon.Instance.objects.AddObject(g,true); return g; }
+- Room NovaSala(int lado){
+-  var ms=GridObjects.all.OfType<Room>().Where(r=>r.placeable||true).OrderBy(r=>Mathf.Abs(Mathf.Min(r.size.x,r.size.y)-lado)).ToList(); int W=Chao.gridWidth,H=Chao.gridHeight;
+-  foreach(var m in ms.Take(3)) for(int x=0;x<W;x++) for(int y=0;y<H;y++){ var p=new Vector2Int(x,y); List<Vector2Int> oc; try{ oc=Ocupa(p,m.size,Quaternion.identity,false); }catch{ continue; }
+-   if(oc.Count==0||!oc.All(o=>Chao.IsInGrid(o)&&Chao.GetCellFromGridPosition(o).GetRoomsCellIsIn().Count==0)) continue;
+-   var r=Por(m,p,Quaternion.identity) as Room; if(r!=null){ Nota("sala extra "+m.size+" em "+p); return r; } }
+-  return null;
+- }
+- GridObject PorNaSala(GridObject g){ Vector2Int p; Quaternion q; foreach(var r in Dungeon.Instance.objects.rooms.ToList()) if(r!=null&&Vaga(r,g,out p,out q)) return Por(g,p,q); var n=NovaSala(Mathf.Max(g.size.x,g.size.y)+4); if(n!=null&&Vaga(n,g,out p,out q)) return Por(g,p,q); return null; }
+- GridObject PorPorta(GridObject g){
+-  foreach(var r in Dungeon.Instance.objects.rooms.ToList()) foreach(var c in r.cells) foreach(var ang in new[]{0,90,180,270}){ var p=c.GetPosition(); var q=Quaternion.Euler(0,ang,0); var oc=Ocupa(p,g.size,q,false); if(oc.Count==0||!oc.All(o=>Chao.IsInGrid(o))) continue;
+-   if(!oc.All(o=>{ var w=Chao.GetCellFromGridPosition(o).cellObject as Wall; return w!=null&&!w.HasDoor()&&!w.IsCorner(); })) continue;
+-   if(!Preview.Position.IsValidDoorPosition(Chao,p,g.size.x,ang)) continue;
+-   return Por(g,p,q); }
+-  return null;
+- }
+- IEnumerator QA41Basic(){
+-  if(!Q41Visual.Preflight(this))yield break;
+-  Game.Instance.gameMode=Game.GameMode.BUILD;yield return Pausa(.4f);
+-  foreach(int id in new[]{910001,910002,930101}){
+-   if(!GridObjects.byID.TryGetValue(id,out var m)){Prova(false,"QA41 item "+id,"UNTESTABLE model unavailable");continue;}
+-   GridObject g=null;
+-   if(m is Door)g=PorPorta(m);
+-   else foreach(var r in Dungeon.Instance.objects.rooms.ToList()){if(r!=null&&Vaga(r,m,out var pos,out var q)){g=Por(m,pos,q);break;}}
+-   yield return Pausa(.6f);
+-   if(g==null||!g.isBuilt){Prova(false,"QA41 item "+id,"UNTESTABLE no native legal fixture");continue;}
+-   Prova(true,"QA41 item "+id,"native built in isolated arena");
+-   feitos[id]=g;var it=Itens.NaLoja.FirstOrDefault(x=>x.Id==id);
+-   yield return Foto("02-"+id,g.gameObject,it!=null&&it.Visual=="modelo3d"?1.05f:2.2f,true);
+-   if(g is Door&&it!=null&&it.Visual=="carta-porta"){
+-    var c=g.GetComponent<CartaCobre>();Prova(c!=null&&c.Cobertura(true)>.97f&&c.Cobertura(false)>.97f,"QA41 dressed door coverage","native leaf covered on both sides");
+-    yield return Foto("03-porta-fechada",g.gameObject,1.3f,true);
+-   }
+-  }
+-  Prova(Q34ArenaScope.OnlyExpectedLedger(SavesIsolados.Pasta),"QA41 no save","candidate ledger only");
+- }
+- IEnumerator Construir(){
+-  foreach(var it in Itens.NaLoja){ if(it.Visual=="sala"||it.Visual=="composto") continue; /* têm etapa própria */
+-   GridObject m; if(!GridObjects.byID.TryGetValue(it.Id,out m)) continue; GridObject g=null; string err="";
+-   try{ g=m is Door?PorPorta(m):PorNaSala(m); }catch(Exception e){ err=e.GetType().Name+": "+e.Message; erros.Add(new JObject{["etapa"]=etapa,["msg"]=it.Nome+": "+err,["pilha"]=e.StackTrace,["doMod"]=true}); }
+-   yield return Pausa(0.6f);
+-   if(g==null){ Prova(false,"construir: "+it.Nome,err.Length>0?err:"não coube (tamanho "+m.size+")"); continue; }
+-   feitos[it.Id]=g; int vis=g.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
+-   Prova(g.isBuilt&&vis>0,"construir: "+it.Nome,"construído em "+g.buildPosition+", ocupa "+g.size+", "+vis+" peças visíveis");
+-   yield return Foto("02-"+it.Id,g.gameObject,it.Visual=="modelo3d"?1.05f:2.2f,true);
+-  }
+- }
+- /* a lista de guerreiros do jogo só enche quando o dia começa: na arena ela é preenchida antes */
+- public static Hero Guerreiro(){ var hg=Traverse.Create(Game.Instance.heroGenerator); var pool=hg.Field("currentSpawnPool").GetValue<List<Hero>>(); if(pool==null){ pool=new List<Hero>(); hg.Field("currentSpawnPool").SetValue(pool); } if(pool.Count==0) foreach(var c in new[]{"warriorPrefab","rangerPrefab"}){ var x=hg.Field(c).GetValue<Hero>(); if(x!=null) pool.Add(x); } return Game.Instance.heroGenerator.SpawnHeroWithLevel(3); }
+- IEnumerator Segurar(Entity e,Vector3 p,float s,Func<bool> pronto){ float f=Time.realtimeSinceStartup+s; while(Time.realtimeSinceStartup<f&&e!=null&&!pronto()){ e.transform.position=p; yield return null; } }
+- IEnumerator Morder(){
+-  var it=Itens.NaLoja.FirstOrDefault(i=>i.Comportamento=="morder-se-demorar"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"mordida","a armadilha não foi construída"); yield break; }
+-  Game.Instance.gameMode=Game.GameMode.PLAY; Game.Instance.dateTimeManager.timeMode=DateTimeManager.TimeMode.Default; yield return Pausa(0.5f);
+-  var h=Guerreiro(); yield return Pausa(0.5f); float v0=h.health.value; h.health.maxValue=Mathf.Max(h.health.maxValue,500); h.health.value=h.health.maxValue; v0=h.health.value; float ini=Time.time;
+-  yield return Segurar(h,g.transform.position+Vector3.up*0.1f,1.2f,()=>false); float v1=h.health.value; yield return Foto("03-caveirona-boca",g.gameObject,1.6f);
+-  yield return Segurar(h,g.transform.position+Vector3.up*0.1f,8f,()=>h.health.value<v1-1f);
+-  Prova(h!=null&&h.health.value<v1-1f,"mordida","vida do guerreiro "+v0.ToString("0")+" → "+(h!=null?h.health.value.ToString("0"):"?")+" depois de "+(Time.time-ini).ToString("0.0")+" s em cima");
+-  if(h!=null) h.transform.position=sala!=null?sala.centerPosition:h.transform.position; yield return Pausa(0.3f);
+- }
+- /* a carta tem de cobrir a folha inteira nos dois lados e abrir junto com a porta normal do jogo */
+- IEnumerator Porta(){
+-  var it=Itens.NaLoja.FirstOrDefault(i=>i.Visual=="carta-porta"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"porta vestida","a porta não foi construída"); yield break; }
+-  var d=g as Door; var normal=Salas.PortaNormal(); Prova(d!=null&&g.GetType()==typeof(Door)&&g.size==normal.size,"porta normal: "+it.Nome,"feita da porta normal do jogo ("+normal.name+", "+g.size+"), "+g.info.price+" moedas");
+-  var c=g.GetComponent<CartaCobre>(); float frente=c!=null?c.Cobertura(true):0, tras=c!=null?c.Cobertura(false):0; Prova(frente>0.97f&&tras>0.97f,"carta cobre: "+it.Nome,"frente "+(frente*100f).ToString("0")+"%, trás "+(tras*100f).ToString("0")+"% da folha");
+-  yield return Foto("03-porta-fechada",g.gameObject,1.3f,true); var carta=c!=null?c.cartas[0]:g.transform; var a=carta.rotation; var ab=Traverse.Create(g).Field("open"); float f=Time.realtimeSinceStartup+1.2f; while(Time.realtimeSinceStartup<f){ ab.SetValue(true); yield return null; } float gir=Quaternion.Angle(a,carta.rotation); yield return Foto("03-porta-aberta",g.gameObject,1.3f); ab.SetValue(false);
+-  Prova(gir>30f,"porta abre: "+it.Nome,"a carta acompanha a porta e gira "+gir.ToString("0")+"°");
+- }
+- /* encosta o gigante em cada parede da sala: o corpo tem de recuar, sem sair do outro lado */
+- IEnumerator Paredes(MonstroNovo m,Enemy e){
+-  var ld=e.GetComponentInChildren<LongeDaParede>(); if(ld==null){ Prova(false,"não atravessa parede: "+m.Nome,"faltou o ajuste do corpo"); yield break; }
+-  var p0=e.transform.position; bool podia=true; try{ podia=e.pathfindingAgent.canMove; e.pathfindingAgent.canMove=false; }catch{} float pior=0, sem=0; int lados=0; var meio=p0+Vector3.up;
+-  foreach(var d in new[]{Vector3.forward,Vector3.back,Vector3.left,Vector3.right}){ RaycastHit h; if(!Physics.Raycast(meio,d,out h,40f,LayerMask.GetMask("Obstacle"),QueryTriggerInteraction.Collide)) continue; lados++;
+-   float f=Time.realtimeSinceStartup+0.7f; while(Time.realtimeSinceStartup<f){ e.transform.position=new Vector3(h.point.x,p0.y,h.point.z)-d*0.5f; e.transform.rotation=Quaternion.LookRotation(d); yield return null; }
+-   sem=Mathf.Max(sem,ld.Fora(e.transform.position,d,Vector3.zero)); pior=Mathf.Max(pior,ld.Fora(e.transform.position,d,ld.Soma)); }
+-  e.transform.position=p0; try{ e.pathfindingAgent.canMove=podia; }catch{} yield return Pausa(0.3f);
+-  Prova(lados>0&&pior<0.15f,"não atravessa parede: "+m.Nome,"encostado em "+lados+" paredes, o corpo passa "+pior.ToString("0.00")+" quadrado (sem o ajuste passaria "+sem.ToString("0.00")+")");
+- }
+- static int Tam(Spawner s){ return Convert.ToInt32(Traverse.Create(s).Field("spawnerSize").GetValue()); }
+- IEnumerator Combate(){
+-  Game.Instance.dateTimeManager.timeMode=DateTimeManager.TimeMode.Default;
+-  foreach(var m in Modelos.Monstros){
+-   var dados=Player.Instance.monsters.all.FirstOrDefault(x=>x!=null&&x.id==m.Id); if(dados==null){ Prova(false,"combate: "+m.Nome,"o jogador não tem o monstro"); continue; }
+-   Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.3f);
+-   var tipo=GridObjects.all.OfType<Spawner>().FirstOrDefault(s=>s.GetType()==typeof(Spawner)&&Tam(s)==dados.size&&s.isBossSpawner==(dados.rarity==MonsterScriptableObject.Rarity.Boss))??GridObjects.all.OfType<Spawner>().FirstOrDefault(s=>Tam(s)==dados.size);
+-   if(tipo==null){ Prova(false,"combate: "+m.Nome,"não há gerador do tamanho "+dados.size); continue; }
+-   var sp=PorNaSala(tipo) as Spawner; yield return Pausa(0.4f); if(sp==null){ Prova(false,"combate: "+m.Nome,"o gerador "+tipo.name+" não coube"); continue; }
+-   LootContainer bx=null; var baus=new List<LootContainer>(); if(m.Divide>1){ var bau=GridObjects.all.OfType<LootContainer>().Where(x=>x!=null&&x.MaxGold>0).OrderByDescending(x=>x.MaxGold).ThenBy(x=>x.info.price).FirstOrDefault(); if(bau!=null){ int nBaus=m.Chefe?5:2; var rb=sp.containingRoom; for(int b=0;b<nBaus;b++){ Vector2Int pp; Quaternion rr; if(rb==null||!Vaga(rb,bau,out pp,out rr)) break; var novo=Por(bau,pp,rr) as LootContainer; if(novo==null) break; baus.Add(novo); } bx=baus.FirstOrDefault(); } } sp.AssignMonster(dados,false); Game.Instance.gameMode=Game.GameMode.PLAY; yield return Pausa(0.3f);
+-   var go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); if(go==null){ sp.Spawn(false); go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); }
+-   yield return Pausa(1f); var e=go!=null?go.GetComponent<Enemy>():null; if(e==null){ Prova(false,"nasce: "+m.Nome,"o gerador não soltou o monstro"); continue; }
+-   var corpo=e.model!=null?e.model:e.transform; var anr=corpo.GetComponentInChildren<AnimadorRip>(); if(anr!=null){ anr.enabled=false; anr.Repouso(); } var rip=RModelo.Caixa(corpo.gameObject,corpo,true); var orig=RModelo.Caixa(corpo.gameObject,corpo,false); if(anr!=null) anr.enabled=true; float altNormal; if(!Modelos.AlturaNormal.TryGetValue(e.GetInstanceID(),out altNormal)) altNormal=orig.size.y; float razao=rip.size.y/Mathf.Max(0.01f,altNormal);
+-   int pecas=go.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
+-   Prova(pecas>0,"nasce: "+m.Nome,"modelo 3D com "+pecas+" peças, altura "+razao.ToString("0.00")+"× a do monstro normal");
+-   if(m.Gigante){ { float esp=2f*m.Escala; Prova(razao>esp*0.9f&&razao<esp*1.1f,"tamanho "+esp.ToString("0.#")+"×: "+m.Nome,razao.ToString("0.00")+"× a altura do monstro normal"); } Prova(Mathf.Abs(e.health.maxValue-dados.defense*2f)<1f,"vida 2×: "+m.Nome,e.health.maxValue+" (normal "+dados.defense+")"); var dm=Traverse.Create(e).Property("Damage").GetValue(); Prova(Mathf.Abs(Convert.ToSingle(dm)-dados.attack)<1f,"ataque igual: "+m.Nome,dm+" (normal "+dados.attack+")"); }
+-   if(m.Vida>0) Prova(Mathf.Abs(e.health.maxValue-m.Vida)<2f,"vida pedida: "+m.Nome,e.health.maxValue+" (pedido "+m.Vida+")"); if(m.Ataque>0) Prova(Mathf.Abs(Convert.ToSingle(Traverse.Create(e).Property("Damage").GetValue())-m.Ataque)<1f,"ataque pedido: "+m.Nome,Traverse.Create(e).Property("Damage").GetValue()+" (pedido "+m.Ataque+")");
+-   if(m.Gigante) yield return Paredes(m,e);
+-   /* 3 guerreiros batem; o último dá o golpe final. Conta a XP que o jogo cria para cada um. */
+-   var hs=new List<Hero>(); for(int i=0;i<3;i++){ hs.Add(Guerreiro()); } yield return Pausa(0.4f);
+-   hs[0].transform.position=e.transform.position+new Vector3(1.3f,0,-0.6f); yield return null; yield return Foto("04-"+m.Modelo,go,1.8f,true);
+-   var antes=new HashSet<int>(UnityEngine.Object.FindObjectsOfType<XPDrop>().Select(x=>x.GetInstanceID())); int loot=e.loot.value; float vida=e.health.maxValue;
+-   e.TakeDamage(vida*0.2f,hs[0],false); e.TakeDamage(vida*0.2f,hs[1],false); e.TakeDamage(vida*2f,hs[2],false);
+-   var novos=UnityEngine.Object.FindObjectsOfType<XPDrop>().Where(x=>!antes.Contains(x.GetInstanceID())).ToList(); var por=hs.Select(h=>novos.Where(x=>Traverse.Create(x).Field("to").GetValue<Entity>()==h).Sum(x=>Traverse.Create(x).Field("xp").GetValue<float>())).ToArray();
+-   var txt=string.Join(" / ",por.Select(x=>x.ToString("0")).ToArray())+" XP para os 3 guerreiros (valor do monstro: "+loot+")";
+-   if(m.Gigante) Prova(por.All(x=>x>=loot-0.5f)&&loot>0,"XP bônus para todos: "+m.Nome,txt); else Prova(por.Any(x=>x>0)||loot==0,"derrota: "+m.Nome,txt);
+-   yield return Pausa(1.2f); Prova(e==null||!e.isAlive,"morre: "+m.Nome,"derrotado sem erro");
+-   if(m.Divide>1){
+-    string conta=""; bool certo=true; int lootA=loot,ouro0=baus.Sum(x=>x.CurrentGold); float altA=rip.size.y;
+-    for(int g=1;g<m.Divide;g++){ foreach(var obj in Modelos.Filhos) if(obj!=null){ var en=obj.GetComponent<Enemy>(); if(en!=null&&en.myMonsterData.id==m.Id) Debug.Log("RIP-QA filho presente "+en.GetInstanceID()+" ativo="+obj.activeInHierarchy+" vivo="+en.isAlive+" hp="+en.health.value+" pos="+en.transform.position); } var fs=UnityEngine.Object.FindObjectsOfType<DivisaoRip>().Where(d=>d.ger==g&&d.GetComponent<Enemy>().isAlive&&d.GetComponent<Enemy>().myMonsterData.id==m.Id).Select(d=>d.GetComponent<Enemy>()).ToList(); if(fs.Count==0){ certo=false; conta+=" geração "+(g+1)+": nenhum"; break; }
+-     var f0=fs[0]; var cp=f0.model!=null?f0.model:f0.transform; var an2=cp.GetComponentInChildren<AnimadorRip>(); if(an2!=null){ an2.enabled=false; an2.Repouso(); } float altF=RModelo.Caixa(cp.gameObject,cp,true).size.y; if(an2!=null) an2.enabled=true; conta+=(g>1?"; ":"")+fs.Count+" com "+(altF/altA*100f).ToString("0")+"% do tamanho e "+f0.loot.value+" de XP e ouro (antes "+lootA+")"; certo&=fs.Count==1<<g&&altF<altA*0.95f&&f0.loot.value>lootA&&sp.myMonster!=null; lootA=f0.loot.value; if(g==1) yield return Foto("04-"+m.Modelo+"-dividido",f0.gameObject,1.8f,true);
+-     if(bx!=null&&bx.containingRoom!=null) foreach(var f in fs) f.transform.position=bx.transform.position+bx.transform.forward*0.6f; foreach(var f in fs){ var fId=f.GetInstanceID(); var esperado=f.loot.value; var xpAntes=new HashSet<int>(UnityEngine.Object.FindObjectsOfType<XPDrop>().Select(x=>x.GetInstanceID())); f.TakeDamage(f.health.maxValue*0.05f,hs[0],false); f.TakeDamage(f.health.maxValue*3f,hs[0],false); int ouro; bool ouroOk=Modelos.OuroNativoQA.TryGetValue(fId,out ouro)&&ouro==esperado; float xpReal=UnityEngine.Object.FindObjectsOfType<XPDrop>().Where(x=>!xpAntes.Contains(x.GetInstanceID())).Sum(x=>Traverse.Create(x).Field("xp").GetValue<float>()); Prova(ouroOk&&xpReal>=esperado-0.5f,"recompensa nativa: "+m.Nome+" geração "+(g+1)+" filho "+fId,"ouro enviado "+ouro+"/"+esperado+"; XP criado "+xpReal.ToString("0.0")+" (mínimo "+esperado+")"); } yield return Pausa(1f); }
+-    int vivos=UnityEngine.Object.FindObjectsOfType<DivisaoRip>().Count(d=>d.GetComponent<Enemy>().isAlive&&d.GetComponent<Enemy>().myMonsterData.id==m.Id); Prova(certo&&vivos==0,"divide: "+m.Nome,"ao morrer vira "+conta+"; no fim sobraram "+vivos); if(baus.Count>0){ int capacidade=baus.Sum(x=>x.MaxGold),depositado=baus.Sum(x=>x.CurrentGold); Prova(depositado>ouro0,"ouro nos baús: "+m.Nome,baus.Count+" baús: "+ouro0+" → "+depositado+" moedas; capacidade nativa total "+capacidade+"; espaço antes dos filhos "+(capacidade-ouro0)); }else Prova(false,"ouro nos baús: "+m.Nome,"sem espaço nativo para baús de teste"); foreach(var b in baus) if(b!=null) try{ b.Delete(); }catch{} }
+-   foreach(var h in hs) if(h!=null){ Game.Instance.heroes.Remove(h); UnityEngine.Object.Destroy(h.gameObject); } try{ sp.Delete(); }catch{}
+-  }
+-  Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.5f);
+- }
+- IEnumerator Paineis(){
+-  var ui=Game.Instance.ui; 
+-  foreach(var par in new[]{ new KeyValuePair<string,Component>("bestiário",ui.bestiaryPanel), new KeyValuePair<string,Component>("monstros",ui.monstersPanel) }){
+-   int n0=erros.Count; par.Value.gameObject.SetActive(true); yield return Pausa(0.8f);
+-   if(par.Key=="bestiário"){ AccessTools.Method(typeof(BestiaryPanel),"LoadUIObjects").Invoke(par.Value,null); yield return Pausa(0.3f); }
+-   par.Value.gameObject.SetActive(false); yield return null; Prova(erros.Count==n0,"painel "+par.Key,erros.Count==n0?"abriu sem erro":"deu erro ao abrir");
+-  }
+- }
+- string[] IdentidadeItens(){ return Dungeon.Instance.objects.all.Where(g=>g!=null&&g.isBuilt&&Itens.PorId.ContainsKey(g.info.id)).Select(g=>g.info.id+":"+g.buildPosition.x+":"+g.buildPosition.y+":"+Salas.Ang(g is Room?((Room)g).GetRotation():g.transform.rotation)).OrderBy(x=>x,StringComparer.Ordinal).ToArray(); }
+- IEnumerator Salvar(){
+-  var itensAntes=IdentidadeItens(); posses=Contar(); bool salvo=false; int arq0=Directory.GetFiles(SavesIsolados.Pasta).Length;
+-  SaveLoadUtils.SaveGame("Arena do RIP",false,()=>salvo=true); while(!salvo) yield return Pausa(0.25f); yield return Pausa(1f);
+-  Prova(Directory.GetFiles(SavesIsolados.Pasta).Length>arq0,"salvar","partida salva na pasta isolada da arena");
+-  var s=SaveLoadUtils.GetSavesOrderedByDate().FirstOrDefault(); if(s==null){ Prova(false,"carregar","o save não apareceu na lista"); yield break; }
+-  GameManager.Instance.LoadSave(s); yield return Pausa(1f);
+-  while(!(EmJogo&&Modelos.SaveCarregado)) yield return Pausa(0.25f); yield return Pausa(5f);
+-  var dep=Contar(); bool igual=Modelos.Monstros.All(m=>dep.ContainsKey(m.Id)&&dep[m.Id]==1);
+-  Prova(igual,"carregar: monstros",string.Join(", ",Modelos.Monstros.Select(m=>m.Nome+" ×"+(dep.ContainsKey(m.Id)?dep[m.Id]:0)).ToArray())+" (tem que ser ×1, sem duplicar)");
+-  var volta=IdentidadeItens(); var faltam=itensAntes.GroupBy(x=>x).SelectMany(g=>Enumerable.Repeat(g.Key,Math.Max(0,g.Count()-volta.Count(x=>x==g.Key)))); var extras=volta.GroupBy(x=>x).SelectMany(g=>Enumerable.Repeat(g.Key,Math.Max(0,g.Count()-itensAntes.Count(x=>x==g.Key)))); Prova(volta.SequenceEqual(itensAntes),"carregar: itens",volta.Length+" de "+itensAntes.Length+" | faltantes: "+string.Join(",",faltam.ToArray())+" | extras: "+string.Join(",",extras.ToArray()));
+-  int lib=Itens.Criados.Count(g=>Player.Instance.research.unlockedGridObjects.Contains(g)); Prova(lib==Itens.NaLoja.Length,"carregar: loja",lib+" de "+Itens.NaLoja.Length+" itens continuam liberados");
+-  var r=Dungeon.Instance.objects.rooms.FirstOrDefault(x=>x!=null); yield return Foto("05-depois-de-carregar",r!=null?r.gameObject:null,1.2f);
+- }
+- /* foto por câmera própria (o jogo está sem janela) */
+- public IEnumerator Foto(string nome,GameObject alvo,float folga,bool provar=false){
+-  yield return null; try{ float v=Tirar(nome,alvo,folga,provar); if(provar) Prova(v>0.004f,"aparece na imagem: "+nome,(v*100f).ToString("0.0")+"% dos pixels da foto são do objeto novo"); }catch(Exception e){ Nota("foto "+nome+" falhou: "+e.Message); if(provar) Prova(false,"aparece na imagem: "+nome,"não consegui fotografar: "+e.Message); }
+- }
+- static Color32[] Clique(Camera cam,RenderTexture rt,Texture2D t){ cam.targetTexture=rt; cam.Render(); var ant=RenderTexture.active; RenderTexture.active=rt; t.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0); t.Apply(); RenderTexture.active=ant; cam.targetTexture=null; return t.GetPixels32(); }
+- float Tirar(string nome,GameObject alvo,float folga,bool provar){
+-  var b=new Bounds(alvo!=null?alvo.transform.position:Vector3.zero,Vector3.one); bool tem=false; var rip=new List<Renderer>();
+-  if(alvo!=null) foreach(var r in alvo.GetComponentsInChildren<MeshRenderer>()){ if(!r.enabled||RModelo.Pular(r)) continue; if(r.name.StartsWith("RIP_")) rip.Add(r); if(!tem){ b=r.bounds; tem=true; } else b.Encapsulate(r.bounds); }
+-  var go=new GameObject("RIP_CamFoto"); var cam=go.AddComponent<Camera>(); var mc=CameraController.Instance!=null?CameraController.Instance.Camera:Camera.main; Vector3 dir=new Vector3(-0.7f,0.85f,-0.9f).normalized;
+-  if(mc!=null){ cam.CopyFrom(mc); var f=mc.transform.forward; dir=(new Vector3(-f.x,0,-f.z).normalized+Vector3.up*(nome.StartsWith("06-")?1.9f:0.75f)).normalized; } /* mesmo lado de onde o jogador olha */
+-  cam.enabled=false; cam.orthographic=false; cam.fieldOfView=35f; float raio=Mathf.Clamp(b.extents.magnitude,0.6f,60f)*folga; float dist=raio/Mathf.Sin(35f*0.5f*Mathf.Deg2Rad);
+-  go.transform.position=b.center+dir*dist; go.transform.rotation=Quaternion.LookRotation(-dir); cam.nearClipPlane=0.05f; cam.farClipPlane=dist*6f+50f;
+-  if(alvo!=null) foreach(var o in alvo.GetComponentsInChildren<Olhar>()) o.transform.rotation=Quaternion.LookRotation(o.transform.position-go.transform.position);
+-  var rt=new RenderTexture(960,600,24); var t=new Texture2D(960,600,TextureFormat.RGB24,false); var a=Clique(cam,rt,t); File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); fotos.Add(nome+".png"); float frac=0;
+-  if(provar){ foreach(var r in rip) r.enabled=false; var c=Clique(cam,rt,t); foreach(var r in rip) r.enabled=true; int n=0; for(int i=0;i<a.Length;i++) if(Mathf.Abs(a[i].r-c[i].r)+Mathf.Abs(a[i].g-c[i].g)+Mathf.Abs(a[i].b-c[i].b)>40) n++; frac=n/(float)a.Length; }
+-  if(provar&&frac<=0.004f){ foreach(float ang in new float[]{0,90,180,270}){ var alt=(Quaternion.Euler(0,ang,0)*new Vector3(dir.x,Mathf.Max(1.4f,dir.y*2.5f),dir.z)).normalized; go.transform.position=b.center+alt*dist; go.transform.rotation=Quaternion.LookRotation(-alt); var aa=Clique(cam,rt,t); foreach(var r in rip) r.enabled=false; var cc=Clique(cam,rt,t); foreach(var r in rip) r.enabled=true; int count=0; for(int i=0;i<aa.Length;i++) if(Mathf.Abs(aa[i].r-cc[i].r)+Mathf.Abs(aa[i].g-cc[i].g)+Mathf.Abs(aa[i].b-cc[i].b)>40) count++; float alternativa=count/(float)aa.Length; if(alternativa>frac){ frac=alternativa; Clique(cam,rt,t); File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); } } }
+-  Destroy(t); rt.Release(); Destroy(rt); Destroy(go); return frac;
+- }
+-}
+-/* sem janela não existe mouse: o zoom do jogo daria erro a cada quadro */
+-[HarmonyPatch(typeof(CameraController),"HandleZoom")] static class P_ArenaZoom{ static bool Prefix(){ return !Arena.Ativa; } }
+-/* sem janela o jogo se acha "sem foco" e pausa: na arena esse aviso é ignorado */
+-[HarmonyPatch(typeof(DateTimeManager),"ValidateFocus")] static class P_ArenaFoco{ static bool Prefix(){ return !Arena.Ativa; } }
+-}
++  if(args.Contains("-ripQA41Basic")){yield return Etapa("QA41 basic objects visual only",()=>QA41Basic(),120);yield return Fim();yield break;}
++  if(args.Contains("-ripQA41RoomsA")||args.Contains("-ripQA41RoomsB")||args.Contains("-ripQA41Composites")){yield return Etapa("QA41 focused visual rooms",()=>Q41Visual.Run(this),190);yield return Fim();yield break;}
++  if(args.Contains("-ripQA40Visual")){yield return Etapa("QA40 single offscreen visual proof",()=>Q40Visual.Run(this),100);yield return Fim();yield break;}
++  if(args.Contains("-ripQA39DeleteAll")||args.Contains("-ripQA39CatalogClassic")){yield return Etapa("QA39 native isolated room fixtures",()=>Q39Rooms.Run(this),150);yield return Fim();yield break;}
++  if(args.Contains("-ripQA38Preview")){yield return Etapa("QA38 seven historical rooms native ray",()=>Q38Preview.Run(this),130);yield return Fim();yield break;}
++  if(Environment.GetCommandLineArgs().Contains("-ripQA29Preview")){yield return Etapa("QA29 authored highlight correction gate",()=>Q29Preview.Run(this),100);yield return Fim();yield break;}
++  if(Environment.GetCommandLineArgs().Contains("-ripQA28Preview")){yield return Etapa("QA28 native cursor and highlight diagnostic",()=>Q28Preview.Run(this),100);yield return Fim();yield break;}
++  if(Environment.GetCommandLineArgs().Contains("-ripQA27Preview")){yield return Etapa("QA27 native preview diagnostic",()=>Q27Preview.Run(this),100);yield return Fim();yield break;}
++  if(args.Contains("-ripQA35DeleteOnly")){yield return Etapa("QA35 protected delete isolated",()=>SalasArena.FocoQA26(this),100);yield return Fim();yield break;}
++  if(args.Contains("-ripQA35ReloadOnly")||args.Contains("-ripQA35DeleteAfterReload")){yield return Etapa("QA35 non-destructive native construction",()=>SalasArena.FocoQA26(this),100);yield return Etapa("QA35 isolated native reload",()=>SalasArena.FocoQA26Reload(this),120);yield return Fim();yield break;}
++  if(args.Contains("-ripQA35OrdinaryDelete")){yield return Etapa("QA35 ordinary door delete isolated",()=>Q30Hotel.Run(this),100);yield return Fim();yield break;}
++  if(Environment.GetCommandLineArgs().Contains("-ripQA26Door")){yield return Etapa("QA26 native fixed door creation",()=>SalasArena.FocoQA26(this),100);yield return Etapa("QA26 native save and reload",()=>SalasArena.FocoQA26Reload(this),120);yield return Fim();yield break;}
++  yield return Etapa("catálogo e loja",()=>Loja(),40);
++  yield return Etapa("monstros grátis",()=>Gratis(),20);
++  yield return Etapa("construir itens",()=>Construir(),90);
++  if(!SomenteConstrucao&&!SomenteComportamento) yield return Etapa("caveirona morde",()=>Morder(),40); else Nota("escopo independente: sem heróis/combate, nenhuma prova de mordida/assento/transporte/modo ativo atribuída");
++  yield return Etapa("porta vestida",()=>Porta(),30);
++  foreach(var x in Antes) yield return Etapa(x.Nome,()=>x.Corpo(this),x.Limite);
++  if(SomenteConstrucao){var vivos=Game.Instance.heroes.Count(h=>h!=null);Prova(vivos==0,"escopo construcao sem herois",vivos+" atores ativos");Quiescencia(vivos,0,"escopo construção antes de save");var esperados=Itens.NaLoja.Select(i=>i.Id).ToArray();var reais=Dungeon.Instance.objects.all.Where(g=>g!=null&&g.isBuilt&&Itens.PorId.ContainsKey(g.info.id)).Select(g=>g.info.id).Distinct().ToArray();var faltam=esperados.Except(reais).ToArray();Prova(faltam.Length==0,"todos objetos visiveis construidos",(esperados.Length-faltam.Length)+" de "+esperados.Length+"; faltam IDs "+string.Join(",",faltam));} else if(!SomenteComportamento) yield return Etapa("monstros em combate",()=>Combate(),300);
++  if(SomenteComportamento){Nota("Escopo comportamento: fixture inicial de quatro guerreiros; nenhuma limpeza forçada, combate e estresse ativo fora do escopo");Quiescencia(Game.Instance.heroes.Count(h=>h!=null),0,"antes de salvar no escopo comportamento");}
++  yield return Etapa("painéis",()=>Paineis(),30);
++  yield return Etapa("salvar e carregar",()=>Salvar(),150);
++  foreach(var x in Final) yield return Etapa(x.Nome,()=>x.Corpo(this),x.Limite);
++  yield return Fim();
++ }
++ IEnumerator Fim(){ etapa="fim"; Gravar(true); yield return Pausa(0.5f); Application.logMessageReceived-=Ouvir; Application.Quit(); yield return Pausa(3f); System.Diagnostics.Process.GetCurrentProcess().Kill(); }
++
++ IEnumerator Menu(){
++  while(GameManager.state.ToString()!="MAIN_MENU") yield return Pausa(0.25f);
++  int n=Itens.Lista.Count(i=>GridObjects.byID!=null&&GridObjects.byID.ContainsKey(i.Id)&&GridObjects.availableContent!=null&&GridObjects.availableContent.Any(g=>g!=null&&g.info.id==i.Id));
++  Prova(true,"menu principal","o jogo carregou inteiro e chegou ao menu");
++  Prova(n==Itens.Lista.Length,"itens no catálogo",n+" de "+Itens.Lista.Length+" itens registrados depois da revalidação do jogo");
++  int m=Modelos.Monstros.Count(x=>Pooling.Monsters.byID.ContainsKey(x.Id)&&Pooling.Monsters.availableContent.Any(y=>y!=null&&y.id==x.Id));
++  Prova(m==Modelos.Monstros.Count,"monstros no catálogo",m+" de "+Modelos.Monstros.Count);
++ }
++ IEnumerator Novo(){
++  var d=new Game.GameData(); d.scene=Pooling.Scenes.byId.Keys.OrderBy(k=>k).First(); d.tutorial=false;
++  GameManager.Instance.LoadGame(d,"Arena do RIP");
++  while(!EmJogo) yield return Pausa(0.25f);
++  yield return Pausa(2.5f); Prova(true,"jogo novo","partida nova em jogo (cenário "+d.scene+")");
++  sala=Dungeon.Instance.objects.rooms.FirstOrDefault(r=>r!=null); Nota("sala inicial: "+(sala!=null?sala.size.ToString():"nenhuma"));
++  yield return Foto("01-jogo-novo",sala!=null?sala.gameObject:null,1.2f);
++ }
++ IEnumerator Loja(){
++  Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.5f);
++  var bm=Game.Instance.ui.buildMenu; bm.gameObject.SetActive(true); yield return null; yield return null;
++  foreach(var it in Itens.NaLoja){
++   GridObject g; if(!GridObjects.byID.TryGetValue(it.Id,out g)){ Prova(false,"loja: "+it.Nome,"não está no catálogo"); continue; }
++   AccessTools.Method(typeof(BuildMenu),"SetCategory").Invoke(bm,new object[]{g.info.category}); yield return null;
++   bool achou=false; string preco="";
++   foreach(var b in (IEnumerable)Traverse.Create(bm).Field("buttons").GetValue()){ var bt=b as Component; if(bt==null) continue; var tr=Traverse.Create(b); var rg=tr.Field("relatedGridObject").GetValue<GridObject>(); if(rg==null||rg.info.id!=it.Id) continue; var tx=tr.Field("objectName").GetValue(); var nm=tx!=null?(string)Traverse.Create(tx).Property("text").GetValue():""; achou=nm==it.Nome&&g.info.icon!=null; preco=g.info.price+" moedas, nome \""+nm+"\""; }
++   Prova(achou&&g.info.price==it.Preco,"loja: "+it.Nome,achou?preco:"o botão não apareceu na aba "+g.info.category);
++  }
++ }
++ static Dictionary<int,int> Contar(){ return Player.Instance.monsters.all.Where(x=>x!=null).GroupBy(x=>x.id).ToDictionary(x=>x.Key,x=>x.Count()); }
++ IEnumerator Gratis(){
++  yield return Pausa(2.5f); posses=Contar();
++  foreach(var m in Modelos.Monstros){ int q; posses.TryGetValue(m.Id,out q); var s=Player.Instance.monsters.all.FirstOrDefault(x=>x!=null&&x.id==m.Id); Prova(q==1&&s!=null&&s.moneyUpkeep==0&&s.soulUpkeep==0,"grátis: "+m.Nome,q+" na coleção desde o início, manutenção "+(s!=null?s.moneyUpkeep+" moedas / "+s.soulUpkeep+" almas":"?")); }
++ }
++ /* ---------- construção ---------- */
++ static Grid Chao { get { return Dungeon.Instance.objects.grid; } }
++ static List<Vector2Int> Ocupa(Vector2Int p,Vector2Int s,Quaternion q,bool inwall){ return Preview.Position.GetOccupiedCells(p,s,q,inwall).Item1; }
++ bool Vaga(Room r,GridObject g,out Vector2Int onde,out Quaternion rot){
++  var cel=new HashSet<Vector2Int>(r.cells.Select(c=>c.GetPosition()));
++  var centro=new Vector2((float)cel.Average(c=>c.x),(float)cel.Average(c=>c.y));
++  foreach(var p in cel.OrderBy(c=>((Vector2)c-centro).sqrMagnitude)) foreach(var ang in new[]{0f,90f}){ var q=Quaternion.Euler(0,ang,0); var oc=Ocupa(p,g.size,q,false); if(oc.Count==0) continue;
++   if(oc.All(o=>cel.Contains(o)&&Chao.IsInGrid(o)&&Preview.Room.IsInsideRoom(Chao,o)&&Chao.GetCellFromGridPosition(o).cellObject==null)){ onde=p; rot=q; return true; } }
++  onde=default(Vector2Int); rot=Quaternion.identity; return false;
++ }
++ GridObject Por(GridObject modelo,Vector2Int p,Quaternion q){ var g=Chao.BuildObject(modelo,p,q,true); if(g!=null&&!Dungeon.Instance.objects.all.Contains(g)) Dungeon.Instance.objects.AddObject(g,true); return g; }
++ Room NovaSala(int lado){
++  var ms=GridObjects.all.OfType<Room>().Where(r=>r.placeable||true).OrderBy(r=>Mathf.Abs(Mathf.Min(r.size.x,r.size.y)-lado)).ToList(); int W=Chao.gridWidth,H=Chao.gridHeight;
++  foreach(var m in ms.Take(3)) for(int x=0;x<W;x++) for(int y=0;y<H;y++){ var p=new Vector2Int(x,y); List<Vector2Int> oc; try{ oc=Ocupa(p,m.size,Quaternion.identity,false); }catch{ continue; }
++   if(oc.Count==0||!oc.All(o=>Chao.IsInGrid(o)&&Chao.GetCellFromGridPosition(o).GetRoomsCellIsIn().Count==0)) continue;
++   var r=Por(m,p,Quaternion.identity) as Room; if(r!=null){ Nota("sala extra "+m.size+" em "+p); return r; } }
++  return null;
++ }
++ GridObject PorNaSala(GridObject g){ Vector2Int p; Quaternion q; foreach(var r in Dungeon.Instance.objects.rooms.ToList()) if(r!=null&&Vaga(r,g,out p,out q)) return Por(g,p,q); var n=NovaSala(Mathf.Max(g.size.x,g.size.y)+4); if(n!=null&&Vaga(n,g,out p,out q)) return Por(g,p,q); return null; }
++ GridObject PorPorta(GridObject g){
++  foreach(var r in Dungeon.Instance.objects.rooms.ToList()) foreach(var c in r.cells) foreach(var ang in new[]{0,90,180,270}){ var p=c.GetPosition(); var q=Quaternion.Euler(0,ang,0); var oc=Ocupa(p,g.size,q,false); if(oc.Count==0||!oc.All(o=>Chao.IsInGrid(o))) continue;
++   if(!oc.All(o=>{ var w=Chao.GetCellFromGridPosition(o).cellObject as Wall; return w!=null&&!w.HasDoor()&&!w.IsCorner(); })) continue;
++   if(!Preview.Position.IsValidDoorPosition(Chao,p,g.size.x,ang)) continue;
++   return Por(g,p,q); }
++  return null;
++ }
++ IEnumerator QA41Basic(){
++  if(!Q41Visual.Preflight(this))yield break;
++  Game.Instance.gameMode=Game.GameMode.BUILD;yield return Pausa(.4f);
++  foreach(int id in new[]{910001,910002,930101}){
++   if(!GridObjects.byID.TryGetValue(id,out var m)){Prova(false,"QA41 item "+id,"UNTESTABLE model unavailable");continue;}
++   GridObject g=null;
++   if(m is Door)g=PorPorta(m);
++   else foreach(var r in Dungeon.Instance.objects.rooms.ToList()){if(r!=null&&Vaga(r,m,out var pos,out var q)){g=Por(m,pos,q);break;}}
++   yield return Pausa(.6f);
++   if(g==null||!g.isBuilt){Prova(false,"QA41 item "+id,"UNTESTABLE no native legal fixture");continue;}
++   Prova(true,"QA41 item "+id,"native built in isolated arena");
++   feitos[id]=g;var it=Itens.NaLoja.FirstOrDefault(x=>x.Id==id);
++   yield return Foto("02-"+id,g.gameObject,it!=null&&it.Visual=="modelo3d"?1.05f:2.2f,true);
++   if(g is Door&&it!=null&&it.Visual=="carta-porta"){
++    var c=g.GetComponent<CartaCobre>();Prova(c!=null&&c.Cobertura(true)>.97f&&c.Cobertura(false)>.97f,"QA41 dressed door coverage","native leaf covered on both sides");
++    yield return Foto("03-porta-fechada",g.gameObject,1.3f,true);
++   }
++  }
++  Prova(Q34ArenaScope.OnlyExpectedLedger(SavesIsolados.Pasta),"QA41 no save","candidate ledger only");
++ }
++ IEnumerator Construir(){
++  foreach(var it in Itens.NaLoja){ if(it.Visual=="sala"||it.Visual=="composto") continue; /* têm etapa própria */
++   GridObject m; if(!GridObjects.byID.TryGetValue(it.Id,out m)) continue; GridObject g=null; string err="";
++   try{ g=m is Door?PorPorta(m):PorNaSala(m); }catch(Exception e){ err=e.GetType().Name+": "+e.Message; erros.Add(new JObject{["etapa"]=etapa,["msg"]=it.Nome+": "+err,["pilha"]=e.StackTrace,["doMod"]=true}); }
++   yield return Pausa(0.6f);
++   if(g==null){ Prova(false,"construir: "+it.Nome,err.Length>0?err:"não coube (tamanho "+m.size+")"); continue; }
++   feitos[it.Id]=g; int vis=g.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
++   Prova(g.isBuilt&&vis>0,"construir: "+it.Nome,"construído em "+g.buildPosition+", ocupa "+g.size+", "+vis+" peças visíveis");
++   yield return Foto("02-"+it.Id,g.gameObject,it.Visual=="modelo3d"?1.05f:2.2f,true);
++  }
++ }
++ /* a lista de guerreiros do jogo só enche quando o dia começa: na arena ela é preenchida antes */
++ public static Hero Guerreiro(){ var hg=Traverse.Create(Game.Instance.heroGenerator); var pool=hg.Field("currentSpawnPool").GetValue<List<Hero>>(); if(pool==null){ pool=new List<Hero>(); hg.Field("currentSpawnPool").SetValue(pool); } if(pool.Count==0) foreach(var c in new[]{"warriorPrefab","rangerPrefab"}){ var x=hg.Field(c).GetValue<Hero>(); if(x!=null) pool.Add(x); } return Game.Instance.heroGenerator.SpawnHeroWithLevel(3); }
++ IEnumerator Segurar(Entity e,Vector3 p,float s,Func<bool> pronto){ float f=Time.realtimeSinceStartup+s; while(Time.realtimeSinceStartup<f&&e!=null&&!pronto()){ e.transform.position=p; yield return null; } }
++ IEnumerator Morder(){
++  var it=Itens.NaLoja.FirstOrDefault(i=>i.Comportamento=="morder-se-demorar"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"mordida","a armadilha não foi construída"); yield break; }
++  Game.Instance.gameMode=Game.GameMode.PLAY; Game.Instance.dateTimeManager.timeMode=DateTimeManager.TimeMode.Default; yield return Pausa(0.5f);
++  var h=Guerreiro(); yield return Pausa(0.5f); float v0=h.health.value; h.health.maxValue=Mathf.Max(h.health.maxValue,500); h.health.value=h.health.maxValue; v0=h.health.value; float ini=Time.time;
++  yield return Segurar(h,g.transform.position+Vector3.up*0.1f,1.2f,()=>false); float v1=h.health.value; yield return Foto("03-caveirona-boca",g.gameObject,1.6f);
++  yield return Segurar(h,g.transform.position+Vector3.up*0.1f,8f,()=>h.health.value<v1-1f);
++  Prova(h!=null&&h.health.value<v1-1f,"mordida","vida do guerreiro "+v0.ToString("0")+" → "+(h!=null?h.health.value.ToString("0"):"?")+" depois de "+(Time.time-ini).ToString("0.0")+" s em cima");
++  if(h!=null) h.transform.position=sala!=null?sala.centerPosition:h.transform.position; yield return Pausa(0.3f);
++ }
++ /* a carta tem de cobrir a folha inteira nos dois lados e abrir junto com a porta normal do jogo */
++ IEnumerator Porta(){
++  var it=Itens.NaLoja.FirstOrDefault(i=>i.Visual=="carta-porta"); GridObject g; if(it==null) yield break; if(!feitos.TryGetValue(it.Id,out g)){ Prova(false,"porta vestida","a porta não foi construída"); yield break; }
++  var d=g as Door; var normal=Salas.PortaNormal(); Prova(d!=null&&g.GetType()==typeof(Door)&&g.size==normal.size,"porta normal: "+it.Nome,"feita da porta normal do jogo ("+normal.name+", "+g.size+"), "+g.info.price+" moedas");
++  var c=g.GetComponent<CartaCobre>(); float frente=c!=null?c.Cobertura(true):0, tras=c!=null?c.Cobertura(false):0; Prova(frente>0.97f&&tras>0.97f,"carta cobre: "+it.Nome,"frente "+(frente*100f).ToString("0")+"%, trás "+(tras*100f).ToString("0")+"% da folha");
++  yield return Foto("03-porta-fechada",g.gameObject,1.3f,true); var carta=c!=null?c.cartas[0]:g.transform; var a=carta.rotation; var ab=Traverse.Create(g).Field("open"); float f=Time.realtimeSinceStartup+1.2f; while(Time.realtimeSinceStartup<f){ ab.SetValue(true); yield return null; } float gir=Quaternion.Angle(a,carta.rotation); yield return Foto("03-porta-aberta",g.gameObject,1.3f); ab.SetValue(false);
++  Prova(gir>30f,"porta abre: "+it.Nome,"a carta acompanha a porta e gira "+gir.ToString("0")+"°");
++ }
++ /* encosta o gigante em cada parede da sala: o corpo tem de recuar, sem sair do outro lado */
++ IEnumerator Paredes(MonstroNovo m,Enemy e){
++  var ld=e.GetComponentInChildren<LongeDaParede>(); if(ld==null){ Prova(false,"não atravessa parede: "+m.Nome,"faltou o ajuste do corpo"); yield break; }
++  var p0=e.transform.position; bool podia=true; try{ podia=e.pathfindingAgent.canMove; e.pathfindingAgent.canMove=false; }catch{} float pior=0, sem=0; int lados=0; var meio=p0+Vector3.up;
++  foreach(var d in new[]{Vector3.forward,Vector3.back,Vector3.left,Vector3.right}){ RaycastHit h; if(!Physics.Raycast(meio,d,out h,40f,LayerMask.GetMask("Obstacle"),QueryTriggerInteraction.Collide)) continue; lados++;
++   float f=Time.realtimeSinceStartup+0.7f; while(Time.realtimeSinceStartup<f){ e.transform.position=new Vector3(h.point.x,p0.y,h.point.z)-d*0.5f; e.transform.rotation=Quaternion.LookRotation(d); yield return null; }
++   sem=Mathf.Max(sem,ld.Fora(e.transform.position,d,Vector3.zero)); pior=Mathf.Max(pior,ld.Fora(e.transform.position,d,ld.Soma)); }
++  e.transform.position=p0; try{ e.pathfindingAgent.canMove=podia; }catch{} yield return Pausa(0.3f);
++  Prova(lados>0&&pior<0.15f,"não atravessa parede: "+m.Nome,"encostado em "+lados+" paredes, o corpo passa "+pior.ToString("0.00")+" quadrado (sem o ajuste passaria "+sem.ToString("0.00")+")");
++ }
++ static int Tam(Spawner s){ return Convert.ToInt32(Traverse.Create(s).Field("spawnerSize").GetValue()); }
++ IEnumerator Combate(){
++  Game.Instance.dateTimeManager.timeMode=DateTimeManager.TimeMode.Default;
++  foreach(var m in Modelos.Monstros){
++   var dados=Player.Instance.monsters.all.FirstOrDefault(x=>x!=null&&x.id==m.Id); if(dados==null){ Prova(false,"combate: "+m.Nome,"o jogador não tem o monstro"); continue; }
++   Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.3f);
++   var tipo=GridObjects.all.OfType<Spawner>().FirstOrDefault(s=>s.GetType()==typeof(Spawner)&&Tam(s)==dados.size&&s.isBossSpawner==(dados.rarity==MonsterScriptableObject.Rarity.Boss))??GridObjects.all.OfType<Spawner>().FirstOrDefault(s=>Tam(s)==dados.size);
++   if(tipo==null){ Prova(false,"combate: "+m.Nome,"não há gerador do tamanho "+dados.size); continue; }
++   var sp=PorNaSala(tipo) as Spawner; yield return Pausa(0.4f); if(sp==null){ Prova(false,"combate: "+m.Nome,"o gerador "+tipo.name+" não coube"); continue; }
++   LootContainer bx=null; var baus=new List<LootContainer>(); if(m.Divide>1){ var bau=GridObjects.all.OfType<LootContainer>().Where(x=>x!=null&&x.MaxGold>0).OrderByDescending(x=>x.MaxGold).ThenBy(x=>x.info.price).FirstOrDefault(); if(bau!=null){ int nBaus=m.Chefe?5:2; var rb=sp.containingRoom; for(int b=0;b<nBaus;b++){ Vector2Int pp; Quaternion rr; if(rb==null||!Vaga(rb,bau,out pp,out rr)) break; var novo=Por(bau,pp,rr) as LootContainer; if(novo==null) break; baus.Add(novo); } bx=baus.FirstOrDefault(); } } sp.AssignMonster(dados,false); Game.Instance.gameMode=Game.GameMode.PLAY; yield return Pausa(0.3f);
++   var go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); if(go==null){ sp.Spawn(false); go=Traverse.Create(sp).Field("myMonster").GetValue<GameObject>(); }
++   yield return Pausa(1f); var e=go!=null?go.GetComponent<Enemy>():null; if(e==null){ Prova(false,"nasce: "+m.Nome,"o gerador não soltou o monstro"); continue; }
++   var corpo=e.model!=null?e.model:e.transform; var anr=corpo.GetComponentInChildren<AnimadorRip>(); if(anr!=null){ anr.enabled=false; anr.Repouso(); } var rip=RModelo.Caixa(corpo.gameObject,corpo,true); var orig=RModelo.Caixa(corpo.gameObject,corpo,false); if(anr!=null) anr.enabled=true; float altNormal; if(!Modelos.AlturaNormal.TryGetValue(e.GetInstanceID(),out altNormal)) altNormal=orig.size.y; float razao=rip.size.y/Mathf.Max(0.01f,altNormal);
++   int pecas=go.GetComponentsInChildren<MeshRenderer>().Count(r=>r.enabled&&r.name.StartsWith("RIP_"));
++   Prova(pecas>0,"nasce: "+m.Nome,"modelo 3D com "+pecas+" peças, altura "+razao.ToString("0.00")+"× a do monstro normal");
++   if(m.Gigante){ { float esp=2f*m.Escala; Prova(razao>esp*0.9f&&razao<esp*1.1f,"tamanho "+esp.ToString("0.#")+"×: "+m.Nome,razao.ToString("0.00")+"× a altura do monstro normal"); } Prova(Mathf.Abs(e.health.maxValue-dados.defense*2f)<1f,"vida 2×: "+m.Nome,e.health.maxValue+" (normal "+dados.defense+")"); var dm=Traverse.Create(e).Property("Damage").GetValue(); Prova(Mathf.Abs(Convert.ToSingle(dm)-dados.attack)<1f,"ataque igual: "+m.Nome,dm+" (normal "+dados.attack+")"); }
++   if(m.Vida>0) Prova(Mathf.Abs(e.health.maxValue-m.Vida)<2f,"vida pedida: "+m.Nome,e.health.maxValue+" (pedido "+m.Vida+")"); if(m.Ataque>0) Prova(Mathf.Abs(Convert.ToSingle(Traverse.Create(e).Property("Damage").GetValue())-m.Ataque)<1f,"ataque pedido: "+m.Nome,Traverse.Create(e).Property("Damage").GetValue()+" (pedido "+m.Ataque+")");
++   if(m.Gigante) yield return Paredes(m,e);
++   /* 3 guerreiros batem; o último dá o golpe final. Conta a XP que o jogo cria para cada um. */
++   var hs=new List<Hero>(); for(int i=0;i<3;i++){ hs.Add(Guerreiro()); } yield return Pausa(0.4f);
++   hs[0].transform.position=e.transform.position+new Vector3(1.3f,0,-0.6f); yield return null; yield return Foto("04-"+m.Modelo,go,1.8f,true);
++   var antes=new HashSet<int>(UnityEngine.Object.FindObjectsOfType<XPDrop>().Select(x=>x.GetInstanceID())); int loot=e.loot.value; float vida=e.health.maxValue;
++   e.TakeDamage(vida*0.2f,hs[0],false); e.TakeDamage(vida*0.2f,hs[1],false); e.TakeDamage(vida*2f,hs[2],false);
++   var novos=UnityEngine.Object.FindObjectsOfType<XPDrop>().Where(x=>!antes.Contains(x.GetInstanceID())).ToList(); var por=hs.Select(h=>novos.Where(x=>Traverse.Create(x).Field("to").GetValue<Entity>()==h).Sum(x=>Traverse.Create(x).Field("xp").GetValue<float>())).ToArray();
++   var txt=string.Join(" / ",por.Select(x=>x.ToString("0")).ToArray())+" XP para os 3 guerreiros (valor do monstro: "+loot+")";
++   if(m.Gigante) Prova(por.All(x=>x>=loot-0.5f)&&loot>0,"XP bônus para todos: "+m.Nome,txt); else Prova(por.Any(x=>x>0)||loot==0,"derrota: "+m.Nome,txt);
++   yield return Pausa(1.2f); Prova(e==null||!e.isAlive,"morre: "+m.Nome,"derrotado sem erro");
++   if(m.Divide>1){
++    string conta=""; bool certo=true; int lootA=loot,ouro0=baus.Sum(x=>x.CurrentGold); float altA=rip.size.y;
++    for(int g=1;g<m.Divide;g++){ foreach(var obj in Modelos.Filhos) if(obj!=null){ var en=obj.GetComponent<Enemy>(); if(en!=null&&en.myMonsterData.id==m.Id) Debug.Log("RIP-QA filho presente "+en.GetInstanceID()+" ativo="+obj.activeInHierarchy+" vivo="+en.isAlive+" hp="+en.health.value+" pos="+en.transform.position); } var fs=UnityEngine.Object.FindObjectsOfType<DivisaoRip>().Where(d=>d.ger==g&&d.GetComponent<Enemy>().isAlive&&d.GetComponent<Enemy>().myMonsterData.id==m.Id).Select(d=>d.GetComponent<Enemy>()).ToList(); if(fs.Count==0){ certo=false; conta+=" geração "+(g+1)+": nenhum"; break; }
++     var f0=fs[0]; var cp=f0.model!=null?f0.model:f0.transform; var an2=cp.GetComponentInChildren<AnimadorRip>(); if(an2!=null){ an2.enabled=false; an2.Repouso(); } float altF=RModelo.Caixa(cp.gameObject,cp,true).size.y; if(an2!=null) an2.enabled=true; conta+=(g>1?"; ":"")+fs.Count+" com "+(altF/altA*100f).ToString("0")+"% do tamanho e "+f0.loot.value+" de XP e ouro (antes "+lootA+")"; certo&=fs.Count==1<<g&&altF<altA*0.95f&&f0.loot.value>lootA&&sp.myMonster!=null; lootA=f0.loot.value; if(g==1) yield return Foto("04-"+m.Modelo+"-dividido",f0.gameObject,1.8f,true);
++     if(bx!=null&&bx.containingRoom!=null) foreach(var f in fs) f.transform.position=bx.transform.position+bx.transform.forward*0.6f; foreach(var f in fs){ var fId=f.GetInstanceID(); var esperado=f.loot.value; var xpAntes=new HashSet<int>(UnityEngine.Object.FindObjectsOfType<XPDrop>().Select(x=>x.GetInstanceID())); f.TakeDamage(f.health.maxValue*0.05f,hs[0],false); f.TakeDamage(f.health.maxValue*3f,hs[0],false); int ouro; bool ouroOk=Modelos.OuroNativoQA.TryGetValue(fId,out ouro)&&ouro==esperado; float xpReal=UnityEngine.Object.FindObjectsOfType<XPDrop>().Where(x=>!xpAntes.Contains(x.GetInstanceID())).Sum(x=>Traverse.Create(x).Field("xp").GetValue<float>()); Prova(ouroOk&&xpReal>=esperado-0.5f,"recompensa nativa: "+m.Nome+" geração "+(g+1)+" filho "+fId,"ouro enviado "+ouro+"/"+esperado+"; XP criado "+xpReal.ToString("0.0")+" (mínimo "+esperado+")"); } yield return Pausa(1f); }
++    int vivos=UnityEngine.Object.FindObjectsOfType<DivisaoRip>().Count(d=>d.GetComponent<Enemy>().isAlive&&d.GetComponent<Enemy>().myMonsterData.id==m.Id); Prova(certo&&vivos==0,"divide: "+m.Nome,"ao morrer vira "+conta+"; no fim sobraram "+vivos); if(baus.Count>0){ int capacidade=baus.Sum(x=>x.MaxGold),depositado=baus.Sum(x=>x.CurrentGold); Prova(depositado>ouro0,"ouro nos baús: "+m.Nome,baus.Count+" baús: "+ouro0+" → "+depositado+" moedas; capacidade nativa total "+capacidade+"; espaço antes dos filhos "+(capacidade-ouro0)); }else Prova(false,"ouro nos baús: "+m.Nome,"sem espaço nativo para baús de teste"); foreach(var b in baus) if(b!=null) try{ b.Delete(); }catch{} }
++   foreach(var h in hs) if(h!=null){ Game.Instance.heroes.Remove(h); UnityEngine.Object.Destroy(h.gameObject); } try{ sp.Delete(); }catch{}
++  }
++  Game.Instance.gameMode=Game.GameMode.BUILD; yield return Pausa(0.5f);
++ }
++ IEnumerator Paineis(){
++  var ui=Game.Instance.ui; 
++  foreach(var par in new[]{ new KeyValuePair<string,Component>("bestiário",ui.bestiaryPanel), new KeyValuePair<string,Component>("monstros",ui.monstersPanel) }){
++   int n0=erros.Count; par.Value.gameObject.SetActive(true); yield return Pausa(0.8f);
++   if(par.Key=="bestiário"){ AccessTools.Method(typeof(BestiaryPanel),"LoadUIObjects").Invoke(par.Value,null); yield return Pausa(0.3f); }
++   par.Value.gameObject.SetActive(false); yield return null; Prova(erros.Count==n0,"painel "+par.Key,erros.Count==n0?"abriu sem erro":"deu erro ao abrir");
++  }
++ }
++ string[] IdentidadeItens(){ return Dungeon.Instance.objects.all.Where(g=>g!=null&&g.isBuilt&&Itens.PorId.ContainsKey(g.info.id)).Select(g=>g.info.id+":"+g.buildPosition.x+":"+g.buildPosition.y+":"+Salas.Ang(g is Room?((Room)g).GetRotation():g.transform.rotation)).OrderBy(x=>x,StringComparer.Ordinal).ToArray(); }
++ IEnumerator Salvar(){
++  var itensAntes=IdentidadeItens(); posses=Contar(); bool salvo=false; int arq0=Directory.GetFiles(SavesIsolados.Pasta).Length;
++  SaveLoadUtils.SaveGame("Arena do RIP",false,()=>salvo=true); while(!salvo) yield return Pausa(0.25f); yield return Pausa(1f);
++  Prova(Directory.GetFiles(SavesIsolados.Pasta).Length>arq0,"salvar","partida salva na pasta isolada da arena");
++  var s=SaveLoadUtils.GetSavesOrderedByDate().FirstOrDefault(); if(s==null){ Prova(false,"carregar","o save não apareceu na lista"); yield break; }
++  GameManager.Instance.LoadSave(s); yield return Pausa(1f);
++  while(!(EmJogo&&Modelos.SaveCarregado)) yield return Pausa(0.25f); yield return Pausa(5f);
++  var dep=Contar(); bool igual=Modelos.Monstros.All(m=>dep.ContainsKey(m.Id)&&dep[m.Id]==1);
++  Prova(igual,"carregar: monstros",string.Join(", ",Modelos.Monstros.Select(m=>m.Nome+" ×"+(dep.ContainsKey(m.Id)?dep[m.Id]:0)).ToArray())+" (tem que ser ×1, sem duplicar)");
++  var volta=IdentidadeItens(); var faltam=itensAntes.GroupBy(x=>x).SelectMany(g=>Enumerable.Repeat(g.Key,Math.Max(0,g.Count()-volta.Count(x=>x==g.Key)))); var extras=volta.GroupBy(x=>x).SelectMany(g=>Enumerable.Repeat(g.Key,Math.Max(0,g.Count()-itensAntes.Count(x=>x==g.Key)))); Prova(volta.SequenceEqual(itensAntes),"carregar: itens",volta.Length+" de "+itensAntes.Length+" | faltantes: "+string.Join(",",faltam.ToArray())+" | extras: "+string.Join(",",extras.ToArray()));
++  int lib=Itens.Criados.Count(g=>Player.Instance.research.unlockedGridObjects.Contains(g)); Prova(lib==Itens.NaLoja.Length,"carregar: loja",lib+" de "+Itens.NaLoja.Length+" itens continuam liberados");
++  var r=Dungeon.Instance.objects.rooms.FirstOrDefault(x=>x!=null); yield return Foto("05-depois-de-carregar",r!=null?r.gameObject:null,1.2f);
++ }
++ /* foto por câmera própria (o jogo está sem janela) */
++ public IEnumerator Foto(string nome,GameObject alvo,float folga,bool provar=false){
++  yield return null; try{ float v=Tirar(nome,alvo,folga,provar); if(provar) Prova(v>0.004f,"aparece na imagem: "+nome,(v*100f).ToString("0.0")+"% dos pixels da foto são do objeto novo"); }catch(Exception e){ Nota("foto "+nome+" falhou: "+e.Message); if(provar) Prova(false,"aparece na imagem: "+nome,"não consegui fotografar: "+e.Message); }
++ }
++ static Color32[] Clique(Camera cam,RenderTexture rt,Texture2D t){ cam.targetTexture=rt; cam.Render(); var ant=RenderTexture.active; RenderTexture.active=rt; t.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0); t.Apply(); RenderTexture.active=ant; cam.targetTexture=null; return t.GetPixels32(); }
++ float Tirar(string nome,GameObject alvo,float folga,bool provar){
++  var b=new Bounds(alvo!=null?alvo.transform.position:Vector3.zero,Vector3.one); bool tem=false; var rip=new List<Renderer>();
++  if(alvo!=null) foreach(var r in alvo.GetComponentsInChildren<MeshRenderer>()){ if(!r.enabled||RModelo.Pular(r)) continue; if(r.name.StartsWith("RIP_")) rip.Add(r); if(!tem){ b=r.bounds; tem=true; } else b.Encapsulate(r.bounds); }
++  var go=new GameObject("RIP_CamFoto"); var cam=go.AddComponent<Camera>(); var mc=CameraController.Instance!=null?CameraController.Instance.Camera:Camera.main; Vector3 dir=new Vector3(-0.7f,0.85f,-0.9f).normalized;
++  if(mc!=null){ cam.CopyFrom(mc); var f=mc.transform.forward; dir=(new Vector3(-f.x,0,-f.z).normalized+Vector3.up*(nome.StartsWith("06-")?1.9f:0.75f)).normalized; } /* mesmo lado de onde o jogador olha */
++  cam.enabled=false; cam.orthographic=false; cam.fieldOfView=35f; float raio=Mathf.Clamp(b.extents.magnitude,0.6f,60f)*folga; float dist=raio/Mathf.Sin(35f*0.5f*Mathf.Deg2Rad);
++  go.transform.position=b.center+dir*dist; go.transform.rotation=Quaternion.LookRotation(-dir); cam.nearClipPlane=0.05f; cam.farClipPlane=dist*6f+50f;
++  if(alvo!=null) foreach(var o in alvo.GetComponentsInChildren<Olhar>()) o.transform.rotation=Quaternion.LookRotation(o.transform.position-go.transform.position);
++  var rt=new RenderTexture(960,600,24); var t=new Texture2D(960,600,TextureFormat.RGB24,false); var a=Clique(cam,rt,t); File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); fotos.Add(nome+".png"); float frac=0;
++  if(provar){ foreach(var r in rip) r.enabled=false; var c=Clique(cam,rt,t); foreach(var r in rip) r.enabled=true; int n=0; for(int i=0;i<a.Length;i++) if(Mathf.Abs(a[i].r-c[i].r)+Mathf.Abs(a[i].g-c[i].g)+Mathf.Abs(a[i].b-c[i].b)>40) n++; frac=n/(float)a.Length; }
++  if(provar&&frac<=0.004f){ foreach(float ang in new float[]{0,90,180,270}){ var alt=(Quaternion.Euler(0,ang,0)*new Vector3(dir.x,Mathf.Max(1.4f,dir.y*2.5f),dir.z)).normalized; go.transform.position=b.center+alt*dist; go.transform.rotation=Quaternion.LookRotation(-alt); var aa=Clique(cam,rt,t); foreach(var r in rip) r.enabled=false; var cc=Clique(cam,rt,t); foreach(var r in rip) r.enabled=true; int count=0; for(int i=0;i<aa.Length;i++) if(Mathf.Abs(aa[i].r-cc[i].r)+Mathf.Abs(aa[i].g-cc[i].g)+Mathf.Abs(aa[i].b-cc[i].b)>40) count++; float alternativa=count/(float)aa.Length; if(alternativa>frac){ frac=alternativa; Clique(cam,rt,t); File.WriteAllBytes(Path.Combine(Pasta,nome+".png"),ImageConversion.EncodeToPNG(t)); } } }
++  Destroy(t); rt.Release(); Destroy(rt); Destroy(go); return frac;
++ }
++}
++/* sem janela não existe mouse: o zoom do jogo daria erro a cada quadro */
++[HarmonyPatch(typeof(CameraController),"HandleZoom")] static class P_ArenaZoom{ static bool Prefix(){ return !Arena.Ativa; } }
++/* sem janela o jogo se acha "sem foco" e pausa: na arena esse aviso é ignorado */
++[HarmonyPatch(typeof(DateTimeManager),"ValidateFocus")] static class P_ArenaFoco{ static bool Prefix(){ return !Arena.Ativa; } }
++}
+--- QA43/Plugin.cs
++++ QA44/Plugin.cs
+@@ -11,7 +11,7 @@
+  /* muda junto com o pedido: a DLL nova obriga a arena a testar de novo */
+  internal const string Pedido="qa17-20261222";
+  internal static ManualLogSource Log; internal static string Pasta;
+- void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony("rip.mod.dungeon-tycoon-caveira-as"); h.PatchAll(); Seguro.Rodar("saves isolados",()=>SavesIsolados.Ligar(h)); Seguro.Rodar("lista de monstros",()=>Modelos.LerConfig()); var vig=new GameObject("RIP_Vigia"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); vig.AddComponent<Q19Host>(); Seguro.Rodar("cômodos",()=>Salas.LerConfig()); Seguro.Rodar("modos",()=>Modos.Ligar()); if(Arena.Ativa){ SalasArena.Ligar(); ModosArena.Ligar(); Arena.Ligar(); } Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
++ void Awake(){ Log=Logger; Pasta=Path.GetDirectoryName(Info.Location); var h=new Harmony("rip.mod.dungeon-tycoon-caveira-as"); h.PatchAll(); Seguro.Rodar("saves isolados",()=>SavesIsolados.Ligar(h)); Seguro.Rodar("lista de monstros",()=>Modelos.LerConfig()); var vig=new GameObject("RIP_Vigia"); vig.hideFlags=HideFlags.HideAndDontSave; DontDestroyOnLoad(vig); vig.AddComponent<VigiaMonstros>(); vig.AddComponent<Q19Host>();vig.AddComponent<Q44Host>(); Seguro.Rodar("cômodos",()=>Salas.LerConfig()); Seguro.Rodar("modos",()=>Modos.Ligar()); if(Arena.Ativa){ SalasArena.Ligar(); ModosArena.Ligar(); Arena.Ligar(); } Log.LogInfo("RIP: mod carregado com "+Itens.Lista.Length+" itens novos e "+Modelos.Monstros.Count+" monstros novos"); }
+ }
+ /* RIP-ARENA-v1 · erro dentro do mod nunca pode interromper o jogo: registra e segue */
+ public static class Seguro { static readonly HashSet<string> ditos=new HashSet<string>(); public static void Rodar(string onde,Action f){ try{ f(); }catch(Exception e){ if(ditos.Add(onde+e.GetType().Name)) Debug.LogError("RIP: erro em "+onde+": "+e); } } }
+@@ -33,13 +33,13 @@
+    new ItemNovo{Id=910008,Nome="Corredor de Hotel",Descricao="Corredor de Hotel, para acoplar um no outro. 6 portas já no lugar, que você pode trocar mas não apagar. Modelo de Helyx Silveira, licença CC-BY-4.0.",Preco=50,Icone="corridor_hotel.png",Mundo="corridor_hotel.png",Visual="sala",Modelo="corridor_hotel",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+    new ItemNovo{Id=910009,Nome="Corredor Futurista 2019",Descricao="Corredor Futurista 2019, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",Preco=50,Icone="sci_fi_corridor_revisited_2019.png",Mundo="sci_fi_corridor_revisited_2019.png",Visual="sala",Modelo="sci_fi_corridor_revisited_2019",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+    new ItemNovo{Id=910010,Nome="Corredor Futurista",Descricao="Corredor Futurista, para acoplar um no outro. 2 portas já no lugar, que você pode trocar mas não apagar.",Preco=50,Icone="sci_fi_corridor.png",Mundo="sci_fi_corridor.png",Visual="sala",Modelo="sci_fi_corridor",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+-   new ItemNovo{Id=910014,Nome="Pizzaria FNAF",Descricao="Cenario QA17 com entrada medida, portas nativas, teto removido, construcao condicionada a terreno legal. Valor inicial ajustavel.",Preco=50,Icone="qa17-hall.png",Mundo="qa17-hall.png",Visual="sala",Modelo="qa17-hall",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
++   new ItemNovo{Id=910014,Nome="Pizzaria FNAF",Descricao="Cenario QA17 com entrada medida, portas nativas, teto removido, construcao condicionada a terreno legal. Valor inicial ajustavel.",Preco=2,Icone="qa17-hall.png",Mundo="qa17-hall.png",Visual="sala",Modelo="qa17-hall",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+    new ItemNovo{Id=910015,Nome="Corredor classico - nivel 1",Descricao="Cenario QA17 com entrada medida, portas nativas, teto removido, construcao condicionada a terreno legal. Valor inicial ajustavel. Nivel 1, desbloqueado desde o inicio.",Preco=50,Icone="qa17-classico.png",Mundo="qa17-classico.png",Visual="sala",Modelo="qa17-classico",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+-   new ItemNovo{Id=910016,Nome="Corredor tecnologico",Descricao="Cenario QA17 com entrada medida, portas nativas, teto removido, construcao condicionada a terreno legal. Valor inicial ajustavel.",Preco=50,Icone="qa17-tecnologico.png",Mundo="qa17-tecnologico.png",Visual="sala",Modelo="qa17-tecnologico",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
++   new ItemNovo{Id=910016,Nome="Corredor tecnologico",Descricao="Cenario QA17 com entrada medida, portas nativas, teto removido, construcao condicionada a terreno legal. Valor inicial ajustavel.",Preco=2,Icone="qa17-tecnologico.png",Mundo="qa17-tecnologico.png",Visual="sala",Modelo="qa17-tecnologico",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+    new ItemNovo{Id=910017,Nome="Hospital",Descricao="Cenario QA17 com entrada medida, portas nativas, teto removido, construcao condicionada a terreno legal. Valor inicial ajustavel.",Preco=50,Icone="qa17-hospital.png",Mundo="qa17-hospital.png",Visual="sala",Modelo="qa17-hospital",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+    new ItemNovo{Id=910018,Nome="Tunel sci-fi",Descricao="Cenario QA17 com entrada medida, portas nativas, teto removido, construcao condicionada a terreno legal. Valor inicial ajustavel.",Preco=50,Icone="qa17-tunel.png",Mundo="qa17-tunel.png",Visual="sala",Modelo="qa17-tunel",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},
+    new ItemNovo{Id=910019,Nome="Corredor sci-fi compacto",Descricao="Cenario QA17 com entrada medida, portas nativas, teto removido, construcao condicionada a terreno legal. Valor inicial ajustavel.",Preco=50,Icone="qa17-compacto.png",Mundo="qa17-compacto.png",Visual="sala",Modelo="qa17-compacto",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""}
+- };
++ }.Concat(Q44Modules.Items()).ToArray();
+  /* item aposentado (Oculto): existe para o jogo salvo antigo abrir, mas saiu da loja */
+  public static ItemNovo[] NaLoja { get { return Lista.Where(i=>!i.Oculto).Concat(PorId.TryGetValue(Q19Rules.Fonte,out var fonte)?new[]{fonte}:Array.Empty<ItemNovo>()).ToArray(); } }
+  public static readonly Dictionary<int,ItemNovo> PorId = new Dictionary<int,ItemNovo>();
+--- QA43/Q39Rooms.cs
++++ QA44/Q39Rooms.cs
+@@ -24,9 +24,10 @@
+  }
+  public static IEnumerator Run(Arena a){
+   var args=Environment.GetCommandLineArgs();bool classic=args.Contains("-ripQA39CatalogClassic");
+-  if(!Arena.Ativa||!Arena.SomenteConstrucao||!(classic||args.Contains("-ripQA39DeleteAll"))||SavesIsolados.Pasta==null||!string.Equals(Path.GetFullPath(SavesIsolados.Pasta),Path.GetFullPath(Path.Combine(Arena.Pasta,"saves")),StringComparison.OrdinalIgnoreCase)||!Q34ArenaScope.Fresh(SavesIsolados.Pasta)){a.Prova(false,"QA39 fresh arena","guard");yield break;}
++  if(!Arena.Ativa||!Arena.SomenteConstrucao||!(classic||args.Contains("-ripQA39DeleteAll")||args.Contains("-ripQA44Regression"))||SavesIsolados.Pasta==null||!string.Equals(Path.GetFullPath(SavesIsolados.Pasta),Path.GetFullPath(Path.Combine(Arena.Pasta,"saves")),StringComparison.OrdinalIgnoreCase)||!Q34ArenaScope.Fresh(SavesIsolados.Pasta)){a.Prova(false,"QA39 fresh arena","guard");yield break;}
+   if(!a.Quiescencia(Game.Instance.heroes.Count(h=>h!=null),0,"QA39 room construction only"))yield break;
+   Game.Instance.gameMode=Game.GameMode.BUILD;yield return Arena.Pausa(.4f);
++  if(args.Contains("-ripQA44Regression")){var g=Salas.Chao;bool expanded=g.gridWidth==100||Q44Expansion.Apply(100);a.Prova(expanded,"QA44 regression area",Q44Expansion.Failure);if(!expanded)yield break;}
+   if(classic){
+    var g=Salas.Chao;a.Nota("QA39 native terrain "+g.gridWidth+"x"+g.gridHeight);
+    foreach(int id in new[]{910014,910016}){
+--- QA43/Q44Expansion.cs
++++ QA44/Q44Expansion.cs
+@@ -0,0 +1,155 @@
++// QA44 gated expansion candidate. First grant is a native research ID, second uses normal visitor research.
++// Grid coordinates and Cell identity are preserved. Never change a loaded game without explicitly opting in.
++using System;using System.Linq;using System.Collections;using System.Collections.Generic;using System.IO;using System.Diagnostics;
++using UnityEngine;using HarmonyLib;using Pathfinding;
++namespace RipMod {
++using GridObjects=Pooling.GridObjects;
++public static class Q44Expansion {
++ public const int First=944101,Second=944102;
++ public static bool Enabled=>Environment.GetEnvironmentVariable("PLAYER_QA44_ENABLE")=="1";
++ public static bool Ours(int id)=>id==First||id==Second;
++ static bool granted; static FloorGrid lastGrid; static bool busy;
++ public static bool Pending {get;private set;}
++ public static string Failure {get;private set;}="";
++ public static int Want(PlayerResearch p)=>p!=null&&p.completedResearchIDs!=null&&p.completedResearchIDs.Contains(Second)?200:100;
++ public static bool Registered=>Pooling.ResearchNodes.byID!=null&&Pooling.ResearchNodes.byID.ContainsKey(First)&&Pooling.ResearchNodes.byID.ContainsKey(Second);
++ static Vector2 Free(List<Vector2> used,Vector2 anchor,int low,int max){
++  for(int d=low;d<=max;d++)for(int y=-d;y<=d;y++)for(int x=-d;x<=d;x++){
++   if(Math.Abs(x)+Math.Abs(y)!=d)continue;var v=anchor+new Vector2(x,y);if(used.All(c=>Vector2.Distance(c,v)>.95f))return v;
++  }throw new InvalidOperationException("research map full");
++ }
++ public static bool Register(){
++  if(!Enabled)return false;
++  var all=Pooling.ResearchNodes.all;var dict=Pooling.ResearchNodes.byID;var lists=Pooling.ResearchNodes.listsByRealmID;
++  if(all==null||dict==null||lists==null||!lists.TryGetValue(-1,out var basics)||basics.Count==0)return false;
++  if(Registered)return dict[First].name=="PLAYER_EXPANSION_1"&&dict[Second].name=="PLAYER_EXPANSION_2";
++  if(dict.ContainsKey(First)||dict.ContainsKey(Second)||all.Any(n=>n!=null&&Ours(n.id)))return false;
++  var used=new List<Vector2>();foreach(var n in basics){if(n==null)continue;used.Add(n.coordinates);if(n is SoulNode sn&&sn.coordinateList!=null)used.AddRange(sn.coordinateList);}
++  var i=Free(used,Vector2.zero,1,6);used.Add(i);var j=Free(used,i,2,5);
++  var bl=basics.First(n=>n!=null&&n.icon!=null);
++  var nodes=new List<ResearchNode>(); int total=Pooling.ResearchNodes.totalAvailableCount;
++  try{
++   foreach(var id in new[]{First,Second}){
++    var n=ScriptableObject.CreateInstance<ResearchNode>();n.id=id;n.name=id==First?"PLAYER_EXPANSION_1":"PLAYER_EXPANSION_2";n.realmID=-1;n.rarity=id==First?ResearchNode.Rarity.Common:ResearchNode.Rarity.Rare;n.coordinates=id==First?i:j;n.revealRadius=1;
++    n.alwaysVisible=true;n.isVisible=true;n.isResearched=false;n.icon=bl.icon; // existing native icon; no new generated image
++    n.unlockItems=new List<GridObject>();n.unlockMonsters=new List<MonsterScriptableObject>();n.unlockOverseerAbilities=new List<OverseerAbility>();
++    nodes.Add(n);all.Add(n);dict.Add(id,n);basics.Add(n);
++   }
++   Pooling.ResearchNodes.totalAvailableCount=total+2; // preserve vanilla basic-tier counters
++   return true;
++  }catch{foreach(var n in nodes){basics.Remove(n);all.Remove(n);if(dict.TryGetValue(n.id,out var existing)&&existing==n)dict.Remove(n.id);UnityEngine.Object.Destroy(n);}Pooling.ResearchNodes.totalAvailableCount=total;return false;}
++ }
++ public static void Align(PlayerResearch p){
++  if(!Enabled||!Registered||p==null||p.completedResearchIDs==null)return;
++  if(!p.completedResearchIDs.Contains(First))p.completedResearchIDs.Add(First);
++  foreach(var id in new[]{First,Second}){var n=Pooling.ResearchNodes.byID[id];n.alwaysVisible=true;n.isVisible=true;n.isResearched=p.completedResearchIDs.Contains(id);}
++ }
++ // No hero/enemy is allowed to have a live path while graph nodes are rebuilt.
++ static bool Quiescent()=>Game.Instance!=null&&Game.Instance.heroes!=null&&!Game.Instance.heroes.Any(h=>h!=null)&&!UnityEngine.Object.FindObjectsByType<Enemy>(FindObjectsSortMode.None).Any(e=>e!=null&&e.isAlive);
++ static GameObject Strip(FloorGrid floor,MeshRenderer native,MeshCollider col,float x0,float x1,float z0,float z1,float y,string label,int w,int h){
++  var go=new GameObject("PLAYER_QA44_"+label);go.layer=floor.gameObject.layer;go.transform.SetParent(floor.transform,false);
++  var t=go.transform;var mesh=new Mesh{name="PLAYER_QA44_native_floor_extension"};
++  mesh.vertices=new[]{t.InverseTransformPoint(new Vector3(x0,y,z0)),t.InverseTransformPoint(new Vector3(x0,y,z1)),t.InverseTransformPoint(new Vector3(x1,y,z1)),t.InverseTransformPoint(new Vector3(x1,y,z0))};
++  mesh.uv=new[]{Vector2.zero,Vector2.up,Vector2.one,Vector2.right};mesh.triangles=new[]{0,1,2,0,2,3};mesh.RecalculateNormals();mesh.RecalculateBounds();
++  go.AddComponent<MeshFilter>().sharedMesh=mesh;var mr=go.AddComponent<MeshRenderer>();mr.sharedMaterial=new Material(native.sharedMaterial);if(mr.sharedMaterial.HasProperty("_TileCount"))mr.sharedMaterial.SetVector("_TileCount",new Vector4(w,h,0,0));
++  var mc=go.AddComponent<MeshCollider>();mc.sharedMesh=mesh;mc.sharedMaterial=col.sharedMaterial;mc.isTrigger=col.isTrigger;return go;
++ }
++ public static bool Apply(int target,bool preload=false){
++  Failure="";if(!Enabled||busy||(target!=100&&target!=200)){Failure="scope";return false;}
++  var floor=Salas.Chao;if(floor==null||floor.cells==null){Failure="grid missing";return false;}
++  if(floor.gridWidth==target&&floor.gridHeight==target){Pending=false;return true;}
++  int old=floor.gridWidth;if(old!=floor.gridHeight||(old!=50&&old!=100)||old>target||floor.cells.GetLength(0)!=old||floor.cells.GetLength(1)!=old){Failure="grid dimension mismatch";return false;}
++  if(!Quiescent()){Pending=true;Failure="wait for quiescent dungeon";return false;}
++  var render=floor.GetComponent<MeshRenderer>();var collider=floor.GetComponent<MeshCollider>();var tx=floor.transform;
++  var cam=CameraController.Instance;var astar=AstarPath.active;var graph=astar?.data?.graphs?.Length==1?astar.data.graphs[0] as GridGraph:null;
++  if(render==null||collider==null||Enumerable.Range(0,tx.childCount).Any(i=>!tx.GetChild(i).name.StartsWith("PLAYER_QA44_"))||floor.objectsContainer==null||floor.objectsContainer.IsChildOf(tx)||cam==null||graph==null||graph.nodeSize!=1f||graph.rotation!=Vector3.zero){Failure="unsupported native world layout";return false;}
++  var units=floor.GetGridMetrics();if(Math.Abs(units.Item1-1)>.01f||Math.Abs(units.Item2-1)>.01f){Failure="not unit cells";return false;}
++  var oldCells=floor.cells;var rb=render.bounds;var strips=new List<GameObject>();int dif=target-old;int gw=graph.width,gd=graph.depth;var gc=graph.center;
++  var cv=Traverse.Create(cam);float xmax=cv.Field("xMax").GetValue<float>(),zmax=cv.Field("zMax").GetValue<float>(),zoom=cv.Field("maxZoom").GetValue<float>();
++  // Verify complete prior graph before the transaction; keep values, not invalidated node references.
++  var saved=new Dictionary<Int3,Tuple<uint,uint,bool,bool,int>>();graph.GetNodes(n=>{if(n is GridNode gn){int mask=0;for(int d=0;d<8;d++)if(gn.HasConnectionInDirection(d))mask|=1<<d;saved[n.position]=Tuple.Create(n.Tag,n.Penalty,n.Walkable,gn.WalkableErosion,mask);}});
++  if(saved.Count!=gw*gd){Failure="graph node snapshot mismatch";return false;}
++  var newCells=new Cell[target,target];
++  for(int x=0;x<target;x++)for(int y=0;y<target;y++)newCells[x,y]=x<old&&y<old?oldCells[x,y]:new Cell(new Vector2Int(x,y));
++  busy=true;var watch=Stopwatch.StartNew();bool graphChanged=false;
++  try{
++   // Never scale the source panorama or its collider. Two separate rectangular strips extend only the usable surface.
++   float x0=units.Item3.x,z0=units.Item3.z,y=tx.position.y;
++   strips.Add(Strip(floor,render,collider,x0+old,x0+target,z0,z0+target,y,target+"_east",dif,target));
++   strips.Add(Strip(floor,render,collider,x0,x0+old,z0+old,z0+target,y,target+"_north",old,dif));
++   floor.gridWidth=floor.gridHeight=target;floor.cells=newCells;
++   render.bounds=new Bounds(new Vector3(x0+target*.5f,rb.center.y,z0+target*.5f),new Vector3(target,rb.size.y,target));
++   Physics.SyncTransforms();var actual=floor.GetGridMetrics();
++   if((actual.Item3-units.Item3).sqrMagnitude>.0001f||Math.Abs(actual.Item1-1)>.01f||Math.Abs(actual.Item2-1)>.01f)throw new InvalidOperationException("world mapping actual="+actual);
++   var far=floor.GetWorldPosition(new Vector2Int(target-1,target-1))+new Vector3(.5f,20f,.5f);
++   if(!preload&&!Physics.RaycastAll(far,Vector3.down,40f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Collide).Any(h=>h.collider!=null&&h.collider.GetComponentInParent<Grid>()==floor&&h.normal.y>.9f&&floor.ToGridPosition(h.point)==new Vector2Int(target-1,target-1)))throw new InvalidOperationException("physical new floor ray");
++   // Expand the existing native graph by the same positive-world extension and retain every old node's values.
++   graphChanged=true;graph.center=gc+new Vector3(dif*.5f,0,dif*.5f);graph.SetDimensions(gw+dif,gd+dif,1f);astar.Scan(graph);
++   int matched=0;int restoredWalkability=0;
++   bool IsNew(Vector3 wp)=>wp.x>=x0&&wp.x<x0+target&&wp.z>=z0&&wp.z<z0+target&&(wp.x>=x0+old||wp.z>=z0+old);
++   var protectedNodes=new Dictionary<Int3,Tuple<uint,uint,bool,bool,int>>();
++   graph.GetNodes(n=>{if(saved.TryGetValue(n.position,out var v)){matched++;if(!IsNew((Vector3)n.position))protectedNodes.Add(n.position,v);}});
++   if(matched!=saved.Count)throw new InvalidOperationException("old graph coordinate map lost");
++   astar.AddWorkItem(()=>{graph.GetNodes(n=>{if(protectedNodes.TryGetValue(n.position,out var v)){n.Tag=v.Item1;n.Penalty=v.Item2;if(n.Walkable!=v.Item3)restoredWalkability++;n.Walkable=v.Item3;((GridNode)n).WalkableErosion=v.Item4;}});
++    for(int x=0;x<graph.width;x++)for(int z=0;z<graph.depth;z++)graph.CalculateConnections(x,z);
++    // Retain directional edge flags when both endpoints existed outside the newly acquired ground.
++    for(int x=0;x<graph.width;x++)for(int z=0;z<graph.depth;z++){var n=graph.GetNode(x,z) as GridNode;if(n==null||!protectedNodes.TryGetValue(n.position,out var v))continue;for(int d=0;d<8;d++){
++     var other=graph.GetNode(x+graph.neighbourXOffsets[d],z+graph.neighbourZOffsets[d]);
++     if(other!=null&&protectedNodes.ContainsKey(other.position))n.SetConnectionInternal(d,(v.Item5&(1<<d))!=0);
++    }}astar.FloodFill();});astar.FlushWorkItems();
++   bool exact=true;graph.GetNodes(n=>{if(protectedNodes.TryGetValue(n.position,out var v)&& (n.Tag!=v.Item1||n.Penalty!=v.Item2||n.Walkable!=v.Item3||((GridNode)n).WalkableErosion!=v.Item4))exact=false;});if(!exact)throw new InvalidOperationException("old graph state mismatched");
++   cv.Field("xMax").SetValue(xmax+dif);cv.Field("zMax").SetValue(zmax+dif);cv.Field("maxZoom").SetValue(Math.Max(zoom,35f*target/50f));
++   if(!floor.IsInGrid(new Vector2Int(target-1,target-1))||floor.IsInGrid(new Vector2Int(target,target)))throw new InvalidOperationException("native terrain bounds");
++   Pending=false;Plugin.Log.LogInfo("PLAYER QA44 expanded "+old+" -> "+target+"; graph "+graph.width+"x"+graph.depth+" old nodes "+matched+" preserved "+protectedNodes.Count+" restored walkability "+restoredWalkability+" elapsed ms "+watch.ElapsedMilliseconds);return true;
++  }catch(Exception ex){
++   Failure=ex.GetType().Name+":"+ex.Message;Pending=true;
++   try{
++    foreach(var st in strips)if(st!=null){st.SetActive(false);UnityEngine.Object.Destroy(st);}floor.cells=oldCells;floor.gridWidth=floor.gridHeight=old;render.bounds=rb;Physics.SyncTransforms();
++    if(graphChanged){graph.center=gc;graph.SetDimensions(gw,gd,1f);astar.Scan(graph);astar.AddWorkItem(()=>{graph.GetNodes(n=>{if(saved.TryGetValue(n.position,out var v)){n.Tag=v.Item1;n.Penalty=v.Item2;n.Walkable=v.Item3;((GridNode)n).WalkableErosion=v.Item4;}});for(int x=0;x<graph.width;x++)for(int z=0;z<graph.depth;z++)graph.CalculateConnections(x,z);graph.GetNodes(n=>{if(saved.TryGetValue(n.position,out var v))for(int d=0;d<8;d++)((GridNode)n).SetConnectionInternal(d,(v.Item5&(1<<d))!=0);});astar.FloodFill();});astar.FlushWorkItems();}
++    cv.Field("xMax").SetValue(xmax);cv.Field("zMax").SetValue(zmax);cv.Field("maxZoom").SetValue(zoom);
++   }catch(Exception rollback){Failure+=";ROLLBACK "+rollback.GetType().Name;UnityEngine.Debug.LogError("PLAYER QA44 rollback failed; candidate STOP "+Failure);}
++   Plugin.Log.LogWarning("PLAYER QA44 expansion not applied "+Failure);return false;
++  }finally{busy=false;}
++ }
++ public static void Tick(){
++  if(!Enabled||Game.Instance==null||GameManager.state.ToString()!="IN_GAME"||Player.Instance==null)return;
++  var p=Player.Instance.research;var g=Salas.Chao;if(p==null||g==null||!Registered)return;
++  if(lastGrid!=g){lastGrid=g;granted=false;}
++  if(!granted){Align(p);granted=true;}
++  if(g.gridWidth<Want(p)&&Quiescent()&&Game.Instance.gameMode==Game.GameMode.BUILD)Apply(Want(p));else if(g.gridWidth<Want(p))Pending=true;
++ }
++ public static string Label(int id)=>id==First?"Expansão de terreno I":"Expansão de terreno II";
++ public static string Desc(int id)=>id==First?"Concluída: 50 × 50 para 100 × 100. Mantém as salas existentes.":"20 visitantes para pesquisar: 100 × 100 para 200 × 200. Aplica quando não houver atores ativos. Sem terceira expansão.";
++}
++public class Q44Host:MonoBehaviour {float then;void Update(){if(Time.unscaledTime<then)return;then=Time.unscaledTime+2f;Seguro.Rodar("QA44 terreno",Q44Expansion.Tick);}}
++[HarmonyPatch(typeof(Pooling.ResearchNodes),"Load")]static class Q44Register {static void Postfix(){if(Q44Expansion.Enabled)Seguro.Rodar("QA44 research",()=>Q44Expansion.Register());}}
++[HarmonyPatch(typeof(ResearchMapGenerator),"GenerateResearchObjects")]static class Q44Map {static void Prefix(){if(Q44Expansion.Enabled)Q44Expansion.Align(Player.Instance?.research);}}
++[HarmonyPatch(typeof(ResearchNode),"get_localizedName")]static class Q44Name {static void Postfix(ResearchNode __instance,ref string __result){if(Q44Expansion.Enabled&&__instance!=null&&Q44Expansion.Ours(__instance.id))__result=Q44Expansion.Label(__instance.id);}}
++[HarmonyPatch(typeof(ResearchNode),"get_description")]static class Q44Desc {static void Postfix(ResearchNode __instance,ref string __result){if(Q44Expansion.Enabled&&__instance!=null&&Q44Expansion.Ours(__instance.id))__result=Q44Expansion.Desc(__instance.id);}}
++[HarmonyPatch(typeof(ResearchNode),"GetUnlockedText")]static class Q44UnlockText {static void Postfix(ResearchNode __instance,ref string __result){if(Q44Expansion.Enabled&&__instance!=null&&Q44Expansion.Ours(__instance.id))__result=Q44Expansion.Desc(__instance.id);}}
++[HarmonyPatch(typeof(ResearchNode),"OnResearched")]static class Q44ResearchNoBuff {static bool Prefix(ResearchNode __instance){if(!Q44Expansion.Enabled||__instance==null||!Q44Expansion.Ours(__instance.id))return true;__instance.isResearched=true;return false;}}
++[HarmonyPatch(typeof(ResearchObject),"ResearchPerk")]static class Q44ResearchOrder {static bool Prefix(ResearchObject __instance){if(!Q44Expansion.Enabled||__instance?.myNode==null||!Q44Expansion.Ours(__instance.myNode.id))return true;var p=Player.Instance?.research;return __instance.myNode.id==Q44Expansion.Second&&p!=null&&p.completedResearchIDs.Contains(Q44Expansion.First)&&!p.completedResearchIDs.Contains(Q44Expansion.Second);}}
++[HarmonyPatch(typeof(PlayerResearch),"ActivateResearch")]static class Q44ActivateOrder {static bool Prefix(PlayerResearch __instance,ResearchNode __0){if(!Q44Expansion.Enabled||__0==null||!Q44Expansion.Ours(__0.id))return true;return __0.id==Q44Expansion.Second&&__instance.completedResearchIDs.Contains(Q44Expansion.First)&&!__instance.completedResearchIDs.Contains(Q44Expansion.Second);}}
++[HarmonyPatch]static class Q44BeforeLoadRooms {
++ static System.Reflection.MethodBase TargetMethod(){var t=typeof(DungeonObjects).GetNestedType("<>c__DisplayClass50_0",System.Reflection.BindingFlags.NonPublic);return t==null?null:AccessTools.Method(t,"<Load>b__0");}
++ static bool Prepare()=>TargetMethod()!=null&&typeof(DungeonObjects).Module.ModuleVersionId==new Guid("610d4e90-28c7-41f7-ba30-8860f8239d00");
++ static void Prefix(object __instance){
++  if(!Q44Expansion.Enabled)return;
++  var p=Player.Instance?.research;var objects=Traverse.Create(__instance).Field("<>4__this").GetValue<DungeonObjects>();
++  if(p==null||objects==null||Salas.Chao==null)throw new InvalidOperationException("QA44 load research/grid unavailable");
++  var rows=Traverse.Create(objects).Field("_serializedRoomObjs").GetValue() as System.Collections.IEnumerable;if(rows==null)throw new InvalidOperationException("QA44 serialized room list unavailable");
++  int need=100;foreach(var q in rows){var tr=Traverse.Create(q);int id=tr.Field("id").GetValue<int>();var m=GridObjects.byID[id];var pos=tr.Field("buildPos").GetValue<Vector2Int>();var rot=tr.Field("wallsParentRotation").GetValue<Quaternion>();var cells=Preview.Position.GetOccupiedCells(pos,m.size,rot);
++   if(cells.Item2.x<0||cells.Item2.y<0||cells.Item3.x>=200||cells.Item3.y>=200)throw new InvalidOperationException("QA44 saved room outside expansion");
++   if(cells.Item3.x>=100||cells.Item3.y>=100)need=200;
++  }
++  Q44Expansion.Align(p);int target=Q44Expansion.Want(p);
++  Plugin.Log.LogInfo("QA44 before native room load: research target="+target+" minimum="+need);
++  if(target<need)throw new InvalidOperationException("QA44 missing second research for extended saved room");
++  if(Salas.Chao.gridWidth<target&&!Q44Expansion.Apply(target,true))throw new InvalidOperationException("QA44 terrain before room load: "+Q44Expansion.Failure);
++ }
++}
++[HarmonyPatch(typeof(PlayerResearch),"CompleteResearch")]static class Q44CompleteOrder {
++ static bool Prefix(PlayerResearch __instance,ResearchNode __0){if(!Q44Expansion.Enabled||__0==null||!Q44Expansion.Ours(__0.id))return true;return __0.id==Q44Expansion.Second&&__instance.completedResearchIDs.Contains(Q44Expansion.First)&&!__instance.completedResearchIDs.Contains(Q44Expansion.Second)&&__instance.activeResearch==__0&&__instance.researchVisitors.x>=__instance.researchVisitors.y;}
++ static void Postfix(PlayerResearch __instance,ResearchNode __0){if(Q44Expansion.Enabled)Q44Expansion.Align(__instance);}
++}
++}
+--- QA43/Q44Modules.cs
++++ QA44/Q44Modules.cs
+@@ -0,0 +1,2 @@
++using System;using System.IO;using System.Linq;using Newtonsoft.Json.Linq;
++namespace RipMod {internal static class Q44Modules {internal static bool Ready()=>Q44Expansion.Enabled && Plugin.Pasta!=null && File.Exists(Path.Combine(Plugin.Pasta,"rip-salas-modules.json"));internal static ItemNovo[] Items()=>Q44Expansion.Enabled?new ItemNovo[]{new ItemNovo{Id=910120,Nome="Pizzaria FNAF — módulo 1",Descricao="Módulo independente, escala e arte originais; conecte nas paredes pelas aberturas verificadas.",Preco=2,Icone="qa17-hall.png",Mundo="qa17-hall.png",Visual="sala",Modelo="qa17-hall-mod1",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},new ItemNovo{Id=910121,Nome="Pizzaria FNAF — módulo 2",Descricao="Módulo independente, escala e arte originais; conecte nas paredes pelas aberturas verificadas.",Preco=2,Icone="qa17-hall.png",Mundo="qa17-hall.png",Visual="sala",Modelo="qa17-hall-mod2",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},new ItemNovo{Id=910122,Nome="Pizzaria FNAF — módulo 3",Descricao="Módulo independente, escala e arte originais; conecte nas paredes pelas aberturas verificadas.",Preco=2,Icone="qa17-hall.png",Mundo="qa17-hall.png",Visual="sala",Modelo="qa17-hall-mod3",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},new ItemNovo{Id=910123,Nome="Pizzaria FNAF — módulo 4",Descricao="Módulo independente, escala e arte originais; conecte nas paredes pelas aberturas verificadas.",Preco=2,Icone="qa17-hall.png",Mundo="qa17-hall.png",Visual="sala",Modelo="qa17-hall-mod4",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},new ItemNovo{Id=910124,Nome="Corredor tecnológico — módulo 1",Descricao="Módulo independente, escala e arte originais; conecte nas paredes pelas aberturas verificadas.",Preco=2,Icone="qa17-tecnologico.png",Mundo="qa17-tecnologico.png",Visual="sala",Modelo="qa17-tecnologico-mod1",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""},new ItemNovo{Id=910125,Nome="Corredor tecnológico — módulo 2",Descricao="Módulo independente, escala e arte originais; conecte nas paredes pelas aberturas verificadas.",Preco=2,Icone="qa17-tecnologico.png",Mundo="qa17-tecnologico.png",Visual="sala",Modelo="qa17-tecnologico-mod2",Oculto=false,SemParedes=false,BaseMaior=false,GiroY=0f,Categoria="Room",BaseTipo="Room",BaseCampo="",BaseValor="",Excluir=new string[]{},MundoAberta="",Comportamento=""}}:Array.Empty<ItemNovo>(); internal static void Load(){if(!Ready())return;var entries=JArray.Parse(File.ReadAllText(Path.Combine(Plugin.Pasta,"rip-salas-modules.json")));if(entries.Count!=6||entries.Any(j=>(bool?)j["anatomia"]["qa44PortalGeometryApproved"]!=true))throw new InvalidOperationException("module clearance guard");var data=entries.Select(j=>SalaDados.Ler((JObject)j)).ToArray();if(data.Select(d=>d.Id).OrderBy(x=>x).SequenceEqual(Enumerable.Range(910120,6))==false||data.Any(d=>Salas.PorId.ContainsKey(d.Id)))throw new InvalidOperationException("module ID guard");foreach(var d in data)Salas.PorId.Add(d.Id,d);}}}
+--- QA43/Q44NativeTest.cs
++++ QA44/Q44NativeTest.cs
+@@ -0,0 +1,28 @@
++using System;using System.Collections;using System.IO;using System.Linq;using UnityEngine;using HarmonyLib;using Pathfinding;
++namespace RipMod {
++internal static class Q44NativeTest{
++ public static IEnumerator Run(Arena a){
++ if(!Arena.Ativa||!Arena.SomenteConstrucao||!Q34ArenaScope.Fresh(SavesIsolados.Pasta)){a.Prova(false,"QA44 arena guard","not fresh");yield break;}
++ if(!a.Quiescencia(Game.Instance.heroes.Count(h=>h!=null),0,"QA44 expansion no actors"))yield break;
++ var g=Salas.Chao;var p=Player.Instance.research;var rooms=Dungeon.Instance.objects.rooms.Select(r=>new{r,r.guid,r.buildPosition,pos=r.transform.position,sz=r.size}).ToArray();
++ var oldCell=g.cells[0,0];Game.Instance.gameMode=Game.GameMode.BUILD;
++ Q44Expansion.Align(p);bool one=g.gridWidth==100||Q44Expansion.Apply(100);
++ a.Prova(one&&g.gridWidth==100&&g.gridHeight==100&&g.cells.GetLength(0)==100,"QA44 expansion one actual",Q44Expansion.Failure);
++ a.Prova(p.completedResearchIDs.Count(i=>i==Q44Expansion.First)==1&&Pooling.ResearchNodes.byID[Q44Expansion.First].isResearched,"QA44 first already researched","native ID present once");
++ var rg=p.researchMapGenerator.researchObjects.FirstOrDefault(r=>r.myNode.id==Q44Expansion.Second);
++ a.Prova(rg!=null&&rg.myNode.cost==20&&rg.myNode.isVisible&&!rg.myNode.isResearched,"QA44 second native research card","cost 20 visitor progress");
++ a.Prova(!p.completedResearchIDs.Contains(Q44Expansion.Second)&&!Q44Expansion.Apply(50),"QA44 no third/no direct downgrade","native list only first");if(!one)yield break;
++ a.Prova(rooms.All(r=>r.r!=null&&r.r.guid==r.guid&&r.r.buildPosition==r.buildPosition&&r.r.transform.position==r.pos&&r.r.size==r.sz)&&g.cells[0,0]==oldCell,"QA44 existing room/cell identity","same objects and positions");
++ var c=g.cells[99,99];bool again=Q44Expansion.Apply(100);
++ a.Prova(again&&g.cells[99,99]==c&&g.IsInGrid(new Vector2Int(99,99))&&!g.IsInGrid(new Vector2Int(100,100)),"QA44 idempotent/bounds","real 100 cells");
++ foreach(int id in new[]{910014,910016}){var m=Pooling.GridObjects.byID[id];a.Prova(m.info.price==2&&p.unlockedGridObjectIDs.Contains(id)&&m.size.x<=100&&m.size.y<=100,"QA44 full footprint price "+id,$"size {m.size} price {m.info.price} (fit only, not build)");}
++ var preId=p.completedResearchIDs.ToArray();if(rg==null)yield break;
++ p.ActivateResearch(rg.myNode);a.Prova(p.activeResearch==rg.myNode&&p.researchVisitors.y==20,"QA44 native activation","actual visitor cost");p.researchVisitors.x=p.researchVisitors.y;
++ p.ValidateResearch();yield return Arena.Pausa(2.5f);
++ Q44Expansion.Align(p);bool two=g.gridWidth==200||Q44Expansion.Apply(200);
++ a.Prova(two&&g.gridWidth==200&&g.gridHeight==200&&g.cells.GetLength(0)==200,"QA44 expansion two actual",Q44Expansion.Failure);
++ a.Prova(p.completedResearchIDs.Count(i=>i==Q44Expansion.Second)==1&&preId.All(i=>p.completedResearchIDs.Contains(i)),"QA44 native research completion","prior IDs retained");
++ if(two){var gr=AstarPath.active.data.graphs[0] as GridGraph; a.Prova(gr!=null&&gr.width==250&&gr.depth==280&&g.cells[99,99]==c&&g.IsInGrid(new Vector2Int(199,199))&&!g.IsInGrid(new Vector2Int(200,200)),"QA44 200 bounds and graph","real 40000 cells 70000 A* nodes");}
++ a.Prova(!Pooling.ResearchNodes.byID.ContainsKey(944103),"QA44 exactly two nodes","no third");
++ }
++}}
+--- QA43/Q44Persistence.cs
++++ QA44/Q44Persistence.cs
+@@ -0,0 +1,26 @@
++using System;using System.Linq;using System.Collections;using System.Collections.Generic;using UnityEngine;using System.IO;
++namespace RipMod{
++internal static class Q44Persistence{
++ public static IEnumerator Run(Arena a){
++  yield return Q44NativeTest.Run(a);var p=Player.Instance.research;if(Salas.Chao.gridWidth!=200||!p.completedResearchIDs.Contains(Q44Expansion.Second)){a.Prova(false,"QA44 persistence prerequisite","expansion not verified");yield break;}
++  var d=Salas.PorId[910016];var m=Pooling.GridObjects.byID[910016];
++  var one=Q44Rooms.Build(d,m,out var detail);a.Prova(one!=null&&one.isBuilt,"QA44 persistence large room",detail);if(one==null)yield break;
++  yield return Arena.Pausa(4f);
++  var two=Q44Rooms.Build(d,m,out var detail2,q=>{
++   var hi=d.Tamanho-Vector2Int.one;return new[]{Vector2Int.zero,new Vector2Int(hi.x,0),new Vector2Int(0,hi.y),hi}.Any(v=>{var c=q.Cell+Salas.Gira(v,q.Angle);return c.x>=100||c.y>=100;});});
++  a.Prova(two!=null&&two.isBuilt,"QA44 persistence room beyond 100",detail2);if(two==null)yield break;
++  yield return Arena.Pausa(4f);
++  var expect=new[]{one,two}.Select(r=>new{r.guid,r.buildPosition,r.size,doors=r.GetComponent<SalaRip>().D.Portas.Select(q=>{var s=r.GetComponent<SalaRip>();var w=s.Parede(q);return new{cell=s.Cel(q),guid=w!=null&&w.HasDoor()&&w.myDoor!=null?w.myDoor.guid:Guid.Empty};}).ToArray()}).ToArray();
++  if(expect.Any(e=>e.doors.Any(q=>q.guid==Guid.Empty))){a.Prova(false,"QA44 persistence doors before save","no exact door");yield break;}
++  bool done=false;SaveLoadUtils.SaveGame("QA44 isolated expansion fixture",false,()=>done=true);while(!done)yield return Arena.Pausa(.25f);yield return Arena.Pausa(1f);
++  var saves=SaveLoadUtils.GetSavesOrderedByDate().ToList();if(saves.Count!=1||Directory.GetFiles(SavesIsolados.Pasta).Length!=1){a.Prova(false,"QA44 one synthetic save","unexpected count");yield break;}
++  a.Prova(true,"QA44 one synthetic save","isolated arena only");GameManager.Instance.LoadSave(saves[0]);yield return Arena.Pausa(1f);
++  while(!(GameManager.state.ToString()=="IN_GAME"&&Game.Instance!=null&&Modelos.SaveCarregado))yield return Arena.Pausa(.25f);
++  Game.Instance.gameMode=Game.GameMode.BUILD;yield return Arena.Pausa(3f);Q44Expansion.Tick();
++  p=Player.Instance.research;a.Prova(p.completedResearchIDs.Count(i=>i==Q44Expansion.First)==1&&p.completedResearchIDs.Count(i=>i==Q44Expansion.Second)==1&&Salas.Chao.gridWidth==200,"QA44 reload research and terrain","two IDs and real 200 grid");
++  foreach(var e in expect){var room=Dungeon.Instance.objects.rooms.SingleOrDefault(r=>r!=null&&r.guid==e.guid);
++   a.Prova(room!=null&&room.isBuilt&&room.buildPosition==e.buildPosition&&room.size==e.size,"QA44 reload native room GUID",e.buildPosition.ToString());if(room==null)continue;
++   var s=room.GetComponent<SalaRip>();a.Prova(s!=null&&e.doors.All(q=>{var d0=s.D.Portas.FirstOrDefault(k=>s.Cel(k)==q.cell);var w=d0!=null?s.Parede(d0):null;return w!=null&&w.HasDoor()&&w.myDoor!=null&&w.myDoor.guid==q.guid&&Q26DoorOwnership.IsProtected(w.myDoor);}),"QA44 persisted exact doors","GUID+cell+ledger");
++  }
++ }
++}}
+--- QA43/Q44Probe.cs
++++ QA44/Q44Probe.cs
+@@ -0,0 +1,17 @@
++using System;using System.Collections;using System.IO;using System.Linq;using UnityEngine;using HarmonyLib;using Pathfinding;
++namespace RipMod {
++internal static class Q44Probe {
++ public static IEnumerator Run(Arena a){
++  if(!Arena.Ativa||!Arena.SomenteConstrucao||!Q34ArenaScope.Fresh(SavesIsolados.Pasta)){a.Prova(false,"QA44 arena guard","not fresh");yield break;}
++  var g=Salas.Chao;var r=g.GetComponent<Renderer>();var m=g.GetGridMetrics();var p=Player.Instance.research;
++  a.Nota("FLOOR "+g.name+" transform "+g.transform.position+" scale "+g.transform.lossyScale+" bounds "+r.bounds+" size "+g.gridWidth+"x"+g.gridHeight+" metrics "+m);
++  for(int i=0;i<g.transform.childCount;i++){var t=g.transform.GetChild(i);a.Nota("FLOOR CHILD "+t.name+" pos "+t.position+" scale "+t.lossyScale+" isContainer="+(t==g.objectsContainer));}
++  a.Nota("objectsContainer "+g.objectsContainer.name+" parent "+g.objectsContainer.parent.name+" children "+g.objectsContainer.childCount);
++  foreach(var c in g.GetComponents<Collider>())a.Nota("FLOOR COLLIDER "+c.GetType().Name+" bounds "+c.bounds);
++  foreach(var graph in AstarPath.active.data.graphs){var q=graph as GridGraph;a.Nota("GRAPH "+graph.GetType().Name+(q==null?"":$" width={q.width} depth={q.depth} nodeSize={q.nodeSize} center={q.center} rotation={q.rotation}"));}
++  var cam=CameraController.Instance;var tr=Traverse.Create(cam);a.Nota("CAMERA "+string.Join(",",new[]{"xMax","xMin","zMax","zMin","minZoom","maxZoom"}.Select(k=>k+"="+tr.Field(k).GetValue())));
++  a.Nota("RESEARCH MODE "+Game.Instance.data.mode+" completed="+p.completedResearchIDs.Count);
++  foreach(var n in Pooling.ResearchNodes.listsByRealmID[-1])a.Nota("BASIC "+n.id+" "+n.localizedName+" "+n.coordinates+" "+n.rarity+" cost="+n.cost+" visible="+n.alwaysVisible+" researched="+p.completedResearchIDs.Contains(n.id));
++  a.Prova(g.gridWidth==50&&g.gridHeight==50&&g.cells!=null,"QA44 real baseline","50 grid and native research list");yield return null;
++ }
++}}
+--- QA43/Q44Rooms.cs
++++ QA44/Q44Rooms.cs
+@@ -0,0 +1,73 @@
++using System;using System.Collections;using System.Collections.Generic;using System.Linq;using UnityEngine;
++namespace RipMod {
++internal static class Q44Rooms{
++ internal static IEnumerable<Q38Preview.Pose> Poses(SalaDados d){
++  var g=Salas.Chao;var walls=new HashSet<Vector2Int>();
++  foreach(var r in Dungeon.Instance.objects.rooms.Where(r=>r!=null&&r.isBuilt)){
++   for(int x=r.startPosition.x;x<=r.endPosition.x;x++){walls.Add(new Vector2Int(x,r.startPosition.y));walls.Add(new Vector2Int(x,r.endPosition.y));}
++   for(int y=r.startPosition.y;y<=r.endPosition.y;y++){walls.Add(new Vector2Int(r.startPosition.x,y));walls.Add(new Vector2Int(r.endPosition.x,y));}
++  }
++  var unique=new HashSet<string>();var cand=new List<Q38Preview.Pose>();
++  foreach(var a in new[]{0,90,180,270})foreach(var q in d.Portas)foreach(var cell in walls.OrderBy(x=>x.x).ThenBy(x=>x.y)){
++   if(!g.IsInGrid(cell)||!(g.GetCellFromGridPosition(cell)?.cellObject is Wall wall)||wall.HasDoor())continue;
++   var p=cell-Salas.Gira(d.CelLocal(q),a);var hi=d.Tamanho-Vector2Int.one;
++   if(new[]{Vector2Int.zero,new Vector2Int(hi.x,0),new Vector2Int(0,hi.y),hi}.Any(v=>!g.IsInGrid(p+Salas.Gira(v,a))))continue;
++   if(!unique.Add(p.x+":"+p.y+":"+a))continue;
++   if(Salas.PortaEncaixa(d,p,a))cand.Add(new Q38Preview.Pose{Cell=p,Angle=a});
++  }
++  // Bounded search: all native wall anchors first, no full-terrain giant allocation.
++  foreach(var q in cand.Take(350))if(Salas.CabeSala(d,q.Cell,q.Angle,false))yield return q;
++ }
++ internal static Room Build(SalaDados d,GridObject model,out string note,Func<Q38Preview.Pose,bool> filter=null){
++  var g=Salas.Chao;var pv=Dungeon.Instance.objects.preview;note="no legal shared wall pose";
++  foreach(var p in Poses(d).Where(q=>filter==null||filter(q)).Take(12)){
++   bool ok=false;
++   try{
++    pv.SetPreview(model,false);var o=pv.previewObject;if(o==null||o.objectPrefab!=model)continue;o.rotation=Quaternion.Euler(0,p.Angle,0);
++    if(o.position==p.Cell){
++     bool moved=false;foreach(var step in new[]{Vector2Int.right,Vector2Int.left,Vector2Int.up,Vector2Int.down})if(g.IsInGrid(p.Cell+step)&&Q38Preview.Ray(g,o,p.Cell+step,out var shift)){g.OnCursorOver(new GameEventData{Hit=shift});if(o.position!=p.Cell){moved=true;break;}}if(!moved)continue;
++    }
++    if(!Q38Preview.Ray(g,o,p.Cell,out var hit))continue;g.OnCursorOver(new GameEventData{Hit=hit});
++    ok=o.position==p.Cell&&Salas.Ang(o.rotation)==p.Angle&&o.isValid&&Q37Placement.Check(d,p.Cell,p.Angle,out _);
++    note="ray native valid="+ok+" pos="+p.Cell+" angle="+p.Angle;
++   }finally{pv.ClearPreview(false);}
++   if(!ok)continue;
++   var room=g.BuildObject(model,p.Cell,Quaternion.Euler(0,p.Angle,0),true) as Room;
++   if(room!=null&&!Dungeon.Instance.objects.all.Contains(room))Dungeon.Instance.objects.AddObject(room,true);
++   return room;
++  }return null;
++ }
++ public static IEnumerator Run(Arena a){
++  if(!Arena.Ativa||!Arena.SomenteConstrucao||!Q34ArenaScope.Fresh(SavesIsolados.Pasta)){a.Prova(false,"QA44 room scope","fresh guard");yield break;}
++  if(!a.Quiescencia(Game.Instance.heroes.Count(h=>h!=null),0,"QA44 room construction only"))yield break;
++  var g=Salas.Chao;var p=Player.Instance.research;Game.Instance.gameMode=Game.GameMode.BUILD;yield return Arena.Pausa(.65f);
++  if(g.gridWidth!=100&&!Q44Expansion.Apply(100)){a.Prova(false,"QA44 room first expansion",Q44Expansion.Failure);yield break;}
++  Game.Instance.gameMode=Game.GameMode.BUILD;yield return Arena.Pausa(.4f);
++  var ids=new[]{910014,910016,910120,910121,910122,910123,910124,910125};
++  foreach(int id in ids){
++   var m=Pooling.GridObjects.byID.TryGetValue(id,out var gridObject)?gridObject:null;
++   a.Prova(m is Room&&m.info.price==2&&m.info.unlocked&&p.unlockedGridObjectIDs.Contains(id),"QA44 native store/2 coins "+id,m!=null?$"{m.size}; {m.info.price}":"absent");
++  }
++  var mode=Environment.GetCommandLineArgs();
++  if(mode.Contains("-ripQA44Hall200")||mode.Contains("-ripQA44HallConnector")||mode.Contains("-ripQA44Modules200")){
++   var node=Pooling.ResearchNodes.byID[Q44Expansion.Second];p.ActivateResearch(node);p.researchVisitors.x=p.researchVisitors.y;p.ValidateResearch();yield return Arena.Pausa(.8f);
++   bool enlarged=g.gridWidth==200||Q44Expansion.Apply(200);a.Prova(enlarged,"QA44 stage two room fixture",Q44Expansion.Failure);if(!enlarged)yield break;
++  }
++  if(mode.Contains("-ripQA44HallConnector")){
++   var hall=Salas.PorId[910014];var tech=Salas.PorId[910016];var model=Pooling.GridObjects.byID[910016];
++   for(int i=0;i<3&&!Poses(hall).Any();i++){
++    var connector=Build(tech,model,out var reason);a.Prova(connector!=null&&connector.isBuilt,"QA44 native connector "+i,reason);if(connector==null)break;
++    yield return Arena.Pausa(4f);
++   }
++   a.Nota("QA44 lawful hall poses "+Poses(hall).Take(12).Count());
++  }
++  int[] toBuild=mode.Contains("-ripQA44Hall")||mode.Contains("-ripQA44Hall200")||mode.Contains("-ripQA44HallConnector")?new[]{910014}:mode.Contains("-ripQA44Tech")?new[]{910016}:mode.Contains("-ripQA44LastModule")?new[]{910125}:new[]{910120,910121,910122,910123,910124,910125};
++  foreach(int id in toBuild){
++   var model=Pooling.GridObjects.byID[id];var d=Salas.PorId[id];var room=Build(d,model,out var detail);
++   a.Prova(room!=null&&room.isBuilt,"QA44 native build "+id,detail);if(room==null)continue;
++   yield return Arena.Pausa(4f);var s=room.GetComponent<SalaRip>();int doors=s?.D.Portas.Count(q=>{var w=s.Parede(q);return w!=null&&w.HasDoor()&&w.myDoor!=null&&w.myDoor.isBuilt&&w.myDoor.buildPosition==s.Cel(q)&&Q26DoorOwnership.IsProtected(w.myDoor);})??0;
++   a.Prova(s!=null&&doors==d.Portas.Count,"QA44 exact native doors "+id,doors+"/"+d.Portas.Count);
++  }
++  a.Prova(Q34ArenaScope.OnlyExpectedLedger(SavesIsolados.Pasta),"QA44 no uncontrolled save","fresh synthetic scope");
++ }
++}}
+--- QA43/Salas.cs
++++ QA44/Salas.cs
+@@ -72,7 +72,7 @@
+ 
+ public static class Salas {
+  public static readonly Dictionary<int,SalaDados> PorId=new Dictionary<int,SalaDados>(); public static readonly Dictionary<int,string> Ocultos=new Dictionary<int,string>(); static bool lido; public static Door Normal; public static Bounds FolhaNormal;
+- public static void LerConfig(){ if(lido) return; lido=true; var f=Path.Combine(Plugin.Pasta,"rip-salas.json"); if(!File.Exists(f)) return; foreach(var j in JArray.Parse(File.ReadAllText(f))){ var s=SalaDados.Ler((JObject)j); PorId[s.Id]=s; if(s.Id==910005||s.Id==910006){var copy=(JObject)j.DeepClone();copy["id"]=s.Id+100;copy["nome"]=s.Composto?"Cozinha/Café retangular interno":"Cozinha/Café retangular";var larger=SalaDados.Ler(copy);PorId[larger.Id]=larger;} } }
++ public static void LerConfig(){ if(lido) return; lido=true; var f=Path.Combine(Plugin.Pasta,"rip-salas.json"); if(!File.Exists(f)) return; foreach(var j in JArray.Parse(File.ReadAllText(f))){ var s=SalaDados.Ler((JObject)j); PorId[s.Id]=s; if(s.Id==910005||s.Id==910006){var copy=(JObject)j.DeepClone();copy["id"]=s.Id+100;copy["nome"]=s.Composto?"Cozinha/Café retangular interno":"Cozinha/Café retangular";var larger=SalaDados.Ler(copy);PorId[larger.Id]=larger;} } Q44Modules.Load(); }
+  public static int Ang(Quaternion q){ return ((Mathf.RoundToInt(q.eulerAngles.y/90f)*90)%360+360)%360; }
+  public static Vector2Int Gira(Vector2Int v,int ang){ var r=Preview.Rotation.RotateVector(new Vector2(v.x,v.y),ang); return new Vector2Int(Mathf.RoundToInt(r.x),Mathf.RoundToInt(r.y)); }
+  /* a porta normal do jogo: a mais simples, de um quadrado, liberada e barata (nunca a de chefe) */
+@@ -445,57 +445,57 @@
+   /* emendar dois corredores */
+   var cs=Salas.PorId.Values.Where(x=>x.Corredor&&x.Fixas).ToList(); if(cs.Count>=2){ bool ok=false; string t="nenhum par de corredores coube em linha"; foreach(var a in cs){ var ga=Dungeon.Instance.objects.rooms.FirstOrDefault(x=>x!=null&&x.info.id==a.Id); if(ga==null) continue; var ca=ga.GetComponent<SalaRip>(); foreach(var b in cs){ if(ok) break; for(int an=0;an<360&&!ok;an+=90) foreach(var pa in a.Portas) foreach(var pb in b.Portas){ if(ok||(SalaDados.AnguloFora(pa.Lado)+ca.Ang+180)%360!=(SalaDados.AnguloFora(pb.Lado)+an)%360) continue; var p=ca.Cel(pa)-Salas.Gira(b.CelLocal(pb),an); if(!Salas.CabeSala(b,p,an,true)||!PreviaNativa(GridObjects.byID[b.Id],p,an)) continue; var r=Salas.Chao.BuildObject(GridObjects.byID[b.Id],p,Quaternion.Euler(0,an,0),true) as Room; Dungeon.Instance.objects.AddObject(r,true); var w=ca.Parede(pa); ok=w!=null&&w.HasDoor()&&Salas.Chao.GetCellFromGridPosition(ca.Cel(pa)).GetRoomsCellIsIn().Count==2; t=a.Nome+" emendado em "+b.Nome+", com a porta dos dois no mesmo lugar"; A.Extras++; } } } yield return Arena.Pausa(1f); A.Prova(ok,"emendar corredores",t); }
+  }
+- public sealed class QA26Expected { public Guid Owner,Door; public int Id; public Vector2Int Cell; }
+- static readonly List<QA26Expected> qa26Expected=new List<QA26Expected>();
+- static void QA26Diagnostics(Arena A,int id,List<Room> rs,string prefix){
+-  var s=Salas.PorId[id]; int decor=rs.Count(r=>r.GetComponent<SalaRip>()?.decor!=null);
+-  int want=s.Fixas?rs.Count*s.Portas.Count:0;
+-  int actual=s.Fixas?rs.Sum(r=>{var c=r.GetComponent<SalaRip>();return c==null?0:s.Portas.Count(p=>{var w=c.Parede(p);return w!=null&&w.HasDoor();});}):0;
+-  int seats=s.Descanso?rs.Count(r=>r.allObjects.Count(o=>o!=null&&o.info.id==s.IdDescanso)==1):rs.Count;
+-  A.Prova(rs.Count>0,prefix+" sala "+id,rs.Count+" rooms");
+-  A.Prova(rs.Count>0&&decor==rs.Count,prefix+" decor "+id,decor+"/"+rs.Count);
+-  A.Prova(rs.Count>0&&actual==want,prefix+" portas "+id,actual+"/"+want);
+-  A.Prova(rs.Count>0&&seats==rs.Count,prefix+" descanso unico "+id,seats+"/"+rs.Count);
+- }
+- public static IEnumerator FocoQA26(Arena A){
+-  qa26Expected.Clear();
+-  if(!Arena.SomenteConstrucao||!string.Equals(Path.GetFullPath(SavesIsolados.Pasta),Path.GetFullPath(Path.Combine(Arena.Pasta,"saves")),StringComparison.OrdinalIgnoreCase)||!Q34ArenaScope.Fresh(SavesIsolados.Pasta)){A.Prova(false,"QA26 isolated empty arena","guard");yield break;}
+-  Game.Instance.gameMode=Game.GameMode.BUILD;yield return Arena.Pausa(.4f);
+-  foreach(int id in new[]{910005,910105}){
+-   if(!Salas.PorId.TryGetValue(id,out var s)){A.Prova(false,"QA26 config "+id,"missing");continue;}
+-   string where;var r=Erguer(s,new[]{0,90,180,270},out where);
+-   A.Prova(r!=null&&r.isBuilt,"QA26 native build "+id,r!=null?"built":"not built");if(r==null)continue;
+-   yield return Arena.Pausa(3.5f);var c=r.GetComponent<SalaRip>();QA26Diagnostics(A,id,new List<Room>{r},"QA26 before");
+-   var p=s.Portas.FirstOrDefault(q=>{var w=c.Parede(q);return w!=null&&w.HasDoor()&&Q26DoorOwnership.IsProtected(w.myDoor);});
+-   A.Prova(p!=null,"QA26 explicit owned door "+id,p!=null?"ledger+native GUID matched":"not proven");if(p==null)continue;
+-   var wall=c.Parede(p);var door=wall.myDoor;var e=new QA26Expected{Owner=r.guid,Door=door.guid,Id=id,Cell=c.Cel(p)};qa26Expected.Add(e);
++ public sealed class QA26Expected { public Guid Owner,Door; public int Id; public Vector2Int Cell; }
++ static readonly List<QA26Expected> qa26Expected=new List<QA26Expected>();
++ static void QA26Diagnostics(Arena A,int id,List<Room> rs,string prefix){
++  var s=Salas.PorId[id]; int decor=rs.Count(r=>r.GetComponent<SalaRip>()?.decor!=null);
++  int want=s.Fixas?rs.Count*s.Portas.Count:0;
++  int actual=s.Fixas?rs.Sum(r=>{var c=r.GetComponent<SalaRip>();return c==null?0:s.Portas.Count(p=>{var w=c.Parede(p);return w!=null&&w.HasDoor();});}):0;
++  int seats=s.Descanso?rs.Count(r=>r.allObjects.Count(o=>o!=null&&o.info.id==s.IdDescanso)==1):rs.Count;
++  A.Prova(rs.Count>0,prefix+" sala "+id,rs.Count+" rooms");
++  A.Prova(rs.Count>0&&decor==rs.Count,prefix+" decor "+id,decor+"/"+rs.Count);
++  A.Prova(rs.Count>0&&actual==want,prefix+" portas "+id,actual+"/"+want);
++  A.Prova(rs.Count>0&&seats==rs.Count,prefix+" descanso unico "+id,seats+"/"+rs.Count);
++ }
++ public static IEnumerator FocoQA26(Arena A){
++  qa26Expected.Clear();
++  if(!Arena.SomenteConstrucao||!string.Equals(Path.GetFullPath(SavesIsolados.Pasta),Path.GetFullPath(Path.Combine(Arena.Pasta,"saves")),StringComparison.OrdinalIgnoreCase)||!Q34ArenaScope.Fresh(SavesIsolados.Pasta)){A.Prova(false,"QA26 isolated empty arena","guard");yield break;}
++  Game.Instance.gameMode=Game.GameMode.BUILD;yield return Arena.Pausa(.4f);
++  foreach(int id in new[]{910005,910105}){
++   if(!Salas.PorId.TryGetValue(id,out var s)){A.Prova(false,"QA26 config "+id,"missing");continue;}
++   string where;var r=Erguer(s,new[]{0,90,180,270},out where);
++   A.Prova(r!=null&&r.isBuilt,"QA26 native build "+id,r!=null?"built":"not built");if(r==null)continue;
++   yield return Arena.Pausa(3.5f);var c=r.GetComponent<SalaRip>();QA26Diagnostics(A,id,new List<Room>{r},"QA26 before");
++   var p=s.Portas.FirstOrDefault(q=>{var w=c.Parede(q);return w!=null&&w.HasDoor()&&Q26DoorOwnership.IsProtected(w.myDoor);});
++   A.Prova(p!=null,"QA26 explicit owned door "+id,p!=null?"ledger+native GUID matched":"not proven");if(p==null)continue;
++   var wall=c.Parede(p);var door=wall.myDoor;var e=new QA26Expected{Owner=r.guid,Door=door.guid,Id=id,Cell=c.Cel(p)};qa26Expected.Add(e);
+    if(!Q35DoorProof.DeleteBefore(Environment.GetCommandLineArgs())){A.Nota("QA35 reload fixture: exact owned door recorded, no delete before save");continue;}
+-   var ac=UnityEngine.Object.FindFirstObjectByType<GridObjectActions>(FindObjectsInactive.Include);
+-   if(ac==null){A.Prova(false,"QA26 delete before save "+id,"UI absent");continue;}
+-   Traverse.Create(ac).Field("selectedGameObject").SetValue(door);ac.OnClickDelete();yield return Arena.Pausa(.3f);
+-   A.Prova(Q35DoorProof.ExactProtected(door!=null,c.Parede(p)!=null&&c.Parede(p).HasDoor()&&c.Parede(p).myDoor==door,door!=null&&door.guid==e.Door,door!=null&&door.buildPosition==e.Cell,door!=null&&Q26DoorOwnership.IsProtected(door)),"QA26 delete before save "+id,"exact live GUID/ref/wall");
+-   yield return A.Foto("qa26-before-"+id,c.decor.gameObject,1.1f,true);
+-  }
+- }
+- public static IEnumerator FocoQA26Reload(Arena A){
+-  if(qa26Expected.Count!=2){A.Prova(false,"QA26 two owned doors before reload",qa26Expected.Count.ToString());yield break;}
+-  if(!A.Quiescencia(Game.Instance.heroes.Count(h=>h!=null),0,"QA26 focus before save"))yield break;
+-  bool done=false;SaveLoadUtils.SaveGame("QA26 isolated door arena",false,()=>done=true);while(!done)yield return Arena.Pausa(.25f);yield return Arena.Pausa(1f);
+-  var saves=SaveLoadUtils.GetSavesOrderedByDate().ToList();if(saves.Count!=1||Directory.GetFiles(SavesIsolados.Pasta).Length!=1){A.Prova(false,"QA26 isolated one save","unexpected count");yield break;}
+-  A.Prova(true,"QA26 isolated one save","fresh arena only");GameManager.Instance.LoadSave(saves[0]);yield return Arena.Pausa(1f);
+-  while(!(GameManager.state.ToString()=="IN_GAME"&&Game.Instance!=null&&Modelos.SaveCarregado))yield return Arena.Pausa(.25f);yield return Arena.Pausa(5f);
+-  foreach(var e in qa26Expected){
+-   var rs=Dungeon.Instance.objects.rooms.Where(x=>x!=null&&x.info.id==e.Id).ToList();QA26Diagnostics(A,e.Id,rs,"QA26 after");
+-   var r=rs.SingleOrDefault(x=>x.guid==e.Owner);A.Prova(r!=null,"QA26 persisted room GUID "+e.Id,"native GUID match");if(r==null)continue;
+-   var c=r.GetComponent<SalaRip>();var p=c.D.Portas.FirstOrDefault(q=>c.Cel(q)==e.Cell);var wall=p!=null?c.Parede(p):null;var door=wall!=null&&wall.HasDoor()?wall.myDoor:null;
+-   bool exact=door!=null&&door.guid==e.Door&&door.MovedTimes==0&&Q26DoorOwnership.IsProtected(door);A.Prova(exact,"QA26 durable owner after load "+e.Id,"same GUID/cell/MovedTimes and ledger");if(!exact)continue;
+-   if(!Q35DoorProof.DeleteAfter(Environment.GetCommandLineArgs())){A.Nota("QA35 reload fixture: same GUID and exact ledger after load; no delete");continue;}
+-   var ac=UnityEngine.Object.FindFirstObjectByType<GridObjectActions>(FindObjectsInactive.Include);if(ac==null){A.Prova(false,"QA26 delete after load "+e.Id,"UI absent");continue;}
+-   Traverse.Create(ac).Field("selectedGameObject").SetValue(door);ac.OnClickDelete();yield return Arena.Pausa(.3f);
+-   A.Prova(door!=null&&wall.HasDoor()&&wall.myDoor==door&&door.guid==e.Door&&Q26DoorOwnership.IsProtected(door),"QA26 delete after load "+e.Id,"exact live GUID/ref/wall");
+-   yield return A.Foto("qa26-after-"+e.Id,c.decor.gameObject,1.1f,true);
+-  }
+- }
++   var ac=UnityEngine.Object.FindFirstObjectByType<GridObjectActions>(FindObjectsInactive.Include);
++   if(ac==null){A.Prova(false,"QA26 delete before save "+id,"UI absent");continue;}
++   Traverse.Create(ac).Field("selectedGameObject").SetValue(door);ac.OnClickDelete();yield return Arena.Pausa(.3f);
++   A.Prova(Q35DoorProof.ExactProtected(door!=null,c.Parede(p)!=null&&c.Parede(p).HasDoor()&&c.Parede(p).myDoor==door,door!=null&&door.guid==e.Door,door!=null&&door.buildPosition==e.Cell,door!=null&&Q26DoorOwnership.IsProtected(door)),"QA26 delete before save "+id,"exact live GUID/ref/wall");
++   yield return A.Foto("qa26-before-"+id,c.decor.gameObject,1.1f,true);
++  }
++ }
++ public static IEnumerator FocoQA26Reload(Arena A){
++  if(qa26Expected.Count!=2){A.Prova(false,"QA26 two owned doors before reload",qa26Expected.Count.ToString());yield break;}
++  if(!A.Quiescencia(Game.Instance.heroes.Count(h=>h!=null),0,"QA26 focus before save"))yield break;
++  bool done=false;SaveLoadUtils.SaveGame("QA26 isolated door arena",false,()=>done=true);while(!done)yield return Arena.Pausa(.25f);yield return Arena.Pausa(1f);
++  var saves=SaveLoadUtils.GetSavesOrderedByDate().ToList();if(saves.Count!=1||Directory.GetFiles(SavesIsolados.Pasta).Length!=1){A.Prova(false,"QA26 isolated one save","unexpected count");yield break;}
++  A.Prova(true,"QA26 isolated one save","fresh arena only");GameManager.Instance.LoadSave(saves[0]);yield return Arena.Pausa(1f);
++  while(!(GameManager.state.ToString()=="IN_GAME"&&Game.Instance!=null&&Modelos.SaveCarregado))yield return Arena.Pausa(.25f);yield return Arena.Pausa(5f);
++  foreach(var e in qa26Expected){
++   var rs=Dungeon.Instance.objects.rooms.Where(x=>x!=null&&x.info.id==e.Id).ToList();QA26Diagnostics(A,e.Id,rs,"QA26 after");
++   var r=rs.SingleOrDefault(x=>x.guid==e.Owner);A.Prova(r!=null,"QA26 persisted room GUID "+e.Id,"native GUID match");if(r==null)continue;
++   var c=r.GetComponent<SalaRip>();var p=c.D.Portas.FirstOrDefault(q=>c.Cel(q)==e.Cell);var wall=p!=null?c.Parede(p):null;var door=wall!=null&&wall.HasDoor()?wall.myDoor:null;
++   bool exact=door!=null&&door.guid==e.Door&&door.MovedTimes==0&&Q26DoorOwnership.IsProtected(door);A.Prova(exact,"QA26 durable owner after load "+e.Id,"same GUID/cell/MovedTimes and ledger");if(!exact)continue;
++   if(!Q35DoorProof.DeleteAfter(Environment.GetCommandLineArgs())){A.Nota("QA35 reload fixture: same GUID and exact ledger after load; no delete");continue;}
++   var ac=UnityEngine.Object.FindFirstObjectByType<GridObjectActions>(FindObjectsInactive.Include);if(ac==null){A.Prova(false,"QA26 delete after load "+e.Id,"UI absent");continue;}
++   Traverse.Create(ac).Field("selectedGameObject").SetValue(door);ac.OnClickDelete();yield return Arena.Pausa(.3f);
++   A.Prova(door!=null&&wall.HasDoor()&&wall.myDoor==door&&door.guid==e.Door&&Q26DoorOwnership.IsProtected(door),"QA26 delete after load "+e.Id,"exact live GUID/ref/wall");
++   yield return A.Foto("qa26-after-"+e.Id,c.decor.gameObject,1.1f,true);
++  }
++ }
+  static IEnumerator Voltou(Arena A){ yield return Arena.Pausa(1.5f); foreach(var id in feitas){ var s=Salas.PorId[id]; var rs=Dungeon.Instance.objects.rooms.Where(x=>x!=null&&x.info.id==id).ToList(); bool ok=rs.Count>0&&rs.All(r=>{ var c=r.GetComponent<SalaRip>(); return c.decor!=null&&(!s.Fixas||s.Portas.All(p=>{ var w=c.Parede(p); return w!=null&&w.HasDoor(); }))&&(!s.Descanso||r.allObjects.Count(o=>o!=null&&o.info.id==s.IdDescanso)==1); }); A.Prova(ok,"voltou do save: "+s.Nome,rs.Count+" no lugar, com portas"+(s.Descanso?" e descanso, sem duplicar":"")); QA26Diagnostics(A,id,rs,"diagnostico reload"); } }
+ }
+ }

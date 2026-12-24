@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>netstandard2.1</TargetFramework>
+  <AssemblyName>RipMod.dungeon-tycoon-caveira-as</AssemblyName>
+  <LangVersion>latest</LangVersion>
+  <Nullable>disable</Nullable>
+  <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  <Jogo Condition="'$(Jogo)'==''">$(PLAYER_QA_GAME_ROOT)</Jogo>
+  <BepCore Condition="'$(BepCore)'==''">$(Jogo)\BepInEx\core</BepCore>
+ </PropertyGroup>
+ <ItemGroup>
+  <Reference Include="Assembly-CSharp"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.CoreModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="Newtonsoft.Json"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="AstarPathfindingProject"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\AstarPathfindingProject.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.UI"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.UIModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.AnimationModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(Jogo)\DungeonTycoon_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="BepInEx"><HintPath>$(BepCore)\BepInEx.dll</HintPath><Private>false</Private></Reference>
+  <Reference Include="0Harmony"><HintPath>$(BepCore)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+ </ItemGroup>
+ <ItemGroup><EmbeddedResource Include="player-autoral-qa25-kitchen.rmodelo.json" LogicalName="RipMod.QA25.Kitchen" /></ItemGroup>
+</Project>

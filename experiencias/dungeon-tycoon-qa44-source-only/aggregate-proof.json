@@ -1,0 +1,59 @@
+{
+  "scope": "4 final native tests on same isolated DLL, aggregated only",
+  "passed": 103,
+  "total": 103,
+  "runs": [
+    {
+      "mode": "-ripQA44HallConnector",
+      "checks": 19,
+      "passed": 19,
+      "isolation_confirmed": true,
+      "shared_save_unchanged": true,
+      "original_dll_unchanged": true,
+      "prefs_restore_equal": true,
+      "errors": 0,
+      "blocked": 0
+    },
+    {
+      "mode": "-ripQA44Regression",
+      "checks": 29,
+      "passed": 29,
+      "isolation_confirmed": true,
+      "shared_save_unchanged": true,
+      "original_dll_unchanged": true,
+      "prefs_restore_equal": true,
+      "errors": 0,
+      "blocked": 0
+    },
+    {
+      "mode": "-ripQA44Modules200",
+      "checks": 28,
+      "passed": 28,
+      "isolation_confirmed": true,
+      "shared_save_unchanged": true,
+      "original_dll_unchanged": true,
+      "prefs_restore_equal": true,
+      "errors": 0,
+      "blocked": 0
+    },
+    {
+      "mode": "-ripQA44Persist",
+      "checks": 27,
+      "passed": 27,
+      "isolation_confirmed": true,
+      "shared_save_unchanged": true,
+      "original_dll_unchanged": true,
+      "prefs_restore_equal": true,
+      "errors": 0,
+      "blocked": 0
+    }
+  ],
+  "limits": [
+    "not installed",
+    "no aesthetic approval",
+    "not all arrangements or active actors",
+    "research progress was fixture-injected",
+    "seven regression rooms only",
+    "no user saves or prefs content published"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "archive_sha256": "de265604115cb26937f7cbdb61f4848a50886706bd593b632459d4bff23f22eb",
+  "original_candidate_dll_sha256": "c4f4fcc88de00c5af51ed3757884fcb3ac18d14fa9e9814756c70725628d59a3",
+  "code_sha256": {
+    "Arena.cs": "ff332a94218cbe814a72076cf3862dd8e2bd257fb0f14d5b48ac2fb339159823",
+    "EnderGirl.cs": "5233700ef42e556128f70caf58041d3418ab669282d194336f668f17717e5556",
+    "EnderRoute.cs": "8cf58feffb47fa44c28fe6acec70cc8cf8292c81c2706e29ea219dfa074e77ef",
+    "EnderRule.cs": "f5a941496113eb27702547b2aa17c37ff610be126cc31edfaf616a9f1de76964",
+    "Modelos.cs": "b3ab164b4e287cc5f4776b3ffcb94befe55c325d90021997cb6d2f9b39b66745",
+    "Modos.cs": "55a1ce36b6197b4299906b0230cfb358a7f65d4838996f30ac1a013a5be16bfd",
+    "Plugin.cs": "dd04642404b2839ac3ba48c07ac6c60013d6696981f78e030eb686f59784a957",
+    "Q17Gameplay.cs": "4198cd8cb00c5aca0c2e71289f013882dae269e2fefd3d3c797e244bc04768f5",
+    "Q17PatrolDriver.cs": "49a306f747d5f3cf677a4dd7bdb95d5a979ff8bfc76e7d38c1489547f53f4368",
+    "Q17Rules.cs": "bb2ae3dac6e5a87f347f0f81ea9cf608c98011492ec21928c19f51dde749da0e",
+    "Q18Native.cs": "877e358879863284a06452870645536a64781298adc22c3580ba26e554d95952",
+    "Q18Rules.cs": "aef73f4aa20b27a9556823dc16a04792baf6acd155472c840b0dcbcb37dd490d",
+    "Q19Catalog.cs": "5724ada21cb76d69425dfbd481b30c522b1af10e511559bd7e870fd15df0e69a",
+    "Q19CatalogData.cs": "09c7592c8d55501a05875bdaae4e3309fb6bf95cab69560e2a85059eefa13ab9",
+    "Q19Host.cs": "4f6034c2436a1b1d0d2b779bacafe8de21b9cba92c7f8ace8b0e592341401c6f",
+    "Q19Ledger.cs": "63ee2c5d2b8c4f5fd338a8a6e329f6f74182d06df78fcd034e0f4ca7c096b579",
+    "Q19Rules.cs": "37584214c1429308c1b26a3ca784498089edc423c82493d5d0839fef2994e9e9",
+    "Q20Journal.cs": "425cec67d3553a6c41af4c1a7a39d87a3e05b8822dfaa4cf0e0e2ef5c3a55800",
+    "Q20Native.cs": "c43ba84a7f71b23f76893bec9637a3dcdb5bad5c77f4d4336fc9401419f4eb69",
+    "Q20Rules.cs": "9d71901a5641b08519fd5761d22692c3d66dafcf29405dc1942bb18833fcf79f",
+    "Q21HiveObserver.cs": "bbd4787a439aeb67c19f579b8052dacc73c5824e0c1ec76cebd3991b963b515c",
+    "Q21Kitchen.cs": "11155ed498e445e9af57f698f5278e48438f5b955ec153d7104f3badb48b99cd",
+    "Q21Pixel.cs": "94d948186bc62a27aac6e67d8083308fd618b01210467ef6e8a100e0fe41616a",
+    "Q21Table.cs": "88fd641660712507fe1e06582a92a71afac9ff86a9e407d17696ba7b927a426e",
+    "Q25Kitchen.cs": "d165e98b837e722515228de8867362176af1b3b2a74927e5a21a7706e85e08dc",
+    "Q25KitchenGuard.cs": "8f9b8b4cbd36e505f887c6e70a97576650b369944c7b86c1a5b99c9a1530966d",
+    "Q26DoorLedger.cs": "fd39445d23ff5b46ce95b5d1b99b2af512a1e30058624e8d493e6057073f10c7",
+    "Q26DoorOwnership.cs": "347d9e4153d6fc0fbc7a2d75d81d3bfd91c3defa3b6623fc445e870e3d145a2a",
+    "Q27Preview.cs": "8c78f11cc79ac1c7e8962981e9689b866fb961e848f9e3af8e08bfe87745c598",
+    "Q28Preview.cs": "795c6a0e5eaab181605aeef1888d4f7d9e01ae0405e48bad397cd3d1c28c5d59",
+    "Q29Highlight.cs": "994ad8865ab85ec11cc6347c8d76fa21b35bd6a104f024aa6067eb0128372530",
+    "Q29Preview.cs": "665df959ebadb6abf6259417a034c537ae6d22fdc579bddcdc63d159b0544338",
+    "Q30Hotel.cs": "ccf1c52d9d9455b918e3eec5b5a55ae03e9b959b15e2b64a48290bd6c000939e",
+    "Q31Hotel.cs": "e984ced82897be656136e5838eaba68c4811164e54fa507daf3352188422d3f7",
+    "Q32DoorSeedDecision.cs": "bf079347f82fcd35a2c50729fc9d83ba8447e6fae814496da7024e4fcadd068b",
+    "Q33DoorWindow.cs": "4d846bad618a4e5fbe1da6f0ef4d43d7aba29305ac22b808f5eeff5c07ab8c1f",
+    "Q34ArenaScope.cs": "b25e15f31ac7ef6fd9e03ec15c9b8e54939daec42bd79a4b9e7306ba48778ddc",
+    "Q35DoorProof.cs": "0ecc06c80b59b73a9fc0f91c9cc904d1e64d026d8f0443eeb1bf84221c56e49f",
+    "Q37Placement.cs": "e0de99914045790d4f70cf930e94191d2126217ababfb237c5a3742cb4b25a01",
+    "Q38Preview.cs": "eee86479ad4a845db573cc216e0e4f20acbc3f5a8685ed0e43e8c442c2913965",
+    "Q39Rooms.cs": "8a216c19cec88458423b37d23738995183d5cc3b61b7b92b13c2d8343fbe42bc",
+    "Q40Visual.cs": "fefe2c15eb028aaf8696aec24981c536f1aef284d225feadbd71a28dec8df2e2",
+    "Q41Visual.cs": "3340e0f9d93612aa3cb725582be2100c6a43158f0f88304f980e1edaccab740d",
+    "Q42VisualReload.cs": "360fbb570f08fce9fe300c67097c6c2e8af8fc92b9f0e2f905fe7e846871b443",
+    "Q43Visual.cs": "4a71c6d630afd129b3cdb74695bac3bc2ffbc893dd6eb5aa3569577718844f83",
+    "Q44Expansion.cs": "5905875c46983a09a67fddd87ae8c67742f1720b6c45011de58f710ac8051188",
+    "Q44Modules.cs": "48110377a83d83341a3d92e0eaaf0e5104264bb07d76f3b900fc50672f665fbd",
+    "Q44NativeTest.cs": "4e8bca7dbed246296510555e5fc098b2fc225d6aa38efcf2a4cbf4a09b1efdbe",
+    "Q44Persistence.cs": "31a7eedd949ae48621c39999639c16667547ee5471131e79b038db930172266d",
+    "Q44Probe.cs": "455b92908bbe7d38149e4ea934badc987da2065f03b70a404b2b9e64f801ae15",
+    "Q44Rooms.cs": "5cedfce6f2ffc8df0619458f904572287e33af6b7a04c00cb289d5196a7e7b05",
+    "QA22HornTile.cs": "7a8b87d4780188f26b74ca021343ac94ac7899b67bd0d7f50ccee3a1f6ea0706",
+    "QA23KitchenProposal.cs": "d478ca8536f4fb839c46ab4e0889da20e4163710e71e8c45039cd6be061ed817",
+    "ReviewContracts.cs": "b26f9cbf21d6476948e502e73296deccd4dc26070592ab2ad069f3d72d3ccc66",
+    "Salas.cs": "c87754c2bd53af3a8e73297b24aadac2cdaf04ec0a8b72e97ba2eaf0216d90a9"
+  },
+  "changed_QA43_to_QA44": {
+    "Arena.cs": {
+      "before": "14d4866faccf1b30f763b7c72a56672e2992811dfdb36b8bbab2d52ea78be545",
+      "after": "ff332a94218cbe814a72076cf3862dd8e2bd257fb0f14d5b48ac2fb339159823"
+    },
+    "Plugin.cs": {
+      "before": "d305c33526e25ce7c52fbaba87a10cbadec755f287ea5c18a7539bfcf9b1e3bc",
+      "after": "dd04642404b2839ac3ba48c07ac6c60013d6696981f78e030eb686f59784a957"
+    },
+    "Q39Rooms.cs": {
+      "before": "8f3ed03f1ac9aa3ada8b358cc8c7ec934c424f944158b532cb73dd68044cf516",
+      "after": "8a216c19cec88458423b37d23738995183d5cc3b61b7b92b13c2d8343fbe42bc"
+    },
+    "Q44Expansion.cs": {
+      "before": null,
+      "after": "5905875c46983a09a67fddd87ae8c67742f1720b6c45011de58f710ac8051188"
+    },
+    "Q44Modules.cs": {
+      "before": null,
+      "after": "48110377a83d83341a3d92e0eaaf0e5104264bb07d76f3b900fc50672f665fbd"
+    },
+    "Q44NativeTest.cs": {
+      "before": null,
+      "after": "4e8bca7dbed246296510555e5fc098b2fc225d6aa38efcf2a4cbf4a09b1efdbe"
+    },
+    "Q44Persistence.cs": {
+      "before": null,
+      "after": "31a7eedd949ae48621c39999639c16667547ee5471131e79b038db930172266d"
+    },
+    "Q44Probe.cs": {
+      "before": null,
+      "after": "455b92908bbe7d38149e4ea934badc987da2065f03b70a404b2b9e64f801ae15"
+    },
+    "Q44Rooms.cs": {
+      "before": null,
+      "after": "5cedfce6f2ffc8df0619458f904572287e33af6b7a04c00cb289d5196a7e7b05"
+    },
+    "Salas.cs": {
+      "before": "af6cf9296c09fec14372bbf050e7d4535228a67ffad02194019277dbca4d0735",
+      "after": "c87754c2bd53af3a8e73297b24aadac2cdaf04ec0a8b72e97ba2eaf0216d90a9"
+    }
+  },
+  "base": "QA43 isolated source (not remote); historical QA30 remote base only archive placement",
+  "template": "local path replaced by configurable env property; model assets required separately"
+}
