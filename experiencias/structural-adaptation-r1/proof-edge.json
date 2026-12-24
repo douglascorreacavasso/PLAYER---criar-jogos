@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "linked from canonical workbench",
+    "typed input form",
+    "automatic structural expansion recommendation",
+    "hypothetical no save or promotion",
+    "diff operations visible",
+    "no apply before consent",
+    "canonical candidate output",
+    "download candidate",
+    "feedback persisted",
+    "exact rollback",
+    "mobile layout no horizontal overflow",
+    "no JS page errors"
+  ],
+  "errors": [],
+  "externalBlockedCount": 2,
+  "count": 12,
+  "pass": 12,
+  "browser": "Edge headless; no screenshots"
+}

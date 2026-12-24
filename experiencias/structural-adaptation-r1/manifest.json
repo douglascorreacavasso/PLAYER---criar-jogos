@@ -1,0 +1,48 @@
+{
+  "base": "Mobile3D-Cumulativa-R2-Edge-20261223",
+  "changed": [
+    "servidor.py",
+    "web/canonical_workbench.html",
+    "web/index.html",
+    "web/dungeon-design/index.html"
+  ],
+  "new": [
+    "structural_planner.py",
+    "tests/structural_http_test.py",
+    "tests/structural_edge_test.py",
+    "web/structural-planner/index.html",
+    "web/structural-planner/style.css",
+    "web/structural-planner/app.js"
+  ],
+  "unchanged_file_count": 317,
+  "files_sha256": {
+    "servidor.py": "3d0324cd443a216fe4f292ee146c040eb11b31fac64641efe2a1d6944581a073",
+    "web/canonical_workbench.html": "c55b6fe4c6314477a10f6a88a35c2be03675a7649a5efb9bbbac9b7dfb2e14fe",
+    "web/index.html": "a0aece1819f02ee48e3feb51c6660a715e420a796381eb752ce6c3fccb94f0ad",
+    "web/dungeon-design/index.html": "3e42d8031be336b9024334f9fee55d187f85be7c76453eb5e639026ee93ba421",
+    "structural_planner.py": "50296948219518da074a408488dc3ed8d51fb803dfd40da9cd77a438300aa8a6",
+    "tests/structural_http_test.py": "a22faf7c7e1bfacd835daa84a54247b703f3034864f3208c53be86cffbac7156",
+    "tests/structural_edge_test.py": "dadcec2f103dd646cca59069b5a6d9529a904f651590065d964dd7682e67b5d7",
+    "web/structural-planner/index.html": "fbd2ce3245d9aa7a6283ab68f235adffd556c1e3d4031820143c6ba097bbd7a5",
+    "web/structural-planner/style.css": "3ec9c374545fea8717a36a03d7a4d763c292190e93e93cc6e5e1d41534d29216",
+    "web/structural-planner/app.js": "79bc25ff96daeb2e8594303c11abaed213672d39647e6b4e10fb99921e3370c7"
+  },
+  "proof": {
+    "http": 119,
+    "edge": 12,
+    "existing_http_cases": 6,
+    "existing_canonical": 22,
+    "holdout": 14,
+    "typed_applied": 7,
+    "baseline_applied": 2
+  },
+  "limits": [
+    "no native Unity or native navmesh",
+    "module suggestion only",
+    "feedback bounded rank preference",
+    "not installed"
+  ],
+  "version": "R1.1 exploration guard",
+  "state": "exploratory",
+  "promotionApproved": false
+}

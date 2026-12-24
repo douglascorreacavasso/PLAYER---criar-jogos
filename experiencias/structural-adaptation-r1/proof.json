@@ -1,0 +1,602 @@
+{
+  "schema": "player.structural.proof/1",
+  "checks": [
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy assembly-31 expected expand",
+      "pass": true
+    },
+    {
+      "test": "number stages assembly-31",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "digest original assembly-31",
+      "pass": true
+    },
+    {
+      "test": "assets preserved assembly-31",
+      "pass": true
+    },
+    {
+      "test": "native PLAYER canonical validator assembly-31",
+      "pass": true
+    },
+    {
+      "test": "protected entities unchanged assembly-31",
+      "pass": true
+    },
+    {
+      "test": "scale preserved assembly-31",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "rollback exact assembly-31",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy rail-64 expected expand",
+      "pass": true
+    },
+    {
+      "test": "number stages rail-64",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "digest original rail-64",
+      "pass": true
+    },
+    {
+      "test": "assets preserved rail-64",
+      "pass": true
+    },
+    {
+      "test": "native PLAYER canonical validator rail-64",
+      "pass": true
+    },
+    {
+      "test": "protected entities unchanged rail-64",
+      "pass": true
+    },
+    {
+      "test": "scale preserved rail-64",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "rollback exact rail-64",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy fixed-module expected modular",
+      "pass": true
+    },
+    {
+      "test": "blocked apply fixed-module",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy fixed-denied expected none",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy no-consent expected none",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy scaled expected resize",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "digest original scaled",
+      "pass": true
+    },
+    {
+      "test": "assets preserved scaled",
+      "pass": true
+    },
+    {
+      "test": "native PLAYER canonical validator scaled",
+      "pass": true
+    },
+    {
+      "test": "protected entities unchanged scaled",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "rollback exact scaled",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy locked-position expected none",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy unsafe-save expected expand",
+      "pass": true
+    },
+    {
+      "test": "number stages unsafe-save",
+      "pass": true
+    },
+    {
+      "test": "blocked apply unsafe-save",
+      "pass": true
+    },
+    {
+      "test": "explore HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "risky hypothesis no writes",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 409",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy legal expected keep",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "digest original legal",
+      "pass": true
+    },
+    {
+      "test": "assets preserved legal",
+      "pass": true
+    },
+    {
+      "test": "native PLAYER canonical validator legal",
+      "pass": true
+    },
+    {
+      "test": "protected entities unchanged legal",
+      "pass": true
+    },
+    {
+      "test": "scale preserved legal",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "rollback exact legal",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy relocate expected anchor",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "digest original relocate",
+      "pass": true
+    },
+    {
+      "test": "assets preserved relocate",
+      "pass": true
+    },
+    {
+      "test": "native PLAYER canonical validator relocate",
+      "pass": true
+    },
+    {
+      "test": "protected entities unchanged relocate",
+      "pass": true
+    },
+    {
+      "test": "scale preserved relocate",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "rollback exact relocate",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy connector expected connector",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "digest original connector",
+      "pass": true
+    },
+    {
+      "test": "assets preserved connector",
+      "pass": true
+    },
+    {
+      "test": "native PLAYER canonical validator connector",
+      "pass": true
+    },
+    {
+      "test": "protected entities unchanged connector",
+      "pass": true
+    },
+    {
+      "test": "scale preserved connector",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "rollback exact connector",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy nav-locked expected none",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy max-limit expected modular",
+      "pass": true
+    },
+    {
+      "test": "blocked apply max-limit",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "strategy far-lab expected expand",
+      "pass": true
+    },
+    {
+      "test": "number stages far-lab",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "digest original far-lab",
+      "pass": true
+    },
+    {
+      "test": "assets preserved far-lab",
+      "pass": true
+    },
+    {
+      "test": "native PLAYER canonical validator far-lab",
+      "pass": true
+    },
+    {
+      "test": "protected entities unchanged far-lab",
+      "pass": true
+    },
+    {
+      "test": "scale preserved far-lab",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "rollback exact far-lab",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "digest original feedback-case",
+      "pass": true
+    },
+    {
+      "test": "assets preserved feedback-case",
+      "pass": true
+    },
+    {
+      "test": "native PLAYER canonical validator feedback-case",
+      "pass": true
+    },
+    {
+      "test": "feedback HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "feedback stored",
+      "pass": true
+    },
+    {
+      "test": "feedback HTTP 409",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 200",
+      "pass": true
+    },
+    {
+      "test": "feedback bounded influence",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 403",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 409",
+      "pass": true
+    },
+    {
+      "test": "apply HTTP 409",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 400",
+      "pass": true
+    },
+    {
+      "test": "rollback HTTP 409",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 400",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 400",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 400",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 400",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 400",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 403",
+      "pass": true
+    },
+    {
+      "test": "plan HTTP 503",
+      "pass": true
+    },
+    {
+      "test": "actual HTTP linked UI",
+      "pass": true
+    },
+    {
+      "test": "actual canonical UI link",
+      "pass": true
+    },
+    {
+      "test": "existing NPC navigation capability and 128 limit",
+      "pass": true
+    },
+    {
+      "test": "isolated output only",
+      "pass": true
+    }
+  ],
+  "holdout": [
+    {
+      "id": "assembly-31",
+      "expected": "expand",
+      "actual": "expand",
+      "plannerApplied": true,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "rail-64",
+      "expected": "expand",
+      "actual": "expand",
+      "plannerApplied": true,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "fixed-module",
+      "expected": "modular",
+      "actual": "modular",
+      "plannerApplied": false,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "fixed-denied",
+      "expected": "none",
+      "actual": "none",
+      "plannerApplied": false,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "no-consent",
+      "expected": "none",
+      "actual": "none",
+      "plannerApplied": false,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "scaled",
+      "expected": "resize",
+      "actual": "resize",
+      "plannerApplied": true,
+      "baselineKeepOrResize": true,
+      "preservesScale": false
+    },
+    {
+      "id": "locked-position",
+      "expected": "none",
+      "actual": "none",
+      "plannerApplied": false,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "unsafe-save",
+      "expected": "expand",
+      "actual": "expand",
+      "plannerApplied": false,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "legal",
+      "expected": "keep",
+      "actual": "keep",
+      "plannerApplied": true,
+      "baselineKeepOrResize": true,
+      "preservesScale": true
+    },
+    {
+      "id": "relocate",
+      "expected": "anchor",
+      "actual": "anchor",
+      "plannerApplied": true,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "connector",
+      "expected": "connector",
+      "actual": "connector",
+      "plannerApplied": true,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "nav-locked",
+      "expected": "none",
+      "actual": "none",
+      "plannerApplied": false,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "max-limit",
+      "expected": "modular",
+      "actual": "modular",
+      "plannerApplied": false,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    },
+    {
+      "id": "far-lab",
+      "expected": "expand",
+      "actual": "expand",
+      "plannerApplied": true,
+      "baselineKeepOrResize": false,
+      "preservesScale": true
+    }
+  ],
+  "pass": 119,
+  "count": 119,
+  "plannerApplied": 7,
+  "baselineApplied": 2,
+  "qa44Excluded": true,
+  "nativeUnity": false,
+  "note": "HTTP handler native PLAYER; new logical geometry; no runtime export."
+}

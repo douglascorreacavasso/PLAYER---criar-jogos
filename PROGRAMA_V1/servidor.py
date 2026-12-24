@@ -196,6 +196,20 @@ class Tratador(BaseHTTPRequestHandler):
             return self._json({"ok": False, "erro": str(exc)}, 503)
 
     def _dispatch(self, rota, b):
+        if rota.startswith("/api/player/structural/"):
+            if self.command != "POST":
+                return self._json({"ok":False,"erro":"Use POST"},405)
+            if os.environ.get("PLAYER_STRUCTURAL_PLANNER") != "1" or not _DATA_OVERRIDE:
+                return self._json({"ok":False,"erro":"Candidato isolado desativado"},503)
+            host="127.0.0.1:"+str(self.server.server_port)
+            if self.headers.get("Host")!=host or self.headers.get("Origin")!="http://"+host or self.headers.get("Sec-Fetch-Site") in ("cross-site","same-site"):
+                return self._json({"ok":False,"erro":"Origem externa recusada"},403)
+            from structural_planner import StructuralStore
+            try:
+                result=StructuralStore(Path(DADOS)/"structural-candidates").dispatch(rota.rsplit("/",1)[-1],b)
+            except (KeyError,TypeError,AttributeError,OverflowError,RecursionError) as exc:
+                raise StoreError("Contrato estrutural invalido") from exc
+            return self._json({"ok":True,**result})
         if rota.startswith("/api/player/canonical/"):
             if self.command != "POST":
                 return self._json({"ok": False, "erro": "Use POST"}, 405)
