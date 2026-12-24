@@ -1,0 +1,15 @@
+--- Modos.cs
++++ Modos.cs
+@@ -23,8 +23,11 @@
+   t.SetPixels(px); t.Apply(); t.filterMode=FilterMode.Bilinear; return Sprite.Create(t,new Rect(0,0,N,N),new Vector2(0.5f,0.5f),100f);
+  }
++ static Sprite HornPixelTile(){
++  int n=QA22HornTile.TexturePixels; var t=new Texture2D(n,n,TextureFormat.RGBA32,false); t.LoadRawTextureData(QA22HornTile.Generate()); t.Apply(); t.filterMode=FilterMode.Point; t.wrapMode=TextureWrapMode.Clamp; return Sprite.Create(t,new Rect(0,0,n,n),new Vector2(0.5f,0.5f),100f);
++ }
+  static Font Fonte(){ foreach(var n in new[]{"LegacyRuntime.ttf","Arial.ttf"}){ try{ var f=Resources.GetBuiltinResource<Font>(n); if(f!=null) return f; }catch{} } return null; }
+  void Desenhar(){
+   var g=new GameObject("RIP_TelaModos",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster)); g.transform.SetParent(transform,false); tela=g.GetComponent<Canvas>(); tela.renderMode=RenderMode.ScreenSpaceOverlay; tela.sortingOrder=40; var cs=g.GetComponent<CanvasScaler>(); cs.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize; cs.referenceResolution=new Vector2(1920,1080); cs.matchWidthOrHeight=1; int i=0;
+-  foreach(var m in Lista){ var b=new GameObject("RIP_Botao_"+m.Id,typeof(Image),typeof(Button)); b.transform.SetParent(g.transform,false); var rt=b.GetComponent<RectTransform>(); rt.anchorMin=rt.anchorMax=rt.pivot=new Vector2(1,0.5f); rt.sizeDelta=new Vector2(56,56); rt.anchoredPosition=new Vector2(-18,60-70*i++); b.GetComponent<Image>().sprite=Redondo(Itens.Textura(m.Icone)); var bt=b.GetComponent<Button>(); bt.targetGraphic=b.GetComponent<Image>(); var md=m; botoes[m.Id]=bt; float yb=60-70*(i-1);
++  foreach(var m in Lista){ var b=new GameObject("RIP_Botao_"+m.Id,typeof(Image),typeof(Button)); b.transform.SetParent(g.transform,false); var rt=b.GetComponent<RectTransform>(); rt.anchorMin=rt.anchorMax=rt.pivot=new Vector2(1,0.5f); rt.sizeDelta=new Vector2(56,56); rt.anchoredPosition=new Vector2(-18,60-70*i++); b.GetComponent<Image>().sprite=QA22HornTile.IsHorn(m.Id,m.Opcoes)?HornPixelTile():Redondo(Itens.Textura(m.Icone)); var bt=b.GetComponent<Button>(); bt.targetGraphic=b.GetComponent<Image>(); var md=m; botoes[m.Id]=bt; float yb=60-70*(i-1);
+    if(m.Opcoes.Length<2){ bt.onClick.AddListener(()=>Seguro.Rodar("modo "+md.Nome,()=>Comecar(md,md.Herois))); continue; }
+    /* mais de uma quantidade: o botão abre a escolha ao lado */
