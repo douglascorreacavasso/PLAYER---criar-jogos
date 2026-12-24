@@ -362,12 +362,26 @@ class ManagedController:
   r=self.backend.run(p+['shell','input','tap',str(d['x']),str(d['y'])])
   if r.returncode!=0:raise Guard('tap-unverified')
   return {'schema':SCHEMA,'state':'tap-sent','android_real_transport':self.session.real_transport,'notice':'Entrada enviada; ainda não prova resposta do app.'}
+ def swipe(self,d):
+  if not self.active or not self.session or not self.screen:raise Guard('fresh-screen-required')
+  ident,w,h,captured=self.screen
+  coords=[d[k] for k in ('x1','y1','x2','y2')]
+  duration=d['duration_ms']
+  if d['confirmed'] is not True or d['screen_id']!=ident or time.monotonic()-captured>20 or any(type(x) is not int for x in coords) or not all(0<=coords[i]<(w if i%2==0 else h) for i in range(4)) or type(duration) is not int or not 100<=duration<=2000 or (coords[0]-coords[2])**2+(coords[1]-coords[3])**2<25:raise Guard('invalid-or-stale-screen-swipe')
+  self.screen=None;p=self.session.ready()
+  start=time.monotonic()
+  r=self.backend.run(p+['shell','input','touchscreen','swipe',*[str(x) for x in coords],str(duration)],timeout=10)
+  elapsed=round((time.monotonic()-start)*1000)
+  if r.returncode!=0:raise Guard('swipe-unverified')
+  return self.event('screen-swipe','swipe-sent',android_real_transport=self.session.real_transport,path=coords,duration_ms=duration,transport_elapsed_ms=elapsed,notice='Comando enviado; trajetoria real do app exige prova independente.')
  def dispatch(self,action,d):
   with self.lock:
-   routes={'doctor':('',self.doctor),'managed-preflight':('',self.sdk.preflight),'managed-start':('confirmed',lambda:self.start(d['confirmed'])),'managed-stop':('confirmed',lambda:self.stop(d['confirmed'])),'screen':('',self.get_screen),'screen-tap':('screen_id x y confirmed',lambda:self.tap(d))}
+   routes={'doctor':('',self.doctor),'managed-preflight':('',self.sdk.preflight),'managed-start':('confirmed',lambda:self.start(d['confirmed'])),'managed-stop':('confirmed',lambda:self.stop(d['confirmed'])),'screen':('',self.get_screen),'screen-tap':('screen_id x y confirmed',lambda:self.tap(d)),'screen-swipe':('screen_id x1 y1 x2 y2 duration_ms confirmed',lambda:self.swipe(d))}
    if action in routes:
     if not exact(d,routes[action][0]):raise Guard('invalid-managed-request')
     return routes[action][1]()
+   if action=='screen-multitouch':raise Guard('multi-touch-not-homologated')
+   if action=='gesture-capabilities' and exact(d,''):return {'schema':SCHEMA,'state':'gesture-capabilities','tap':True,'swipe':True,'multitouch':False,'multitouch_reason':'ADB input exposes only one pointer; official emulator gRPC requires separate authenticated transport.'}
    if action=='receipts' and exact(d,''):return {'schema':SCHEMA,'state':'session-receipts','receipts':list(self.events)+(list(self.session.receipts) if self.session else []),'notice':'Nenhum frame ou dado pessoal persistido nos recibos.'}
    if action in ('store-details','store-search','adopt-store'):raise Guard('aosp-apk-only-no-store')
    if not self.active or not self.session:raise Guard('managed-avd-not-active')

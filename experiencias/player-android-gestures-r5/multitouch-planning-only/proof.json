@@ -1,0 +1,8 @@
+{
+  "native_live_ui_visual": false,
+  "passed": 8,
+  "regression_tap_capture": "1/1",
+  "checks": 8,
+  "native_transport": false,
+  "scope": "two-finger plan only"
+}

@@ -1,0 +1,1160 @@
+{
+  "checks": [
+    {
+      "check": "single pointer capability truthful",
+      "ok": true
+    },
+    {
+      "check": "unhomologated multitouch rejected",
+      "ok": true
+    },
+    {
+      "check": "guard wrong frame",
+      "ok": true
+    },
+    {
+      "check": "guard unconfirmed",
+      "ok": true
+    },
+    {
+      "check": "guard out of bounds",
+      "ok": true
+    },
+    {
+      "check": "guard too short duration",
+      "ok": true
+    },
+    {
+      "check": "guard too long duration",
+      "ok": true
+    },
+    {
+      "check": "guard bool coordinate",
+      "ok": true
+    },
+    {
+      "check": "guard zero displacement",
+      "ok": true
+    },
+    {
+      "check": "swipe delivered 1",
+      "ok": true
+    },
+    {
+      "check": "fixture gesture count 1",
+      "ok": true
+    },
+    {
+      "check": "app DOWN/MOVE/UP and pointer count 1",
+      "ok": true
+    },
+    {
+      "check": "endpoint error <= 12px 1",
+      "ok": true
+    },
+    {
+      "check": "path deviation <= 20px; no reversal 1",
+      "ok": true
+    },
+    {
+      "check": "timestamps monotonic and duration within 180ms 1",
+      "ok": true
+    },
+    {
+      "check": "consumed frame cannot replay",
+      "ok": true
+    },
+    {
+      "check": "swipe delivered 2",
+      "ok": true
+    },
+    {
+      "check": "fixture gesture count 2",
+      "ok": true
+    },
+    {
+      "check": "app DOWN/MOVE/UP and pointer count 2",
+      "ok": true
+    },
+    {
+      "check": "endpoint error <= 12px 2",
+      "ok": true
+    },
+    {
+      "check": "path deviation <= 20px; no reversal 2",
+      "ok": true
+    },
+    {
+      "check": "timestamps monotonic and duration within 180ms 2",
+      "ok": true
+    },
+    {
+      "check": "stale screen refused",
+      "ok": true
+    },
+    {
+      "check": "private session removed; SDK retained",
+      "ok": true
+    }
+  ],
+  "events": [
+    {
+      "action": "managed-preflight",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "ready-to-create-managed-avd",
+        "blockers": [],
+        "tools": {
+          "adb": true,
+          "emulator": true,
+          "avdmanager": true,
+          "sdkmanager": true,
+          "apkanalyzer": true,
+          "apksigner": true
+        },
+        "adb_version_probe_verified": true,
+        "host_abi": "x86_64",
+        "image": {
+          "package": "system-images;android-35;default;x86_64",
+          "api": 35,
+          "abi": "x86_64"
+        },
+        "acceleration": "available",
+        "existing_sdk_license_file_detected": true,
+        "license_acceptance_verified": false,
+        "free_ram_gib": 16.57,
+        "free_disk_gib": 499.06,
+        "budget": {
+          "ram_mb": 2048,
+          "cores": 2,
+          "data_partition_mb": 1536,
+          "minimum_free_disk_gib": 12,
+          "session_cache_cap_gib": 8
+        },
+        "provision_plan": {
+          "packages": [
+            "emulator",
+            "platform-tools",
+            "cmdline-tools;19.0",
+            "build-tools;36.0.0",
+            "system-images;android-35;default;x86_64"
+          ],
+          "sdkmanager_required": true,
+          "missing_components": false,
+          "download_automatic": false,
+          "license_acceptance_automatic": false,
+          "google_play": false,
+          "requires_official_sdkmanager_catalog_and_current_license_confirmation": true
+        },
+        "android_real_transport": false
+      }
+    },
+    {
+      "action": "managed-start",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "project": "native-swipe-qa",
+        "seq": 1,
+        "action": "managed-start",
+        "state": "verified-avd",
+        "android_real_transport": true,
+        "sdk": "35",
+        "google_play": false,
+        "budget": {
+          "ram_mb": 2048,
+          "cores": 2,
+          "data_partition_mb": 1536,
+          "minimum_free_disk_gib": 12,
+          "session_cache_cap_gib": 8
+        }
+      }
+    },
+    {
+      "action": "gesture-capabilities",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "gesture-capabilities",
+        "tap": true,
+        "swipe": true,
+        "multitouch": false,
+        "multitouch_reason": "ADB input exposes only one pointer; official emulator gRPC requires separate authenticated transport."
+      }
+    },
+    {
+      "action": "screen-multitouch",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "multi-touch-not-homologated"
+      }
+    },
+    {
+      "action": "stage",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "staged-not-installed",
+        "apk": {
+          "package": "com.player.lab.swipe",
+          "sha256": "9f094aa15edbe45e0c2f612320b32ae1f1015f9b660349dbb32208ba9701f6e2",
+          "signers": [
+            "6c780ba7ab23e2e9379714aa731a0d058dad9c6ad2cf6773350e051b915fc367"
+          ],
+          "size": 12691,
+          "authorization": "operator-declared-authorized",
+          "signature_validated": true,
+          "publisher_identity_verified": false
+        }
+      }
+    },
+    {
+      "action": "install",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "c63b15feafefb532e386d8da",
+        "seq": 3,
+        "action": "install",
+        "state": "verified-installed",
+        "utc_epoch": 1798125178,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.swipe",
+        "apk_sha256": "9f094aa15edbe45e0c2f612320b32ae1f1015f9b660349dbb32208ba9701f6e2",
+        "signers": [
+          "6c780ba7ab23e2e9379714aa731a0d058dad9c6ad2cf6773350e051b915fc367"
+        ],
+        "android_real_transport": true,
+        "temporary_apk_removed": true
+      }
+    },
+    {
+      "action": "launch",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "c63b15feafefb532e386d8da",
+        "seq": 4,
+        "action": "launch",
+        "state": "started",
+        "utc_epoch": 1798125179,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.swipe",
+        "android_real_transport": true,
+        "notice": "Início observado pelo ADB; não prova jogabilidade."
+      }
+    },
+    {
+      "action": "screen",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "live-screen",
+        "width": 1080,
+        "height": 1920,
+        "stored": false,
+        "android_real_transport": true
+      },
+      "png_sha256": "4d814c1f9d5a5364ab9e5720be645b444a5824526f32a874d91d723ecc965ea3"
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-swipe"
+      }
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-swipe"
+      }
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-swipe"
+      }
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-swipe"
+      }
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-swipe"
+      }
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-swipe"
+      }
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-swipe"
+      }
+    },
+    {
+      "action": "screen-swipe",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "project": "native-swipe-qa",
+        "seq": 2,
+        "action": "screen-swipe",
+        "state": "swipe-sent",
+        "android_real_transport": true,
+        "path": [
+          270,
+          650,
+          770,
+          1220
+        ],
+        "duration_ms": 600,
+        "transport_elapsed_ms": 673,
+        "notice": "Comando enviado; trajetoria real do app exige prova independente."
+      }
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "fresh-screen-required"
+      }
+    },
+    {
+      "action": "screen",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "live-screen",
+        "width": 1080,
+        "height": 1920,
+        "stored": false,
+        "android_real_transport": true
+      },
+      "png_sha256": "85e4bebdce8ea4faa586a03a5d6d461340df7d8355c9db4b53529467d979d42b"
+    },
+    {
+      "action": "screen-swipe",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "project": "native-swipe-qa",
+        "seq": 3,
+        "action": "screen-swipe",
+        "state": "swipe-sent",
+        "android_real_transport": true,
+        "path": [
+          780,
+          1250,
+          290,
+          720
+        ],
+        "duration_ms": 900,
+        "transport_elapsed_ms": 974,
+        "notice": "Comando enviado; trajetoria real do app exige prova independente."
+      }
+    },
+    {
+      "action": "screen",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "live-screen",
+        "width": 1080,
+        "height": 1920,
+        "stored": false,
+        "android_real_transport": true
+      },
+      "png_sha256": "184e4fd4187f03defc17a07c42eab3ff55f7e424bc8cf457bdeb0c2221f613db"
+    },
+    {
+      "action": "screen-swipe",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-swipe"
+      }
+    },
+    {
+      "action": "uninstall",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "c63b15feafefb532e386d8da",
+        "seq": 5,
+        "action": "uninstall",
+        "state": "verified-removed",
+        "utc_epoch": 1798125207,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.swipe",
+        "android_real_transport": true
+      }
+    },
+    {
+      "action": "managed-stop",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "project": "native-swipe-qa",
+        "seq": 4,
+        "action": "managed-stop",
+        "state": "private-session-removed",
+        "remaining_cache_sdk_preserved": true
+      }
+    }
+  ],
+  "gesture_observations": [
+    {
+      "requested": {
+        "x1": 270,
+        "y1": 650,
+        "x2": 770,
+        "y2": 1220,
+        "duration_ms": 600
+      },
+      "observed_events": [
+        [
+          0,
+          0,
+          270,
+          650,
+          1
+        ],
+        [
+          2,
+          12,
+          280,
+          661,
+          1
+        ],
+        [
+          2,
+          26,
+          292,
+          675,
+          1
+        ],
+        [
+          2,
+          46,
+          308,
+          694,
+          1
+        ],
+        [
+          2,
+          63,
+          323,
+          710,
+          1
+        ],
+        [
+          2,
+          76,
+          333,
+          722,
+          1
+        ],
+        [
+          2,
+          92,
+          347,
+          738,
+          1
+        ],
+        [
+          2,
+          112,
+          363,
+          756,
+          1
+        ],
+        [
+          2,
+          128,
+          377,
+          772,
+          1
+        ],
+        [
+          2,
+          145,
+          391,
+          788,
+          1
+        ],
+        [
+          2,
+          159,
+          403,
+          802,
+          1
+        ],
+        [
+          2,
+          173,
+          414,
+          814,
+          1
+        ],
+        [
+          2,
+          196,
+          434,
+          837,
+          1
+        ],
+        [
+          2,
+          208,
+          444,
+          848,
+          1
+        ],
+        [
+          2,
+          223,
+          456,
+          862,
+          1
+        ],
+        [
+          2,
+          242,
+          472,
+          880,
+          1
+        ],
+        [
+          2,
+          269,
+          494,
+          906,
+          1
+        ],
+        [
+          2,
+          290,
+          512,
+          926,
+          1
+        ],
+        [
+          2,
+          313,
+          531,
+          947,
+          1
+        ],
+        [
+          2,
+          329,
+          545,
+          963,
+          1
+        ],
+        [
+          2,
+          346,
+          559,
+          979,
+          1
+        ],
+        [
+          2,
+          360,
+          570,
+          992,
+          1
+        ],
+        [
+          2,
+          382,
+          588,
+          1013,
+          1
+        ],
+        [
+          2,
+          405,
+          608,
+          1035,
+          1
+        ],
+        [
+          2,
+          426,
+          625,
+          1055,
+          1
+        ],
+        [
+          2,
+          445,
+          641,
+          1073,
+          1
+        ],
+        [
+          2,
+          459,
+          653,
+          1087,
+          1
+        ],
+        [
+          2,
+          478,
+          668,
+          1104,
+          1
+        ],
+        [
+          2,
+          494,
+          682,
+          1119,
+          1
+        ],
+        [
+          2,
+          511,
+          696,
+          1135,
+          1
+        ],
+        [
+          2,
+          529,
+          711,
+          1153,
+          1
+        ],
+        [
+          2,
+          545,
+          724,
+          1168,
+          1
+        ],
+        [
+          2,
+          561,
+          738,
+          1183,
+          1
+        ],
+        [
+          2,
+          577,
+          751,
+          1198,
+          1
+        ],
+        [
+          2,
+          592,
+          763,
+          1212,
+          1
+        ],
+        [
+          1,
+          604,
+          770,
+          1220,
+          1
+        ]
+      ],
+      "observed_duration_ms": 604,
+      "sample_count": 36,
+      "max_pointers": 1,
+      "endpoint_error_px": [
+        0.0,
+        0.0
+      ],
+      "path_max_deviation_px": 0.4484177164495323,
+      "progress_non_decreasing": true,
+      "timestamp_monotonic": true,
+      "first_last_actions": [
+        0,
+        1
+      ],
+      "move_events": 34
+    },
+    {
+      "requested": {
+        "x1": 780,
+        "y1": 1250,
+        "x2": 290,
+        "y2": 720,
+        "duration_ms": 900
+      },
+      "observed_events": [
+        [
+          0,
+          0,
+          780,
+          1250,
+          1
+        ],
+        [
+          2,
+          3,
+          778,
+          1248,
+          1
+        ],
+        [
+          2,
+          23,
+          767,
+          1236,
+          1
+        ],
+        [
+          2,
+          37,
+          760,
+          1228,
+          1
+        ],
+        [
+          2,
+          55,
+          750,
+          1218,
+          1
+        ],
+        [
+          2,
+          73,
+          740,
+          1207,
+          1
+        ],
+        [
+          2,
+          88,
+          732,
+          1198,
+          1
+        ],
+        [
+          2,
+          106,
+          722,
+          1188,
+          1
+        ],
+        [
+          2,
+          123,
+          713,
+          1177,
+          1
+        ],
+        [
+          2,
+          138,
+          705,
+          1169,
+          1
+        ],
+        [
+          2,
+          156,
+          695,
+          1158,
+          1
+        ],
+        [
+          2,
+          173,
+          686,
+          1148,
+          1
+        ],
+        [
+          2,
+          185,
+          679,
+          1141,
+          1
+        ],
+        [
+          2,
+          206,
+          667,
+          1128,
+          1
+        ],
+        [
+          2,
+          220,
+          660,
+          1120,
+          1
+        ],
+        [
+          2,
+          239,
+          650,
+          1109,
+          1
+        ],
+        [
+          2,
+          252,
+          643,
+          1102,
+          1
+        ],
+        [
+          2,
+          270,
+          633,
+          1091,
+          1
+        ],
+        [
+          2,
+          288,
+          623,
+          1080,
+          1
+        ],
+        [
+          2,
+          301,
+          616,
+          1073,
+          1
+        ],
+        [
+          2,
+          323,
+          604,
+          1060,
+          1
+        ],
+        [
+          2,
+          338,
+          596,
+          1051,
+          1
+        ],
+        [
+          2,
+          352,
+          588,
+          1042,
+          1
+        ],
+        [
+          2,
+          372,
+          577,
+          1031,
+          1
+        ],
+        [
+          2,
+          386,
+          570,
+          1023,
+          1
+        ],
+        [
+          2,
+          406,
+          559,
+          1011,
+          1
+        ],
+        [
+          2,
+          423,
+          550,
+          1001,
+          1
+        ],
+        [
+          2,
+          440,
+          540,
+          991,
+          1
+        ],
+        [
+          2,
+          453,
+          533,
+          983,
+          1
+        ],
+        [
+          2,
+          473,
+          522,
+          971,
+          1
+        ],
+        [
+          2,
+          490,
+          513,
+          961,
+          1
+        ],
+        [
+          2,
+          506,
+          504,
+          952,
+          1
+        ],
+        [
+          2,
+          521,
+          496,
+          943,
+          1
+        ],
+        [
+          2,
+          540,
+          486,
+          932,
+          1
+        ],
+        [
+          2,
+          556,
+          477,
+          922,
+          1
+        ],
+        [
+          2,
+          573,
+          468,
+          912,
+          1
+        ],
+        [
+          2,
+          587,
+          460,
+          904,
+          1
+        ],
+        [
+          2,
+          605,
+          451,
+          894,
+          1
+        ],
+        [
+          2,
+          618,
+          444,
+          886,
+          1
+        ],
+        [
+          2,
+          640,
+          432,
+          873,
+          1
+        ],
+        [
+          2,
+          652,
+          425,
+          866,
+          1
+        ],
+        [
+          2,
+          671,
+          415,
+          855,
+          1
+        ],
+        [
+          2,
+          688,
+          405,
+          845,
+          1
+        ],
+        [
+          2,
+          704,
+          397,
+          835,
+          1
+        ],
+        [
+          2,
+          721,
+          387,
+          825,
+          1
+        ],
+        [
+          2,
+          738,
+          378,
+          815,
+          1
+        ],
+        [
+          2,
+          754,
+          369,
+          806,
+          1
+        ],
+        [
+          2,
+          771,
+          360,
+          796,
+          1
+        ],
+        [
+          2,
+          787,
+          352,
+          787,
+          1
+        ],
+        [
+          2,
+          805,
+          342,
+          776,
+          1
+        ],
+        [
+          2,
+          821,
+          333,
+          767,
+          1
+        ],
+        [
+          2,
+          838,
+          324,
+          757,
+          1
+        ],
+        [
+          2,
+          854,
+          315,
+          747,
+          1
+        ],
+        [
+          2,
+          871,
+          306,
+          737,
+          1
+        ],
+        [
+          2,
+          887,
+          297,
+          728,
+          1
+        ],
+        [
+          2,
+          904,
+          288,
+          718,
+          1
+        ],
+        [
+          1,
+          913,
+          290,
+          720,
+          1
+        ]
+      ],
+      "observed_duration_ms": 913,
+      "sample_count": 57,
+      "max_pointers": 1,
+      "endpoint_error_px": [
+        0.0,
+        0.0
+      ],
+      "path_max_deviation_px": 0.4987508388286136,
+      "progress_non_decreasing": true,
+      "timestamp_monotonic": true,
+      "first_last_actions": [
+        0,
+        1
+      ],
+      "move_events": 55
+    }
+  ],
+  "scope": "Native single-pointer swipe through PLAYER; independent author fixture MotionEvent log; no screenshots/audio retained; no commercial APK",
+  "viewport": [
+    1080,
+    1920
+  ],
+  "cleanup": {
+    "schema": "player.android.runtime/1",
+    "project": "native-swipe-qa",
+    "seq": 4,
+    "action": "managed-stop",
+    "state": "private-session-removed",
+    "remaining_cache_sdk_preserved": true
+  },
+  "passed": 24,
+  "total": 24
+}
