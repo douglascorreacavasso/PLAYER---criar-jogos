@@ -1,0 +1,39 @@
+{
+  "scope": "diagnostic only: actual hotel room helpers and one ordinary fixture inside fresh isolated arena; no production behavior change; no compile or runtime",
+  "baseline_commit": "bc420f230de95cc0856d99d3309a885bd6eb089a",
+  "baseline_files": 39,
+  "unchanged": 38,
+  "changed": {
+    "Arena.cs": [
+      "5c43a800738946e2cc91122029661f53b16d260cb140b9233847e12e78944967",
+      "9e702028cf96f6ff44f61971560c7ca03e0dd1fc0fbedb486345320b96d28445"
+    ],
+    "Q30Hotel.cs": "8ae61ea95e996500762be5257f4197640eeb7315e68957e13f57b289ef6cdbc8"
+  },
+  "entry": "-ripArena <fresh> -ripConstrucao -ripQA30Hotel -ripSeed 30",
+  "hotel_id": 910008,
+  "expected_slots": 6,
+  "contexts": [
+    {
+      "rotation": 0,
+      "without_introduced_ordinary": true
+    },
+    {
+      "rotation": 90,
+      "ordinary_door_existing_or_created_only_in_arena": true
+    }
+  ],
+  "selection": "first shared-compatible position by geometric rule, real floor hit native preview; no result-dependent substitution; second context selects intended wall with ordinary existing or legal ordinary fixture",
+  "native_observation": [
+    "six local/world cells and uniqueness",
+    "wall/corner/door/ref/GUID/ID/movement/ledger",
+    "four actual adjacency groups and native validity",
+    "actual original Erguer prefix/postfix return and ready state",
+    "snapshot 0,0.5,1.2,3.5 seconds",
+    "preexisting ordinary exact GUID/ref/ID/movement; no overwrite/no ownership"
+  ],
+  "gate": "six distinct attached doors per eligible context; new helpers exact ID + QA26 ledger; preexisting preserved; untestable if legal fixture/actual ray unavailable; missing slot no fix or force",
+  "no_saves": "no save/reload, no delete; only native hotel and optional ordinary fixture in new Arena",
+  "compile": "NOT RUN",
+  "runtime": "NOT RUN"
+}
