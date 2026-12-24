@@ -1,0 +1,43 @@
+{
+  "scope": "source-only native cursor/independent highlight diagnostic; no compile or runtime; no behavior change",
+  "baseline_commit": "31f6e6821fdf3e5e73a7318524b3654af9f2782b",
+  "baseline_files": 36,
+  "unchanged": 35,
+  "changed": {
+    "Arena.cs": [
+      "dd456cdd4b0e6ba73b9f16a70eab714beb434e2c9b43eee5042e6933db2585b1",
+      "81a8d8aa751a6e77153a41c14add0bbf41e01f7691f39e33587c0905f242eac7"
+    ],
+    "Q28Preview.cs": "795c6a0e5eaab181605aeef1888d4f7d9e01ae0405e48bad397cd3d1c28c5d59"
+  },
+  "entry": "-ripArena <fresh> -ripConstrucao -ripQA28Preview",
+  "fixture_ids": [
+    910005,
+    910013,
+    "ordinary native unlocked exact type"
+  ],
+  "cases": {
+    "shared-positive": {
+      "rotations": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "native_expected": true
+    },
+    "free": false,
+    "shared-under-three": false,
+    "interior-overlap": false,
+    "footprint-out-of-grid": false,
+    "cafe-wrong-door": false
+  },
+  "fixture_count_max": 25,
+  "missing_hit": "UNTESTABLE explicit failed fixture, no replacement/no manufactured hit",
+  "later_frame": "observational only; natural cursor can replace pose",
+  "highlight_center_max_error": 0.1,
+  "decor_containment_slack": 0.05,
+  "limits": "room decoration AABB separate from highlight; no geometry equality/generalization; native free false means old QA27 expectation inconsistent, no retroactive promotion",
+  "compile": "NOT RUN",
+  "runtime": "NOT RUN"
+}
