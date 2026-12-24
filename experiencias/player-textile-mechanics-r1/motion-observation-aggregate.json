@@ -1,0 +1,1271 @@
+{
+  "source": "local authorized reference (no frames, no audio disclosed)",
+  "semantic_subject_verified": false,
+  "view": "center portrait viewport resized 320x568; two bounded ROI GrabCut masks, agreement IoU>=0.65",
+  "engines": {
+    "VOTRA_segmentation_sha256": "d0a51ab5f45323c20c3d5751d6d2f2e4c13d40bef21392db002d6e52a62831c8",
+    "OCROTA_sharpness_sha256": "a81b6f14d9d990d7777db470992c015f2006f2efce8d42ab0d529f93a1a041cd",
+    "OTA": "not applied to external footage: current contour adapter restricted to authored synthetic shapes"
+  },
+  "pairs": [
+    {
+      "time_s": 15,
+      "dt_s": 0.4,
+      "source_sharpness": 0.004365763161331415,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9338
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9305
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.35102,
+        "center_xy": [
+          0.5013,
+          0.4938
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          280
+        ],
+        "axis_deg_mod180": 92.52,
+        "axis_ratio": 1.224,
+        "sectors_fraction": [
+          0.1002,
+          0.1475,
+          0.1488,
+          0.1027,
+          0.1027,
+          0.1456,
+          0.1481,
+          0.1045
+        ],
+        "r90": 143.09
+      },
+      "b": {
+        "area_fraction": 0.35267,
+        "center_xy": [
+          0.5014,
+          0.495
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          287
+        ],
+        "axis_deg_mod180": 92.2,
+        "axis_ratio": 1.23,
+        "sectors_fraction": [
+          0.1017,
+          0.1467,
+          0.1496,
+          0.1021,
+          0.1005,
+          0.148,
+          0.1474,
+          0.1041
+        ],
+        "r90": 143.67
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 100,
+        "median_motion_px": 0.0214,
+        "similarity_residual_px": 0.0173,
+        "affine_residual_px": 0.0161,
+        "rotation_deg": -0.002,
+        "scale": 1.0004,
+        "inner_angle_deg": 0.001,
+        "outer_angle_deg": -0.003,
+        "similarity_inliers": 1.0
+      },
+      "area_ratio": 1.0047
+    },
+    {
+      "time_s": 22,
+      "dt_s": 0.4,
+      "source_sharpness": 0.006294088903814554,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9314
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9229
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.35295,
+        "center_xy": [
+          0.5014,
+          0.4949
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          287
+        ],
+        "axis_deg_mod180": 92.19,
+        "axis_ratio": 1.23,
+        "sectors_fraction": [
+          0.1017,
+          0.1468,
+          0.1498,
+          0.1022,
+          0.1004,
+          0.1479,
+          0.1473,
+          0.104
+        ],
+        "r90": 143.67
+      },
+      "b": {
+        "area_fraction": 0.34932,
+        "center_xy": [
+          0.4997,
+          0.4953
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 91.84,
+        "axis_ratio": 1.229,
+        "sectors_fraction": [
+          0.1011,
+          0.1478,
+          0.1506,
+          0.0971,
+          0.1032,
+          0.1485,
+          0.1466,
+          0.105
+        ],
+        "r90": 143.64
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 78,
+        "median_motion_px": 0.0002,
+        "similarity_residual_px": 0.0005,
+        "affine_residual_px": 0.0005,
+        "rotation_deg": 0.0,
+        "scale": 1.0,
+        "inner_angle_deg": -0.0,
+        "outer_angle_deg": 0.0,
+        "similarity_inliers": 1.0
+      },
+      "area_ratio": 0.9897
+    },
+    {
+      "time_s": 29,
+      "dt_s": 0.4,
+      "source_sharpness": 0.005464182700961828,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9335
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.7807
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.35271,
+        "center_xy": [
+          0.5015,
+          0.495
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          287
+        ],
+        "axis_deg_mod180": 92.24,
+        "axis_ratio": 1.23,
+        "sectors_fraction": [
+          0.1015,
+          0.1468,
+          0.1498,
+          0.102,
+          0.1005,
+          0.148,
+          0.1474,
+          0.104
+        ],
+        "r90": 143.66
+      },
+      "b": {
+        "area_fraction": 0.3529,
+        "center_xy": [
+          0.5014,
+          0.4949
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          287
+        ],
+        "axis_deg_mod180": 92.15,
+        "axis_ratio": 1.23,
+        "sectors_fraction": [
+          0.1017,
+          0.1468,
+          0.1498,
+          0.102,
+          0.1004,
+          0.148,
+          0.1473,
+          0.104
+        ],
+        "r90": 143.68
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 100,
+        "median_motion_px": 0.0011,
+        "similarity_residual_px": 0.0189,
+        "affine_residual_px": 0.0189,
+        "rotation_deg": 0.01,
+        "scale": 1.0002,
+        "inner_angle_deg": 0.007,
+        "outer_angle_deg": 0.006,
+        "similarity_inliers": 1.0
+      },
+      "area_ratio": 1.0006
+    },
+    {
+      "time_s": 36,
+      "dt_s": 0.4,
+      "source_sharpness": 0.0057789478451013565,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9311
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9311
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.3525,
+        "center_xy": [
+          0.5012,
+          0.4946
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.38,
+        "axis_ratio": 1.228,
+        "sectors_fraction": [
+          0.1001,
+          0.147,
+          0.15,
+          0.1005,
+          0.1023,
+          0.1468,
+          0.1475,
+          0.1059
+        ],
+        "r90": 143.48
+      },
+      "b": {
+        "area_fraction": 0.35249,
+        "center_xy": [
+          0.5012,
+          0.4946
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.38,
+        "axis_ratio": 1.228,
+        "sectors_fraction": [
+          0.1001,
+          0.147,
+          0.15,
+          0.1005,
+          0.1023,
+          0.1468,
+          0.1475,
+          0.1059
+        ],
+        "r90": 143.48
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 93,
+        "median_motion_px": 0.0266,
+        "similarity_residual_px": 0.0401,
+        "affine_residual_px": 0.0365,
+        "rotation_deg": -0.014,
+        "scale": 0.9999,
+        "inner_angle_deg": -0.095,
+        "outer_angle_deg": 0.013,
+        "similarity_inliers": 0.989
+      },
+      "area_ratio": 1.0
+    },
+    {
+      "time_s": 43,
+      "dt_s": 0.4,
+      "source_sharpness": 0.005644496530294418,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9209
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.775
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.34909,
+        "center_xy": [
+          0.4999,
+          0.4924
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 93.94,
+        "axis_ratio": 1.217,
+        "sectors_fraction": [
+          0.1009,
+          0.1445,
+          0.15,
+          0.1033,
+          0.1033,
+          0.1424,
+          0.1504,
+          0.1051
+        ],
+        "r90": 143.38
+      },
+      "b": {
+        "area_fraction": 0.34909,
+        "center_xy": [
+          0.4999,
+          0.4924
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 93.95,
+        "axis_ratio": 1.217,
+        "sectors_fraction": [
+          0.1009,
+          0.1446,
+          0.1501,
+          0.1033,
+          0.1033,
+          0.1424,
+          0.1504,
+          0.1051
+        ],
+        "r90": 143.38
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 100,
+        "median_motion_px": 0.0,
+        "similarity_residual_px": 0.0,
+        "affine_residual_px": 0.0,
+        "rotation_deg": 0.0,
+        "scale": 1.0,
+        "inner_angle_deg": 0.0,
+        "outer_angle_deg": 0.0,
+        "similarity_inliers": 1.0
+      },
+      "area_ratio": 1.0
+    },
+    {
+      "time_s": 50,
+      "dt_s": 0.4,
+      "source_sharpness": 0.0058383578434586525,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9308
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9306
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.35251,
+        "center_xy": [
+          0.5012,
+          0.4946
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.38,
+        "axis_ratio": 1.228,
+        "sectors_fraction": [
+          0.1,
+          0.1471,
+          0.1499,
+          0.1005,
+          0.1023,
+          0.1468,
+          0.1475,
+          0.1059
+        ],
+        "r90": 143.48
+      },
+      "b": {
+        "area_fraction": 0.35287,
+        "center_xy": [
+          0.5013,
+          0.4949
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          287
+        ],
+        "axis_deg_mod180": 92.18,
+        "axis_ratio": 1.229,
+        "sectors_fraction": [
+          0.1017,
+          0.1469,
+          0.1498,
+          0.1021,
+          0.1004,
+          0.1478,
+          0.1473,
+          0.104
+        ],
+        "r90": 143.67
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 92,
+        "median_motion_px": 0.004,
+        "similarity_residual_px": 0.0191,
+        "affine_residual_px": 0.0206,
+        "rotation_deg": -0.025,
+        "scale": 0.9999,
+        "inner_angle_deg": -0.005,
+        "outer_angle_deg": -0.003,
+        "similarity_inliers": 1.0
+      },
+      "area_ratio": 1.001
+    },
+    {
+      "time_s": 57,
+      "dt_s": 0.4,
+      "source_sharpness": 0.0044881850481033325,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.7986
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.7798
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.23028,
+        "center_xy": [
+          0.5065,
+          0.6259
+        ],
+        "bbox_xywh": [
+          45,
+          253,
+          230,
+          202
+        ],
+        "axis_deg_mod180": 178.57,
+        "axis_ratio": 1.076,
+        "sectors_fraction": [
+          0.1285,
+          0.1202,
+          0.1188,
+          0.1318,
+          0.132,
+          0.1159,
+          0.118,
+          0.1348
+        ],
+        "r90": 112.84
+      },
+      "b": {
+        "area_fraction": 0.22565,
+        "center_xy": [
+          0.513,
+          0.6259
+        ],
+        "bbox_xywh": [
+          54,
+          253,
+          221,
+          202
+        ],
+        "axis_deg_mod180": 179.41,
+        "axis_ratio": 1.05,
+        "sectors_fraction": [
+          0.1293,
+          0.1217,
+          0.1196,
+          0.132,
+          0.1286,
+          0.1181,
+          0.1206,
+          0.13
+        ],
+        "r90": 112.34
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 98,
+        "median_motion_px": 0.0116,
+        "similarity_residual_px": 0.0282,
+        "affine_residual_px": 0.0352,
+        "rotation_deg": -0.018,
+        "scale": 1.0005,
+        "inner_angle_deg": 0.011,
+        "outer_angle_deg": -0.0,
+        "similarity_inliers": 1.0
+      },
+      "area_ratio": 0.9799
+    },
+    {
+      "time_s": 64,
+      "dt_s": 0.4,
+      "source_sharpness": 0.004915603436529636,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 1.0
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9716
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.05696,
+        "center_xy": [
+          0.5015,
+          0.363
+        ],
+        "bbox_xywh": [
+          98,
+          153,
+          125,
+          110
+        ],
+        "axis_deg_mod180": 173.24,
+        "axis_ratio": 1.137,
+        "sectors_fraction": [
+          0.146,
+          0.0999,
+          0.1225,
+          0.1437,
+          0.1191,
+          0.1226,
+          0.1143,
+          0.1319
+        ],
+        "r90": 55.86
+      },
+      "b": {
+        "area_fraction": 0.30736,
+        "center_xy": [
+          0.5071,
+          0.4987
+        ],
+        "bbox_xywh": [
+          45,
+          151,
+          230,
+          258
+        ],
+        "axis_deg_mod180": 93.48,
+        "axis_ratio": 1.177,
+        "sectors_fraction": [
+          0.0966,
+          0.1476,
+          0.1469,
+          0.102,
+          0.1133,
+          0.1371,
+          0.1394,
+          0.117
+        ],
+        "r90": 133.19
+      },
+      "motion": {
+        "state": "insufficient-consistent-points",
+        "n": 0
+      },
+      "area_ratio": 5.3961
+    },
+    {
+      "time_s": 95,
+      "dt_s": 0.4,
+      "source_sharpness": 0.004187965299934149,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "weak_mask_support"
+        ]
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "weak_mask_support"
+        ]
+      },
+      "state": "abstained"
+    },
+    {
+      "time_s": 105,
+      "dt_s": 0.4,
+      "source_sharpness": 0.002587332157418132,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9337
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9311
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.35216,
+        "center_xy": [
+          0.5015,
+          0.4947
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.54,
+        "axis_ratio": 1.229,
+        "sectors_fraction": [
+          0.1013,
+          0.1469,
+          0.15,
+          0.1024,
+          0.1006,
+          0.1469,
+          0.1476,
+          0.1042
+        ],
+        "r90": 143.41
+      },
+      "b": {
+        "area_fraction": 0.35226,
+        "center_xy": [
+          0.5014,
+          0.4947
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.5,
+        "axis_ratio": 1.228,
+        "sectors_fraction": [
+          0.0997,
+          0.1469,
+          0.1499,
+          0.1006,
+          0.1024,
+          0.1469,
+          0.1476,
+          0.106
+        ],
+        "r90": 143.42
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 33,
+        "median_motion_px": 0.0002,
+        "similarity_residual_px": 0.0024,
+        "affine_residual_px": 0.002,
+        "rotation_deg": 0.0,
+        "scale": 1.0,
+        "inner_angle_deg": -0.0,
+        "outer_angle_deg": -0.0,
+        "similarity_inliers": 1.0
+      },
+      "area_ratio": 1.0003
+    },
+    {
+      "time_s": 120,
+      "dt_s": 0.4,
+      "source_sharpness": 0.0053526717238128185,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "weak_mask_support"
+        ]
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9299
+      },
+      "state": "abstained"
+    },
+    {
+      "time_s": 135,
+      "dt_s": 0.4,
+      "source_sharpness": 0.006157815456390381,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9171
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.929
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.34625,
+        "center_xy": [
+          0.5004,
+          0.4952
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.34,
+        "axis_ratio": 1.232,
+        "sectors_fraction": [
+          0.1003,
+          0.1462,
+          0.1461,
+          0.1,
+          0.1037,
+          0.1476,
+          0.1501,
+          0.106
+        ],
+        "r90": 143.76
+      },
+      "b": {
+        "area_fraction": 0.34652,
+        "center_xy": [
+          0.5006,
+          0.4952
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.32,
+        "axis_ratio": 1.23,
+        "sectors_fraction": [
+          0.1009,
+          0.1454,
+          0.1459,
+          0.1003,
+          0.1041,
+          0.1475,
+          0.15,
+          0.1059
+        ],
+        "r90": 143.74
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 73,
+        "median_motion_px": 0.0145,
+        "similarity_residual_px": 0.1423,
+        "affine_residual_px": 0.1001,
+        "rotation_deg": -0.033,
+        "scale": 1.0014,
+        "inner_angle_deg": 0.383,
+        "outer_angle_deg": -0.036,
+        "similarity_inliers": 0.863
+      },
+      "area_ratio": 1.0008
+    },
+    {
+      "time_s": 150,
+      "dt_s": 0.4,
+      "source_sharpness": 0.005353619810193777,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.5042
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.5039
+      },
+      "state": "abstained"
+    },
+    {
+      "time_s": 185,
+      "dt_s": 0.4,
+      "source_sharpness": 0.007747001945972443,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.7813
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.6527
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.27101,
+        "center_xy": [
+          0.4598,
+          0.5592
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          310
+        ],
+        "axis_deg_mod180": 70.12,
+        "axis_ratio": 1.596,
+        "sectors_fraction": [
+          0.0773,
+          0.2185,
+          0.0996,
+          0.0668,
+          0.1314,
+          0.169,
+          0.1407,
+          0.0967
+        ],
+        "r90": 139.61
+      },
+      "b": {
+        "area_fraction": 0.22708,
+        "center_xy": [
+          0.5035,
+          0.6037
+        ],
+        "bbox_xywh": [
+          45,
+          202,
+          230,
+          248
+        ],
+        "axis_deg_mod180": 97.08,
+        "axis_ratio": 1.067,
+        "sectors_fraction": [
+          0.1258,
+          0.1124,
+          0.121,
+          0.1311,
+          0.1157,
+          0.1351,
+          0.1333,
+          0.1257
+        ],
+        "r90": 115.61
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 77,
+        "median_motion_px": 0.2566,
+        "similarity_residual_px": 0.1451,
+        "affine_residual_px": 0.1573,
+        "rotation_deg": 0.017,
+        "scale": 1.0009,
+        "inner_angle_deg": -0.024,
+        "outer_angle_deg": 0.013,
+        "similarity_inliers": 0.922
+      },
+      "area_ratio": 0.8379
+    },
+    {
+      "time_s": 195,
+      "dt_s": 0.4,
+      "source_sharpness": 0.0024096001870930195,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.931
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9316
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.35236,
+        "center_xy": [
+          0.5013,
+          0.4946
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.46,
+        "axis_ratio": 1.228,
+        "sectors_fraction": [
+          0.0997,
+          0.1471,
+          0.15,
+          0.1006,
+          0.1023,
+          0.1468,
+          0.1475,
+          0.106
+        ],
+        "r90": 143.44
+      },
+      "b": {
+        "area_fraction": 0.35238,
+        "center_xy": [
+          0.5013,
+          0.4946
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.44,
+        "axis_ratio": 1.228,
+        "sectors_fraction": [
+          0.0998,
+          0.147,
+          0.15,
+          0.1006,
+          0.1023,
+          0.1468,
+          0.1475,
+          0.1059
+        ],
+        "r90": 143.44
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 21,
+        "median_motion_px": 63.5249,
+        "similarity_residual_px": 3.464,
+        "affine_residual_px": 4.6915,
+        "rotation_deg": 2.539,
+        "scale": 1.0229,
+        "inner_angle_deg": -19.205,
+        "outer_angle_deg": 15.924,
+        "similarity_inliers": 0.429
+      },
+      "area_ratio": 1.0001
+    },
+    {
+      "time_s": 210,
+      "dt_s": 0.4,
+      "source_sharpness": 0.0060550011694431305,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9214
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9223
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.34165,
+        "center_xy": [
+          0.5012,
+          0.4964
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.57,
+        "axis_ratio": 1.22,
+        "sectors_fraction": [
+          0.1024,
+          0.1404,
+          0.1443,
+          0.1027,
+          0.1043,
+          0.1476,
+          0.1498,
+          0.1084
+        ],
+        "r90": 144.0
+      },
+      "b": {
+        "area_fraction": 0.33923,
+        "center_xy": [
+          0.5,
+          0.4949
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 93.62,
+        "axis_ratio": 1.216,
+        "sectors_fraction": [
+          0.1032,
+          0.1417,
+          0.1444,
+          0.1051,
+          0.1053,
+          0.142,
+          0.1505,
+          0.1075
+        ],
+        "r90": 144.09
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 87,
+        "median_motion_px": 0.0007,
+        "similarity_residual_px": 0.0207,
+        "affine_residual_px": 0.0218,
+        "rotation_deg": 0.006,
+        "scale": 1.0002,
+        "inner_angle_deg": 0.54,
+        "outer_angle_deg": -0.709,
+        "similarity_inliers": 0.851
+      },
+      "area_ratio": 0.9929
+    },
+    {
+      "time_s": 225,
+      "dt_s": 0.4,
+      "source_sharpness": 0.00619727885350585,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.9328
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.7752
+      },
+      "state": "appearance-mask-agreement",
+      "a": {
+        "area_fraction": 0.34586,
+        "center_xy": [
+          0.5012,
+          0.4953
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.45,
+        "axis_ratio": 1.227,
+        "sectors_fraction": [
+          0.1029,
+          0.143,
+          0.1449,
+          0.1031,
+          0.1016,
+          0.1492,
+          0.1498,
+          0.1055
+        ],
+        "r90": 143.76
+      },
+      "b": {
+        "area_fraction": 0.3454,
+        "center_xy": [
+          0.5012,
+          0.4954
+        ],
+        "bbox_xywh": [
+          45,
+          140,
+          230,
+          281
+        ],
+        "axis_deg_mod180": 92.44,
+        "axis_ratio": 1.226,
+        "sectors_fraction": [
+          0.1013,
+          0.1445,
+          0.1446,
+          0.1032,
+          0.1034,
+          0.1477,
+          0.1499,
+          0.1055
+        ],
+        "r90": 143.79
+      },
+      "motion": {
+        "state": "image-motion-fit",
+        "n": 88,
+        "median_motion_px": 0.0029,
+        "similarity_residual_px": 0.1822,
+        "affine_residual_px": 0.1867,
+        "rotation_deg": -0.022,
+        "scale": 1.0014,
+        "inner_angle_deg": 0.758,
+        "outer_angle_deg": 0.464,
+        "similarity_inliers": 0.784
+      },
+      "area_ratio": 0.9986
+    },
+    {
+      "time_s": 240,
+      "dt_s": 0.4,
+      "source_sharpness": 0.0046046641655266285,
+      "mask_a": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.5018
+      },
+      "mask_b": {
+        "statuses": [
+          "appearance_candidate",
+          "appearance_candidate"
+        ],
+        "roi_iou": 0.5402
+      },
+      "state": "abstained"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "source": "local authorized recording",
+  "duration_seconds": 281.43,
+  "fps": 30.0,
+  "observed_hud": [
+    {
+      "labels": [
+        "CRIATIVIDADE",
+        "HABILIDADES"
+      ],
+      "interval": "70-80s"
+    },
+    {
+      "labels": [
+        "CRIATIVIDADE",
+        "HABILIDADES",
+        "CORES"
+      ],
+      "interval": "165-175s"
+    },
+    {
+      "labels": [
+        "CRIATIVIDADE",
+        "HABILIDADES",
+        "CORES",
+        "DIA 1 CONCLUIDO"
+      ],
+      "interval": "255-265s"
+    }
+  ],
+  "notes": "OCR sampled every 5 seconds; not enough to identify exact hand gestures. No raw text/frames/audio retained in public evidence.",
+  "visual_only": true,
+  "frames_retained": false
+}

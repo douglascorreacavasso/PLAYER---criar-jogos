@@ -1,0 +1,46 @@
+{
+  "source_sha256": "62169e7499de68d95a0e28f7aff7f9a4afeadaf4b7f02dcf9a1efbf70f5c564b",
+  "scope": "authored numeric geometry only",
+  "cases": [
+    {
+      "mode": "flat",
+      "analytic_mask_pixels": 1183,
+      "ota_state": "candidate",
+      "reason": null,
+      "ota_area_px": 1183,
+      "area_equal": true
+    },
+    {
+      "mode": "rigid_yaw",
+      "analytic_mask_pixels": 557,
+      "ota_state": "candidate",
+      "reason": null,
+      "ota_area_px": 557,
+      "area_equal": true
+    },
+    {
+      "mode": "planar_twist",
+      "analytic_mask_pixels": 1213,
+      "ota_state": "candidate",
+      "reason": null,
+      "ota_area_px": 1213,
+      "area_equal": true
+    },
+    {
+      "mode": "accordion",
+      "analytic_mask_pixels": 442,
+      "ota_state": "candidate",
+      "reason": null,
+      "ota_area_px": 442,
+      "area_equal": true
+    },
+    {
+      "mode": "roll",
+      "analytic_mask_pixels": 555,
+      "ota_state": "candidate",
+      "reason": null,
+      "ota_area_px": 555,
+      "area_equal": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "vertices": 615,
+  "triangles": 1103,
+  "metrics": {
+    "flat": {
+      "projected_tri_area_sum": 1.3787500000000001,
+      "depth_span": 0.0,
+      "median_edge_strain": 0.0,
+      "max_edge_strain": 0.0
+    },
+    "rigid_yaw": {
+      "projected_tri_area_sum": 0.6259394015159003,
+      "depth_span": 1.6038117435390622,
+      "median_edge_strain": 1.1102230246251565e-16,
+      "max_edge_strain": 1.7763568394002505e-15
+    },
+    "planar_twist": {
+      "projected_tri_area_sum": 1.3757050217411906,
+      "depth_span": 0.0,
+      "median_edge_strain": 0.37492689884112074,
+      "max_edge_strain": 2.112256224948323
+    },
+    "accordion": {
+      "projected_tri_area_sum": 0.9183500000000001,
+      "depth_span": 0.24162352941176468,
+      "median_edge_strain": 0.016574858486366084,
+      "max_edge_strain": 0.8275872017210391
+    },
+    "roll": {
+      "projected_tri_area_sum": 0.8118542821610372,
+      "depth_span": 0.4761820615407958,
+      "median_edge_strain": 0.0009178216988826593,
+      "max_edge_strain": 0.0018364873439775664
+    }
+  },
+  "scope": "synthetic authored geometry; not calibrated game replication"
+}
