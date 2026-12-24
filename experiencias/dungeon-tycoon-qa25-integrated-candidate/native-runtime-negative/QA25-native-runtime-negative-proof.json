@@ -1,0 +1,70 @@
+{
+  "schema": "player.qa25.native-runtime-negative/1",
+  "candidate_dll_sha256": "1b326f715f3d2e08d84ff6f1f08d9bd941feb27057d1b486bdeac7df60ead8b1",
+  "actual_unity_native_run": true,
+  "arena_completed": true,
+  "total_checks": 173,
+  "passed": 144,
+  "failed": 29,
+  "failure_categories": {
+    "prévia": 7,
+    "prévia terreno livre": 7,
+    "porta não se apaga": 7,
+    "portas prontas": 1,
+    "todos objetos visiveis construidos": 1,
+    "voltou do save": 6
+  },
+  "reported_mod_errors": 0,
+  "visible_objects_built": 13,
+  "visible_objects_requested": 19,
+  "missing_own_ids": [
+    910014,
+    910015,
+    910016,
+    910017,
+    910018,
+    910019
+  ],
+  "native_limited_pass_counts": {
+    "composto sólidos": 2,
+    "composto assentos nativos": 2,
+    "acesso e rotas aos assentos": 2,
+    "alinhamento abertura e porta": 2,
+    "botão: Estresse": 1,
+    "escolhas sem iniciar estresse": 1
+  },
+  "reload_failures": 6,
+  "external_cafe_reload_failures": 2,
+  "native_horn_choices_without_activation": [
+    200,
+    500
+  ],
+  "fresh_arena_save_count": 1,
+  "initial_game_test_scope": "construction only; not gameplay/full approval",
+  "native_captures_sha256": {
+    "06-910005.png": "5dd0e6660c7df773f448699a0e6a1e3449a2869ab6e774dde2dfec09d9b90f10",
+    "06-910105.png": "66364adb14eaf200dfe330c46a830584a03f219472528c71b5c98bbd9c357be9",
+    "07-composto-910006.png": "266f4df26aeaf4a45f94465ad0253f81b4546431a3aad3aaa38cf7347f4bf667",
+    "07-composto-910106.png": "47dca62b898c034c2736740e29e86c3c482e2f300f85d8c0ec0a2e1c504a05e1"
+  },
+  "parent_visual_review": "first open pot visible, repetitive wood texture obscures cabinet facades, three pots closed, stools tiny plain blocks. Native integration proven, kitchen not approved.",
+  "rollback": {
+    "old_dll_verified": true,
+    "temporary_assets_removed": true,
+    "test_saves_unchanged": true,
+    "shared_saves_unchanged": true,
+    "product_pref_values_restored": 2,
+    "product_pref_values_removed": 2,
+    "product_pref_original_bytes_equal": true
+  },
+  "native_run_elapsed_seconds": 79.03212649998022,
+  "minimum_available_gib": 16.312992095947266,
+  "process_exit": 0,
+  "raw_arena_report_sha256": "2ec1a8481789e185c5df9f30ff3bb6dca42c8bdc45153af745da252231a94e76",
+  "transaction_receipt_sha256": "99672fa00721ac1d86ad5cdfb9aa49cb86e213e085a9629d8f199c0bd879c161",
+  "minimal_pref_rollback_receipt_sha256": "0028cc414e64fdd96384839af7941dc375f603a2cd7864be3177ea14e1cc22ec",
+  "overall_result": "REPROVADO",
+  "runtime_approved_items": 0,
+  "autonomous_generation": false,
+  "neural_training": false
+}
