@@ -1,0 +1,39 @@
+{
+  "schema": "player.qa25.integration-proof/1",
+  "scope": "actual compiled Unity mod candidate, not installed or executed",
+  "preregister_sha256": "4917f0fe273e8017064cbddabd81ead675ec198021987eb179c028177c86b416",
+  "compose_proof_sha256": "361fc05e3b3334cae4af86292af08f62b03e97392b339ac2bd09a8234e5675bf",
+  "guard_proof_sha256": "e216e55f6043ee753fe56b39db7a81f51a7f6a5f69cfea9a55075905fd84c673",
+  "build_proof_sha256": "04608aa1affa059f85c7f86509edf4fd4957a4af70719077ceabce3c6a12dc1b",
+  "geometry": {
+    "parts": 89,
+    "triangles": 1616,
+    "solid": 89,
+    "untouched": 42
+  },
+  "guard_checks": 23,
+  "source_diff": {
+    "schema": "player.qa25.compile-receipt/1",
+    "dll_sha256": "1b326f715f3d2e08d84ff6f1f08d9bd941feb27057d1b486bdeac7df60ead8b1",
+    "dll_bytes": 459264,
+    "compile_errors": 0,
+    "warnings": 14,
+    "all_preexisting_warning_identity": true,
+    "unchanged_source_files": 28,
+    "changed_source_files": [
+      "Q21Kitchen.cs",
+      "RipMod.dungeon-tycoon-caveira-as.csproj"
+    ],
+    "only_selector_line_and_resource": true,
+    "source_callbacks_preserved": true,
+    "actual_player_mesh_core_solid_parts": 89,
+    "embedded_resource_exact": true,
+    "runtime": false,
+    "game_installed": false,
+    "unity_started": false,
+    "game_save_touched": false
+  },
+  "overall_result": "REPROVADO",
+  "runtime_approved": 0,
+  "root_scope": "approved integration/compile only, native visual, transform/collision and gameplay gates pending"
+}
