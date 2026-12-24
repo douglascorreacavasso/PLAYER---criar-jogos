@@ -1,0 +1,19 @@
+{
+  "base": "QA21 R13 offline project rev4 rejected",
+  "scope": "horn-only UI style; same 56x56 reference px, native square controls 60x60",
+  "gate": {
+    "size": 56,
+    "texture": 28,
+    "point_filter": true,
+    "neutral_opaque_outer_border_min": 0.9,
+    "glyph_width_fraction": [
+      0.55,
+      0.8
+    ],
+    "no_other_mode_change": true,
+    "callbacks_and_research_unchanged": true,
+    "native_runtime_render": false
+  },
+  "reference": "existing 1920x1080 native-action-200 private capture, measured research/skull/book 60x60, old horn 56x56; outer dominant native 19/39/93/61 neutral; old gold ring 237/189/69",
+  "method": "authorial RGBA tile; actual production source compiled against existing local game references, pure generator rendered; no game start"
+}
