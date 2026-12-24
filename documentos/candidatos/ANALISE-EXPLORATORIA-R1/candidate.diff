@@ -1,0 +1,45 @@
+--- before/auto_texture_lab.js
++++ candidate/auto_texture_lab.js
+@@ -37,7 +37,7 @@
+  // Select only against train; confirm heldout improvement afterwards, never assign 100% visual fidelity.
+  const best=options.slice(1).sort((a,b)=>a.train-b.train)[0],trainGain=baseline.train-best.train,holdGain=baseline.holdout-best.holdout;
+  const promoted=trainGain>.001&&holdGain>.001,chosen=promoted?best:baseline;
+- return {baseline,best,chosen,promoted,trainGain,holdGain,attempts:options.map(x=>({recipe:x.recipe,train:x.train,holdout:x.holdout})),proposed,delight:{method:delighted.method,meanLogCorrection:delighted.meanLogCorrection,clippedFraction:delighted.clippedFraction,scope:delighted.scope},feedbackApplied:!!feedback};
++ return {baseline,best,chosen,promoted,statistical_gate_passed:promoted,promotion_authorized:false,trainGain,holdGain,attempts:options.map(x=>({recipe:x.recipe,train:x.train,holdout:x.holdout})),proposed,delight:{method:delighted.method,meanLogCorrection:delighted.meanLogCorrection,clippedFraction:delighted.clippedFraction,scope:delighted.scope},feedbackApplied:!!feedback};
+ }
+ async function png(name,recipe,map="albedo",size=64){
+  const result=await P.encode(T,recipe,size,map,{rows:8});const bytes=Buffer.concat(result.parts.map(x=>Buffer.from(x)));fs.writeFileSync(path.join(q,name),bytes);return {name,sha256:sha(bytes),width:size,height:size,bytes:bytes.length}
+@@ -76,7 +76,7 @@
+    const id=sha(Buffer.from(JSON.stringify(f)));if(s.feedback_rounds[id])return s;const records=[];
+    for(const entry of f.feedback){if(!["review","approved","rejected"].includes(entry.verdict))throw Error("invalid verdict");const old=jobs.find(j=>j.type==="reference"&&j.key===entry.id);if(!old)continue;
+     const fitResult=fit(old.obs,entry),key=old.key+"-fb-"+id.slice(0,8);const preview=await png(key+"-albedo.png",fitResult.chosen.recipe);
+-    records.push({source:old.key,origin:f.origin==="synthetic_test"?"synthetic_test":"local_unverified",verdict:entry.verdict,adjustment:entry.adjustment,selected:fitResult.chosen.recipe,attempts:fitResult.attempts,promoted:fitResult.promoted,preview,train:fitResult.chosen.train,holdout:fitResult.chosen.holdout,scope:"feedback proposal, user approval separate"});
++    records.push({source:old.key,origin:f.origin==="synthetic_test"?"synthetic_test":"local_unverified",verdict:entry.verdict,adjustment:entry.adjustment,selected:fitResult.chosen.recipe,attempts:fitResult.attempts,promoted:fitResult.promoted,preview,train:fitResult.chosen.train,holdout:fitResult.chosen.holdout,statistical_gate_passed:fitResult.statistical_gate_passed,promotion_authorized:false,scope:"feedback proposal, user approval separate"});
+    }
+    s.feedback_rounds[id]=records;atomic(stateFile,s);
+   }
+@@ -85,7 +85,7 @@
+     if(j.type==="reference"){
+      const f=fit(j.obs),key=j.key;
+      const chosenPreview=await png(key+"-chosen.png",f.chosen.recipe),baselinePreview=await png(key+"-baseline.png",f.baseline.recipe);
+-     s.jobs[key]={status:"review",type:j.type,observation:j.obs,baseline:{recipe:f.baseline.recipe,train:f.baseline.train,holdout:f.baseline.holdout,preview:baselinePreview},candidate:{recipe:f.best.recipe,train:f.best.train,holdout:f.best.holdout},selected:{recipe:f.chosen.recipe,train:f.chosen.train,holdout:f.chosen.holdout,preview:chosenPreview},promoted:f.promoted,trainGain:f.trainGain,holdGain:f.holdGain,attempts:f.attempts,proposals:f.proposed,delight:f.delight,maps:await mapAudit(f.chosen.recipe,key+"-selected"),physicalMeasured:false,scope:"descriptor comparison of unregistered scene proxy; no pixel fidelity or material measurement"};
++     s.jobs[key]={status:"review",type:j.type,observation:j.obs,baseline:{recipe:f.baseline.recipe,train:f.baseline.train,holdout:f.baseline.holdout,preview:baselinePreview},candidate:{recipe:f.best.recipe,train:f.best.train,holdout:f.best.holdout},selected:{recipe:f.chosen.recipe,train:f.chosen.train,holdout:f.chosen.holdout,preview:chosenPreview},promoted:f.promoted,trainGain:f.trainGain,holdGain:f.holdGain,attempts:f.attempts,proposals:f.proposed,delight:f.delight,maps:await mapAudit(f.chosen.recipe,key+"-selected"),statistical_gate_passed:f.statistical_gate_passed,promotion_authorized:false,physicalMeasured:false,scope:"descriptor comparison of unregistered scene proxy; no pixel fidelity or material measurement"};
+     }else{
+      const p=T.preset(j.kind,j.level,42),maps=await mapAudit(p,j.key);
+      s.jobs[j.key]={status:"catalog_generated",type:j.type,kind:j.kind,level:j.level,recipe:p,maps,physicalMeasured:false,scope:"procedural reference-free candidate; no matching reference claim"};
+@@ -101,5 +101,14 @@
+   console.log(JSON.stringify(counts));return s;
+  }finally{if(fd!==undefined){fs.closeSync(fd);fs.unlinkSync(lock)}}
+ }
+-module.exports={fit,descriptor,trial};
++function explorationPage(job,offset=0,limit=16){
++ if(!job||!Array.isArray(job.attempts)||!Number.isInteger(offset)||offset<0||offset>job.attempts.length||!Number.isInteger(limit)||limit<1||limit>64)throw Error('Invalid analysis page');
++ const total=job.attempts.length;return {namespace:'material-exploration',total,items:job.attempts.slice(offset,offset+limit),next:offset+limit<total?offset+limit:null,statistical_gate_passed:!!(job.statistical_gate_passed??job.promoted),promotion_authorized:false};
++}
++function exploreRecipes(obs,recipes){
++ if(!Array.isArray(recipes)||recipes.length<1||recipes.length>64)throw Error('Batch 1..64 proposals, call again to continue');
++ const target=descriptor(rgba(obs.id,'train'));
++ return {namespace:'development-only',attempts:recipes.map(recipe=>{const normalized=T.normalize(recipe),d=descriptor(T.render(normalized,64,'albedo'));return {recipe:normalized,train:R.compare(d,target)}}),holdout_accessed:false,promotion_authorized:false};
++}
++module.exports={fit,descriptor,trial,explorationPage,exploreRecipes};
+ if(require.main===module)run(Number(process.argv[2]||30),process.argv.slice(3).find(x=>!x.startsWith("--"))||null,process.argv.includes("--recover"),process.argv.includes("--retry-errors")).catch(e=>{console.error(e.message);process.exitCode=1});
