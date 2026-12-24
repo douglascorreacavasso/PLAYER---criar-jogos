@@ -1,0 +1,60 @@
+{
+  "scope": "old capture measured; B actual compiled C# generator preview, not Unity rendering",
+  "measurements": {
+    "Nativo: pesquisa": {
+      "size": [
+        60,
+        60
+      ],
+      "opaque_border_neutral_ratio": 0.8682
+    },
+    "Nativo: caveira": {
+      "size": [
+        60,
+        60
+      ],
+      "opaque_border_neutral_ratio": 0.9927
+    },
+    "Nativo: livro": {
+      "size": [
+        60,
+        60
+      ],
+      "opaque_border_neutral_ratio": 0.8573
+    },
+    "A: corneta atual (Unity)": {
+      "size": [
+        56,
+        56
+      ],
+      "opaque_border_neutral_ratio": 0.0059
+    },
+    "B: corneta C# (preview)": {
+      "size": [
+        56,
+        56
+      ],
+      "opaque_border_neutral_ratio": 1.0
+    }
+  },
+  "glyph_width_fraction": 0.5714285714285714,
+  "raw_sha256": "e77ff2833570028ca1955d2d9547f5aea612f10217bbddedaf9fb6aa4a327571",
+  "gates": {
+    "design_size_56": true,
+    "texture_28": true,
+    "border_neutral_min": true,
+    "glyph_width_range": true,
+    "design_ratio_native": 0.9333333333333333,
+    "callbacks_and_research_exact_diff": true,
+    "other_cs_sources_byte_identical": true,
+    "point_filter_and_clamp": true,
+    "compile_errors": 0,
+    "warnings_preexisting": 14,
+    "warning_identities_equal": true
+  },
+  "candidate_binary_sha256": "d46039424eecf04148718cf6112556e664490006771a1504b4702512deffb8f7",
+  "installed_game_changed": false,
+  "game_started": false,
+  "autonomous_generation": false,
+  "native_runtime_gate": false
+}
