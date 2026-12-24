@@ -1,0 +1,798 @@
+{
+  "schema": "player.qa27.preview-diagnostic/1",
+  "verdict": "REJECTED",
+  "scope": "actual native preview diagnostics only; no product behavior changes",
+  "baseline_commit": "fddbb3ffeb79d38c22d2ae1dcde1afe0d8c4cc21",
+  "checks": {
+    "total": 75,
+    "pass": 37,
+    "fail": 38,
+    "errors": 0,
+    "completed": true
+  },
+  "samples": [
+    {
+      "fixture": 910005,
+      "case": "shared-match",
+      "stage": "instant",
+      "requestedCell": [
+        18,
+        9
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        18,
+        9
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": true,
+      "inBounds": true,
+      "free": false,
+      "sharedEligible": true,
+      "doorMatches": true,
+      "overlap": false,
+      "alignment": 0.6233722,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "shared-match",
+      "stage": "frame1",
+      "requestedCell": [
+        18,
+        9
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "shared-match",
+      "stage": "frame2",
+      "requestedCell": [
+        18,
+        9
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "isolated-free",
+      "stage": "instant",
+      "requestedCell": [
+        0,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        0,
+        0
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.623374045,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "isolated-free",
+      "stage": "frame1",
+      "requestedCell": [
+        0,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "isolated-free",
+      "stage": "frame2",
+      "requestedCell": [
+        0,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "overlap",
+      "stage": "instant",
+      "requestedCell": [
+        17,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        17,
+        0
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": false,
+      "inBounds": true,
+      "free": false,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": true,
+      "alignment": 0.623372,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "overlap",
+      "stage": "frame1",
+      "requestedCell": [
+        17,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "overlap",
+      "stage": "frame2",
+      "requestedCell": [
+        17,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "out-of-grid",
+      "stage": "instant",
+      "requestedCell": [
+        49,
+        49
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        49,
+        49
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": false,
+      "inBounds": false,
+      "free": false,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.623372436,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "out-of-grid",
+      "stage": "frame1",
+      "requestedCell": [
+        49,
+        49
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "out-of-grid",
+      "stage": "frame2",
+      "requestedCell": [
+        49,
+        49
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "shared-wrong-door",
+      "stage": "instant",
+      "requestedCell": [
+        16,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        16,
+        0
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": false,
+      "inBounds": true,
+      "free": false,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.623372,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "shared-wrong-door",
+      "stage": "frame1",
+      "requestedCell": [
+        16,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910005,
+      "case": "shared-wrong-door",
+      "stage": "frame2",
+      "requestedCell": [
+        16,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        14,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.0846714154,
+      "enabledRenderers": 89
+    },
+    {
+      "fixture": 910013,
+      "case": "shared-match",
+      "stage": "instant",
+      "requestedCell": [
+        19,
+        32
+      ],
+      "requestedAngle": 90,
+      "actualCell": [
+        19,
+        32
+      ],
+      "actualAngle": 90,
+      "poseExact": true,
+      "valid": true,
+      "inBounds": true,
+      "free": false,
+      "sharedEligible": true,
+      "doorMatches": true,
+      "overlap": false,
+      "alignment": 16.646822,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "shared-match",
+      "stage": "frame1",
+      "requestedCell": [
+        19,
+        32
+      ],
+      "requestedAngle": 90,
+      "actualCell": [
+        14,
+        32
+      ],
+      "actualAngle": 90,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 17.3398457,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "shared-match",
+      "stage": "frame2",
+      "requestedCell": [
+        19,
+        32
+      ],
+      "requestedAngle": 90,
+      "actualCell": [
+        14,
+        32
+      ],
+      "actualAngle": 90,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 17.3398457,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "isolated-free",
+      "stage": "instant",
+      "requestedCell": [
+        0,
+        10
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        0,
+        10
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.68846947,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "isolated-free",
+      "stage": "frame1",
+      "requestedCell": [
+        0,
+        10
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        5,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.165894225,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "isolated-free",
+      "stage": "frame2",
+      "requestedCell": [
+        0,
+        10
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        5,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.165894225,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "overlap",
+      "stage": "instant",
+      "requestedCell": [
+        0,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        0,
+        0
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": false,
+      "inBounds": true,
+      "free": false,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": true,
+      "alignment": 0.68846947,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "overlap",
+      "stage": "frame1",
+      "requestedCell": [
+        0,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        5,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.165894225,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "overlap",
+      "stage": "frame2",
+      "requestedCell": [
+        0,
+        0
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        5,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.165894225,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "out-of-grid",
+      "stage": "instant",
+      "requestedCell": [
+        49,
+        49
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        49,
+        49
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": false,
+      "inBounds": false,
+      "free": false,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.6884719,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "out-of-grid",
+      "stage": "frame1",
+      "requestedCell": [
+        49,
+        49
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        5,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.165894225,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "out-of-grid",
+      "stage": "frame2",
+      "requestedCell": [
+        49,
+        49
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        5,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.165894225,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "shared-wrong-door",
+      "stage": "instant",
+      "requestedCell": [
+        0,
+        9
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        0,
+        9
+      ],
+      "actualAngle": 0,
+      "poseExact": true,
+      "valid": true,
+      "inBounds": true,
+      "free": false,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.68846947,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "shared-wrong-door",
+      "stage": "frame1",
+      "requestedCell": [
+        0,
+        9
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        5,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.165894225,
+      "enabledRenderers": 6
+    },
+    {
+      "fixture": 910013,
+      "case": "shared-wrong-door",
+      "stage": "frame2",
+      "requestedCell": [
+        0,
+        9
+      ],
+      "requestedAngle": 0,
+      "actualCell": [
+        5,
+        19
+      ],
+      "actualAngle": 0,
+      "poseExact": false,
+      "valid": false,
+      "inBounds": true,
+      "free": true,
+      "sharedEligible": false,
+      "doorMatches": false,
+      "overlap": false,
+      "alignment": 0.165894225,
+      "enabledRenderers": 6
+    }
+  ],
+  "raw_hashes": {
+    "transaction-receipt-sanitized.json": "aa658e183968a4ea112a2747e06f539026f328366d5f84b8b6b687643f5a731a",
+    "fresh-arena/arena-relatorio.json": "78b382d8f382816bcb20b3885a2e474a80a25eee016d962f2feecabc5974a84c",
+    "prefs-rollback-receipt-sanitized.json": "5e5185626f804f4fe29cb79fe3e633042913d5dba6d3b366a00e6a5c6898678c"
+  },
+  "transaction": {
+    "schema": "player.qa27.native-transaction/1",
+    "old_dll_sha": "2894119bb5c5368c601503728646aa2e4cbbf4769de0b9156a8079e97cc3970b",
+    "candidate_dll_sha": "92c5b9c23f4e09e7e023bf4a4f17de3916f9a5f61cc5ed8c33a6eb15ec2a2ef4",
+    "game_exe_sha": "dc3a6658a95e8a97c368b6993b57cb058fa4ea5155b68fdc4cb37dae17708261",
+    "fresh_save_isolation_seen": true,
+    "candidate_tag_seen": true,
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_s": 20.34568050003145,
+    "minimum_available_gib": 16.33444595336914,
+    "rollback_verified": true,
+    "created_assets_removed": true,
+    "test_saves_before_count": 6,
+    "test_save_hashes_unchanged": true,
+    "shared_saves_before_count": 6,
+    "shared_save_hashes_unchanged": true,
+    "shared_prefs_unchanged": false,
+    "arena_report_exists": true,
+    "isolated_arena_save_count": 0,
+    "scope": "focused QA27 two native previews, no build/delete/save; no direct user-save write or active purchases; no full-game approval"
+  },
+  "prefs_rollback": {
+    "schema": "player.qa27.product-prefs-minimal-rollback/1",
+    "scope": "exact four test-caused values only",
+    "original_values_restored": 2,
+    "new_values_removed": 2,
+    "current_matched_postrun": true,
+    "no_game_process": true,
+    "registry_import_exit": 0,
+    "canonical_original_equal": true,
+    "byte_original_equal": true,
+    "before_sha256": "5607f02f3b0bc256cb9711ab436c5701ba74240fc7776d6d4cdbb04b780e2a4a",
+    "after_run_sha256": "0f3b67f9c990f20bb87929467e67307b24fea501548dfd5294b99e23ab672a9a",
+    "after_rollback_sha256": "5607f02f3b0bc256cb9711ab436c5701ba74240fc7776d6d4cdbb04b780e2a4a"
+  },
+  "compiler": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 14,
+    "seconds": 3.56,
+    "dll_sha256": "92c5b9c23f4e09e7e023bf4a4f17de3916f9a5f61cc5ed8c33a6eb15ec2a2ef4"
+  },
+  "prior_global": {
+    "approved": 0,
+    "rejected_or_unverified": 47,
+    "QA25_pass": 144,
+    "QA25_total": 173,
+    "QA26_focused_pass": 39,
+    "QA26_focused_total": 39
+  },
+  "limits": [
+    "30 samples; 10 requested poses exact instantly, 20 off-pose at later frames",
+    "corridor shared-match instant alignment 16.647 squares; stale highlight vs geometry unresolved",
+    "corridor isolated-free native false on one exact instant; no broad inference",
+    "only initial game screenshot private; no native preview screenshot",
+    "no fix, no install, no saved game changes or promotion"
+  ]
+}
