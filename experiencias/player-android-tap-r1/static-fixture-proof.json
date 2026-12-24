@@ -1,0 +1,20 @@
+{
+  "min_sdk": 23,
+  "signature_schemes": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "entries": [
+    "AndroidManifest.xml",
+    "classes.dex",
+    "resources.arsc",
+    "META-INF signature metadata"
+  ],
+  "scope": "author fixture only",
+  "sha256": "D940499BF6626FE69F347D2EAB3A4DC08E08058EB3567B229CF71FED1A913985",
+  "target_sdk": 35,
+  "apksigner_verified": true,
+  "package": "com.player.lab.tap",
+  "permissions": []
+}

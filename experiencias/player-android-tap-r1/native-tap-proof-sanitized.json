@@ -1,0 +1,317 @@
+{
+  "checks": [
+    {
+      "check": "independent native accessibility READY state",
+      "ok": true
+    },
+    {
+      "check": "real PNG framebuffer verified",
+      "ok": true
+    },
+    {
+      "check": "wrong framebuffer ID refused",
+      "ok": true
+    },
+    {
+      "check": "unconfirmed input refused",
+      "ok": true
+    },
+    {
+      "check": "out-of-bounds input refused",
+      "ok": true
+    },
+    {
+      "check": "native tap delivered",
+      "ok": true
+    },
+    {
+      "check": "replay refused after tap",
+      "ok": true
+    },
+    {
+      "check": "independent native accessibility VERIFIED state",
+      "ok": true
+    },
+    {
+      "check": "real PNG framebuffer verified",
+      "ok": true
+    },
+    {
+      "check": "framebuffer changed in response to tap",
+      "ok": true
+    },
+    {
+      "check": "expired framebuffer ID refused",
+      "ok": true
+    },
+    {
+      "check": "private session removed; SDK preserved",
+      "ok": true
+    }
+  ],
+  "events": [
+    {
+      "action": "managed-preflight",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "ready-to-create-managed-avd",
+        "blockers": [],
+        "tools": {
+          "adb": true,
+          "emulator": true,
+          "avdmanager": true,
+          "sdkmanager": true,
+          "apkanalyzer": true,
+          "apksigner": true
+        },
+        "adb_version_probe_verified": true,
+        "host_abi": "x86_64",
+        "image": {
+          "package": "system-images;android-35;default;x86_64",
+          "api": 35,
+          "abi": "x86_64"
+        },
+        "acceleration": "available",
+        "existing_sdk_license_file_detected": true,
+        "license_acceptance_verified": false,
+        "free_ram_gib": 16.43,
+        "free_disk_gib": 499.06,
+        "budget": {
+          "ram_mb": 2048,
+          "cores": 2,
+          "data_partition_mb": 1536,
+          "minimum_free_disk_gib": 12,
+          "session_cache_cap_gib": 8
+        },
+        "provision_plan": {
+          "packages": [
+            "emulator",
+            "platform-tools",
+            "cmdline-tools;19.0",
+            "build-tools;36.0.0",
+            "system-images;android-35;default;x86_64"
+          ],
+          "sdkmanager_required": true,
+          "missing_components": false,
+          "download_automatic": false,
+          "license_acceptance_automatic": false,
+          "google_play": false,
+          "requires_official_sdkmanager_catalog_and_current_license_confirmation": true
+        },
+        "android_real_transport": false
+      }
+    },
+    {
+      "action": "managed-start",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "project": "native-tap-qa",
+        "seq": 1,
+        "action": "managed-start",
+        "state": "verified-avd",
+        "android_real_transport": true,
+        "sdk": "35",
+        "google_play": false,
+        "budget": {
+          "ram_mb": 2048,
+          "cores": 2,
+          "data_partition_mb": 1536,
+          "minimum_free_disk_gib": 12,
+          "session_cache_cap_gib": 8
+        }
+      }
+    },
+    {
+      "action": "stage",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "staged-not-installed",
+        "apk": {
+          "package": "com.player.lab.tap",
+          "sha256": "d940499bf6626fe69f347d2eab3a4dc08e08058eb3567b229cf71fed1a913985",
+          "signers": [
+            "6c780ba7ab23e2e9379714aa731a0d058dad9c6ad2cf6773350e051b915fc367"
+          ],
+          "size": 8595,
+          "authorization": "operator-declared-authorized",
+          "signature_validated": true,
+          "publisher_identity_verified": false
+        }
+      }
+    },
+    {
+      "action": "install",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "cacad08268b7ed55b64ca86d",
+        "seq": 3,
+        "action": "install",
+        "state": "verified-installed",
+        "utc_epoch": 1798124835,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.tap",
+        "apk_sha256": "d940499bf6626fe69f347d2eab3a4dc08e08058eb3567b229cf71fed1a913985",
+        "signers": [
+          "6c780ba7ab23e2e9379714aa731a0d058dad9c6ad2cf6773350e051b915fc367"
+        ],
+        "android_real_transport": true,
+        "temporary_apk_removed": true
+      }
+    },
+    {
+      "action": "launch",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "cacad08268b7ed55b64ca86d",
+        "seq": 4,
+        "action": "launch",
+        "state": "started",
+        "utc_epoch": 1798124836,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.tap",
+        "android_real_transport": true,
+        "notice": "Início observado pelo ADB; não prova jogabilidade."
+      }
+    },
+    {
+      "action": "screen",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "live-screen",
+        "width": 1080,
+        "height": 1920,
+        "stored": false,
+        "android_real_transport": true
+      },
+      "png_sha256": "3c8b73d713a1e78700ff80cbe030aa7ffc4d2ba29bc90fc7b11f21b84373afb3",
+      "byte_count": 25891
+    },
+    {
+      "action": "screen-tap",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-coordinate"
+      }
+    },
+    {
+      "action": "screen-tap",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-coordinate"
+      }
+    },
+    {
+      "action": "screen-tap",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-coordinate"
+      }
+    },
+    {
+      "action": "screen-tap",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "tap-sent",
+        "android_real_transport": true,
+        "notice": "Entrada enviada; ainda não prova resposta do app."
+      }
+    },
+    {
+      "action": "screen-tap",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "fresh-screen-required"
+      }
+    },
+    {
+      "action": "screen",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "live-screen",
+        "width": 1080,
+        "height": 1920,
+        "stored": false,
+        "android_real_transport": true
+      },
+      "png_sha256": "bf46990df066cf14224282dbc0a53a81329af8b2f563f716e38e6bca4f95a61e",
+      "byte_count": 27741
+    },
+    {
+      "action": "screen-tap",
+      "status": 422,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "state": "blocked",
+        "error": "invalid-or-stale-screen-coordinate"
+      }
+    },
+    {
+      "action": "uninstall",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "session": "cacad08268b7ed55b64ca86d",
+        "seq": 5,
+        "action": "uninstall",
+        "state": "verified-removed",
+        "utc_epoch": 1798124866,
+        "transport_kind": "adb-sdk",
+        "package": "com.player.lab.tap",
+        "android_real_transport": true
+      }
+    },
+    {
+      "action": "managed-stop",
+      "status": 200,
+      "body": {
+        "schema": "player.android.runtime/1",
+        "project": "native-tap-qa",
+        "seq": 2,
+        "action": "managed-stop",
+        "state": "private-session-removed",
+        "remaining_cache_sdk_preserved": true
+      }
+    }
+  ],
+  "scope": "native framebuffer/tap, own disposable AOSP fixture only; no screenshot stored, no audio, no commercial APK",
+  "frame_comparison": {
+    "before_sha256": "3c8b73d713a1e78700ff80cbe030aa7ffc4d2ba29bc90fc7b11f21b84373afb3",
+    "after_sha256": "bf46990df066cf14224282dbc0a53a81329af8b2f563f716e38e6bca4f95a61e",
+    "mean_abs_rgb_difference_64x64": 141.60603841145834,
+    "before_dimensions": [
+      1080,
+      1920
+    ],
+    "after_dimensions": [
+      1080,
+      1920
+    ],
+    "frames_stored": false
+  },
+  "cleanup": {
+    "schema": "player.android.runtime/1",
+    "project": "native-tap-qa",
+    "seq": 2,
+    "action": "managed-stop",
+    "state": "private-session-removed",
+    "remaining_cache_sdk_preserved": true
+  },
+  "passed": 12,
+  "total": 12
+}
