@@ -1,0 +1,1 @@
+  if(Environment.GetCommandLineArgs().Contains("-ripQA28Preview")){yield return Etapa("QA28 native cursor and highlight diagnostic",()=>Q28Preview.Run(this),100);yield return Fim();yield break;}
