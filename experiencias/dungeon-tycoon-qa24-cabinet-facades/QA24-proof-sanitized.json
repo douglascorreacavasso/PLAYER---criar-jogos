@@ -1,0 +1,125 @@
+{
+  "schema": "player.qa24.cabinet-review-proof/1",
+  "scope": "six cabinet facades only; root visual approval limited, no kitchen/runtime approval",
+  "preregister_sha256": "5ae0d7ae482e55a84877bf802cf4854074af67e0c5b74657d66dca8144ad3329",
+  "recipe_sha256": "885b97109818d9d9b6a6076ce4566daa6e3b637dc46eb0f8226a5aeab9458d8a",
+  "visual": {
+    "schema": "player.qa24.visual-proof/1",
+    "groups": [
+      {
+        "group": 1,
+        "before_triangles": 48,
+        "after_triangles": 104,
+        "components": 6,
+        "within_envelope": true,
+        "top_height_preserved": true,
+        "body_center_preserved": true,
+        "functional_changes": false
+      },
+      {
+        "group": 2,
+        "before_triangles": 48,
+        "after_triangles": 104,
+        "components": 6,
+        "within_envelope": true,
+        "top_height_preserved": true,
+        "body_center_preserved": true,
+        "functional_changes": false
+      },
+      {
+        "group": 3,
+        "before_triangles": 48,
+        "after_triangles": 104,
+        "components": 6,
+        "within_envelope": true,
+        "top_height_preserved": true,
+        "body_center_preserved": true,
+        "functional_changes": false
+      },
+      {
+        "group": 4,
+        "before_triangles": 24,
+        "after_triangles": 104,
+        "components": 6,
+        "within_envelope": true,
+        "top_height_preserved": true,
+        "body_center_preserved": true,
+        "functional_changes": false
+      },
+      {
+        "group": 5,
+        "before_triangles": 48,
+        "after_triangles": 104,
+        "components": 6,
+        "within_envelope": true,
+        "top_height_preserved": true,
+        "body_center_preserved": true,
+        "functional_changes": false
+      },
+      {
+        "group": 6,
+        "before_triangles": 48,
+        "after_triangles": 104,
+        "components": 6,
+        "within_envelope": true,
+        "top_height_preserved": true,
+        "body_center_preserved": true,
+        "functional_changes": false
+      }
+    ],
+    "face_visibility": [
+      {
+        "group": 1,
+        "panel_pixels": 7275,
+        "handle_pixels": 180
+      },
+      {
+        "group": 2,
+        "panel_pixels": 5855,
+        "handle_pixels": 156
+      },
+      {
+        "group": 3,
+        "panel_pixels": 5737,
+        "handle_pixels": 158
+      },
+      {
+        "group": 4,
+        "panel_pixels": 7023,
+        "handle_pixels": 173
+      },
+      {
+        "group": 5,
+        "panel_pixels": 5737,
+        "handle_pixels": 158
+      },
+      {
+        "group": 6,
+        "panel_pixels": 14443,
+        "handle_pixels": 353
+      }
+    ],
+    "all_front_panels_visible": true,
+    "all_handles_visible": true,
+    "native_analogue": "Shelf (114 tris, 1 part; material/visual vocabulary only)",
+    "source_sha_unchanged": true,
+    "source_sha256": "87ce7fdf14e9fbd2bdc7afeb030c406a3a1faf16d1cada8f2ef7b1f9d16237cb",
+    "proposal_sha256": "09fc2e8342946a8a7f2e933627702792cd54fd58c4f668363c7560536f16f228",
+    "sheet_sha256": "0bf2f57a6224d9ff085ec374c03707bdc26de1d58ba4276e23c8d44635965b7e",
+    "scope": "six separate cabinet proposals; no actual kitchen integration or collision certification, no Unity runtime, no new functional/decorative items beyond facade, no game/save mutation"
+  },
+  "actual_player_mesh": {
+    "actualPlayerMeshCore": true,
+    "components": 36,
+    "totalTriangles": 624,
+    "allClosed": true,
+    "zeroDegenerate": true,
+    "zeroNonmanifold": true,
+    "zeroWinding": true
+  },
+  "parent_visual_review": "improved chamfer, drawer and doors readable; still flat and repetitive, not equivalent to native shelf or complete kitchen",
+  "parser_compile": "not performed: no new parser/runtime contract, unchanged rip-modelo/1 schema, no integration",
+  "qa22_qa23_untouched": true,
+  "overall_result": "REPROVADO",
+  "runtime_approved": 0
+}
