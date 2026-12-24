@@ -1,0 +1,36 @@
+{
+  "schema": "player.qa25.compose-proof/1",
+  "before_parts": 74,
+  "before_triangles": 1048,
+  "after_parts": 89,
+  "after_triangles": 1616,
+  "untouched_primitives": 42,
+  "untouched_material_indices_and_bytes": true,
+  "untouched_order": true,
+  "same_identity_root": true,
+  "new_geometry_within_previous_envelopes": true,
+  "top_height_preserved_all_cabinets": true,
+  "room_blocker_checks": [
+    {
+      "id": 910005,
+      "blockers": 11,
+      "seats": 4,
+      "all_7_groups_in_existing_blockers": true
+    },
+    {
+      "id": 910006,
+      "blockers": 11,
+      "seats": 4,
+      "all_7_groups_in_existing_blockers": true
+    }
+  ],
+  "new_functional_objects": 0,
+  "scope": "authorial proposal, no collision/runtime validation",
+  "pins": {
+    "original": "87ce7fdf14e9fbd2bdc7afeb030c406a3a1faf16d1cada8f2ef7b1f9d16237cb",
+    "flat": "39b4087ae04428c101da9d25bb7b4c3346d943acc96f99fb9de8d7be63d5a68a",
+    "stove": "738ef3ae739e2c86fceb857bfa0696db4335cbf5926ecb242f4afd97b12e6115",
+    "cabinets": "09fc2e8342946a8a7f2e933627702792cd54fd58c4f668363c7560536f16f228",
+    "result": "5809928792a86b4078e789257fa3b76f355d530a6e7c4a0ac9596da2c5fc9263"
+  }
+}
