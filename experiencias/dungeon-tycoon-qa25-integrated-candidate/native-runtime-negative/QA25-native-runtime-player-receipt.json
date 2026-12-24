@@ -1,0 +1,18 @@
+{
+  "schema": "player-native-project-store-receipt/1",
+  "project_id": "dungeon-tycoon-player-qa21",
+  "previous_revision": 8,
+  "revision": 9,
+  "prior_sha256": "374b0d673238fcae281954486c6d02bbfa696362bbaffc50d7148d5279f8854a",
+  "after_sha256": "24900e0bd701b445bb6cb56d9547fc3b6a79bfc08fc66e6eced328d9e002ae4b",
+  "saved": true,
+  "readback": true,
+  "previous_revision_preserved": true,
+  "actual_player_project_store": true,
+  "profile": "isolated E candidate, not installed user profile",
+  "native_runtime_attempted": true,
+  "items": 47,
+  "runtime_approved": 0,
+  "overall_result": "REPROVADO",
+  "proof_sha256": "09c900a7356762bf39c1b5c730a07de19e50c0417d15bfbf3cc7765bd68a2646"
+}
