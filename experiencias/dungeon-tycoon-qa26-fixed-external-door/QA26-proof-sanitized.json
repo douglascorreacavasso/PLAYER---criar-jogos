@@ -1,0 +1,89 @@
+{
+  "schema": "player.qa26.native-fixed-door-limited/1",
+  "scope": "two fixed external cafe doors fresh isolated native construction and reload only, no full game approval",
+  "candidate_dll_sha256": "5543aa84d1b652b8bdfe6e36d983477556e7e3c4fe66b63c06715e2c85dd63be",
+  "candidate_dll_bytes": 475136,
+  "qa25_resource_unchanged_sha256": "5809928792a86b4078e789257fa3b76f355d530a6e7c4a0ac9596da2c5fc9263",
+  "source_unchanged_count": 31,
+  "source_changed": [
+    "Arena.cs",
+    "Salas.cs"
+  ],
+  "source_new": [
+    "Q26DoorLedger.cs",
+    "Q26DoorOwnership.cs"
+  ],
+  "compile_errors": 0,
+  "preexisting_warnings": 14,
+  "native_metadata_contract": "WorldObject.guid LHSerializable; DungeonObjects.Save writes id/guid/movedTimes/buildPos; native Load restores movedTimes and loads by persisted GUID. Local native metadata inspected not executed or published.",
+  "ledger_pure_checks": 22,
+  "policy_cases": 192,
+  "count_bound_checks": 2,
+  "exact_durable_ledger_entries": 2,
+  "native_checks": 39,
+  "native_passed": 39,
+  "native_failed": 0,
+  "actual_native_room_ids": [
+    910005,
+    910105
+  ],
+  "all_focused_qa26_checks": {
+    "QA26 native build 910005": true,
+    "QA26 before sala 910005": true,
+    "QA26 before decor 910005": true,
+    "QA26 before portas 910005": true,
+    "QA26 before descanso unico 910005": true,
+    "QA26 explicit owned door 910005": true,
+    "QA26 delete before save 910005": true,
+    "QA26 native build 910105": true,
+    "QA26 before sala 910105": true,
+    "QA26 before decor 910105": true,
+    "QA26 before portas 910105": true,
+    "QA26 before descanso unico 910105": true,
+    "QA26 explicit owned door 910105": true,
+    "QA26 delete before save 910105": true,
+    "QA26 isolated one save": true,
+    "QA26 after sala 910005": true,
+    "QA26 after decor 910005": true,
+    "QA26 after portas 910005": true,
+    "QA26 after descanso unico 910005": true,
+    "QA26 persisted room GUID 910005": true,
+    "QA26 durable owner after load 910005": true,
+    "QA26 delete after load 910005": true,
+    "QA26 after sala 910105": true,
+    "QA26 after decor 910105": true,
+    "QA26 after portas 910105": true,
+    "QA26 after descanso unico 910105": true,
+    "QA26 persisted room GUID 910105": true,
+    "QA26 durable owner after load 910105": true,
+    "QA26 delete after load 910105": true
+  },
+  "native_capture_hashes": {
+    "qa26-before-910005.png": "f8b8fb02151f5ff6bade3e887b1ff965a448c0f8d60407b086d2c87736605195",
+    "qa26-before-910105.png": "85c332b0aaeee0620b05407def7a851880cf6444656c73c3d5557fbd87c97ca1",
+    "qa26-after-910005.png": "be3872a70da58bddb58a31f2b747d47613169b3eb6851a48b911ab10d183671c",
+    "qa26-after-910105.png": "10db9f498ab0326303b95b528b8c7c9e240280d532ea0b16f1c20fda7ba2a652"
+  },
+  "native_negative_control_scope": "ordinary, moved, unowned, compound fail-open modeled in pure policy tests only, not clicked in this native run",
+  "original_qa25_broad_runtime_negative_preserved": true,
+  "rollback": {
+    "test_dll_original": true,
+    "temporary_assets_removed": true,
+    "test_saves_same": true,
+    "shared_saves_same": true,
+    "product_prefs_original_bytes": true,
+    "isolated_save_count": 1
+  },
+  "elapsed_s": 39.525952199997846,
+  "min_available_gib": 16.16080093383789,
+  "exit_code": 0,
+  "proof_hashes": {
+    "ledger": "f4d2952262028dc216f19178f0d2856d8c2d7c412a0b20aeec9d245d702d0a6e",
+    "bound": "2d66602fd5b7e0e2ebfc08d548b695662b1ccc5fc60d12a660b1ba4aa279f349",
+    "native_arena_raw": "95933d319ef1e4e62e05793ab3956a7f76f3e3cd7076f5c7f6fa2378d5aed890",
+    "transaction": "419ea261abc6655ca81ccad0f7cca3152bdeb45bcc40f5e872bd1b973c14b86b",
+    "prefs_rollback": "5eb798f9b4245614bde7f0b3bfe0665873e94d23281bba291c7c997a15ffd49b"
+  },
+  "overall_result": "REPROVADO",
+  "overall_runtime_approved_items": 0
+}
