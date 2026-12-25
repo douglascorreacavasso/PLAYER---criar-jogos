@@ -1,0 +1,1543 @@
+{
+  "schema": "player.responsive.edge.r2",
+  "base": "640fb66b91de70b6da561c95a9d715161f82d306",
+  "pins": {
+    "PROGRAMA_V1/web/app.js": "3868e3db174b7543d7ec6f86cac6ca3042ad66cc",
+    "PROGRAMA_V1/web/assets/voxel-r31/bricks.png": "f6f38983b747ee97f158d91cb002e0cba94c733d",
+    "PROGRAMA_V1/web/assets/voxel-r31/clay.png": "a86f2e0aaefad7f4bd0e6259be3bebf5b458c95c",
+    "PROGRAMA_V1/web/assets/voxel-r31/ice.png": "52e3ca362129767499aebce71fc844e580796465",
+    "PROGRAMA_V1/web/assets/voxel-r31/lava.png": "fb2ed038f2a73bdb48c21de3dddc0f78a64d0c1a",
+    "PROGRAMA_V1/web/assets/voxel-r31/oak_planks.png": "732192826ea16012af8da09125c7ff7bb28e589f",
+    "PROGRAMA_V1/web/assets/voxel-r31/snow_block.png": "e94e14c12ba4f26e8fd4f2ac9936260d287e1775",
+    "PROGRAMA_V1/web/biblioteca_modelos_mesa.js": "e0dd72528ef3cfafd3aa1d30d97bd595c10d39fb",
+    "PROGRAMA_V1/web/blocos_run.js": "afb7e19daa2328131e730a1eb976f4f44a33ef76",
+    "PROGRAMA_V1/web/canonical_workbench.html": "5999362c48babe463650fb039b10aa1d01a60ead",
+    "PROGRAMA_V1/web/canonical_workbench.js": "5cb5da2c403b0dc9c8aa522da3170455ef58c38d",
+    "PROGRAMA_V1/web/comparacao_mesa.js": "da5afec76ad879a6cc17e205a713eadb9e86960a",
+    "PROGRAMA_V1/web/componentes_mesa.js": "8b6f2eaeadab3956544804cf97784cc2a79a0331",
+    "PROGRAMA_V1/web/data/player_learning_graph.json": "11df93d66f240f4ebe8ca2678aef7067134138d8",
+    "PROGRAMA_V1/web/data/totem_r18/fire.json": "a691d9a33c9b9f439c9a8d6be9a1b44d6176e915",
+    "PROGRAMA_V1/web/data/totem_r18/ice.json": "1b8d82a3afb23e935f67bc26250647022241f012",
+    "PROGRAMA_V1/web/data/totem_r18/material_catalog_r19.json": "31396567c04f0882584014d3e22c13c77db4f068",
+    "PROGRAMA_V1/web/data/totem_r18/stone.json": "c250e26fefcd65dfbd8961d78c0e6b02e3b735b5",
+    "PROGRAMA_V1/web/data/totem_r18/wood.json": "532735981a1150fd5f1c19dba3753dea39d278ca",
+    "PROGRAMA_V1/web/design-lab/CUMULATIVA.md": "0167e42257bae9fb42e827605fba975be03065a8",
+    "PROGRAMA_V1/web/design-lab/README.md": "27e5e6b47bda11434060a743331805d76ba34d61",
+    "PROGRAMA_V1/web/design-lab/core.js": "7030e2e64b0c5de9fb2eebc9d5bae76c98895b6c",
+    "PROGRAMA_V1/web/design-lab/recibo-cumulativa-r1.json": "f8731febb487bb0053d0e06c6effc888cf955f29",
+    "PROGRAMA_V1/web/design-lab/style.css": "a61fe22a38ec851ebfe051d25c651a61a77ef9e6",
+    "PROGRAMA_V1/web/design-lab/ui.js": "e393c54c212d6b25e91304cb360984fab0bc8d23",
+    "PROGRAMA_V1/web/development_graph.html": "89dde8fbab89d3b6e0cf3007f7628c03888c728a",
+    "PROGRAMA_V1/web/development_graph_view.js": "ca21c4d2bbd38b98305cd5754be25b5501c62873",
+    "PROGRAMA_V1/web/dungeon-bridge/README.md": "82c9ae8dbbe0368e3258dc5859a69379f3321fde",
+    "PROGRAMA_V1/web/dungeon-bridge/app.js": "7e44d04f9f7703b56621e6ad17a502991edd80f5",
+    "PROGRAMA_V1/web/dungeon-bridge/assets/catalog.json": "0475397313eebebf687a71414220490f1b2a1013",
+    "PROGRAMA_V1/web/dungeon-bridge/assets/fixture/fixture.rmodelo.json": "52e6ebe7d0381cf9a8d979e85d469154fbd05af6",
+    "PROGRAMA_V1/web/dungeon-bridge/bridge.js": "65b816846b671629f8a93f869e327105c31c4bec",
+    "PROGRAMA_V1/web/dungeon-bridge/index.html": "4d6b5caa6b198e9ea62e7d664045b38d0bb7bf8c",
+    "PROGRAMA_V1/web/dungeon-bridge/native/RipPlayerVisualBinding.cs": "8573308bc58326ba4e45201c645a5dc517dc8b52",
+    "PROGRAMA_V1/web/dungeon-bridge/native/StrictNewtonsoft.cs": "6f090ac1bf1dd33698b67843fd8e25bfb9e4cc37",
+    "PROGRAMA_V1/web/dungeon-bridge/style.css": "9a68946f44d9b7d9dc68aeafc831e08292dcad6d",
+    "PROGRAMA_V1/web/dungeon-bridge/tests/generate_fixture.js": "fce420e32230cc38a321d7b4e8c1cd841cf5d3e7",
+    "PROGRAMA_V1/web/dungeon-bridge/tests/prove_fixture.js": "ac8eb60e43c523299a4368fcb45aea642ad5e528",
+    "PROGRAMA_V1/web/engines/animation_assembly.js": "b3a6520f5b615691ce7f99d239a9becf3c732dc1",
+    "PROGRAMA_V1/web/engines/animation_timeline.js": "62b98a6070c6b7676a8987e3c6ebcdb6f1df536d",
+    "PROGRAMA_V1/web/engines/behavior.js": "37ed4ff42ccf6569be90738332c2188a0eba93f7",
+    "PROGRAMA_V1/web/engines/camera.js": "78fec49d92f52713835f27dba1f5115c398628ac",
+    "PROGRAMA_V1/web/engines/canonical_project.js": "9d20553e0026edcbdf6327d7b6b30b6e45d7c778",
+    "PROGRAMA_V1/web/engines/capsule_collision.js": "d1fdc97098cab4bed41a4a1770b7634b27308f66",
+    "PROGRAMA_V1/web/engines/cell_recognition.js": "d21f2c999f831869e11717f192375f6f5b6d3ed6",
+    "PROGRAMA_V1/web/engines/collision.js": "7d7b4f9898fb9f75b8805b6e5f04d40f7429e803",
+    "PROGRAMA_V1/web/engines/component_fusion.js": "e525c08245cdabdc42812ee27aed4ba030296080",
+    "PROGRAMA_V1/web/engines/component_memory.js": "1eb1bc7a7979cbb90e87f5ecebb1af7fcf3db84d",
+    "PROGRAMA_V1/web/engines/development_graph.js": "b562d85d3a886033376cbe8c549ea89aa603c7ab",
+    "PROGRAMA_V1/web/engines/dual_quaternion.js": "0a17d71d61119fee0ed14150b57daeed223f3253",
+    "PROGRAMA_V1/web/engines/erosion.js": "56042eca317e743598e24bcba77bc327b7b1a28e",
+    "PROGRAMA_V1/web/engines/example_catalog.js": "82813f606871e14f2837b631394174d024d7aead",
+    "PROGRAMA_V1/web/engines/game_export.js": "801924508560bd2ef2741f21f1bd524fec0fcd76",
+    "PROGRAMA_V1/web/engines/gameplay_audit.js": "cb68fa8d211a20a92c51a14cde08f012d37010a5",
+    "PROGRAMA_V1/web/engines/gameplay_smoke.js": "81eab6523622eedde4181dd44ec02e589d565d9f",
+    "PROGRAMA_V1/web/engines/hdr_environment.js": "71d36eb5e75adef2fac47d84d60cf8f42effc2b0",
+    "PROGRAMA_V1/web/engines/ik.js": "3a0e975723c51c0eb57671a4ad7cc7e08c8e082c",
+    "PROGRAMA_V1/web/engines/inverse_material.js": "07cb02ac72f6a2790b83c53382d3a5da2d352a71",
+    "PROGRAMA_V1/web/engines/joint_limits.js": "6e75d6fa0161e92deb0aa3d0dbe26508bd83cb5b",
+    "PROGRAMA_V1/web/engines/layers.js": "37e2a5e1d6e411aace1a17e810ef4ba4690470ae",
+    "PROGRAMA_V1/web/engines/lod.js": "339a618f86ca3595868d01dc497209795bc1f998",
+    "PROGRAMA_V1/web/engines/mechanics_evidence.js": "4cb69bc6069fb117eae3a0f518b72afd5d3a0422",
+    "PROGRAMA_V1/web/engines/mechanics_examples.js": "1e163077840385bf1c24a2f9b9da1be5f66dad38",
+    "PROGRAMA_V1/web/engines/mesh_gpu.js": "9ebdd3ed6286ee367dc807bd7a44b6d2a48a6bf1",
+    "PROGRAMA_V1/web/engines/motion.js": "7c6ae9b4da61edf76869208e2c8ea74bde23c376",
+    "PROGRAMA_V1/web/engines/npc_arena.js": "59647e1a852e9b9d77b12dacea99dfac759d74ba",
+    "PROGRAMA_V1/web/engines/npc_navigation.js": "596445c08488e588baf904c7afdffcaf3a5bb5db",
+    "PROGRAMA_V1/web/engines/npc_objectives.js": "f78d6efe89a145114c23a36b278b7c771a327931",
+    "PROGRAMA_V1/web/engines/obj_import.js": "2374d2537b7dde9bfb9cc2858f3ee1e30c19acc5",
+    "PROGRAMA_V1/web/engines/observation.js": "1c370ff910f0f900416056430cefd69b592cce35",
+    "PROGRAMA_V1/web/engines/physics_recognition.js": "83cf058be536d65adcbd426514268ccd6c8fc0e4",
+    "PROGRAMA_V1/web/engines/pose_library.js": "dec760a8b33b22f23786c00f3ae819598a171c9c",
+    "PROGRAMA_V1/web/engines/project_session.js": "39c20ebd37d79e1e4ed00f70c2383f8dba3ebd14",
+    "PROGRAMA_V1/web/engines/rig.js": "dc13b78086d0ef77ccdbd38151dbfb55b40e125a",
+    "PROGRAMA_V1/web/engines/scene_light.js": "b031ea67653abfed94b454388fc779e098237da6",
+    "PROGRAMA_V1/web/engines/scene_optics.js": "e1c1f472bf112f889700b7c146d94e5af0dd1bba",
+    "PROGRAMA_V1/web/engines/scene_reconstruction.js": "b9db74c84188c09190f2a390a46e06c4ce1b0b97",
+    "PROGRAMA_V1/web/engines/sculpt.js": "fa5bfca867e956636f299c14a277f9a79c403c21",
+    "PROGRAMA_V1/web/engines/similarity.js": "cf58146360825f6732abc8a64ba4b6c4c2b98312",
+    "PROGRAMA_V1/web/engines/skin_weights.js": "aaad136019b67e70959e325a97b29b8b21760cc6",
+    "PROGRAMA_V1/web/engines/solid_contact.js": "5ad310adf4af71b0642f2cf1c795ce554c84bdbb",
+    "PROGRAMA_V1/web/engines/solid_guard.js": "12d6ab860a710e86b69dc646297ca46c88ea8ab3",
+    "PROGRAMA_V1/web/engines/sprite_extraction.js": "219b9d601b27fc14b4c70f2139b9d829d2e1bbb9",
+    "PROGRAMA_V1/web/engines/studio_material_bridge.js": "4eea7f5b0d657a211ae98cf9d5812980f3eed3f6",
+    "PROGRAMA_V1/web/engines/studio_world_bridge.js": "16fe7cb1c05d4e81cf0c33009a13ec2b18195a5a",
+    "PROGRAMA_V1/web/engines/surface_pipeline.js": "dda01a0715c8ce1b0a16fda7ae4957bc99e1a870",
+    "PROGRAMA_V1/web/engines/swept_surface.js": "02ca0c1debe957403e2828368d180276ff19a3dc",
+    "PROGRAMA_V1/web/engines/texture_png.js": "7efd7e6a7bfe581d4568498d21bbfe76e0413c98",
+    "PROGRAMA_V1/web/engines/texture_png_worker.js": "170c1862cac432d4e0c2f482a35b9c777f05956c",
+    "PROGRAMA_V1/web/engines/texture_reference.js": "f7017c20f7a3aaf3ea54fc0d50bd4bfb40e2e261",
+    "PROGRAMA_V1/web/engines/texture_region.js": "338a7f365b911f3acdf07ef19287dfa7493ca091",
+    "PROGRAMA_V1/web/engines/topology.js": "0298ae7cd6a28b466da9ff10765b09fb903c5959",
+    "PROGRAMA_V1/web/engines/totem_lod.js": "9d3ad5a21edbc521f1eaa312e3e541b45d922bf8",
+    "PROGRAMA_V1/web/engines/tracking.js": "86d9252932a3dae40f68a54992d4bcd9503d79f1",
+    "PROGRAMA_V1/web/engines/update_ui.js": "354c9ec3a769344010324cbe46617d9833accb63",
+    "PROGRAMA_V1/web/engines/validation.js": "40d305a8d8620733fa4bf0322fca36e582109eb5",
+    "PROGRAMA_V1/web/engines/vision-reference.js": "82d11c0eba158a82aa165068eb5ed11aced1f69d",
+    "PROGRAMA_V1/web/engines/volume_guard.js": "b4aa22dab06a87c1c35f6ce946f6eb70b1202e23",
+    "PROGRAMA_V1/web/engines/weather.js": "0db7011102c5d4afef93949200cc63261f4f9dca",
+    "PROGRAMA_V1/web/engines/world3d_core.js": "4ff8257a330fbb0e0a2dd0411dd10ea8aba57e73",
+    "PROGRAMA_V1/web/exportar_jogo_mesa.js": "4d2b54f17b16d3bfab64b99a54230f721dcbe0a7",
+    "PROGRAMA_V1/web/fisica_observada_mesa.js": "f72bc07fe6cafbacf81cc0198a12b1df70398e88",
+    "PROGRAMA_V1/web/generos.js": "9b9dac05a05ad3c9802f3ebb1963e41ec2d36379",
+    "PROGRAMA_V1/web/gif.js": "0b979b96fd1c5acb7243b8992863d98e38d587b4",
+    "PROGRAMA_V1/web/graficos_core.js": "1280d1ce96b6396a170e6fe51ffce082480a580f",
+    "PROGRAMA_V1/web/graficos_mesa.js": "1a7627b8037e0c29d5f9b9a794778f2cfdff63bb",
+    "PROGRAMA_V1/web/hud.js": "97fa3b797e837cf62ddb29908c9dd4af717ffd10",
+    "PROGRAMA_V1/web/iluminacao_mesa.js": "0089d2983542c1c73eb367145aa4b280f9e8727d",
+    "PROGRAMA_V1/web/imagem.js": "7f15e5f23a69a45345ded5c8b9ff89ce3b90bdaf",
+    "PROGRAMA_V1/web/index.html": "25ec8c38563001fa45213c985a5ed80c81433ae8",
+    "PROGRAMA_V1/web/integridade_projeto_mesa.js": "c7e1c330918b7ee3dd500d6ef5489a46d924e9ab",
+    "PROGRAMA_V1/web/malhas_core.js": "67a5abaa46997b0a97864fa35022f1e17ba2221d",
+    "PROGRAMA_V1/web/malhas_mesa.js": "229275cd01d410ea0fe05ec1fe79e5c3f79c4806",
+    "PROGRAMA_V1/web/materiais_faces.js": "fd00c73a8e45682e490dfa91fef4983a41ab1c9c",
+    "PROGRAMA_V1/web/mechanics_view.js": "758f6112f883244ff665d3350a164d3ee60a67e0",
+    "PROGRAMA_V1/web/mesas_criar.js": "78347c2d54ba5616beafb2a7150a66d19b1fc0be",
+    "PROGRAMA_V1/web/mesas_editar.js": "c20e6a7eb6999ddc528e4fbf6d1a4df9967538cd",
+    "PROGRAMA_V1/web/mimetismo_core.js": "11fa0c99dc1ae31f21a984df8950212bafcf92c4",
+    "PROGRAMA_V1/web/mimetismo_mesa.js": "bc2acab74f195788f55fa86c0b4fc564b620052f",
+    "PROGRAMA_V1/web/mobile-lab/README.md": "eb9943e275cbd56a82487a251355a256d3dea270",
+    "PROGRAMA_V1/web/mobile-lab/android_adapter.py": "627cbbe687505aa9ac0e471123dd486ee12b6644",
+    "PROGRAMA_V1/web/mobile-lab/aprendizado-r1.json": "924d878fdb45b9c504442b6e720032325317de77",
+    "PROGRAMA_V1/web/mobile-lab/core.js": "566870a667dac7cb3f12bb77ed2cc029a33a5191",
+    "PROGRAMA_V1/web/mobile-lab/index.html": "7db6680eb3e758cd0738d1c56625e702ed0ed89d",
+    "PROGRAMA_V1/web/mobile-lab/lab.css": "4b2bf469689a61458541e8f9a3ed59b94b326d9a",
+    "PROGRAMA_V1/web/mobile-lab/lab.js": "9f4f86ac7acba1e2cd13efd78f4e3788e1fa4cd3",
+    "PROGRAMA_V1/web/mobile-lab/tests/prove_browser.py": "f8ca9a3a6d1bf32c690a8cc22879246ad0f34ee8",
+    "PROGRAMA_V1/web/mobile-lab/tests/test_android.py": "2a9be5ff2971c01a4e17c6b4331cb8317a042874",
+    "PROGRAMA_V1/web/mobile-lab/tests/test_core.js": "0b26ed3d981e6b2ab25884779708511c1eff7f26",
+    "PROGRAMA_V1/web/motor.js": "b47d15df912c9708c65ca7dba4de4644af79f870",
+    "PROGRAMA_V1/web/mundo3d.js": "f1653945dcaeae8467a0e3957cab5a3ca380b228",
+    "PROGRAMA_V1/web/mundo3d_mesa.js": "c59e46717a5df7186a2df0601bcceb63851343f3",
+    "PROGRAMA_V1/web/observacao_mesa.js": "2c39df91ea81af389776c5ca2bb2a78daef525af",
+    "PROGRAMA_V1/web/padrao.js": "7b5c8abde191ccbc3c4d1db21965a22fcfbcb298",
+    "PROGRAMA_V1/web/player-rip42/MATRIZ-FUNCIONAL.md": "d37f9bb97d5b745028f5fade116a5f4ccfc7962c",
+    "PROGRAMA_V1/web/player-rip42/art.js": "557a6ddcc4917e0b7f4de05dc09af290d1fc677e",
+    "PROGRAMA_V1/web/player-rip42/functional.js": "76e4f4ab76c5f41b71139501d823629728bfde06",
+    "PROGRAMA_V1/web/player-rip42/index.html": "52b6d217b6fb8c140447fab6ff1a34f65bfce612",
+    "PROGRAMA_V1/web/player-rip42/layouts.js": "7efd023a08a1f14cb2ca16057790834c0ccbbb50",
+    "PROGRAMA_V1/web/player-rip42/logo.svg": "880c72949ad99e65b29b0489b26211bbbf6f9930",
+    "PROGRAMA_V1/web/player-rip42/motriz-f6-receipt.json": "587cd0b5b2fb11ee239821efcd835b926798b812",
+    "PROGRAMA_V1/web/player-rip42/native-f3.js": "131675d6a1accfd1cb9fdd3410dca98cf739e148",
+    "PROGRAMA_V1/web/player-rip42/native-f4.js": "30d36256485ab6e630d6697ea04bad0690cb7577",
+    "PROGRAMA_V1/web/player-rip42/native-f5.js": "8868e1cd23724828cce60d144f5300d168de3a59",
+    "PROGRAMA_V1/web/player-rip42/native-f6.js": "fb5ce830348d578a760cd556f5ad996fb7b29faf",
+    "PROGRAMA_V1/web/player-rip42/player.css": "bb49f275a5fabbfb78d637f97caff79eb8759a0b",
+    "PROGRAMA_V1/web/player-rip42/player.js": "26a918b7ea047738a928035a398218caaa6f3ff7",
+    "PROGRAMA_V1/web/qualidade_regional_mesa.js": "faca940d35f260eab4de00185d07100df569e0cb",
+    "PROGRAMA_V1/web/rig_npc_mesa.js": "45dd2d24b8654cad30f6853ed83972cb21793f70",
+    "PROGRAMA_V1/web/shadow-check.html": "0c9a655b443e670ecc318084d8e56f1332efb087",
+    "PROGRAMA_V1/web/solid_contact_mesa.js": "f28f50ad393b20312b4347fc66323a4f3ffa242d",
+    "PROGRAMA_V1/web/sprite_observado_mesa.js": "a85cc1f13e7e12eaa0db179a56dc2a374d779587",
+    "PROGRAMA_V1/web/studio-bridge.html": "4aad7b8bbef4d7ba00adf3d63f38f2754d988e69",
+    "PROGRAMA_V1/web/studio-bridge.js": "d319d252622707e3ebad7cc43c2360309d059209",
+    "PROGRAMA_V1/web/studio-runtime/ORIGEM-R43.md": "d0e894ec2e9394b003181f4a50f8d9d3bf65b0e2",
+    "PROGRAMA_V1/web/studio-runtime/ORIGEM.md": "3e1a05b1aecb73ecf20a2a26f2bbdcf33caa344a",
+    "PROGRAMA_V1/web/studio-runtime/fire-study.js": "762bb5c76935033f07e2c6f274a71f590deaf31d",
+    "PROGRAMA_V1/web/studio-runtime/game.js": "0222ea054a50fee2bb30f828000271824e20edea",
+    "PROGRAMA_V1/web/studio-runtime/geometry.js": "5bd0c868485aa5a8400aeecfedf98f54c63ac670",
+    "PROGRAMA_V1/web/studio-runtime/minigames.js": "1c7f7ff38e05f598ff915839cfb1bca18c6f3d19",
+    "PROGRAMA_V1/web/studio-runtime/navigation.js": "b58ea4769cf8ae633ef9d8f3d00dd66a1232085c",
+    "PROGRAMA_V1/web/studio-runtime/project.js": "01cdb47683a6c5a1150c0c7c130b300f08c745d0",
+    "PROGRAMA_V1/web/studio-runtime/quality.js": "32b96d6f68fc4dff11cafae6eb96d2b42db650d4",
+    "PROGRAMA_V1/web/studio-runtime/renderer.js": "cfdc27451dd0ba8c4f02a253f0958e0db2f85265",
+    "PROGRAMA_V1/web/studio-runtime/rig.js": "cf266ead052c3a2986345e08629c4c437be62113",
+    "PROGRAMA_V1/web/studio-runtime/runtime.js": "36a749ac39e601380aaec7f4ef6134197d893f7d",
+    "PROGRAMA_V1/web/studio-runtime/solidity.js": "2288dac18457b6310904785625d1f2e912d03d58",
+    "PROGRAMA_V1/web/studio-runtime/surface-structure.js": "c176a369f3836879fb697aeada11e4c4ca9a3d45",
+    "PROGRAMA_V1/web/studio-runtime/templates-export.js": "52ce1402c1b19b1f675b3354f5064d6a05a6dd91",
+    "PROGRAMA_V1/web/studio-runtime/templates-render.js": "6d256c39c2d5b59f48911112bc61e589c6318dd1",
+    "PROGRAMA_V1/web/studio-runtime/templates.js": "56309d39674bacc164617063eb85e24f1328bbf3",
+    "PROGRAMA_V1/web/studio-runtime/texture-engine.js": "65dbd401c6222c00062060f4f7f7b6d75afc1772",
+    "PROGRAMA_V1/web/studio-runtime/workspace-player.html": "a6ae39810f262b8013681ede53851f54febd8e0e",
+    "PROGRAMA_V1/web/studio-runtime/workspace-player.js": "242bc45a72e3a5cdb62efa44da1bc944a0198711",
+    "PROGRAMA_V1/web/studio-runtime/workspace.js": "10797942e5e7daa29d778b06f394602531d5cc13",
+    "PROGRAMA_V1/web/superficie_mesa.js": "1df941dc7b014ccf17506f6c995bdab890bd2f46",
+    "PROGRAMA_V1/web/texturas_core.js": "ece4f87d6cf2e95231b2a90b9b8a0fd391218d58",
+    "PROGRAMA_V1/web/texturas_mesa.js": "332f7c2d1d10549a9b4e205d13ddee87dd4b1bfd",
+    "PROGRAMA_V1/web/totem_lod_mesa.js": "11242b57baf5d814b23d3e9481e1fe5781b19e17",
+    "PROGRAMA_V1/web/tour.js": "5083bfee184b214c6a0a73f125235c82d75b96d3",
+    "PROGRAMA_V1/web/validacao_jogabilidade_mesa.js": "3c1323bf830f499e01b05a9082ef4d26ac32273f",
+    "PROGRAMA_V1/web/vision-reference.html": "a5bc608523bb1c82ed3fcc9d67241811a07b29ad"
+  },
+  "browser": "159.0.4402.55",
+  "counts": {
+    "baseline": {
+      "passed": 44,
+      "total": 52
+    },
+    "candidate": {
+      "passed": 52,
+      "total": 52
+    }
+  },
+  "results": {
+    "baseline": [
+      {
+        "width": 320,
+        "height": 720,
+        "checks": [
+          {
+            "name": "native-scripts-and-styles-loaded",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "all-eight-toolbar-reachable",
+            "ok": false,
+            "detail": [
+              {
+                "text": "⌂ Início",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▤ Manual",
+                "visible": false,
+                "fit": true,
+                "clickable": false
+              },
+              {
+                "text": "⚡ Aulas",
+                "visible": false,
+                "fit": true,
+                "clickable": false
+              },
+              {
+                "text": "◉ Tutorial",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▣ Salvar rascunho",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▶ Testar",
+                "visible": true,
+                "fit": false,
+                "clickable": false
+              },
+              {
+                "text": "PC",
+                "visible": true,
+                "fit": false,
+                "clickable": false
+              },
+              {
+                "text": "Celular",
+                "visible": true,
+                "fit": false,
+                "clickable": false
+              }
+            ]
+          },
+          {
+            "name": "work-within-viewport",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "42-actual-links-and-open-close",
+            "ok": true,
+            "detail": {
+              "routes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42
+              ],
+              "diagnostic": []
+            }
+          },
+          {
+            "name": "mobile-entry-native-link",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "story-state-survives-navigation",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-retained-after-route",
+            "ok": false,
+            "detail": "toolbar inaccessible"
+          },
+          {
+            "name": "mode-toggle-back",
+            "ok": false,
+            "detail": "toolbar inaccessible"
+          },
+          {
+            "name": "manual-dialog",
+            "ok": false,
+            "detail": "toolbar inaccessible"
+          },
+          {
+            "name": "no-js-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "no-http-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-failed-browser-requests",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-observed-external",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "localRequests": 52
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checks": [
+          {
+            "name": "native-scripts-and-styles-loaded",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "all-eight-toolbar-reachable",
+            "ok": false,
+            "detail": [
+              {
+                "text": "⌂ Início",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▤ Manual",
+                "visible": false,
+                "fit": true,
+                "clickable": false
+              },
+              {
+                "text": "⚡ Aulas",
+                "visible": false,
+                "fit": true,
+                "clickable": false
+              },
+              {
+                "text": "◉ Tutorial",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▣ Salvar rascunho",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▶ Testar",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "PC",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "Celular",
+                "visible": true,
+                "fit": false,
+                "clickable": false
+              }
+            ]
+          },
+          {
+            "name": "work-within-viewport",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "42-actual-links-and-open-close",
+            "ok": true,
+            "detail": {
+              "routes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42
+              ],
+              "diagnostic": []
+            }
+          },
+          {
+            "name": "mobile-entry-native-link",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "story-state-survives-navigation",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-retained-after-route",
+            "ok": false,
+            "detail": "toolbar inaccessible"
+          },
+          {
+            "name": "mode-toggle-back",
+            "ok": false,
+            "detail": "toolbar inaccessible"
+          },
+          {
+            "name": "manual-dialog",
+            "ok": false,
+            "detail": "toolbar inaccessible"
+          },
+          {
+            "name": "no-js-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "no-http-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-failed-browser-requests",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-observed-external",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "localRequests": 52
+      },
+      {
+        "width": 810,
+        "height": 900,
+        "checks": [
+          {
+            "name": "native-scripts-and-styles-loaded",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "all-eight-toolbar-reachable",
+            "ok": true,
+            "detail": [
+              {
+                "text": "⌂ Início",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▤ Manual",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "⚡ Aulas",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "◉ Tutorial",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▣ Salvar rascunho",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▶ Testar",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "PC",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "Celular",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              }
+            ]
+          },
+          {
+            "name": "work-within-viewport",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "42-actual-links-and-open-close",
+            "ok": true,
+            "detail": {
+              "routes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42
+              ],
+              "diagnostic": []
+            }
+          },
+          {
+            "name": "mobile-entry-native-link",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "story-state-survives-navigation",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-retained-after-route",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-toggle-back",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "manual-dialog",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "no-js-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "no-http-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-failed-browser-requests",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-observed-external",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "localRequests": 52
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checks": [
+          {
+            "name": "native-scripts-and-styles-loaded",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "all-eight-toolbar-reachable",
+            "ok": true,
+            "detail": [
+              {
+                "text": "⌂ Início",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▤ Manual",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "⚡ Aulas",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "◉ Tutorial",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▣ Salvar rascunho",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▶ Testar",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "PC",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "Celular",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              }
+            ]
+          },
+          {
+            "name": "work-within-viewport",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "42-actual-links-and-open-close",
+            "ok": true,
+            "detail": {
+              "routes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42
+              ],
+              "diagnostic": []
+            }
+          },
+          {
+            "name": "mobile-entry-native-link",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "story-state-survives-navigation",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-retained-after-route",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-toggle-back",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "manual-dialog",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "no-js-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "no-http-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-failed-browser-requests",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-observed-external",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "localRequests": 52
+      }
+    ],
+    "candidate": [
+      {
+        "width": 320,
+        "height": 720,
+        "checks": [
+          {
+            "name": "native-scripts-and-styles-loaded",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "all-eight-toolbar-reachable",
+            "ok": true,
+            "detail": [
+              {
+                "text": "⌂ Início",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▤ Manual",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "⚡ Aulas",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "◉ Tutorial",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▣ Salvar rascunho",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▶ Testar",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "PC",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "Celular",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              }
+            ]
+          },
+          {
+            "name": "work-within-viewport",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "42-actual-links-and-open-close",
+            "ok": true,
+            "detail": {
+              "routes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42
+              ],
+              "diagnostic": []
+            }
+          },
+          {
+            "name": "mobile-entry-native-link",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "story-state-survives-navigation",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-retained-after-route",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-toggle-back",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "manual-dialog",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "no-js-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "no-http-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-failed-browser-requests",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-observed-external",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "localRequests": 52
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checks": [
+          {
+            "name": "native-scripts-and-styles-loaded",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "all-eight-toolbar-reachable",
+            "ok": true,
+            "detail": [
+              {
+                "text": "⌂ Início",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▤ Manual",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "⚡ Aulas",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "◉ Tutorial",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▣ Salvar rascunho",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▶ Testar",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "PC",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "Celular",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              }
+            ]
+          },
+          {
+            "name": "work-within-viewport",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "42-actual-links-and-open-close",
+            "ok": true,
+            "detail": {
+              "routes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42
+              ],
+              "diagnostic": []
+            }
+          },
+          {
+            "name": "mobile-entry-native-link",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "story-state-survives-navigation",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-retained-after-route",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-toggle-back",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "manual-dialog",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "no-js-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "no-http-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-failed-browser-requests",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-observed-external",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "localRequests": 52
+      },
+      {
+        "width": 810,
+        "height": 900,
+        "checks": [
+          {
+            "name": "native-scripts-and-styles-loaded",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "all-eight-toolbar-reachable",
+            "ok": true,
+            "detail": [
+              {
+                "text": "⌂ Início",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▤ Manual",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "⚡ Aulas",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "◉ Tutorial",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▣ Salvar rascunho",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▶ Testar",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "PC",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "Celular",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              }
+            ]
+          },
+          {
+            "name": "work-within-viewport",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "42-actual-links-and-open-close",
+            "ok": true,
+            "detail": {
+              "routes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42
+              ],
+              "diagnostic": []
+            }
+          },
+          {
+            "name": "mobile-entry-native-link",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "story-state-survives-navigation",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-retained-after-route",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-toggle-back",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "manual-dialog",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "no-js-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "no-http-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-failed-browser-requests",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-observed-external",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "localRequests": 52
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checks": [
+          {
+            "name": "native-scripts-and-styles-loaded",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "all-eight-toolbar-reachable",
+            "ok": true,
+            "detail": [
+              {
+                "text": "⌂ Início",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▤ Manual",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "⚡ Aulas",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "◉ Tutorial",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▣ Salvar rascunho",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "▶ Testar",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "PC",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              },
+              {
+                "text": "Celular",
+                "visible": true,
+                "fit": true,
+                "clickable": true
+              }
+            ]
+          },
+          {
+            "name": "work-within-viewport",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "42-actual-links-and-open-close",
+            "ok": true,
+            "detail": {
+              "routes": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42
+              ],
+              "diagnostic": []
+            }
+          },
+          {
+            "name": "mobile-entry-native-link",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "story-state-survives-navigation",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-retained-after-route",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "mode-toggle-back",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "manual-dialog",
+            "ok": true,
+            "detail": null
+          },
+          {
+            "name": "no-js-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "no-http-errors",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-failed-browser-requests",
+            "ok": true,
+            "detail": []
+          },
+          {
+            "name": "zero-observed-external",
+            "ok": true,
+            "detail": []
+          }
+        ],
+        "localRequests": 52
+      }
+    ]
+  },
+  "scope": "candidate browser UI only; no Android, Unity, installer or original change",
+  "overlaySha256": "527653d4f0f8343bb881a8edd4f3f7c4f0260d564509befba302090d0a332f24"
+}
