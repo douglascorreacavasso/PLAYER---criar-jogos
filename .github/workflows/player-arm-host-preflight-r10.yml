@@ -1,0 +1,31 @@
+name: PLAYER R10 - ARM64 hosted infrastructure preflight
+on:
+  push:
+    branches: [candidate/player-arm-host-preflight-r10-20261225]
+    paths:
+      - '.github/workflows/player-arm-host-preflight-r10.yml'
+      - 'experiencias/player-arm-host-preflight-r10/preflight.py'
+permissions:
+  contents: read
+jobs:
+  native-arm-preflight:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            experiencias/player-android-real-sdk-r7
+            experiencias/player-arm-isa-r8
+            experiencias/player-arm-vm-planning-r9
+            experiencias/player-arm-host-preflight-r10
+          persist-credentials: false
+      - name: Native host and Google repository metadata only
+        run: python3 experiencias/player-arm-host-preflight-r10/preflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-r10-arm-preflight
+          path: r10-receipt.json
+          retention-days: 7
+          if-no-files-found: error
