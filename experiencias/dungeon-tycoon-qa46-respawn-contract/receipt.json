@@ -1,0 +1,16 @@
+{
+  "scope": "synthetic isolated cloud fixture; no Unity or game save",
+  "utc": "2026-12-25T07:32:12.126062+00:00",
+  "result": "PASS_SYNTHETIC_ONLY",
+  "test_methods_passed": 13,
+  "matrix_subcases_passed": 48,
+  "files_sha256": {
+    "README.md": "9bf0d59df0fa025024808b2b0cfd6522d2d295c1d00b17c8598fb2794c12c116",
+    "respawn_contract.py": "9131ab7ee3fabc47bd244d417f3d3bf9d557465464403dfd0cdf489a569e32a9",
+    "test_respawn_contract.py": "16f2d94e9cbd472e275c5a00c795b31700dfa529ca4ce4f1eab6fd7b4f0a1eaa",
+    "test-output.txt": "b5358503c7b2e3c5d50c60fabda3807965f6f06e27738bd2c31cee083cb4212f"
+  },
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 test_respawn_contract.py",
+  "native_source_recovered": false,
+  "native_integration_verified": false
+}
