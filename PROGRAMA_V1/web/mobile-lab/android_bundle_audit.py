@@ -75,7 +75,10 @@ def parse_manifest(xml):
     check(all(SPLIT.fullmatch(x) for x in deps),'manifest-dependency-invalid')
     required=m.get(ANDROID+'isSplitRequired',m.get('isSplitRequired','false'))=='true'
     required|=any(x.get(ANDROID+'name')=='com.android.vending.splits.required' and x.get(ANDROID+'value')=='true' for x in m.findall('./application/meta-data'))
-    return {'package':p,'split':s,'version':f'{int(major)}:{int(v)}','min_sdk':int(minimum),'dependencies':sorted(set(deps)),'split_required':required}
+    application=m.find('application')
+    feature=m.get(ANDROID+'isFeatureSplit',m.get('isFeatureSplit','false'))=='true'
+    has_code=application.get(ANDROID+'hasCode','true')!='false' if application is not None else True
+    return {'config_for_split':cfg,'is_feature':feature,'has_code':has_code,'package':p,'split':s,'version':f'{int(major)}:{int(v)}','min_sdk':int(minimum),'dependencies':sorted(set(deps)),'split_required':required}
 
 def signer_set(output):
     check(isinstance(output,str) and len(output)<=262144,'signature-output-invalid')
@@ -165,7 +168,8 @@ def audit(stream,n,kind,pkg,digest,rights,pins,inspect,host,inventory):
                 for dep in by[name]['dependencies']:visit(dep,active|{name})
                 done.add(name)
             for name in by:visit(name,set())
-            return {'schema':SCHEMA,'state':'audited-not-installed','kind':kind,'sha256':digest,
+            from android_split_selection import alternatives
+            return {'feature_abi_selection':alternatives(parts),'schema':SCHEMA,'state':'audited-not-installed','kind':kind,'sha256':digest,
                     'package':pkg,'parts':parts,'publisher_pins_matched':bool(expected),
                     'selection':plan(parts,host,inventory),'temporary_cache_retained':False,
                     'notice':'Verified signatures do not identify publisher without independent pins. Explicit manifest dependencies only; no ADB install, no device launch.'}

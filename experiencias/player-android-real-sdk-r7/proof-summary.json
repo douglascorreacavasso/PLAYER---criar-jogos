@@ -1,0 +1,116 @@
+{
+  "schema": "player.android.real-sdk-proof/1",
+  "checks": [
+    {
+      "name": "real-ELF-arm64",
+      "pass": true
+    },
+    {
+      "name": "real-ELF-armv7",
+      "pass": true
+    },
+    {
+      "name": "tampered-rejected-by-native-verifier",
+      "pass": true
+    },
+    {
+      "name": "actual-signed-apk-http",
+      "pass": true
+    },
+    {
+      "name": "actual-signed-four-part-bundle-http",
+      "pass": true
+    },
+    {
+      "name": "real-cert-pins-equal",
+      "pass": true
+    },
+    {
+      "name": "real-binary-manifest-version",
+      "pass": true
+    },
+    {
+      "name": "real-min-sdk",
+      "pass": true
+    },
+    {
+      "name": "mutually-exclusive-ABI-detected",
+      "pass": true
+    },
+    {
+      "name": "two-real-explicit-proposals",
+      "pass": true
+    },
+    {
+      "name": "select-arm64-v8a",
+      "pass": true
+    },
+    {
+      "name": "select-armeabi-v7a",
+      "pass": true
+    },
+    {
+      "name": "image-availability-not-fabricated",
+      "pass": true
+    },
+    {
+      "name": "native-missing-explicit-feature",
+      "pass": true
+    },
+    {
+      "name": "native-mismatched-signer",
+      "pass": true
+    },
+    {
+      "name": "native-mismatched-version",
+      "pass": true
+    },
+    {
+      "name": "native-mismatched-package",
+      "pass": true
+    },
+    {
+      "name": "native-wrong-publisher-pin",
+      "pass": true
+    },
+    {
+      "name": "native-tamper",
+      "pass": true
+    },
+    {
+      "name": "temporary-cache-not-retained",
+      "pass": true
+    }
+  ],
+  "passed": 20,
+  "total": 20,
+  "proof": {
+    "arm64_elf_sha256": "98b3bb1738e80378bbc06dddec6e39adfc90155f170db522a63d7b35bc7dd965",
+    "armv7_elf_sha256": "6e3bef46eaeaedc051ba163e99ecbad5e32917d9e48a48b992c0eef998b5d46b",
+    "fixture_certificate_sha256": "598ae5fe07ce05b7f091c44038f2cf8f1e5dc5b292c84ec46f7f151f4e83598a",
+    "fixture_apk_sha256": {
+      "base.apk": "26d1658977bc78c030215dc900cf6c052232e92f9192afe015e7235b688aa880",
+      "feature.apk": "b64f620bda45356decabbcae6435d229aefd9b3cc86718d85439a46d6a8f3539",
+      "arm64.apk": "4d987d66c9110e8ea53c9680cb1c7bfb34f4c3756df28688ce3c2cda9f617d9a",
+      "armv7.apk": "5a870ed9147c4c28a34643f319cb3fea73e8835ddcf5bede5082ba77e06610dc",
+      "alt.apk": "be8747064a393b6714ed5a3fae82f2f6b9488028f59a0d073f83f88d627d2f3e",
+      "wrong-version.apk": "097f076ec5ec4a7b60e204b0737bddc0f56a8b74aa17d3be3c2af4144eccd60a",
+      "wrong-package.apk": "645ae2ce2e70606d37d764f34d78f439c6163d1702ed63752f4af428fe8f6aa9"
+    },
+    "real_bundle_sha256": "8382196df06d1d6df6033bfc20b47d5b63d2ad6322c759949b6bd49df71ae7c9"
+  },
+  "booted": false,
+  "adb_called": false,
+  "commercial_apps": 0,
+  "temporary_fixture_deleted": true,
+  "regressions": {
+    "python": 51,
+    "javascript": 35
+  },
+  "native_sdk": {
+    "aapt2": "Android Asset Packaging Tool (aapt) 2.20-13193326",
+    "apksigner": "0.9",
+    "lld": "9.0.7"
+  },
+  "note": "Resumo do recibo observado 25/12/2026: versão aapt2 de chamada direta independente. A chave de teste é descartável; os hashes de APK/assinatura mudam em nova execução."
+}
