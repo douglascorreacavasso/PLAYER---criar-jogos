@@ -1,0 +1,489 @@
+{
+  "schema": "player.arm.r10.host-preflight/1",
+  "arm_host": true,
+  "machine": "aarch64",
+  "uname_release": "7.0.0-1020-azure",
+  "cpu_count": 4,
+  "runner_os": "Linux",
+  "runner_arch": "ARM64",
+  "image_os": "ubuntu24-arm64",
+  "image_version": "20261213.212.1",
+  "free_disk_bytes": 113736204288,
+  "mem_available_kib": 15143584,
+  "lineage": [
+    {
+      "file": "experiencias/player-android-real-sdk-r7/README.md",
+      "expected": "d922c38cf80e475d1bf3586c2174794a0307c403",
+      "actual": "d922c38cf80e475d1bf3586c2174794a0307c403",
+      "ok": true
+    },
+    {
+      "file": "experiencias/player-android-real-sdk-r7/proof-summary.json",
+      "expected": "ad17df723cc98694de5f3d111eb9c1f7001ee71c",
+      "actual": "ad17df723cc98694de5f3d111eb9c1f7001ee71c",
+      "ok": true
+    },
+    {
+      "file": "experiencias/player-arm-isa-r8/README.md",
+      "expected": "94cb89a5bb6b8f25f080b1969a6a8493c3a54de3",
+      "actual": "94cb89a5bb6b8f25f080b1969a6a8493c3a54de3",
+      "ok": true
+    },
+    {
+      "file": "experiencias/player-arm-vm-planning-r9/README.md",
+      "expected": "d04ffc2b0a3a4f133d8fc5711dee539169f13b1b",
+      "actual": "d04ffc2b0a3a4f133d8fc5711dee539169f13b1b",
+      "ok": true
+    },
+    {
+      "file": "experiencias/player-arm-isa-r8/proof.json",
+      "expected": "c4d6640bbfa67d8911ae262ea1378a7509151a64",
+      "actual": "c4d6640bbfa67d8911ae262ea1378a7509151a64",
+      "ok": true
+    }
+  ],
+  "devices": {
+    "/dev/kvm": {
+      "exists": false,
+      "readable": false,
+      "writable": false
+    },
+    "/dev/vhost-vsock": {
+      "exists": true,
+      "readable": false,
+      "writable": false,
+      "char_device": true,
+      "mode": "0o660"
+    },
+    "/dev/net/tun": {
+      "exists": true,
+      "readable": true,
+      "writable": true,
+      "char_device": true,
+      "mode": "0o666"
+    },
+    "/dev/dri/renderD128": {
+      "exists": false,
+      "readable": false,
+      "writable": false
+    },
+    "/dev/binder": {
+      "exists": false,
+      "readable": false,
+      "writable": false
+    },
+    "/dev/ashmem": {
+      "exists": false,
+      "readable": false,
+      "writable": false
+    }
+  },
+  "kvm": {
+    "api_version": null,
+    "open_ok": false,
+    "error": "ENOENT"
+  },
+  "sdk_preinstalled": {
+    "emulator": {
+      "found": false,
+      "elf_machine": null
+    },
+    "adb": {
+      "found": false,
+      "elf_machine": null
+    },
+    "sdkmanager": {
+      "found": false,
+      "elf_machine": null
+    }
+  },
+  "metadata": [
+    {
+      "url": "https://dl.google.com/android/repository/repository2-1.xml",
+      "ok": true,
+      "bytes": 395387,
+      "sha256": "2bc88b47f725b3c9085e88b7e7e43ec2a9164a51bbea40130d33f1b6bea4806e",
+      "packages": [
+        {
+          "path": "platform-tools",
+          "revision": "37.0.4.0",
+          "archives": [
+            {
+              "host_os": "linux",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.4-linux.zip",
+              "size": "9562182",
+              "checksum": "ea47cb02c83c6194957d618fe62c3d68bccd7f38",
+              "checksum_type": null
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.4-darwin.zip",
+              "size": "16602139",
+              "checksum": "d3a7b6bec229a1f6d4a820ca5b22eefbafdeb08f",
+              "checksum_type": null
+            },
+            {
+              "host_os": "windows",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.4-win.zip",
+              "size": "8186951",
+              "checksum": "1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8",
+              "checksum_type": null
+            }
+          ]
+        },
+        {
+          "path": "platform-tools",
+          "revision": "37.0.3.0",
+          "archives": [
+            {
+              "host_os": "linux",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.3-linux.zip",
+              "size": "9571024",
+              "checksum": "e1579b288a7ae4e9bc28dedec6a154d78b3c04ed",
+              "checksum_type": null
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.3-darwin.zip",
+              "size": "16597626",
+              "checksum": "d48920e2650321710b4d15d3acd9e277d59cd55b",
+              "checksum_type": null
+            },
+            {
+              "host_os": "windows",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.3-win.zip",
+              "size": "8188601",
+              "checksum": "7fea85bc18d0480bc81d3603952d666f49496e5a",
+              "checksum_type": null
+            }
+          ]
+        },
+        {
+          "path": "emulator",
+          "revision": "37.4.5.0",
+          "archives": [
+            {
+              "host_os": "linux",
+              "host_arch": null,
+              "host_bits": "64",
+              "jvm_bits": null,
+              "url": "emulator-linux_x64-17302827.zip",
+              "size": "353694848",
+              "checksum": "353722f5ea175d007df3dab42df06b362f51bead",
+              "checksum_type": null
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": null,
+              "host_bits": "64",
+              "jvm_bits": null,
+              "url": "emulator-darwin_x64-17302827.zip",
+              "size": "491159281",
+              "checksum": "27653cce0924fc91fe57ad81b0df3c1dcf5e7826",
+              "checksum_type": null
+            },
+            {
+              "host_os": "windows",
+              "host_arch": null,
+              "host_bits": "64",
+              "jvm_bits": null,
+              "url": "emulator-windows_x64-17302827.zip",
+              "size": "452737573",
+              "checksum": "8387a3414862a471f512255f4370c9263b76e984",
+              "checksum_type": null
+            }
+          ]
+        },
+        {
+          "path": "emulator",
+          "revision": "37.3.10.0",
+          "archives": [
+            {
+              "host_os": "linux",
+              "host_arch": null,
+              "host_bits": "64",
+              "jvm_bits": null,
+              "url": "emulator-linux_x64-16970787.zip",
+              "size": "350068887",
+              "checksum": "5f7314368fc6c05c937f6991bb4106214dc389e7",
+              "checksum_type": null
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": null,
+              "host_bits": "64",
+              "jvm_bits": null,
+              "url": "emulator-darwin_x64-16970787.zip",
+              "size": "487638528",
+              "checksum": "8845fc2dd60325425e3013dd0ed2c50e0beb68c0",
+              "checksum_type": null
+            },
+            {
+              "host_os": "windows",
+              "host_arch": null,
+              "host_bits": "64",
+              "jvm_bits": null,
+              "url": "emulator-windows_x64-16970787.zip",
+              "size": "456613348",
+              "checksum": "7599293267e61ce67423f87848ff8219da09258b",
+              "checksum_type": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://dl.google.com/android/repository/repository2-3.xml",
+      "ok": true,
+      "bytes": 450183,
+      "sha256": "352f67bfc17d846b95cd794866e6d13ee234ea20a2f4b37370471b78794f5665",
+      "packages": [
+        {
+          "path": "platform-tools",
+          "revision": "37.0.4.0",
+          "archives": [
+            {
+              "host_os": "linux",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.4-linux.zip",
+              "size": "9562182",
+              "checksum": "ea47cb02c83c6194957d618fe62c3d68bccd7f38",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.4-darwin.zip",
+              "size": "16602139",
+              "checksum": "d3a7b6bec229a1f6d4a820ca5b22eefbafdeb08f",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "windows",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.4-win.zip",
+              "size": "8186951",
+              "checksum": "1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8",
+              "checksum_type": "sha1"
+            }
+          ]
+        },
+        {
+          "path": "platform-tools",
+          "revision": "37.0.3.0",
+          "archives": [
+            {
+              "host_os": "linux",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.3-linux.zip",
+              "size": "9571024",
+              "checksum": "e1579b288a7ae4e9bc28dedec6a154d78b3c04ed",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.3-darwin.zip",
+              "size": "16597626",
+              "checksum": "d48920e2650321710b4d15d3acd9e277d59cd55b",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "windows",
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "platform-tools_r37.0.3-win.zip",
+              "size": "8188601",
+              "checksum": "7fea85bc18d0480bc81d3603952d666f49496e5a",
+              "checksum_type": "sha1"
+            }
+          ]
+        },
+        {
+          "path": "emulator",
+          "revision": "37.4.5.0",
+          "archives": [
+            {
+              "host_os": "linux",
+              "host_arch": "x64",
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "emulator-linux_x64-17302827.zip",
+              "size": "353694848",
+              "checksum": "353722f5ea175d007df3dab42df06b362f51bead",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": "x64",
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "emulator-darwin_x64-17302827.zip",
+              "size": "491159281",
+              "checksum": "27653cce0924fc91fe57ad81b0df3c1dcf5e7826",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": "aarch64",
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "emulator-darwin_aarch64-17302827.zip",
+              "size": "417485595",
+              "checksum": "90554c4251af7af25f7fbce7e5652100dfba66e5",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "windows",
+              "host_arch": "x64",
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "emulator-windows_x64-17302827.zip",
+              "size": "452737573",
+              "checksum": "8387a3414862a471f512255f4370c9263b76e984",
+              "checksum_type": "sha1"
+            }
+          ]
+        },
+        {
+          "path": "emulator",
+          "revision": "37.3.10.0",
+          "archives": [
+            {
+              "host_os": "linux",
+              "host_arch": "x64",
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "emulator-linux_x64-16970787.zip",
+              "size": "350068887",
+              "checksum": "5f7314368fc6c05c937f6991bb4106214dc389e7",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": "x64",
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "emulator-darwin_x64-16970787.zip",
+              "size": "487638528",
+              "checksum": "8845fc2dd60325425e3013dd0ed2c50e0beb68c0",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "macosx",
+              "host_arch": "aarch64",
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "emulator-darwin_aarch64-16970787.zip",
+              "size": "420629851",
+              "checksum": "3ec739595d44092e835f006d806dd380bc8d6dd7",
+              "checksum_type": "sha1"
+            },
+            {
+              "host_os": "windows",
+              "host_arch": "x64",
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "emulator-windows_x64-16970787.zip",
+              "size": "456613348",
+              "checksum": "7599293267e61ce67423f87848ff8219da09258b",
+              "checksum_type": "sha1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://dl.google.com/android/repository/sys-img/android/sys-img2-1.xml",
+      "ok": true,
+      "bytes": 183268,
+      "sha256": "ebf2d810d9e0c0b511ae49ee6e8c671a8fa67d210d06f5e3e068f83244ece435",
+      "packages": [
+        {
+          "path": "system-images;android-35;default;arm64-v8a",
+          "revision": "2.0.0.0",
+          "archives": [
+            {
+              "host_os": null,
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "arm64-v8a-35_r02.zip",
+              "size": "769099654",
+              "checksum": "2026a06409db630b56711afdbffb457c1dbaed49",
+              "checksum_type": null
+            }
+          ]
+        },
+        {
+          "path": "system-images;android-24;default;armeabi-v7a",
+          "revision": "7.0.0.0",
+          "archives": [
+            {
+              "host_os": null,
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "armeabi-v7a-24_r07.zip",
+              "size": "283677512",
+              "checksum": "3454546b4eed2d6c3dd06d47757d6da9f4176033",
+              "checksum_type": null
+            }
+          ]
+        },
+        {
+          "path": "system-images;android-28;default;arm64-v8a",
+          "revision": "2.0.0.0",
+          "archives": [
+            {
+              "host_os": null,
+              "host_arch": null,
+              "host_bits": null,
+              "jvm_bits": null,
+              "url": "arm64-v8a-28_r02.zip",
+              "size": "426760297",
+              "checksum": "e209114dd0dfc2f4e0d328f5fd7367fec39ee1bd",
+              "checksum_type": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "explicit_linux_arm64_emulator_archives": [],
+  "booted": false,
+  "adb_called": false,
+  "apk_installed": false,
+  "packages_downloaded": 0,
+  "privilege_changes": 0,
+  "state": "blocked-preflight"
+}
