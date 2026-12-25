@@ -1,0 +1,18 @@
+test_disable_clears_existing_link (__main__.Contract.test_disable_clears_existing_link) ... ok
+test_duplicate_death_relocates_once (__main__.Contract.test_duplicate_death_relocates_once) ... ok
+test_exclusive_checks_and_disable (__main__.Contract.test_exclusive_checks_and_disable) ... ok
+test_global_does_not_bind (__main__.Contract.test_global_does_not_bind) ... ok
+test_invalid_checkbox (__main__.Contract.test_invalid_checkbox) ... ok
+test_leave_clears_binding_and_old_event (__main__.Contract.test_leave_clears_binding_and_old_event) ... ok
+test_matrix (__main__.Contract.test_matrix) ... ok
+test_outside_death_no_respawn (__main__.Contract.test_outside_death_no_respawn) ... ok
+test_room_binding_multiple_remote_deaths (__main__.Contract.test_room_binding_multiple_remote_deaths) ... ok
+test_room_visit_alone_does_not_bind (__main__.Contract.test_room_visit_alone_does_not_bind) ... ok
+test_same_world_reentry_new_visit (__main__.Contract.test_same_world_reentry_new_visit) ... ok
+test_two_actors_same_faction_link_isolated (__main__.Contract.test_two_actors_same_faction_link_isolated) ... ok
+test_two_platforms_and_two_worlds (__main__.Contract.test_two_platforms_and_two_worlds) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
