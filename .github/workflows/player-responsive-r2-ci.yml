@@ -1,0 +1,37 @@
+name: PLAYER responsive benches R2 - Edge proof
+on:
+  push:
+    branches: [candidate/player-responsive-r2-ci-20261225]
+    paths:
+      - '.github/workflows/player-responsive-r2-ci.yml'
+      - 'experiencias/player-responsive-r2/responsive-overlay.css'
+      - 'experiencias/player-responsive-r2/prove.py'
+permissions:
+  contents: read
+jobs:
+  edge:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Pin checkout settings
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            PROGRAMA_V1/web
+            experiencias/player-responsive-r2
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python experiencias/player-responsive-r2/prove.py proof-responsive
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-responsive-r2-proof
+          path: proof-responsive/
+          retention-days: 7

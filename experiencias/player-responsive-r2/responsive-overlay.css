@@ -1,0 +1,15 @@
+/* Experimental overlay; only layout at <=810px, no motor or state changes. */
+@media(max-width:810px){
+ .app{grid-template-rows:auto minmax(0,1fr)}
+ .top{flex-wrap:wrap;padding:5px 6px;gap:5px;align-content:start}
+ .top .header-tools{width:100%;min-width:0;margin-left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .top .header-tools>.btn{text-align:center;white-space:normal;max-width:none!important;min-width:0;overflow-wrap:anywhere}
+ .top .header-tools>.mode{display:flex;min-width:0;grid-column:span 2}
+ .top .header-tools>.mode .btn{flex:1;min-width:0;text-align:center}
+ .rail{min-height:0;overflow-y:auto;gap:5px}
+}
+@media(max-width:430px){
+ .top .header-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .top .header-tools>.manual,.top .header-tools>.aulas{display:block}
+ .top .header-tools>.mode{grid-column:span 3}
+}
