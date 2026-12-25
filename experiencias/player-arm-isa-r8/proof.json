@@ -1,0 +1,103 @@
+{
+  "schema": "player.arm.r8.isa-proof/1",
+  "checks": [
+    {
+      "name": "official-launcher-host-architecture-message",
+      "pass": true
+    },
+    {
+      "name": "ARM-engine-presence-does-not-prove-launch-policy",
+      "pass": true
+    },
+    {
+      "name": "known-official-emulator-archive-sha256",
+      "pass": true
+    },
+    {
+      "name": "arm64-add-0",
+      "pass": true,
+      "expected": 42,
+      "observed": 42,
+      "elf_sha256": "b36dee8516bde74d04d24ce7f184009f8856a0eb188b6b63de176eefe091c9eb"
+    },
+    {
+      "name": "arm64-add-1",
+      "pass": true,
+      "expected": 10,
+      "observed": 10,
+      "elf_sha256": "c3ed9075ec56267a5f8b37eb279f5f380da4a8c70646cf1922f14f6ba32c0b61"
+    },
+    {
+      "name": "arm64-add-2",
+      "pass": true,
+      "expected": 1,
+      "observed": 1,
+      "elf_sha256": "09d1537caed02c34806cf7c39e24ba5fef41b1a622dff25af501fb853526b8cf"
+    },
+    {
+      "name": "armv7-add-0",
+      "pass": true,
+      "expected": 42,
+      "observed": 42,
+      "elf_sha256": "5b77275f100f1be14ffcfdf207390090d1a945e553564350156f47eab97fd336"
+    },
+    {
+      "name": "armv7-add-1",
+      "pass": true,
+      "expected": 10,
+      "observed": 10,
+      "elf_sha256": "226c886bc89b383e449ddff8b7680885ba7bd0769410250078c332b67e3a2ebc"
+    },
+    {
+      "name": "armv7-add-2",
+      "pass": true,
+      "expected": 1,
+      "observed": 1,
+      "elf_sha256": "178d52eb380b2428e9a1559fe0612b8fcd221f23ced249387288b596a69b2643"
+    },
+    {
+      "name": "arm64-reject-wrong-ELF-ISA",
+      "pass": true,
+      "observed": 255,
+      "stderr": "qemu-aarch64: <fixture>: Invalid ELF image for this architecture"
+    },
+    {
+      "name": "armv7-reject-wrong-ELF-ISA",
+      "pass": true,
+      "observed": 255,
+      "stderr": "qemu-arm: <fixture>: Invalid ELF image for this architecture"
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "host": "x86_64",
+  "kvm_exists": false,
+  "emulator": {
+    "archive_sha1": "5f7314368fc6c05c937f6991bb4106214dc389e7",
+    "archive_sha256": "a4405349d8a9c52136ab7861e5331dc40e85574bd91cb8889a298a2ff4c52e26",
+    "properties": "Pkg.UserSrc=false\nPkg.Revision=37.3.10\nPkg.Path=emulator\nPkg.Desc=Android Emulator\nPkg.BuildId=16970787",
+    "engine_entries": [
+      "emulator/qemu/linux-x86_64/qemu-system-aarch64",
+      "emulator/qemu/linux-x86_64/qemu-system-aarch64-headless",
+      "emulator/qemu/linux-x86_64/qemu-system-armel",
+      "emulator/qemu/linux-x86_64/qemu-system-armel-headless",
+      "emulator/qemu/linux-x86_64/qemu-system-i386",
+      "emulator/qemu/linux-x86_64/qemu-system-i386-headless",
+      "emulator/qemu/linux-x86_64/qemu-system-x86_64",
+      "emulator/qemu/linux-x86_64/qemu-system-x86_64-headless"
+    ]
+  },
+  "qemu_versions": {
+    "qemu-aarch64": "qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+    "qemu-arm": "qemu-arm version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)"
+  },
+  "qemu_binary_sha256": {
+    "qemu-aarch64": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "qemu-arm": "94f4d938a299230026c759b348a5c8f8eaf05969ee5d7a6819598de8c6d342bb"
+  },
+  "claim": "Linux user-mode arithmetic fixture only. No Android boot, app, package installation, ADB or performance validation.",
+  "android_booted": false,
+  "adb_called": false,
+  "apk_installed": false,
+  "fixture_deleted": true
+}
