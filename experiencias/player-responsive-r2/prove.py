@@ -8,6 +8,9 @@ BASE_CSS=WEB/'player-rip42/player.css'
 PIN='bb49f275a5fabbfb78d637f97caff79eb8759a0b'
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
+class WideServer(http.server.ThreadingHTTPServer):
+    request_queue_size=128
+
 def git(*a): return subprocess.check_output(['git',*a])
 def github_blob(buf): return hashlib.sha1(b'blob '+str(len(buf)).encode()+b'\0'+buf).hexdigest()
 def pin_web():
@@ -28,15 +31,17 @@ def pin_web():
     return pins
 def checks_page(browser,base,arm,width,height,out,screens):
     ctx=browser.new_context(viewport={'width':width,'height':height},has_touch=width<=430,accept_downloads=True)
-    page=ctx.new_page(); checks=[]; errors=[]; external=[]; bad=[]; requests=[]; diagnostics=[]
+    page=ctx.new_page(); checks=[]; errors=[]; external=[]; bad=[]; failed=[]; requests=[]; diagnostics=[]
     def check(k,ok,detail=None):
         checks.append({'name':k,'ok':bool(ok),'detail':detail})
         print(arm,width,k,ok,flush=True)
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('request',lambda r:requests.append(r.url) if r.url.startswith(base+'/') else external.append(urlsplit(r.url).hostname or urlsplit(r.url).scheme))
+    page.on('requestfailed',lambda r:failed.append({'path':urlsplit(r.url).path,'failure':r.failure}))
     page.on('response',lambda r:bad.append({'status':r.status,'path':urlsplit(r.url).path}) if r.status>=400 else None)
     page.goto(base+'/player-rip42/#35',wait_until='load')
     page.locator('.operate-toggle').wait_for(timeout=10000)
+    check('native-scripts-and-styles-loaded',page.evaluate("typeof Hud!=='undefined' && !!globalThis.Motor && !!globalThis.PlayerGameplayAudit && getComputedStyle(document.querySelector('.app')).display==='grid' && getComputedStyle(document.body).backgroundColor==='rgb(11, 15, 23)' && Array.from(document.styleSheets).some(s=>s.href?.endsWith('/player.css'))"))
     header=page.locator('.header-tools')
     items=header.evaluate("""e=>Array.from(e.querySelectorAll('a,button')).map(x=>{const r=x.getBoundingClientRect();const t=x.closest('.top').getBoundingClientRect();const s=getComputedStyle(x);return {text:x.textContent,visible:!!x.getClientRects().length&&s.display!=='none',fit:r.left>=-1&&r.right<=innerWidth+1&&r.top>=t.top-1&&r.bottom<=t.bottom+1,clickable:r.width>0&&r.height>0&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('a,button')===x}})""")
     check('all-eight-toolbar-reachable',len(items)==8 and all(i['visible'] and i['fit'] and i['clickable'] for i in items),items)
@@ -103,6 +108,7 @@ def checks_page(browser,base,arm,width,height,out,screens):
         check('manual-dialog',False,'toolbar inaccessible')
     check('no-js-errors',not errors,errors)
     check('no-http-errors',not bad,bad)
+    check('zero-failed-browser-requests',not failed,failed)
     check('zero-observed-external',not external,external)
     ctx.close()
     return {'width':width,'height':height,'checks':checks,'localRequests':len(requests)}
@@ -111,7 +117,7 @@ def main(out):
     pins=pin_web(); original=BASE_CSS.read_bytes()
     patch=(HERE/'responsive-overlay.css').read_bytes()
     rows={}
-    server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(WEB.absolute())))
+    server=WideServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(WEB.absolute())))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     base='http://127.0.0.1:'+str(server.server_port)
     try:
