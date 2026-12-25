@@ -3,9 +3,16 @@
  const $=id=>document.getElementById(id);
  let staged=null,connected=false,busy=false,token='',screen=null;
  const runtime=$('android-real');if(!runtime)return;
+ // Separate preflight: existing APK installation remains unchanged.
+ const bundle=document.createElement('div');
+ bundle.className='actions';
+ const input=document.createElement('input');input.type='file';input.accept='.apk,.apkm,.xapk,.apks';input.setAttribute('aria-label','Pacote Android para auditoria');input.id='runtime-bundle-file';
+ const pins=document.createElement('input');pins.placeholder='SHA-256 certificados (opcional, separados por vírgula)';pins.setAttribute('aria-label','Certificados confiáveis');pins.maxLength=1024;
+ const auditButton=document.createElement('button');auditButton.id='runtime-bundle-audit';auditButton.type='button';auditButton.textContent='Auditar APK / APKM / XAPK / APKS (sem instalar)';
+ bundle.append(input,pins,auditButton);$('runtime-local-apk').parentElement.after(bundle);
  const state=s=>$('runtime-state').textContent=s;
  const activeControls=['runtime-list','runtime-stop','runtime-screen','runtime-stage','runtime-install','runtime-discard','runtime-cache'];
- const controls=['runtime-connect','runtime-doctor','runtime-receipts',...activeControls];
+ const controls=['runtime-bundle-audit','runtime-connect','runtime-doctor','runtime-receipts',...activeControls];
  const renderControls=()=>{for(const id of controls)$(id).disabled=busy||!token||(activeControls.includes(id)&&!connected)||((['runtime-install','runtime-discard'].includes(id))&&!staged)||(id==='runtime-connect'&&connected);};
  function download(name,content){let b=new Blob([JSON.stringify(content,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
  async function call(action,body={}){
@@ -37,6 +44,16 @@
  live.addEventListener('pointerdown',e=>{if(!screen||!e.isPrimary)return;drag={id:e.pointerId,screenId:screen.id,start:screenPoint(e),time:performance.now()};live.setPointerCapture(e.pointerId);});
  live.addEventListener('pointercancel',()=>{drag=null;});
  live.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;let d=drag;drag=null;if(!screen||screen.id!==d.screenId)return;let end=screenPoint(e),ms=Math.round(Math.max(100,Math.min(2000,performance.now()-d.time)));guarded(async()=>{let dist=Math.hypot(end.x-d.start.x,end.y-d.start.y),ok=confirmed();let body=dist<5?{screen_id:screen.id,x:end.x,y:end.y,confirmed:ok}:{screen_id:screen.id,x1:d.start.x,y1:d.start.y,x2:end.x,y2:end.y,duration_ms:ms,confirmed:ok};let a=await call(dist<5?'screen-tap':'screen-swipe',body);forgetScreen();state(a.state+' - capture novo quadro para observar resposta.');});});
+ button('runtime-bundle-audit',async()=>{
+  const f=input.files[0],kind=f?.name.split('.').pop().toLowerCase();
+  if(!f||!['apk','apkm','xapk','apks'].includes(kind)||!f.size||f.size>(kind==='apk'?128:256)*1024*1024)throw Error('Selecione pacote autorizado dentro do limite');
+  if(!$('runtime-rights').checked)throw Error('Confirme origem própria/autorizada');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
+  const r=await fetch('android-api/bundle-audit',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/octet-stream','X-APK-Kind':kind,'X-APK-Package':$('runtime-package').value.trim(),'X-APK-SHA256':hash,'X-APK-Authorization':'own-or-authorized','X-APK-Signers':pins.value.trim()},body:f,credentials:'omit',cache:'no-store',redirect:'error'}),x=await r.json();
+  if(!r.ok||x.state!=='audited-not-installed')throw Error(x.error||'Auditoria indisponível');
+  state('Auditoria concluída sem instalação: '+x.parts.length+' parte(s) · '+x.selection.state+' · '+x.selection.common_conventional_abis.join(', '));
+  download('player-android-bundle-audit.json',x);
+ });
  button('runtime-stage',async()=>{let f=$('runtime-local-apk').files[0];if(!f||!f.name.toLowerCase().endsWith('.apk')||!f.size||f.size>128*1024*1024)throw Error('Selecione APK autorizado até 128 MiB');if(!$('runtime-rights').checked)throw Error('Confirme origem própria/autorizada');
   let hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),n=>n.toString(16).padStart(2,'0')).join('');
   let r=await fetch('android-api/stage',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/vnd.android.package-archive','X-APK-Package':$('runtime-package').value.trim(),'X-APK-SHA256':hash,'X-APK-Authorization':'own-or-authorized'},body:f,credentials:'omit',cache:'no-store',redirect:'error'}),x=await r.json();

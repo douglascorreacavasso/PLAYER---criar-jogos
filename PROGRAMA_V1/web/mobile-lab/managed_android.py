@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse,base64,hashlib,json,os,platform,re,secrets,shutil,socket,struct,subprocess,tempfile,threading,time
 from pathlib import Path
 from collections import deque
+from android_bundle_audit import SdkInspector,audit,ABIS
 from android_runtime import AndroidSession,Backend,Guard,SCHEMA,TOOLS,exact,package
 GIB=1024**3
 MIB=1024**2
@@ -386,6 +387,11 @@ class ManagedController:
    if action in ('store-details','store-search','adopt-store'):raise Guard('aosp-apk-only-no-store')
    if not self.active or not self.session:raise Guard('managed-avd-not-active')
    return self.session.dispatch(action,d)
+ def bundle_audit(self,stream,n,kind,pkg,digest,rights,pins):
+  # Audit is deliberately independent of an active disposable AVD.
+  roots=[self.sdk.target]+([self.sdk.source] if self.sdk.source else [])
+  inventory=[img for root in roots if not root.is_symlink() for abi in ABIS for img in images(root,abi)]
+  return audit(stream,n,kind,pkg,digest,rights,pins,SdkInspector(self.sdk),host_abi(),inventory)
  def stage(self,*a):
   if not self.active or not self.session:raise Guard('managed-avd-not-active')
   return self.session.stage(*a)

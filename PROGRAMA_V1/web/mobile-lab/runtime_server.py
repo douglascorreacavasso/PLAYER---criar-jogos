@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote,urlsplit
 from android_runtime import Guard,MAX_APK,SCHEMA
 from managed_android import ManagedController
+from android_bundle_audit import MAX_UPLOAD
 WEB=Path(__file__).resolve().parent.parent
 API='/mobile-lab/android-api/'
 MAX_JSON=8192
@@ -72,6 +73,10 @@ class Handler(SimpleHTTPRequestHandler):
    if self.one('Content-Type')!='application/vnd.android.package-archive':raise Guard('apk-content-type-required')
    n=self.size(MAX_APK)
    with self.server.runtime.lock:out=self.server.runtime.stage(self.rfile,n,self.one('X-APK-Package'),self.one('X-APK-SHA256'),self.one('X-APK-Authorization'))
+  elif action=='bundle-audit':
+   if self.one('Content-Type')!='application/octet-stream':raise Guard('bundle-content-type-required')
+   n=self.size(MAX_UPLOAD)
+   with self.server.runtime.lock:out=self.server.runtime.bundle_audit(self.rfile,n,self.one('X-APK-Kind'),self.one('X-APK-Package'),self.one('X-APK-SHA256'),self.one('X-APK-Authorization'),self.one('X-APK-Signers'))
   else:
    if self.one('Content-Type')!='application/json':raise Guard('json-content-type-required')
    n=self.size(MAX_JSON);b=self.rfile.read(n)
