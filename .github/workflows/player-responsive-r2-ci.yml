@@ -19,7 +19,7 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 5
           sparse-checkout: |
             PROGRAMA_V1/web
             experiencias/player-responsive-r2
