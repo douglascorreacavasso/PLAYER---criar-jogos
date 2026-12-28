@@ -225,7 +225,33 @@ def self_test_profiles(report):
     finally:stop_server(http,thread)
 
 
+
+def self_test_cain(report):
+    # QA-only, no real user data or graph access.
+    data=Path(os.environ.get("PLAYER_DATA_DIR","")).resolve()
+    if os.environ.get("PLAYER_QA_MODE")!="cain-r1" or not (data/".player-qa-profile").is_file():
+        raise RuntimeError("Perfil QA isolado obrigatório")
+    http,thread,url=start_server()
+    try:
+        def post(route,obj):
+            req=urllib.request.Request(url+route,json.dumps(obj).encode(),{"Content-Type":"application/json"})
+            with urllib.request.urlopen(req,timeout=10) as resp:return json.load(resp)
+        feedback={"schema":"player-cain-game/1","scope":"fixture-qa-native","id":"abcdef01","verdict":"reject","reason":"teste sintético"}
+        before=post("/api/player/cain_feedback/ler",{})["feedback"]
+        existed=feedback in before
+        if not existed:post("/api/player/cain_feedback/salvar",{"feedback":feedback})
+        after=post("/api/player/cain_feedback/ler",{})["feedback"]
+        assert feedback in after and len(after)==len(before)+(0 if existed else 1)
+        assets={}
+        for path in ("index.html","perfis_jogo_mesa.js","engines/game_profiles.js","engines/cain_r19_creative_briefs.js","engines/cain_game_creative.js"):
+            with urllib.request.urlopen(url+"/"+path,timeout=10) as res:assets[path]=hashlib.sha256(res.read()).hexdigest()
+        Path(report).write_text(json.dumps({"status":"PASS","version":TAG,"frozen":bool(getattr(sys,"frozen",False)),"existingFeedback":existed,"feedbackCount":len(after),"assets":assets,"dataDir":str(data)},ensure_ascii=False,indent=2),encoding="utf8")
+    finally:stop_server(http,thread)
+
+
 def principal():
+    if len(sys.argv)==3 and sys.argv[1]=="--self-test-cain":
+        self_test_cain(sys.argv[2]);return 0
     if len(sys.argv)==3 and sys.argv[1]=="--self-test-profiles":
         self_test_profiles(sys.argv[2]);return 0
     if len(sys.argv)==3 and sys.argv[1]=="--self-test":
