@@ -90,7 +90,7 @@ function select(run,id,feedbackRows=[]){
  const item=run.candidates.find(c=>c.id===id&&c.test.won);if(!item)throw Error('Candidato não aprovado pelo teste ou rejeitado.');
  if(feedbackRows.some(f=>f.scope===run.scope&&f.id===id&&f.verdict==='reject'))throw Error('Candidato rejeitado.');
  const p=copy(item.project);
- p.creativeRecipe={schema:VERSION,engine:run.engine,request:copy(run.request),selected:id,oracleCalls:run.oracleCalls,metrics:copy(run.metrics),baseline:run.baseline.map(summarize),portfolio:run.portfolio.map(summarize),evidence:summarize(item),feedback:feedbackRows.filter(x=>x.scope===run.scope).map(copy),limitations:run.limitations};
+ p.creativeRecipe={schema:VERSION,engine:run.engine,request:copy(run.request),selected:id,oracleCalls:run.oracleCalls,metrics:copy(run.metrics),baseline:run.baseline.map(summarize),portfolio:run.portfolio.map(summarize),evidence:summarize(item),feedback:feedbackRows.filter(x=>x.scope===run.scope).map(copy),limitations:run.limitations,...(run.r24?{r24:run.r24,validatedRecipe:item.r24}:{})};
  return p;
 }
 function summarize(r){return {id:r.id,score:r.score,strategy:r.strategy,trial:r.trial,descriptor:r.descriptor,applied:r.applied,deferred:r.deferred,test:r.test,audit:r.audit,error:r.error};}

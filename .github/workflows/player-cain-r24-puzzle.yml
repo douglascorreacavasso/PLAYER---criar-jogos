@@ -1,0 +1,32 @@
+name: PLAYER CAIN R24 puzzle gate
+on:
+  push:
+    branches: [candidate/player-cain-r24-5.45.8]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  puzzle:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node PROGRAMA_V1/tests/cain_r24_puzzle.test.cjs
+      - run: python -B PROGRAMA_V1/tests/cain_r24_http_test.py
+      - run: node PROGRAMA_V1/tests/cain_game_creative.test.js
+      - run: node PROGRAMA_V1/tests/game_profiles.test.js

@@ -1,5 +1,5 @@
 ﻿#ifdef QA_BUILD
-#define MyAppName "PLAYER QA CAIN R1"
+#define MyAppName "PLAYER QA CAIN R24"
 #else
 #define MyAppName "PLAYER"
 #endif
@@ -8,7 +8,7 @@
   #define MyAppVersion PackageVersion
 #endif
 #ifndef MyAppVersion
-  #define MyAppVersion "5.45.7"
+  #define MyAppVersion "5.45.8"
 #endif
 #define MyAppPublisher "Douglas Corrêa Cavasso"
 [Setup]
