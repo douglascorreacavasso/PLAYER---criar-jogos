@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 from project_store import ProjectStore, StoreError, LOCK, atomic_bytes, encode, MAX_BYTES
 from canonical_store import CanonicalStore
+from game_profile_store import GameProfileStore
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from player_version import TAG
 import update_service
@@ -40,6 +41,7 @@ UPDATE_ENABLED = _INSTALLED and sys.platform == "win32"
 STORE = ProjectStore(PROJETOS, SAIDA)
 
 CANONICAL = CanonicalStore(os.path.join(DADOS, 'canonical'), SAIDA)
+GAME_PROFILES = GameProfileStore(DADOS)
 
 TIPO = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -168,6 +170,16 @@ class Tratador(BaseHTTPRequestHandler):
             return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
 
     def _dispatch(self, rota, b):
+        if rota in ("/api/player/perfis_jogo/ler", "/api/player/perfis_jogo/salvar"):
+            if self.command != "POST":
+                return self._json({"ok": False, "erro": "Use POST"}, 405)
+            host = self.headers.get("Host")
+            expected_host = "127.0.0.1:" + str(self.server.server_port)
+            origin = self.headers.get("Origin")
+            if host != expected_host or (origin and origin != "http://" + expected_host) or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+                return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+            result = GAME_PROFILES.read() if rota.endswith("/ler") else GAME_PROFILES.upsert(b.get("revisao"), b.get("perfil"))
+            return self._json({"ok": True, "catalogo": result})
         if rota.startswith("/api/player/canonical/"):
             if self.command != "POST":
                 return self._json({"ok": False, "erro": "Use POST"}, 405)

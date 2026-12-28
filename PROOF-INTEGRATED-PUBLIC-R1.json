@@ -1,0 +1,30 @@
+{
+  "status": "QA_INSTALLER_PASS_CANDIDATE_ONLY",
+  "version": "5.45.6",
+  "source_head": "00dee5cca0625766e4658fe4b5bb42b51ece3bba",
+  "production_installer_never_run": true,
+  "no_publication": true,
+  "base_version": "5.45.4",
+  "frozen_old_unchanged_modules": 534,
+  "frozen_unchanged_archive_entries": 10,
+  "frozen_unchanged_dependencies": 131,
+  "preserved_pe_prefix": true,
+  "native_window_controls_code_unchanged": true,
+  "source_engine_checks": 78,
+  "source_browser_checks": 17,
+  "integrated_regression_suites": 7,
+  "frozen_native_http_launches": 4,
+  "qa_installer_payload_files": 277,
+  "qa_clean_repair_upgrade_uninstall_rollback_runtime": true,
+  "qa_old_projects_preserved": true,
+  "qa_profile_catalog_preserved": true,
+  "qa_graph_preserved": true,
+  "live_production_registry_exe_graph_unchanged": true,
+  "production_installer_sha256": "0c242e774f16176ef283eed6d5d4e14bde17a49c39f58caab48cabd949a86dac",
+  "exe_sha256": "f2e38af81865912a6924b9440caa6532ea05663e5f3834e211936f4fd8cb26f3",
+  "limitations": [
+    "Original production installer identity not executed",
+    "Physical native application UI not re-tested in this integrated round",
+    "Full clean source-rebuild in CI pending; exact runtime module update validated instead"
+  ]
+}

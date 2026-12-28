@@ -1,18 +1,30 @@
+﻿#ifdef QA_BUILD
+#define MyAppName "PLAYER QA Perfis R1"
+#else
 #define MyAppName "PLAYER"
+#endif
 ; O gerador local (GERAR_INSTALADOR.bat) passa PackageVersion e OutputFile.
 #ifdef PackageVersion
   #define MyAppVersion PackageVersion
 #endif
 #ifndef MyAppVersion
-  #define MyAppVersion "5.45.4"
+  #define MyAppVersion "5.45.6"
 #endif
 #define MyAppPublisher "Douglas Corrêa Cavasso"
 [Setup]
+#ifdef QA_BUILD
+AppId={{D608DC41-3A2B-465A-ABF7-F4D6A4B1A212}
+#else
 AppId={{8BE5E864-6A6E-4B1B-9D43-E82C928A1D9A}
+#endif
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+#ifdef QA_BUILD
+DefaultDirName={#QA_DEFAULT_DIR}
+#else
 DefaultDirName={localappdata}\Programs\PLAYER
+#endif
 DefaultGroupName=PLAYER
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -26,19 +38,27 @@ SetupIconFile=player.ico
 UninstallDisplayIcon={app}\PLAYER.exe
 ; Faz o Windows recarregar o ícone quando o programa é atualizado na mesma pasta.
 ChangesAssociations=yes
-Compression=lzma2
+Compression=lzma2/fast
+CompressionThreads=1
+LZMANumBlockThreads=1
+LZMADictionarySize=8192
+LZMAUseSeparateProcess=no
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-CloseApplications=yes
+CloseApplications=no
 RestartApplications=no
+SetupLogging=yes
 WizardStyle=modern
+#ifndef QA_BUILD
 [Tasks]
 Name: "desktopicon"; Description: "Criar atalho na área de trabalho"; GroupDescription: "Atalhos adicionais:"
+#endif
 [Files]
-Source: "..\dist\PLAYER\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\PLAYER\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "_internal\web\data\player_learning_graph.json"
+Source: "..\dist\PLAYER\_internal\web\data\player_learning_graph.json"; DestDir: "{app}\_internal\web\data"; Flags: onlyifdoesntexist uninsneveruninstall
+#ifndef QA_BUILD
 [Icons]
 Name: "{group}\PLAYER"; Filename: "{app}\PLAYER.exe"
 Name: "{autodesktop}\PLAYER"; Filename: "{app}\PLAYER.exe"; Tasks: desktopicon
-[Run]
-Filename: "{app}\PLAYER.exe"; Description: "Abrir PLAYER"; Flags: nowait postinstall skipifsilent
+#endif
