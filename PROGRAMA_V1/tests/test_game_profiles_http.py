@@ -5,6 +5,7 @@ import os
 import pathlib
 import sys
 import threading
+import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
@@ -12,8 +13,10 @@ from urllib.error import HTTPError
 
 app=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(app))
-root=pathlib.Path(os.environ['PLAYER_DATA_DIR']).resolve()
-assert root.is_relative_to(app.parent) and root.drive.upper()=='E:'
+_fixture=tempfile.TemporaryDirectory(prefix="player-profiles-http-",dir=app.parent)
+root=pathlib.Path(_fixture.name).resolve()
+assert root.is_relative_to(app.parent) and root != app.parent
+os.environ["PLAYER_DATA_DIR"]=str(root)
 import servidor as server
 
 PROFILE={"id":"custom_qa","nome":"Perfil verificação","descricao":"Um perfil diagnóstico original.",
