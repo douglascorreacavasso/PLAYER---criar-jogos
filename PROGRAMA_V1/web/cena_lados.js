@@ -33,13 +33,18 @@
     c.append(h('h4', {}, NOMES[ch]), h('p', { class: 'fraco' }, 'Coluna ' + sel[0] + ', linha ' + sel[1]));
     if (ch === 'E' || ch === 'V') {
       const k = sel.join(','), aj = (fase().objetos || {})[k] || {}, por = (n, v) => { const f = fase(); f.objetos = f.objetos || {}; f.objetos[k] = Object.assign({}, f.objetos[k], { [n]: v }); };
-      c.append(h('h5', {}, 'Comportamento'), h('select', { id: 'insp-comp', onchange: e => { por('comp', e.target.value); App.mudou(); App.cena.desenhar(); } }, ...COMPS.filter(([v]) => ch === 'E' || v !== 'saltar').map(([v, n]) => h('option', { value: v, selected: v === (aj.comp || 'andar') ? true : null }, n))),
+      c.append(campo('Quem é', quemE('inimigoTipo', 'Bolinha')), h('h5', {}, 'Comportamento'), h('select', { id: 'insp-comp', onchange: e => { por('comp', e.target.value); App.mudou(); App.cena.desenhar(); } }, ...COMPS.filter(([v]) => ch === 'E' || v !== 'saltar').map(([v, n]) => h('option', { value: v, selected: v === (aj.comp || 'andar') ? true : null }, n))),
         h('h5', {}, 'Ajustes'), campo('Velocidade', regua(aj.vel || (ch === 'V' ? 60 : 50), 20, 300, 5, v => por('vel', v))), campo('Golpes que aguenta', regua(aj.vida || 1, 1, 10, 1, v => por('vida', v))),
         h('button', { class: 'bt', id: 'insp-todos', onclick: () => { const f = fase(), v = (f.objetos || {})[k] || {}; f.objetos = f.objetos || {}; for (const [x, y] of objetos()[ch]) f.objetos[x + ',' + y] = App.clonar(v); App.mudou(); App.cena.desenhar(); toast('Todos os “' + NOMES[ch] + '” desta fase ficaram iguais.'); } }, 'Usar em todos'));
-    } else if (ch === 'P') { const F = App.p.fisica = App.p.fisica || {}; c.append(h('h5', {}, 'Movimento'), ...FISICA.map(([n, r, a, b, s, pad]) => campo(r, regua(F[n] == null ? pad : F[n], a, b, s, v => { F[n] = v; })))); if (!App.p.corJogador) App.p.corJogador = ''; c.append(campo('Cor', h('input', { type: 'color', value: App.p.corJogador || '#e8b07a', oninput: e => { App.p.corJogador = e.target.value; App.mudou(); App.cena.desenhar(); } })), h('button', { class: 'bt', onclick: () => App.ir('animacao') }, 'Animar o herói')); }
+    } else if (ch === 'P') { const F = App.p.fisica = App.p.fisica || {}; c.append(campo('Quem é', quemE('heroi', null)), h('h5', {}, 'Movimento'), ...FISICA.map(([n, r, a, b, s, pad]) => campo(r, regua(F[n] == null ? pad : F[n], a, b, s, v => { F[n] = v; })))); if (!App.p.corJogador) App.p.corJogador = ''; c.append(campo('Cor', h('input', { type: 'color', value: App.p.corJogador || '#e8b07a', oninput: e => { App.p.corJogador = e.target.value; App.mudou(); App.cena.desenhar(); } })), h('button', { class: 'bt', onclick: () => App.ir('animacao') }, 'Animar o herói')); }
     else if (ch === 'o') c.append(h('p', {}, 'Vale 10 pontos. Em sequência rende mais.'), h('button', { class: 'bt', onclick: () => App.ir('particulas') }, 'Mudar o brilho')); else if (ch === 'F') c.append(h('p', {}, 'Quem encosta aqui vence a fase.'), h('button', { class: 'bt', onclick: () => App.ir('mapa_jogo') }, 'Escolher o que vem depois'));
     else c.append(h('p', {}, { H: 'Dá uma vida.', C: 'Abre uma porta.', D: 'Só abre com chave.' }[ch]));
     c.append(h('button', { class: 'bt', onclick: () => { App.cena.guardar(); const m = fase().mapa, [x, y] = sel; m[y] = m[y].slice(0, x) + '.' + m[y].slice(x + 1); if (fase().objetos) delete fase().objetos[x + ',' + y]; sel = null; App.mudou(); redesenhar(); } }, 'Apagar da fase'));
+  }
+  // escolhe um desenho pronto; vale para todos os inimigos do jogo ou para o herói
+  function quemE(prop, vazio) {
+    const atual = PlayerBichos.tipoDe(App.p[prop]) || (vazio ? '' : 'gato');
+    return h('select', { id: 'insp-quem', onchange: e => { App.p[prop] = e.target.value; App.mudou(); App.cena.desenhar(); } }, ...(vazio ? [h('option', { value: '', selected: atual ? null : true }, vazio)] : []), ...Object.entries(PlayerBichos.TIPOS).map(([v, d]) => h('option', { value: v, selected: v === atual ? true : null }, d.nome)));
   }
   function painelCamadas(c) {
     const f = fase(), cs = f.camadas || []; c.append(h('p', { class: 'fraco' }, 'Do fundo para a frente. Quanto mais lenta, mais longe parece.'));
@@ -52,17 +57,19 @@
     c.append(campo('Aproximar', regua(k.zoom, 0.5, 3, 0.1, v => { k.zoom = v; App.cena.desenhar(); })), campo('Rapidez', regua(k.suavidade, 1, 20, 1, v => { k.suavidade = v; })), h('p', { class: 'fraco' }, 'O quadro claro na fase mostra o que o jogador vê no começo. Rapidez baixa deixa a câmera mais mansa.'));
   }
 
-  // Raio-X: o robô joga a fase e deixa a trilha, as perdas de vida e os trechos vazios à vista.
+  // Raio-X: o robô joga a fase e deixa à vista o caminho, os lugares onde ele errou e os trechos vazios.
   function raioX() {
     const t = [], r = App.provarFase(App.p, 90, t), T = App.p.tile || 24, marcos = []; let vida = t.length ? t[0][2] : 0, moeda = 0, ultimo = 0, vazio = [0, 0];
     for (const p of t) { if (p[2] < vida) marcos.push([p[0], p[1]]); if (p[2] !== vida || p[3] !== moeda) { if (p[4] - ultimo > vazio[0]) vazio = [p[4] - ultimo, ultimo]; ultimo = p[4]; } vida = p[2]; moeda = p[3]; }
     if (r.t - ultimo > vazio[0]) vazio = [r.t - ultimo, ultimo];
-    raio = { pts: t.map(p => [p[0] / T, p[1] / T]), marcos: marcos.map(p => [p[0] / T, p[1] / T]), fase: fase() }; App.cena.desenhar();
-    $('#m2d-info').textContent = (r.ok ? '✓ Dá para terminar em ' + r.t.toFixed(0) + ' s.' : '⚠ O robô não terminou: ' + r.motivo + '.') + ' Perdeu vida ' + marcos.length + (marcos.length === 1 ? ' vez.' : ' vezes.') + ' Maior trecho sem nada acontecer: ' + vazio[0].toFixed(0) + ' s, aos ' + vazio[1].toFixed(0) + ' s.';
+    // junta os tombos próximos: um círculo por lugar, maior onde o robô errou mais vezes
+    const lugares = []; for (const [x, y] of [...marcos, ...(r.quedas || [])]) { const l = lugares.find(l => Math.hypot(l[0] - x / T, l[1] - y / T) < 3); if (l) l[2]++; else lugares.push([x / T, y / T, 1]); }
+    raio = { pts: t.map(p => [p[0] / T, p[1] / T]), marcos: lugares, fase: fase() }; App.cena.desenhar();
+    $('#m2d-info').textContent = (r.ok ? '✓ Dá para terminar em ' + r.t.toFixed(0) + ' s.' : '⚠ O robô não terminou: ' + r.motivo + '.') + (lugares.length ? ' Lugares em que ele errou antes de acertar: ' + lugares.length + '.' : ' Não errou nenhuma vez.') + ' Maior trecho sem nada acontecer: ' + vazio[0].toFixed(0) + ' s, aos ' + vazio[1].toFixed(0) + ' s.';
   }
   function porCima(cx, T) {
     const f = fase(); if (f !== ultFase) { ultFase = f; sel = null; }
-    if (raio && raio.fase === f) { cx.strokeStyle = '#5ee7ff'; cx.lineWidth = 3; cx.beginPath(); raio.pts.forEach(([x, y], i) => { const q = raio.pts[i - 1]; if (!i || Math.hypot(x - q[0], y - q[1]) > 4) cx.moveTo(x * T, y * T); else cx.lineTo(x * T, y * T); }); cx.stroke(); cx.fillStyle = 'rgba(255,80,90,.65)'; for (const [x, y] of raio.marcos) { cx.beginPath(); cx.arc(x * T, y * T, T * 0.7, 0, 7); cx.fill(); } }
+    if (raio && raio.fase === f) { cx.strokeStyle = '#5ee7ff'; cx.lineWidth = 3; cx.beginPath(); raio.pts.forEach(([x, y], i) => { const q = raio.pts[i - 1]; if (!i || Math.hypot(x - q[0], y - q[1]) > 4) cx.moveTo(x * T, y * T); else cx.lineTo(x * T, y * T); }); cx.stroke(); cx.fillStyle = 'rgba(255,80,90,.65)'; for (const [x, y, n] of raio.marcos) { cx.beginPath(); cx.arc(x * T, y * T, T * Math.min(1.3, 0.45 + n * 0.08), 0, 7); cx.fill(); } }
     for (const k in f.objetos || {}) { const [x, y] = k.split(',').map(Number), comp = f.objetos[k].comp; if (!'EV'.includes((f.mapa[y] || '')[x] || '-') || !comp || comp === 'andar') continue; cx.fillStyle = '#fff'; cx.font = 'bold ' + T * 0.6 + 'px sans-serif'; cx.fillText({ perseguir: '➤', saltar: '↥', parado: '■' }[comp], x * T + T * 0.2, y * T - 2); }
     if (aba === 'camera' && App.p.camera) { const e = T / (App.p.tile || 24), z = App.p.camera.zoom, w = 960 / z * e, a = 540 / z * e; let P = [0, 0]; f.mapa.forEach((l, y) => { const x = l.indexOf('P'); if (x >= 0) P = [x, y]; }); cx.strokeStyle = 'rgba(255,255,255,.8)'; cx.lineWidth = 2; cx.setLineDash([8, 6]); cx.strokeRect(Math.max(1, P[0] * T - w / 2), Math.min(f.mapa.length * T - a, Math.max(0, P[1] * T - a / 2)), w, a); cx.setLineDash([]); }
     if (sel) { cx.strokeStyle = '#4cc3ff'; cx.lineWidth = 2; cx.strokeRect(sel[0] * T - 2, sel[1] * T - 2, T + 4, T + 4); }

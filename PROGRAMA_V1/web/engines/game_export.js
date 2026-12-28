@@ -15,7 +15,7 @@ function project(p,{audit,world,mechanics=G.PlayerMechanics}){
   if(inteiro){const falhas=G.PlayerFluxo?G.PlayerFluxo.conferir(p):[];if(falhas.length)throw Error('Mapa do jogo: '+falhas.join(' '));q.mapaJogo=copy(p.mapaJogo);}
   q.fases=indices.map(i=>copy(p.fases[i]));q.faseAtual=0;q.tile=p.tile||24;
   for(const u of Object.values(p.sons?.arquivos||{}))if(typeof u!=='string'||u.length>3000000||!/^data:audio\/[a-z0-9.+-]+(?:;codecs=[a-z0-9]+)?;base64,[A-Za-z0-9+/]+={0,2}$/i.test(u))throw Error('Som inválido: importe um arquivo de áudio de até 2 MB');
-  for(const k of ['cores','fisica','hud','sons','corJogador','heroi','sprites','blocos','camera','particulas','animacoes','controles'])if(p[k]!==undefined)q[k]=copy(p[k]);
+  for(const k of ['cores','fisica','hud','sons','corJogador','heroi','inimigoTipo','sprites','blocos','camera','particulas','animacoes','controles'])if(p[k]!==undefined)q[k]=copy(p[k]);
   if(p.fases.length>1&&!inteiro)warnings.push('Somente a fase atual será exportada. Para levar o jogo todo, ligue as fases na mesa Mapa do jogo.');
   let frames=0;for(const actor of Object.values(q.sprites||{})){for(const urls of Object.values(actor.quadros||{})){
    if(!Array.isArray(urls)||urls.length>64)throw Error('Animação inválida para exportação');for(const u of urls){if(typeof u!=='string'||u.length>2000000||!/^data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(u))throw Error('Sprite externo ou inválido: importe uma imagem local antes de exportar');if(++frames>512)throw Error('Limite de 512 quadros');

@@ -167,7 +167,7 @@
   function previaAn() {
     const cv = $('#an-previa'), cx = cv.getContext('2d'), a = animacao(), v = PlayerAnimacao.valor(a, an.t), f = App.p.fases[App.p.faseAtual || 0] || {}, S = 120, x = cv.width / 2, y = 215;
     const g = cx.createLinearGradient(0, 0, 0, cv.height); g.addColorStop(0, f.fundo || '#26283b'); g.addColorStop(1, f.fundo2 || '#3b3550'); cx.fillStyle = g; cx.fillRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(0,0,0,.35)'; cx.fillRect(0, y, cv.width, 50);
-    cx.save(); cx.translate(x, y - v.alt * S); cx.rotate(v.giro * Math.PI / 180); cx.scale(v.larg, v.altura); Motor.desenharGato(cx, -S * 0.4, -S, S * 0.8, S, 1, an.pose, an.t, App.p.corJogador); cx.restore();
+    cx.save(); cx.translate(x, y - v.alt * S); cx.rotate(v.giro * Math.PI / 180); cx.scale(v.larg, v.altura); Motor.desenharHeroi(cx, App.p, -S * 0.4, -S, S * 0.8, S, 1, an.pose, an.t); cx.restore();
     const ag = $('#an-agulha'); if (ag) ag.style.left = (an.t % (a ? a.dur : 0.8)) / (a ? a.dur : 0.8) * 100 + '%';
   }
 
@@ -195,7 +195,7 @@
   }
   function previaPa(d, agora) {
     const cv = $('#pa-previa'), cx = cv.getContext('2d'), c = App.p.particulas && App.p.particulas[pa.ev]; cx.globalAlpha = 1; cx.fillStyle = '#1a2036'; cx.fillRect(0, 0, cv.width, cv.height); cx.fillStyle = '#39415f'; cx.fillRect(0, 330, cv.width, 70);
-    Motor.desenharGato(cx, 270, 250, 70, 80, 1, pa.ev === 'pulo' ? 'pulo' : pa.ev === 'dano' ? 'dano' : 'parado', agora / 1000, App.p.corJogador);
+    Motor.desenharHeroi(cx, App.p, 270, 250, 70, 80, 1, pa.ev === 'pulo' ? 'pulo' : pa.ev === 'dano' ? 'dano' : 'parado', agora / 1000);
     if (agora > pa.prox) { pa.vivas.push(...PlayerParticulas.soltar(c || { cor: '#efcb68', cor2: '#efcb68', n: 6, tam: 2, vida: 0.6, forma: 'quadrado', forca: 200, grav: 600 }, 305, pa.ev === 'pulo' ? 330 : pa.ev === 'moeda' ? 225 : 280)); pa.prox = agora + 1100; }
     pa.vivas = pa.vivas.filter(p => { p.x += p.vx * d; p.y += p.vy * d; p.vy += p.grav * d; p.v -= d; if (p.v > 0) PlayerParticulas.pintar(cx, p); return p.v > 0; }); cx.globalAlpha = 1;
   }

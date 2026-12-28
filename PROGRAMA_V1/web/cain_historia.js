@@ -32,7 +32,7 @@
     const t = norm(texto), regras = G.Generos.lerRegras(texto), tipos = G.Generos.identificar(texto), pedido = [], falta = [];
     const claro = tipos[0].pontos > 0; (claro ? pedido : falta).push('tipo de jogo');
     const heroi = regras.heroi || (t.match(/^\s*(?:era uma vez\s+)?(?:um|uma)\s+([a-zà-ú]{3,14})/) || [])[1] || ''; (heroi ? pedido : falta).push('herói');
-    const inim = t.match(/(?:foge|fugir|fugindo|escapar|escapa|contra|enfrentar|enfrenta|derrotar)\s+(?:de|do|da|dos|das|o|a|os|as|um|uma)?\s*([a-zà-ú]{3,16}(?:\s+(?:gigantes?|malvad[oa]s?|selvage(?:m|ns)|sombri[oa]s?))?)/); const vilao = inim ? inim[1] : ''; (vilao ? pedido : falta).push('inimigo');
+    const inim = t.match(/(?:foge|fugir|fugindo|escapar|escapa|contra|enfrentar|enfrenta|derrotar)\s+(?:de|do|da|dos|das|o|a|os|as|um|uma)?\s*([a-zà-ú]{3,16}(?:\s+(?:gigantes?|malvad[oa]s?|selvage(?:m|ns)|sombri[oa]s?))?)/); const vilao = regras.vilao ? (inim && inim[1].startsWith(regras.vilao) ? inim[1] : regras.vilao) : ''; (vilao ? pedido : falta).push('inimigo');
     (regras.cenario ? pedido : falta).push('lugar'); (regras.meta ? pedido : falta).push('como vence'); (regras.vidas ? pedido : falta).push('vidas'); (regras.fases ? pedido : falta).push('número de fases'); falta.push('regra especial', 'visual', 'efeitos', 'textos', 'música');
     return { texto: String(texto).trim(), regras, tipos, claro, heroi, vilao, pedido, falta };
   }
@@ -60,6 +60,8 @@
     const dif = p.fases_total > 1 ? i / (p.fases_total - 1) : 0.4, g = p.genero, r = ideia.regras; let mapa, busca = 0;
     if (g === 'aventura' || g === 'labirinto') { const c = mapaCain(semente, dif, r.semInimigos ? 0 : Math.round(dif * 4 + (g === 'aventura' ? 2 : 1)), R, 2 + i); if (!c) return null; mapa = c.mapa; busca = c.busca || 0; }
     else mapa = G.Generos.gerarFase(g, Object.assign({}, r, { chaves: false, semente, largura: Math.round((g === 'plataforma' ? 60 : 100) + dif * 45), facil: r.facil || dif < 0.34, dificil: r.dificil || dif > 0.8, espinhos: r.espinhos || dif > 0.5 }));
+    // o corredor nasce sem inimigos; se a história falou de alguém, ele tem de aparecer no caminho
+    if (g === 'corredor' && ideia.vilao && !r.semInimigos) { const m = mapa.slice(), livres = []; for (let y = 1; y < m.length - 1; y++) for (let x = 16; x < m[0].length - 12; x++) if (m[y][x] === '.' && [-2, -1, 0, 1, 2].every(d => m[y + 1][x + d] === '#' && m[y][x + d] !== '^')) livres.push([x, y]); for (let n = 3 + Math.round(dif * 4); n > 0 && livres.length; n--) { const [x, y] = livres.splice(Math.floor(R() * livres.length), 1)[0]; poe(m, x, y, 'E'); for (let i = livres.length - 1; i >= 0; i--) if (Math.abs(livres[i][0] - x) < 9) livres.splice(i, 1); } mapa = m; }
     const f = { nome: NOMES_FASE[Math.min(4, i)][Math.floor(R() * 3)], mapa, fundo: p.paleta.fundo, fundo2: p.paleta.fundo2, camadas: p.mundo.camadas.map(([t, c]) => Object.assign(G.PlayerCamadas.camada(t), { cor: c })) };
     f.objetos = {}; mapa.forEach((l, y) => { for (let x = 0; x < l.length; x++) if (l[x] === 'E' || l[x] === 'V') f.objetos[x + ',' + y] = { comp: p.virada.comp && R() < 0.35 + dif * 0.5 && !(l[x] === 'V' && p.virada.comp === 'saltar') ? p.virada.comp : 'andar', vel: Math.round(40 + dif * 45), vida: dif > 0.8 && R() < 0.3 ? 2 : 1 }; });
     return { f, busca, dif };
@@ -95,8 +97,8 @@
     // objetivo pedido: vale na última fase, somente se o robô também conseguir assim
     let objetivo = 'chegar ao fim de cada fase'; const ult = fases[total - 1];
     if (r.meta && r.meta.tipo === 'moedas') { for (let n = Math.min(r.meta.n || 8, ult.mapa.join('').split('o').length - 1); n >= 1; n--) { ult.regras = { meta: { tipo: 'moedas', n } }; const t = op.provar(Object.assign({}, base, { fases: [ult], faseAtual: 0 }), 80); if (t.ok) { provas[total - 1].segundos = +t.t.toFixed(1); objetivo = 'pegar ' + n + ' ' + (r.item || 'moedas') + ' na última fase'; break; } if (n === 1) { ult.regras = { meta: { tipo: 'chegada', n: 0 } }; } } }
-    base.fases = fases; const quem = ideia.heroi || 'gato', lugar = MUNDOS[cen].lugar, vil = ideia.vilao || sorte(['as sombras', 'os guardiões', 'o tempo', 'os invasores']);
-    base.nome = sorte([maiuscula(quem) + ' e ' + lugar, virada.nome + ' n' + lugar, 'O segredo d' + lugar.replace(/^o /, 'o ').replace(/^a /, 'a '), maiuscula(quem) + ' contra ' + vil].filter(n => !op.nomes.includes(n))).slice(0, 60); base.heroi = quem;
+    base.fases = fases; const quem = ideia.heroi || 'gato', lugar = MUNDOS[cen].lugar, vil = ideia.vilao || sorte(['as sombras', 'os guardiões', 'os lobos', 'os invasores']);
+    base.nome = sorte([maiuscula(quem) + ' e ' + lugar, virada.nome + ' n' + lugar, 'O segredo d' + lugar.replace(/^o /, 'o ').replace(/^a /, 'a '), maiuscula(quem) + ' contra ' + vil].filter(n => !op.nomes.includes(n))).slice(0, 60); base.heroi = quem; base.inimigoTipo = vil;
     const m = G.PlayerFluxo.mapaPadrao(base), tela = (id, titulo, texto, x) => ({ id, tipo: 'historia', titulo, texto, x, y: 20 }); const ini = m.telas[0]; ini.texto = virada.frase + '\nAperte Enter para começar';
     const abre = tela('abertura', 'Era uma vez…', ideia.texto.replace(/^era uma vez[\s,….]*/i, '').slice(0, 500), 250), meio = tela('meio', 'E então…', sorte(['O pior ainda estava por vir: ' + vil + '.', 'Ninguém tinha ido tão longe. Mas ' + vil + ' também sabia o caminho.', 'Voltar já não era uma opção.']), 250 + Math.floor(total / 2) * 210);
     const troca = (de, quando, nova, volta) => { const l = m.ligacoes.find(x => x.de === de && x.quando === quando), para = l.para; l.para = nova.id; m.telas.push(nova); m.ligacoes.push({ de: nova.id, quando: 'seguir', para }); }; troca('inicio', 'seguir', abre); if (total > 2) troca('fase' + Math.floor(total / 2 + 0.5), 'vencer', meio);

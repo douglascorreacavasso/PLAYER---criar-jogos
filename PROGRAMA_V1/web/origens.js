@@ -6,7 +6,7 @@
   const { h, $, $$ } = App;
   const FONTES = {
     P: { nome: 'Já era do PLAYER', cor: '#93a3bd' }, N: { nome: 'Ideia nova', cor: '#ff7ab8' }, C: { nome: 'Seu motor CAIN', cor: '#ffcf4a' },
-    G: { nome: 'GDevelop', cor: '#a78bfa' }, O: { nome: 'Godot', cor: '#4cc3ff' }, B: { nome: 'Buildbox', cor: '#ff9a4d' },
+    G: { nome: 'GDevelop', cor: '#a78bfa' }, O: { nome: 'Godot', cor: '#4cc3ff' }, B: { nome: 'Buildbox', cor: '#ff9a4d' }, S: { nome: 'Studio Games', cor: '#6fd68a' }, K: { nome: 'Blockbench', cor: '#5fe0d0' },
   };
   // [seletor, fonte, o que é, de onde exatamente, marcar todos os iguais]
   const ITENS = {
@@ -24,14 +24,28 @@
     ],
     m2d: [
       ['#m2d-pecas', 'P', 'Peças para pintar a fase'], ['#cena-arvore', 'O', 'Lista de objetos em árvore', 'Godot: painel Cena, à esquerda.'],
-      ['#cena-inspetor h4', 'O', 'Ajustes do que está selecionado', 'Godot: painel Inspetor, à direita.'], ['#insp-comp', 'G', 'Comportamento pronto do inimigo', 'GDevelop: aba Comportamentos do objeto.'],
-      ['#cena-inspetor .campo', 'B', 'Velocidade e golpes que aguenta', 'Buildbox: ajustes de movimento e de vida.', 1], ['#insp-todos', 'G', 'Usar em todos os iguais', 'GDevelop: o ajuste vale para o objeto, não só para um.'],
+      ['#cena-inspetor h4', 'O', 'Ajustes do que está selecionado', 'Godot: painel Inspetor, à direita.'], ['#insp-quem', 'N', 'Quem é', 'O bicho ou a pessoa da história já aparece desenhado.'], ['#insp-comp', 'G', 'Comportamento pronto do inimigo', 'GDevelop: aba Comportamentos do objeto.'],
+      ['#cena-inspetor .campo:not(:has(#insp-quem))', 'B', 'Velocidade e golpes que aguenta', 'Buildbox: ajustes de movimento e de vida.', 1], ['#insp-todos', 'G', 'Usar em todos os iguais', 'GDevelop: o ajuste vale para o objeto, não só para um.'],
       ['[data-aba="camadas"]', 'G', 'Camadas de fundo', 'GDevelop: painel Camadas. A distância entre elas vem do Godot.'], ['[data-aba="camera"]', 'O', 'Câmera com zoom e suavidade', 'Godot: Camera2D.'],
       ['#m2d-selecionar', 'O', 'Ferramenta Selecionar', 'Godot: barra do editor 2D.'], ['#m2d-testar', 'O', 'Testar só esta fase', 'Godot: rodar a cena atual, separado de rodar o projeto.'],
-      ['#m2d-raiox', 'N', 'Raio-X da fase', 'O robô joga e mostra por onde passou e onde perdeu vida.'], ['#m2d-info', 'N', 'Resultado do Raio-X', 'Tempo, vidas perdidas e trecho sem nada.'],
+      ['#m2d-raiox', 'N', 'Raio-X da fase', 'O robô joga e mostra por onde passou e onde errou.'], ['#m2d-info', 'N', 'Resultado do Raio-X', 'Tempo, lugares difíceis e trecho sem nada.'],
       ['#m2d-robo', 'P', 'Robô de teste'], ['#m2d-fase', 'P', 'Escolher a fase'], ['#m2d-nova-fase', 'P', 'Criar fase'], ['#m2d-gerar', 'P', 'Gerar fase sozinho'],
       ['#m2d-ferr-ret', 'P', 'Pintar retângulo'], ['#m2d-desfazer, #m2d-refazer', 'P', 'Desfazer e refazer', '', 1], ['#m2d-larg, #m2d-alt', 'P', 'Tamanho da fase', '', 1],
       ['#m2d-genero', 'P', 'Tipo de jogo'], ['#m2d-ceu, #m2d-ceu2', 'P', 'Cor do céu', '', 1], ['#m2d-rolagem', 'P', 'Quadro da fase'],
+      ['#m2d-carimbos', 'O', 'Carimbos de pedaços da fase', 'Godot: aba Padrões do mapa de blocos.'],
+    ],
+    m3d: [
+      ['.cab', 'P', 'Mundo 3D'], ['#m3d-arvore', 'O', 'Lista de peças em árvore', 'Godot: painel Cena, à esquerda.'], ['#m3d-busca', 'G', 'Procurar uma peça', 'GDevelop: Pesquisar instâncias.'],
+      ['.obj3d .mini', 'G', 'Esconder e travar peça', 'GDevelop: lista de instâncias, olho e cadeado.'], ['#palco #mesa-m3d canvas', 'K', 'Clicar na peça para escolher', 'Blockbench: seleção direto no modelo. A vista 3D já era do PLAYER.'],
+      ['#m3d-inspetor', 'O', 'Ajustes da peça ao lado', 'Godot: Inspetor, à direita.'], ['#m3d-setas', 'S', 'Mover por setas', 'Studio Games: Mover XYZ.'], ['#m3d-encaixe', 'S', 'Encaixe', 'Studio Games: opção Encaixe.'],
+      ['#m3d-vistas button:nth-child(-n+3)', 'O', 'Vistas prontas', 'Godot: menu Perspectiva, com frente, lado e cima.', 1], ['#m3d-focar', 'S', 'Focar peça', 'Studio Games: Focar seleção. O PLAYER já tinha um parecido.'],
+      ['#m3d-duplicar', 'O', 'Duplicar', 'Godot: duplicar nó.'], ['#m3d-escada', 'N', 'Fazer escada', 'Cinco degraus que dão para subir, a partir da peça escolhida.'], ['#m3d-jogar', 'S', 'Testar sem mudar o jogo', 'Studio Games: Modo teste.'],
+      ['#m3d-add, #m3d-tirar, #m3d-desfazer, #m3d-aplicar', 'P', 'Criar, tirar, desfazer e aplicar', '', 1], ['#m3d-studio', 'P', 'Troca com o Studio Games'], ['pre', 'P', 'Conferência do mundo'],
+    ],
+    pixel: [
+      ['.cab', 'P', 'Mesa Pixel'], ['#px-f-circulo', 'K', 'Formas: círculo', 'Blockbench: ferramenta de formas, no modo Pintar.'], ['#px-f-degrade', 'K', 'Degradê', 'Blockbench: ferramenta de degradê. Em faixas de pixel, do nosso jeito.'],
+      ['#px-f-trocar', 'N', 'Trocar uma cor em todos os quadros'], ['#px-usadas', 'K', 'Cores do desenho', 'Blockbench: aba Palette.'], ['#px-na-fase', 'N', 'O desenho dentro do seu jogo', 'No tamanho e no cenário da fase aberta.'],
+      ['#px-f-lapis, #px-f-borracha, #px-f-balde, #px-f-conta, #px-f-linha, #px-f-ret, #px-f-espelho', 'P', 'Ferramentas de pintar', '', 1], ['#px-canvas', 'P', 'Prancheta'], ['#px-quadros', 'P', 'Quadros'], ['#px-previa', 'P', 'Prévia animada'], ['#px-usar', 'P', 'Usar no jogo'],
     ],
     mapa_jogo: [
       ['.cab', 'B', 'Jogo como mapa de telas', 'Buildbox: telas e fases ligadas por nós.'], ['.mj-no', 'B', 'Quadros de tela e fase', 'Buildbox: nós de cena e de tela.', 1],
@@ -110,7 +124,8 @@
     }));
     const resumo = novos ? (novos === 1 ? '1 item novo' : novos + ' itens novos') + ' nesta tela' + (itens.length > novos ? ' e ' + (itens.length - novos) + ' que já eram do PLAYER.' : '.') : 'Nada foi trazido de outro programa para esta tela ainda. Ela só ganhou o visual e o menu por áreas.';
     painel.replaceChildren(h('h2', {}, 'De onde veio'), h('p', { class: 'fraco' }, resumo),
-      h('ol', { class: 'og-lista' }, ...itens.map((it, i) => h('li', {}, h('b', { class: 'og-n', style: { background: FONTES[it.fonte].cor } }, i + 1), h('div', {}, h('strong', {}, it.nome), h('span', { style: { color: FONTES[it.fonte].cor } }, FONTES[it.fonte].nome), it.onde ? h('small', {}, it.onde) : '')))));
+      h('ol', { class: 'og-lista' }, ...itens.map((it, i) => h('li', {}, h('b', { class: 'og-n', style: { background: FONTES[it.fonte].cor } }, i + 1), h('div', {}, h('strong', {}, it.nome), h('span', { style: { color: FONTES[it.fonte].cor } }, FONTES[it.fonte].nome), it.onde ? h('small', {}, it.onde) : '')))),
+      h('p', { class: 'fraco og-geral' }, h('strong', {}, 'Em todas as telas: '), 'o botão Procurar vem do GDevelop (busca de comandos). No teste, “Ver por dentro” junta o depurador do GDevelop com os monitores e as formas de colisão do Godot.'));
   }
   const agendar = () => { if (!ligado) return; clearTimeout(pend); pend = setTimeout(desenhar, 120); };
   function alternar(v) { ligado = v === undefined ? !ligado : v; const b = $('#bt-origens'); b.classList.toggle('on', ligado); b.setAttribute('aria-pressed', ligado); if (ligado && G.Padrao) G.Padrao.esconderInicio(); desenhar(); agendar(); }
