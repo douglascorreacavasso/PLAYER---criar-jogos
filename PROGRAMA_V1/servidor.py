@@ -19,6 +19,7 @@ from player_version import TAG
 import update_service
 import threading
 import shutil
+import subprocess
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, "web")
@@ -171,6 +172,35 @@ class Tratador(BaseHTTPRequestHandler):
             return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
 
     def _dispatch(self, rota, b):
+        if rota == "/api/player/cain_r24/gerar":
+            expected_host = "127.0.0.1:" + str(self.server.server_port)
+            origin = self.headers.get("Origin")
+            if self.headers.get("Host") != expected_host or (origin and origin != "http://" + expected_host) or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+                return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+            if set(b) != {"composition", "options"} or len(encode(b)) > 100000:
+                raise StoreError("Pedido R24 inválido")
+            node = shutil.which("node")
+            if not node:
+                raise StoreError("CAIN R24 indisponível: Node.js não encontrado. Use R19.", 503)
+            profile = Path(DADOS) / "cain_r24_puzzle_v1.json"
+            state = json.loads(profile.read_text(encoding="utf-8")) if profile.exists() else None
+            feedback_path = Path(DADOS) / "cain_feedback_v1.json"
+            feedback = json.loads(feedback_path.read_text(encoding="utf-8")) if feedback_path.exists() else []
+            if not isinstance(feedback, list) or len(feedback) > 1000:
+                raise StoreError("Feedback inválido; preservado", 409)
+            payload = {**b, "state": state, "feedback": feedback}
+            bridge = Path(WEB) / "engines" / "cain_r24" / "player.cjs"
+            try:
+                proc = subprocess.run([node, str(bridge)], input=json.dumps(payload, allow_nan=False), capture_output=True, encoding="utf-8", timeout=20, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            except subprocess.TimeoutExpired:
+                raise StoreError("Limite de tempo CAIN R24; use R19", 503)
+            if proc.returncode:
+                raise StoreError("CAIN R24 recusou o pedido: " + proc.stderr[:180], 400)
+            data = json.loads(proc.stdout)
+            if not isinstance(data, dict) or set(data) != {"result", "state"}:
+                raise StoreError("Resposta CAIN R24 inválida", 409)
+            atomic_bytes(profile, encode(data["state"]))
+            return self._json({"ok": True, "run": data["result"]})
         if rota in ("/api/player/cain_feedback/ler", "/api/player/cain_feedback/salvar"):
             if self.command != "POST":
                 return self._json({"ok": False, "erro": "Use POST"}, 405)
