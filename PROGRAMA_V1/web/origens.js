@@ -1,0 +1,119 @@
+// PLAYER · Origem: marca na própria tela de onde veio cada item. Só entra aqui como vindo de outro programa o que foi trazido de verdade.
+// Mesa com lista em ITENS mostra só a lista: toda mesa nova ou mudada precisa ter tudo listado.
+// Mesa sem lista não mudou, e seus blocos aparecem como "já era do PLAYER".
+'use strict';
+(function (G) {
+  const { h, $, $$ } = App;
+  const FONTES = {
+    P: { nome: 'Já era do PLAYER', cor: '#93a3bd' }, N: { nome: 'Ideia nova', cor: '#ff7ab8' }, C: { nome: 'Seu motor CAIN', cor: '#ffcf4a' },
+    G: { nome: 'GDevelop', cor: '#a78bfa' }, O: { nome: 'Godot', cor: '#4cc3ff' }, B: { nome: 'Buildbox', cor: '#ff9a4d' },
+  };
+  // [seletor, fonte, o que é, de onde exatamente, marcar todos os iguais]
+  const ITENS = {
+    historia: [
+      ['.cab', 'P', 'Tela “Era uma vez”', 'Mantida como você pediu.'], ['#hist-texto', 'P', 'Caixa da história', 'Mantida.'],
+      ['#hist-cain', 'C', 'CAIN cria o resto', 'Leva a história para o modo criativo.'], ['#hist-identificar', 'P', 'Identificar o tipo de jogo'],
+      ['#hist-perfis', 'P', 'Criar por perfis'], ['#hist-exemplo', 'P', 'Ver um exemplo'], ['#hist-resultado', 'P', 'Regras que o PLAYER entendeu'],
+    ],
+    cain_historia: [
+      ['#cain-texto', 'P', 'Caixa “Era uma vez”', 'A mesma ideia da sua tela preferida.'], ['#cain-criar', 'C', 'Criar três jogos', 'Busca de mapas do CAIN, mais regras novas de invenção.'],
+      ['#cain-outros', 'N', 'Pedir outros três'], ['#cain-leitura', 'N', 'Você disse / o CAIN inventou', 'Separa o que é seu do que foi inventado.'],
+      ['.cain-jogo .selo', 'C', 'Fiel, surpresa e extremo', 'Três graus de criatividade.', 1], ['.cain-jogo > canvas', 'B', 'Escolher um jogo pela capa', 'Buildbox: começar escolhendo um modelo pronto.', 1],
+      ['.cain-minis', 'N', 'Fases testadas por robô', 'Só aparece jogo que dá para terminar.', 1], ['.cain-jogo > details', 'N', 'Lista do que foi inventado', '', 1],
+      ['.cain-jogo > .linha', 'N', 'Jogar antes de escolher', 'Depois abre como projeto comum, para mudar tudo.', 1],
+    ],
+    m2d: [
+      ['#m2d-pecas', 'P', 'Peças para pintar a fase'], ['#cena-arvore', 'O', 'Lista de objetos em árvore', 'Godot: painel Cena, à esquerda.'],
+      ['#cena-inspetor h4', 'O', 'Ajustes do que está selecionado', 'Godot: painel Inspetor, à direita.'], ['#insp-comp', 'G', 'Comportamento pronto do inimigo', 'GDevelop: aba Comportamentos do objeto.'],
+      ['#cena-inspetor .campo', 'B', 'Velocidade e golpes que aguenta', 'Buildbox: ajustes de movimento e de vida.', 1], ['#insp-todos', 'G', 'Usar em todos os iguais', 'GDevelop: o ajuste vale para o objeto, não só para um.'],
+      ['[data-aba="camadas"]', 'G', 'Camadas de fundo', 'GDevelop: painel Camadas. A distância entre elas vem do Godot.'], ['[data-aba="camera"]', 'O', 'Câmera com zoom e suavidade', 'Godot: Camera2D.'],
+      ['#m2d-selecionar', 'O', 'Ferramenta Selecionar', 'Godot: barra do editor 2D.'], ['#m2d-testar', 'O', 'Testar só esta fase', 'Godot: rodar a cena atual, separado de rodar o projeto.'],
+      ['#m2d-raiox', 'N', 'Raio-X da fase', 'O robô joga e mostra por onde passou e onde perdeu vida.'], ['#m2d-info', 'N', 'Resultado do Raio-X', 'Tempo, vidas perdidas e trecho sem nada.'],
+      ['#m2d-robo', 'P', 'Robô de teste'], ['#m2d-fase', 'P', 'Escolher a fase'], ['#m2d-nova-fase', 'P', 'Criar fase'], ['#m2d-gerar', 'P', 'Gerar fase sozinho'],
+      ['#m2d-ferr-ret', 'P', 'Pintar retângulo'], ['#m2d-desfazer, #m2d-refazer', 'P', 'Desfazer e refazer', '', 1], ['#m2d-larg, #m2d-alt', 'P', 'Tamanho da fase', '', 1],
+      ['#m2d-genero', 'P', 'Tipo de jogo'], ['#m2d-ceu, #m2d-ceu2', 'P', 'Cor do céu', '', 1], ['#m2d-rolagem', 'P', 'Quadro da fase'],
+    ],
+    mapa_jogo: [
+      ['.cab', 'B', 'Jogo como mapa de telas', 'Buildbox: telas e fases ligadas por nós.'], ['.mj-no', 'B', 'Quadros de tela e fase', 'Buildbox: nós de cena e de tela.', 1],
+      ['.mj-leg', 'B', 'Setas de vencer, perder e continuar', 'Buildbox: conexões entre telas.', 1], ['#mj-barra button:nth-child(1)', 'N', 'Tela de história no meio do jogo', 'Leva o seu “Era uma vez” para dentro do jogo.'],
+      ['#mj-barra button:nth-child(2)', 'B', 'Colocar fase no mapa'], ['#mj-barra button:nth-child(3), #mj-barra button:nth-child(4)', 'B', 'Telas de fim e de derrota', 'Buildbox: telas de interface do jogo.', 1],
+      ['#mj-barra button:nth-child(5)', 'N', 'Montar o mapa sozinho', 'O PLAYER liga suas fases em um clique.'], ['#mj-testar', 'O', 'Jogar do começo ao fim', 'Godot: rodar o projeto inteiro.'], ['#mj-aviso', 'N', 'Aviso de mapa quebrado', 'Diz se alguma tela ficou sem caminho.'],
+    ],
+    eventos: [
+      ['.ev-topo', 'G', 'Regras em duas colunas', 'GDevelop: folha de eventos, condição à esquerda e ação à direita.'], ['.ev-linha:not(.ev-topo) > div > .ev-frase', 'G', 'Frases prontas com valores', 'GDevelop: instruções em frases.', 1],
+      ['.ev-linha .linha', 'G', 'Duplicar e apagar regra', 'GDevelop: menu da linha do evento.', 1], ['.ev-linha > div > .ev-mais', 'G', 'Pôr mais uma ação', 'GDevelop: “Adicionar ação” na linha.', 1], ['#ev-nova', 'G', 'Criar regra', 'GDevelop: adicionar evento.'],
+      ['#ev-busca', 'G', 'Procurar uma ação pelo nome', 'GDevelop: busca na lista de instruções.'], ['#ev-escolha h5', 'P', 'Os blocos e quem executa', 'Já existiam no PLAYER, mas sem tela para usar.', 1], ['#ev-exemplo', 'N', 'Colocar um exemplo'], ['#ev-texto', 'N', 'Ler as regras como texto'],
+    ],
+    animacao: [
+      ['#an-linha', 'O', 'Linha do tempo com pontos-chave', 'Godot: painel Animação.'], ['#an-chave', 'O', 'Marcar ponto', 'Godot: inserir quadro-chave.'], ['#an-toca', 'O', 'Tocar e parar', 'Godot: botões do painel Animação.'], ['#an-barra .campo', 'O', 'Duração', 'Godot: tamanho da animação.'],
+      ['#an-painel', 'O', 'Valores do ponto', 'Godot: valores do quadro-chave no Inspetor.'], ['#an-poses', 'G', 'Uma animação por pose', 'GDevelop: lista de animações do objeto.'], ['[data-pronta]', 'N', 'Animações prontas em um clique', '', 1], ['#an-previa', 'P', 'Herói do PLAYER'],
+    ],
+    particulas: [
+      ['#pa-painel', 'G', 'Ajustes do emissor', 'GDevelop: objeto Emissor de partículas.'], ['#pa-previa', 'G', 'Efeito tocando ao vivo', 'GDevelop: prévia do emissor.'],
+      ['#pa-mom', 'N', 'Efeito ligado a um momento do jogo', 'Sem precisar criar regra.'], ['#pa-rec', 'N', 'Receitas prontas'],
+    ],
+    sons: [
+      ['.so-fader', 'O', 'Volume de cada som em colunas', 'Godot: painel Áudio.', 1], ['.so-canal label', 'G', 'Trocar por arquivo seu', 'GDevelop: recursos de áudio do projeto.', 1],
+      ['.so-canal small', 'P', 'Sons feitos na hora', '', 1], ['#so-geral', 'P', 'Música inventada', 'Já existia escondida, sem tela.'],
+    ],
+    controles: [
+      ['#co-teclas', 'O', 'Uma ação, várias teclas', 'Godot: Mapa de entrada do projeto.'], ['#co-pad', 'G', 'Controle de videogame', 'GDevelop: extensão de gamepad.'], ['#co-estado', 'N', 'Mostra o botão apertado na hora'],
+    ],
+    exportar_jogo: [
+      ['h2', 'P', 'Exportar o jogo'], ['p', 'B', 'Agora leva o jogo inteiro', 'Buildbox: exporta todas as telas ligadas. Antes ia só a fase aberta.'], ['button', 'P', 'Gravar e baixar', '', 1],
+    ],
+  };
+  const TIPO = { SELECT: 'Lista de escolha', TEXTAREA: 'Caixa de texto', INPUT: 'Campo', CANVAS: 'Prévia', VIDEO: 'Vídeo', PRE: 'Resultado', TABLE: 'Tabela' };
+  let ligado = false, pend = 0;
+  const visivel = e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
+  const textoDe = e => [...e.childNodes].map(n => n.nodeType === 3 ? n.data : /^(SELECT|INPUT|CANVAS|STYLE)$/.test(n.nodeName) ? '' : textoDe(n)).join(' ');
+  function nomeDe(e) {
+    if (TIPO[e.tagName]) return TIPO[e.tagName];
+    const a = e.matches('button,h2,h3,label') ? e : e.querySelector('h2,h3,h4,strong,button,label') || e;
+    return textoDe(a).trim().replace(/\s+/g, ' ').replace(/[:|]\s*$/, '').slice(0, 44) || 'Área de resultado';
+  }
+  // mesa que não mudou: marca cartões, linhas de botões, prévias e campos
+  function restantes(mesa) {
+    const r = [];
+    const ver = e => {
+      for (const f of e.children) {
+        if (f.matches('style,p,span,small,h3,.og-marca,#og-painel') || !visivel(f)) continue;
+        const caixa = f.matches('.duas,.tres,.gp-layout,.grade-cartoes') || (!f.className && f.querySelector('.cartao'));
+        if (caixa && f.children.length) ver(f); else r.push(f);
+      }
+    };
+    ver(mesa); return r;
+  }
+  function calcular(mesa, id) {
+    if (ITENS[id]) return ITENS[id].map(([sel, fonte, nome, onde, todos]) => { const es = $$(sel, mesa).filter(visivel); return { es: todos ? es : es.slice(0, 1), fonte, nome, onde }; }).filter(i => i.es.length);
+    const resto = restantes(mesa), soltos = resto.length > 14 ? resto.filter(e => e.matches('button,label,input,select')) : [], blocos = resto.filter(e => !soltos.includes(e));
+    const itens = blocos.slice(0, 18).map(e => ({ es: [e], fonte: 'P', nome: nomeDe(e) }));
+    if (soltos.length) itens.push({ es: soltos, fonte: 'P', nome: 'Demais botões e campos' });
+    return itens;
+  }
+  // parte do item que aparece dentro das áreas com rolagem
+  function recorte(e, limite) {
+    const r = e.getBoundingClientRect(), q = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    for (let p = e.parentElement; p && p !== limite; p = p.parentElement) if (getComputedStyle(p).overflow !== 'visible') { const c = p.getBoundingClientRect(); q.l = Math.max(q.l, c.left); q.t = Math.max(q.t, c.top); q.r = Math.min(q.r, c.right); q.b = Math.min(q.b, c.bottom); }
+    return q.r - q.l > 6 && q.b - q.t > 6 ? q : null;
+  }
+  function desenhar() {
+    for (const e of $$('.og-marca')) e.remove();
+    const antigo = $('#og-painel'), id = App.mesaAtual, mesa = $('#mesa-' + id), palco = $('#palco'); document.body.classList.toggle('com-origem', ligado && !!mesa);
+    if (!ligado || !mesa) { if (antigo) antigo.remove(); return; }
+    const painel = antigo || h('aside', { id: 'og-painel' }); if (!antigo) $('main').append(painel);
+    const itens = calcular(mesa, id), base = palco.getBoundingClientRect(), novos = itens.filter(i => i.fonte !== 'P').length;
+    itens.forEach((it, i) => it.es.forEach(e => {
+      const q = recorte(e, palco); if (!q) return; const c = FONTES[it.fonte].cor, x = q.l - base.left + palco.scrollLeft, y = q.t - base.top + palco.scrollTop, w = q.r - q.l;
+      palco.append(h('div', { class: 'og-marca og-caixa', style: { left: x - 2 + 'px', top: y - 2 + 'px', width: w + 4 + 'px', height: q.b - q.t + 4 + 'px', borderColor: c, borderStyle: it.fonte === 'P' ? 'dashed' : 'solid' } }),
+        h('div', { class: 'og-marca og-num', style: { left: x + w - 13 + 'px', top: Math.max(2, y - 13) + 'px', background: c } }, i + 1));
+    }));
+    const resumo = novos ? (novos === 1 ? '1 item novo' : novos + ' itens novos') + ' nesta tela' + (itens.length > novos ? ' e ' + (itens.length - novos) + ' que já eram do PLAYER.' : '.') : 'Nada foi trazido de outro programa para esta tela ainda. Ela só ganhou o visual e o menu por áreas.';
+    painel.replaceChildren(h('h2', {}, 'De onde veio'), h('p', { class: 'fraco' }, resumo),
+      h('ol', { class: 'og-lista' }, ...itens.map((it, i) => h('li', {}, h('b', { class: 'og-n', style: { background: FONTES[it.fonte].cor } }, i + 1), h('div', {}, h('strong', {}, it.nome), h('span', { style: { color: FONTES[it.fonte].cor } }, FONTES[it.fonte].nome), it.onde ? h('small', {}, it.onde) : '')))));
+  }
+  const agendar = () => { if (!ligado) return; clearTimeout(pend); pend = setTimeout(desenhar, 120); };
+  function alternar(v) { ligado = v === undefined ? !ligado : v; const b = $('#bt-origens'); b.classList.toggle('on', ligado); b.setAttribute('aria-pressed', ligado); if (ligado && G.Padrao) G.Padrao.esconderInicio(); desenhar(); agendar(); }
+  addEventListener('load', () => { $('#bt-origens').onclick = () => alternar(); addEventListener('resize', agendar); for (const s of ['main', '#areas']) for (const ev of ['click', 'change']) $(s).addEventListener(ev, agendar); });
+  G.PlayerOrigens = { FONTES, ITENS, alternar, calcular, atualizar: desenhar };
+})(window);

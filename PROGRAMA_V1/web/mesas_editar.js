@@ -35,13 +35,13 @@
       return { dir: true, pulo: pular || (!j.chao && j.vy < 0) };
     };
   }
-  function provarFase(p, segundos) {
+  function provarFase(p, segundos, trilha) {
     const proj = App.clonar(p); const jogo = Motor.criar(null, proj, { headless: true, semSom: true, robo: null });
     const robo = roboPara(); const op = jogo; let fim = null;
     jogo.iniciar = jogo.iniciar; // nada
     const st = jogo.estado; jogo.disparar('comecar');
     const lim = (segundos || 120) * 60;
-    for (let k = 0; k < lim && !st.fim; k++) { Object.assign(jogo.entrada, robo(st.t, st, jogo)); jogo.passo(); }
+    for (let k = 0; k < lim && !st.fim; k++) { Object.assign(jogo.entrada, robo(st.t, st, jogo)); jogo.passo(); if (trilha && k % 6 === 0) trilha.push([st.j.x + st.j.w / 2, st.j.y + st.j.h / 2, st.vidas, st.moedas, st.t]); }
     fim = st.fim;
     return { ok: !!(fim && fim.venceu), motivo: fim ? fim.motivo : 'o tempo de teste acabou antes do fim', t: st.t, pontos: st.pontos, registro: st.registro.slice(-30) };
   }
@@ -157,16 +157,19 @@
           h('label', {}, 'Altura ', h('input', { type: 'number', id: 'm2d-alt', min: 6, max: 120, dica: 'Altura|Quantos blocos de altura.', onchange: e => redimensionar(null, +e.target.value) })),
           h('label', {}, 'Tipo ', h('select', { id: 'm2d-genero', dica: 'Tipo de jogo|Muda como o jogo funciona (gravidade, visão de cima, nave).', onchange: e => { App.p.genero = e.target.value; App.mudou(); } }, ...['plataforma', 'corredor', 'aventura', 'labirinto', 'nave'].map(g => h('option', { value: g }, Generos.GENEROS[g].nome)))),
           h('label', {}, 'Céu ', h('input', { type: 'color', id: 'm2d-ceu', dica: 'Cor do céu|Cor de cima do fundo.', oninput: e => { fase().fundo = e.target.value; desenharEd(); App.mudou(); } }), h('input', { type: 'color', id: 'm2d-ceu2', dica: 'Cor de baixo|Cor de baixo do fundo.', oninput: e => { fase().fundo2 = e.target.value; desenharEd(); App.mudou(); } })),
+          h('button', { class: 'bt', id: 'm2d-selecionar', dica: 'Selecionar|Clique em um objeto da fase para ver e mudar os ajustes dele.', onclick: e => { ed.sel = !ed.sel; e.currentTarget.classList.toggle('on', ed.sel); } }, '↖ Selecionar'),
+          h('button', { class: 'bt', id: 'm2d-raiox', dica: 'Raio-X da fase|O robô joga e desenha por onde passou, onde perdeu vida e onde a fase fica vazia.', onclick: () => App.cenaLados.raioX() }, '🩻 Raio-X'),
           h('button', { class: 'bt', id: 'm2d-robo', dica: 'Robô de teste|Um robô joga a fase sozinho e diz se dá para terminar.', onclick: () => { const r = provarFase(App.p); $('#m2d-info').textContent = r.ok ? '✓ O robô terminou a fase em ' + r.t.toFixed(1) + ' s.' : '⚠ O robô não terminou: ' + r.motivo + '.'; } }, '🤖 robô testa'),
-          h('button', { class: 'bt forte', id: 'm2d-testar', dica: 'Testar|Joga a fase agora (F5).', onclick: () => App.testar() }, '▶ Testar (F5)')),
-        h('div', { class: 'quadro-rolagem', id: 'm2d-rolagem' }, h('canvas', { id: 'm2d-canvas', class: 'quadro', dica: 'Fase|Clique para pintar a peça escolhida; direito apaga.' })),
+          h('button', { class: 'bt forte', id: 'm2d-testar', dica: 'Testar|Joga a fase agora (F5).', onclick: () => App.testar(null, { soFase: true }) }, '▶ Testar esta fase')),
+        h('div', { class: 'cena-corpo' }, h('div', { class: 'cartao', id: 'cena-arvore' }), h('div', { class: 'quadro-rolagem', id: 'm2d-rolagem' }, h('canvas', { id: 'm2d-canvas', class: 'quadro', dica: 'Fase|Clique para pintar a peça escolhida; direito apaga.' })), h('div', { class: 'cartao', id: 'cena-inspetor' })),
         h('div', { class: 'fraco', id: 'm2d-info' }, ''));
       $$('#m2d-pecas .ic-peca').forEach(c => { const cx = c.getContext('2d'); cx.fillStyle = '#26283b'; cx.fillRect(0, 0, 22, 22); if (c.dataset.ch !== '.') Motor.desenharLadrilho(cx, c.dataset.ch, 0, 0, 22, Motor.CORES_PADRAO, 0); if ('EVP'.includes(c.dataset.ch)) { cx.fillStyle = Motor.CORES_PADRAO[c.dataset.ch]; cx.beginPath(); cx.arc(11, 12, 8, 0, 7); cx.fill(); } });
       ed = { peca: '#', ret: false, hist: App.Historico() };
+      App.cena = { fase, guardar: guardarEd, desenhar: desenharEd, get T() { return ed.T; }, get selecionar() { return !!ed.sel; }, set selecionar(v) { ed.sel = v; } };
       const cv = $('#m2d-canvas'); let pint = false, ini = null, botao = 0;
       const cel = e => { const r = cv.getBoundingClientRect(), T = ed.T; return [Math.floor((e.clientX - r.left) / T), Math.floor((e.clientY - r.top) / T)]; };
       cv.addEventListener('contextmenu', e => e.preventDefault());
-      cv.addEventListener('pointerdown', e => { if (e.button === 1) return; botao = e.button; pint = true; guardarEd(); ini = cel(e); if (!ed.ret) por(ini, botao === 2 ? '.' : ed.peca); cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener('pointerdown', e => { if (e.button === 1) return; if (ed.sel && e.button === 0) { App.cenaLados.clicar(cel(e)); return; } botao = e.button; pint = true; guardarEd(); ini = cel(e); if (!ed.ret) por(ini, botao === 2 ? '.' : ed.peca); cv.setPointerCapture(e.pointerId); });
       cv.addEventListener('pointermove', e => { const c = cel(e); $('#m2d-info').textContent = 'coluna ' + c[0] + ', linha ' + c[1]; if (pint && !ed.ret) por(c, botao === 2 ? '.' : ed.peca); });
       cv.addEventListener('pointerup', e => { if (pint && ed.ret) { const [x0, y0] = ini, [x1, y1] = cel(e); for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) por([x, y], botao === 2 ? '.' : ed.peca, true); desenharEd(); } if (pint) App.mudou(); pint = false; });
       box.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'z') $('#m2d-desfazer').click(); if (e.ctrlKey && e.key === 'y') $('#m2d-refazer').click(); });
@@ -177,13 +180,16 @@
   const fase = () => { const p = App.p; if (!p.fases || !p.fases.length) p.fases = [{ nome: 'Fase 1', mapa: Generos.gerarFase('plataforma', { semente: 1 }), fundo: '#26283b', fundo2: '#3b3550' }]; return p.fases[Math.min(p.faseAtual || 0, p.fases.length - 1)]; };
   function guardarEd() { ed.hist.guardar(fase().mapa); }
   function por([x, y], ch, semDesenhar) {
+    if (!'EV'.includes(ch) && fase().objetos) delete fase().objetos[x + ',' + y];
     const m = fase().mapa; if (y < 0 || y >= m.length || x < 0 || x >= m[0].length) return;
     if (ch === 'P' || ch === 'F') for (let j = 0; j < m.length; j++) if (m[j].includes(ch)) m[j] = m[j].replace(new RegExp(ch, 'g'), '.');
     m[y] = m[y].slice(0, x) + ch + m[y].slice(x + 1); if (!semDesenhar) desenharEd();
   }
   function redimensionar(w, hh) {
     guardarEd(); const m = fase().mapa; const W = w || m[0].length, H = hh || m.length;
-    let n = m.map(l => l.padEnd(W, '.').slice(0, W)); while (n.length < H) n.unshift('.'.repeat(W)); n = n.slice(n.length - H); fase().mapa = n; carregarEd(); App.mudou();
+    let n = m.map(l => l.padEnd(W, '.').slice(0, W)); while (n.length < H) n.unshift('.'.repeat(W)); n = n.slice(n.length - H);
+    if (fase().objetos && H !== m.length) fase().objetos = Object.fromEntries(Object.entries(fase().objetos).map(([k, v]) => { const [x, y] = k.split(',').map(Number); return [x + ',' + (y + H - m.length), v]; }));
+    fase().mapa = n; carregarEd(); App.mudou();
   }
   function novaFase() { const p = App.p; p.fases.push({ nome: 'Fase ' + (p.fases.length + 1), mapa: Generos.gerarFase(p.genero === '3d' ? 'plataforma' : p.genero, { semente: Math.floor(Math.random() * 1e9) }), fundo: fase().fundo, fundo2: fase().fundo2 }); p.faseAtual = p.fases.length - 1; carregarEd(); App.mudou(); }
   function carregarEd() {
@@ -197,6 +203,7 @@
     const cv = $('#m2d-canvas'); if (!cv || !App.p) return; const m = fase().mapa, T = ed.T = Math.max(12, Math.min(32, App.config.tile2d || 26));
     cv.width = m[0].length * T; cv.height = m.length * T + T; const cx = cv.getContext('2d');
     const gr = cx.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, fase().fundo || '#26283b'); gr.addColorStop(1, fase().fundo2 || '#3b3550'); cx.fillStyle = gr; cx.fillRect(0, 0, cv.width, cv.height);
+    if (fase().camadas) PlayerCamadas.desenhar(cx, fase().camadas, cv.width, cv.height, 0, 0);
     cx.save(); cx.translate(0, T);
     const cores = Object.assign({}, Motor.CORES_PADRAO, App.p.cores);
     for (let y = 0; y < m.length; y++) for (let x = 0; x < m[y].length; x++) { const ch = m[y][x]; if (ch === '.') continue;
@@ -204,7 +211,9 @@
       else if (ch === 'P') Motor.desenharGato(cx, x * T + 2, y * T, T - 4, T, 1, 'parado', 0, App.p.corJogador);
       else if (!window.PlayerTexture || !window.PlayerTexture.drawTile(cx,window.PlayerTexture.resolveTile(fase(),ch,x,y),x*T,y*T,T,ch==='='?T*.28:T)) Motor.desenharLadrilho(cx, ch, x * T, y * T, T, cores, 0); }
     if (App.config.grade2d) { cx.strokeStyle = 'rgba(160,200,255,.08)'; for (let x = 0; x <= m[0].length; x++) { cx.beginPath(); cx.moveTo(x * T + .5, 0); cx.lineTo(x * T + .5, m.length * T); cx.stroke(); } for (let y = 0; y <= m.length; y++) { cx.beginPath(); cx.moveTo(0, y * T + .5); cx.lineTo(cv.width, y * T + .5); cx.stroke(); } }
+    if (App.cenaLados) App.cenaLados.porCima(cx, T);
     cx.restore();
+    if (App.cenaLados) App.cenaLados.atualizar();
     // a primeira linha da tela é a "faixa de cima" para a bandeira; o clique desconta essa linha
     ed.T = T; cv.style.marginTop = (-T) + 'px';
   }

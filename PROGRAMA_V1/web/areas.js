@@ -2,10 +2,10 @@
 'use strict';
 (function (G) {
   const lista = [
-    { id: 'comecar', nome: 'Começar', desc: 'Da ideia ao primeiro jogo.', mesas: ['historia', 'desenhar', 'biblioteca_modelos', 'exemplos', 'perfis_jogo'] },
-    { id: 'cena', nome: 'Cena', desc: 'Monte as fases e o mundo.', mesas: ['m2d', 'm3d', 'modelo_config'] },
-    { id: 'arte', nome: 'Arte', desc: 'Desenhos, texturas, modelos e luz.', mesas: ['pixel', 'texturestudio', 'malhasprof', 'graficos', 'rig_npc', 'iluminacao_cena'] },
-    { id: 'logica', nome: 'Lógica', desc: 'Como o jogo funciona.', mesas: ['movimento', 'pontuacao'] },
+    { id: 'comecar', nome: 'Começar', desc: 'Da ideia ao primeiro jogo.', mesas: ['historia', 'cain_historia', 'desenhar', 'biblioteca_modelos', 'exemplos', 'perfis_jogo'] },
+    { id: 'cena', nome: 'Cena', desc: 'Monte as fases e o mundo.', mesas: ['m2d', 'mapa_jogo', 'm3d', 'modelo_config'] },
+    { id: 'arte', nome: 'Arte', desc: 'Desenhos, texturas, modelos e luz.', mesas: ['pixel', 'animacao', 'particulas', 'texturestudio', 'malhasprof', 'graficos', 'rig_npc', 'iluminacao_cena'] },
+    { id: 'logica', nome: 'Lógica', desc: 'Como o jogo funciona.', mesas: ['eventos', 'movimento', 'pontuacao', 'controles', 'sons'] },
     { id: 'mimetismo', nome: 'Mimetismo', desc: 'Aprenda com um jogo que já existe.', mesas: ['mimetismo', 'observacao_movimento', 'comparacao_visual', 'sprite_observado', 'fisica_observada', 'componentes_reutilizaveis'] },
     { id: 'publicar', nome: 'Testar e publicar', desc: 'Confira, exporte e recupere.', mesas: ['validacao_jogabilidade', 'exportar_jogo', 'integridade_projeto'] },
     { id: 'laboratorio', nome: 'Laboratório', desc: 'Estudos técnicos e diagnósticos.', mesas: ['superficie_motores', 'qualidade_regional', 'totem_lod', 'solid_contact'], links: [

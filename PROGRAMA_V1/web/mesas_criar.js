@@ -16,6 +16,7 @@
             h('div', { class: 'linha' },
               h('button', { class: 'bt', id: 'hist-perfis', onclick: () => App.perfisDeHistoria($('#hist-texto').value) }, 'Criar por perfis de jogo'),
               h('button', { class: 'bt forte', id: 'hist-identificar', dica: 'Identificar o tipo de jogo|Lê o texto, acha o tipo de jogo mais provável, as regras e dá sugestões.', onclick: identificar }, '🔎 Identificar o tipo de jogo'),
+              h('button', { class: 'bt', id: 'hist-cain', dica: 'CAIN cria tudo|Com só duas linhas, o CAIN inventa o que falta e entrega três jogos completos.', onclick: () => { App.ir('cain_historia'); $('#cain-texto').value = $('#hist-texto').value; } }, '🧠 CAIN cria o resto'),
               h('button', { class: 'bt', id: 'hist-exemplo', dica: 'Exemplo de texto|Coloca um texto de exemplo para você ver como funciona.', onclick: () => { $('#hist-texto').value = App.Generos().EXEMPLOS[Math.floor(Math.random() * 7)].historia; identificar(); } }, 'Ver um exemplo'))),
           h('div', { class: 'cartao', id: 'hist-resultado' }, h('p', { class: 'fraco' }, 'O resultado aparece aqui: o tipo de jogo, as regras que entendi e as sugestões.'))));
     },

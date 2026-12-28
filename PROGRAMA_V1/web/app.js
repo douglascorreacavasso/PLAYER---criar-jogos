@@ -137,8 +137,10 @@
 
   // ------------------------------------------------------------------ testar o jogo (janela por cima)
   let jogoTeste = null, projetoTeste = null;
-  function testar(p) {
-    p = p || projeto; if (!p) { toast('Abra ou crie um projeto primeiro.', 'aviso'); return; }
+  // Com o mapa do jogo ligado, Testar joga tudo; { soFase: true } joga só a fase aberta.
+  let opTeste = {};
+  function testar(p, o) {
+    opTeste = o || {}; p = p || projeto; if (!p) { toast('Abra ou crie um projeto primeiro.', 'aviso'); return; }
     fecharTeste(); projetoTeste=clonar(p);
     const cap = $('#teste'); cap.hidden = false;
     const area = $('#teste-area'); area.innerHTML = '';
@@ -154,7 +156,9 @@
     const rodar = () => {
       if (jogoTeste && jogoTeste.parar) jogoTeste.parar();
       const roteiro = G.BlocosRun.compilar(pp.blocos || []);
-      jogoTeste = G.Motor.criar(cv, clonar(pp), { roteiro, aoFim: r => { App.ultimoResultado = r; registrarJogada(p, r); }, aoReiniciar: rodar });
+      if (pp.mapaJogo && !opTeste.soFase) {
+        try { jogoTeste = G.PlayerFluxo.jogar(cv, clonar(pp), { aoFase: r => { App.ultimoResultado = r; registrarJogada(p, r); } }); } catch (e) { fecharTeste(); toast('Mapa do jogo: ' + e.message, 'erro'); return; }
+      } else jogoTeste = G.Motor.criar(cv, clonar(pp), { roteiro, aoFim: r => { App.ultimoResultado = r; registrarJogada(p, r); }, aoReiniciar: rodar });
       if (config.musicaTeste) jogoTeste.projeto.sons = Object.assign({}, jogoTeste.projeto.sons, { musica: true });
       jogoTeste.iniciar(); cv.focus();
       App.jogo = jogoTeste;
@@ -222,7 +226,7 @@
     $('#bt-tutorial').onclick = () => G.Padrao.refazerTutorial();
     $('#bt-manual').onclick = async () => { try { const r = await api('/api/player/manual', {}); toast('Manual aberto: ' + r.arquivo); } catch (e) { toast(e.message, 'erro'); } };
     $('#teste-fechar').onclick = fecharTeste;
-    $('#teste-reiniciar').onclick = () => testar(projetoTeste||projeto);
+    $('#teste-reiniciar').onclick = () => testar(projetoTeste||projeto, opTeste);
     $('#teste-pausa').onclick = () => { if (jogoTeste && jogoTeste.estado) jogoTeste.estado.pausa = !jogoTeste.estado.pausa; };
     addEventListener('resize', ajustarTeste);
     addEventListener('keydown', e => {
