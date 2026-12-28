@@ -6,6 +6,7 @@ Guarda tudo em PROGRAMA_V1/dados: um JSON por projeto, o estado da tela e o
 registro de aprendizado (gep.jsonl). Sem dependencia externa.
 """
 import json
+import re
 import os
 import time
 import sys
@@ -170,6 +171,29 @@ class Tratador(BaseHTTPRequestHandler):
             return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
 
     def _dispatch(self, rota, b):
+        if rota in ("/api/player/cain_feedback/ler", "/api/player/cain_feedback/salvar"):
+            if self.command != "POST":
+                return self._json({"ok": False, "erro": "Use POST"}, 405)
+            expected_host = "127.0.0.1:" + str(self.server.server_port)
+            origin = self.headers.get("Origin")
+            if self.headers.get("Host") != expected_host or (origin and origin != "http://" + expected_host) or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+                return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+            path = Path(DADOS) / 'cain_feedback_v1.json'
+            rows = json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+            if not isinstance(rows, list) or len(rows) > 1000:
+                raise StoreError('Banco de feedback CAIN inválido; preservado', 409)
+            if rota.endswith("/ler"):
+                return self._json({"ok": True, "feedback": rows})
+            f = b.get("feedback")
+            if not isinstance(f, dict) or f.get("schema") != "player-cain-game/1" or not isinstance(f.get("scope"), str) or not 1 <= len(f["scope"]) <= 50000 or not isinstance(f.get("id"), str) or not re.fullmatch(r"[a-f0-9]{8}", f["id"]) or f.get("verdict") not in ("accept", "reject") or not isinstance(f.get("reason"), str) or len(f["reason"]) > 300:
+                raise StoreError("Feedback CAIN inválido")
+            f = {k: f[k] for k in ("schema", "scope", "id", "verdict", "reason")}
+            rows = [x for x in rows if not isinstance(x, dict) or not (x.get("scope") == f["scope"] and x.get("id") == f["id"])]
+            if len(rows) >= 1000:
+                raise StoreError("Banco de feedback CAIN cheio; preserve e exporte antes de novo registro", 409)
+            rows.append(f)
+            atomic_bytes(path, encode(rows))
+            return self._json({"ok": True, "feedback": rows})
         if rota in ("/api/player/perfis_jogo/ler", "/api/player/perfis_jogo/salvar"):
             if self.command != "POST":
                 return self._json({"ok": False, "erro": "Use POST"}, 405)
