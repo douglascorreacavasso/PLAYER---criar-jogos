@@ -4,56 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PLAYER</title>
-<style>
-  :root{--fundo:#12141a;--painel:#1b1e26;--texto:#e8eaf0;--fraco:#8b93a7;--linha:#2a2e3a;--acento:#5b8cff}
-  *{box-sizing:border-box}
-  body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
-  header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--painel);border-bottom:1px solid var(--linha)}
-  header b{font-size:17px;letter-spacing:.5px}
-  header input{flex:1 1 180px;min-width:120px;background:#0f1116;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 10px}
-  button{background:#232735;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 12px;cursor:pointer}
-  button:hover{border-color:var(--acento)}
-  #estado-salvo{color:var(--fraco);font-size:12px;min-width:90px}
-  main{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:12px}
-  @media (max-width:760px){main{grid-template-columns:1fr}}
-  nav{display:flex;flex-direction:column;gap:6px}
-  nav button{text-align:left}
-  #palco{background:#0f1116;border:1px solid var(--linha);border-radius:12px;min-height:420px;padding:14px;position:relative}
-  #teste{background:#0f1116;border:1px solid var(--linha);border-radius:12px;margin:0 12px 12px;padding:12px}
-  #teste-area{min-height:120px}
-  #toasts{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:50}
-  .toast{background:#242a38;border:1px solid var(--linha);border-radius:10px;padding:9px 13px;font-size:13px}
-  .toast.erro{border-color:#a33}
-  .toast.sai{opacity:0;transition:opacity .5s}
-  #erros{display:none}
-</style>
+<link rel="stylesheet" href="player.css">
 </head>
 <body>
 <header>
-  <b>PLAYER</b>
-  <input id="nome-projeto" placeholder="nome do projeto">
-  <button id="bt-inicio">Inicio</button>
-  <button id="bt-manual">Manual</button>
-  <button id="bt-aulas">Aulas</button>
-  <button id="bt-tutorial">Tutorial</button>
-  <button id="bt-salvar">Salvar</button>
-  <button id="bt-testar">Testar</button>
-  <a href="canonical_workbench.html" target="_blank" rel="noopener" style="color:#9cd6ff">PLAYER Absolute · Bancada universal</a>
-  <a href="studio-bridge.html" style="color:#9cd6ff">Abrir projeto Studio Games</a>
-  <a href="development_graph.html" target="_blank" rel="noopener" style="color:#9cd6ff">Grafo de experiência</a>
-  <a href="shadow-check.html" target="_blank" rel="noopener" style="color:#9cd6ff">Diagnóstico de sombras</a>
-  <span id="estado-salvo"></span>
-  <button id="player-update-check" type="button" hidden>Verificar atualização</button>
-  <span id="player-update-status" role="status" aria-live="polite" style="font-size:12px;color:#9cd6ff"></span>
-  <a id="player-update-download" href="/api/player/update/installer" download hidden style="color:#9cd6ff">Baixar instalador verificado</a>
+  <button id="bt-inicio" class="marca" data-dica="Início|Volta para a tela inicial, com novo jogo e projetos recentes.">PLAYER</button>
+  <nav id="areas" aria-label="Áreas"></nav>
+  <div class="projeto">
+    <input id="nome-projeto" aria-label="Nome do projeto" placeholder="nome do projeto">
+    <span id="estado-salvo" role="status"></span>
+  </div>
+  <button id="bt-salvar" data-dica="Salvar|Grava o projeto agora (Ctrl+S).">Salvar</button>
+  <button id="bt-testar" class="forte" data-dica="Testar|Joga o seu jogo agora (F5).">▶ Testar</button>
+  <details id="ajuda"><summary>Ajuda</summary><div class="menu">
+    <button id="bt-aulas">Aulas</button>
+    <button id="bt-tutorial">Tutorial</button>
+    <button id="bt-manual">Manual</button>
+    <button id="player-update-check" type="button" hidden>Verificar atualização</button>
+    <span id="player-update-status" role="status" aria-live="polite"></span>
+    <a id="player-update-download" href="/api/player/update/installer" download hidden>Baixar instalador verificado</a>
+  </div></details>
 </header>
 <main>
-  <nav id="trilho">
-    <button id="mesa-criar">Criar</button>
-    <button id="mesa-editar">Editar</button>
-    <button id="mesa-blocos">Blocos</button>
-    <button id="mesa-rabisco">Rabisco</button>
-  </nav>
+  <aside><h1 id="area-nome"></h1><p id="area-desc"></p><nav id="trilho" aria-label="Mesas da área"></nav></aside>
   <section id="palco"></section>
 </main>
 <section id="teste" hidden>
@@ -79,6 +52,7 @@
   });
 </script>
 <script src="engines/project_session.js"></script>
+<script src="areas.js"></script>
 <script src="app.js"></script>
 <script src="engines/update_ui.js"></script>
 <script src="generos.js"></script>
@@ -178,5 +152,6 @@
 <script src="engines/totem_lod.js"></script>
 <script src="totem_lod_mesa.js"></script>
 <script src="iluminacao_mesa.js"></script>
+<script src="player_padrao.js"></script>
 </body>
 </html>

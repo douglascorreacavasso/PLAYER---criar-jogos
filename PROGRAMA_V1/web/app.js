@@ -78,7 +78,7 @@
       else if(!session.pending(old)){if(!confirm('O projeto atual tem alterações não salvas. Descartar essas alterações?'))return false;session.discard(old);}
       else {toast('Há gravação em andamento; aguarde a conclusão para trocar.','aviso');return false;}
     }
-    projeto=p;atualizarTitulo();
+    projeto=p;delete ultimaMesa.cena;atualizarTitulo();
     for(const id in mesas)if(mesas[id].aoTrocarProjeto)try{mesas[id].aoTrocarProjeto(p);}catch(e){console.warn(id,e);}
     ir(mesa||mesaInicial(p));return true;
   }
@@ -99,14 +99,26 @@
   // ------------------------------------------------------------------ mesas
   const mesas = {}; const ordem = []; let atual = null;
   function mesa(id, def) { mesas[id] = def; ordem.push(id); }
+  // As mesas são agrupadas em áreas (areas.js). O trilho mostra só as mesas da área aberta.
+  let area = null; const ultimaMesa = {};
+  const mesasDaArea = a => G.PlayerAreas.ordenar(a, ordem.filter(id => !mesas[id].oculta));
   function montarTrilho() {
-    const nav = $('#trilho'); nav.innerHTML = '';
-    let grupo = null;
-    for (const id of ordem) {
-      const m = mesas[id]; if (m.oculta) continue;
-      if (m.grupo !== grupo) { grupo = m.grupo; nav.append(h('div', { class: 'grupo' }, grupo)); }
-      nav.append(h('button', { class: 'mesa-bt', id: 'bt-' + id, 'data-mesa': id, dica: m.nome + '|' + (m.dica || ''), onclick: () => ir(id) }, h('span', { class: 'ic' }, m.icone || '◆'), h('span', { class: 'rot' }, m.nome)));
+    const barra = $('#areas'); barra.innerHTML = '';
+    for (const a of G.PlayerAreas.lista) {
+      if (!mesasDaArea(a.id).length) continue;
+      barra.append(h('button', { class: 'area-bt', id: 'area-' + a.id, 'data-area': a.id, dica: a.nome + '|' + a.desc, onclick: () => irArea(a.id) }, a.nome));
     }
+  }
+  function mostrarArea(id) {
+    if (area === id) return;
+    area = id; const a = G.PlayerAreas.lista.find(x => x.id === id), nav = $('#trilho'); nav.innerHTML = '';
+    $('#area-nome').textContent = a.nome; $('#area-desc').textContent = a.desc;
+    for (const m of mesasDaArea(id)) nav.append(h('button', { class: 'mesa-bt', id: 'bt-' + m, 'data-mesa': m, dica: mesas[m].nome + '|' + (mesas[m].dica || ''), onclick: () => ir(m) }, h('span', { class: 'ic' }, mesas[m].icone || '◆'), h('span', { class: 'rot' }, G.PlayerAreas.rotulo(m, mesas[m].nome))));
+    for (const l of a.links || []) nav.append(h('a', { class: 'mesa-bt', href: l.href, target: l.mesmaJanela ? null : '_blank', rel: 'noopener' }, h('span', { class: 'ic' }, '↗'), h('span', { class: 'rot' }, l.nome)));
+  }
+  function irArea(id) {
+    const itens = mesasDaArea(id); if (!itens.length) return;
+    ir(ultimaMesa[id] || G.PlayerAreas.primeira(id, itens, projeto));
   }
   function ir(id) {
     if (!mesas[id]) return;
@@ -116,9 +128,11 @@
     if (atual && mesas[atual] && mesas[atual].fechar) try { mesas[atual].fechar(); } catch (e) { console.warn(e); }
     let box = $('#mesa-' + id);
     if (!box) { box = h('section', { class: 'mesa', id: 'mesa-' + id }); $('#palco').append(box); m.montar(box); }
+    const ar = G.PlayerAreas.de(id); mostrarArea(ar); ultimaMesa[ar] = id; $$('.area-bt').forEach(b => { b.classList.toggle('on', b.dataset.area === ar); b.setAttribute('aria-current', b.dataset.area === ar ? 'page' : 'false'); });
     $$('.mesa').forEach(s => s.hidden = s !== box); $$('.mesa-bt').forEach(b => b.classList.toggle('on', b.dataset.mesa === id));
     atual = id; if (m.abrir) try { m.abrir(projeto); } catch (e) { console.error(e); toast('Erro ao abrir ' + m.nome + ': ' + e.message, 'erro'); }
     if (G.Padrao) G.Padrao.esconderInicio();
+    $('#palco').scrollTop = 0;
   }
 
   // ------------------------------------------------------------------ testar o jogo (janela por cima)
@@ -223,7 +237,7 @@
   }
 
   const App = {
-    $, $$, h, esc, toast, api, clonar, agora, mesa, ir, mesas, Historico,
+    $, $$, h, esc, toast, api, clonar, agora, mesa, ir, irArea, mesas, Historico,
     get p() { return projeto; }, set p(v) { projeto = v; },
     get mesaAtual() { return atual; },
     get config() { return config; }, CONFIG_PADRAO, salvarConfig, aplicarConfig,
