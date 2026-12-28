@@ -1,0 +1,99 @@
+{
+  "base_version": "5.45.4",
+  "candidate_version": "5.45.6",
+  "base_head": "00dee5cca0625766e4658fe4b5bb42b51ece3bba",
+  "scope": "public source deltas only, no data, installer or runtime binaries",
+  "files": [
+    {
+      "path": "PROGRAMA_V1/desktop.py",
+      "sha256": "39943d72c3be96b3ce8ed8349aa7efbe39f9cb79316eac8d96914a3a94de64d8",
+      "base_sha256": "657d9ee9d18f5bf879a6b655f586c62dfdaa7f4ad5757921e4643c8c05f27b70",
+      "bytes": 13793
+    },
+    {
+      "path": "PROGRAMA_V1/servidor.py",
+      "sha256": "cceb91da548c289bc7ba51aa20f7c602a6175afade03958f0c8639b4b32a1619",
+      "base_sha256": "b228b34e45a2b71429170af37ed458553cac201dfecd96ffad7de51d042c0c97",
+      "bytes": 11748
+    },
+    {
+      "path": "PROGRAMA_V1/game_profile_store.py",
+      "sha256": "67a2760ae45fd70b05450f1d6e2bb74f118d1bca76ce87db89b3831c9e29bd02",
+      "base_sha256": null,
+      "bytes": 4431
+    },
+    {
+      "path": "PROGRAMA_V1/project_store.py",
+      "sha256": "ebd6b931897bac0fd8f54cba5413167b9276121ae3e3ec6b56a67ec101cf4786",
+      "base_sha256": "d19ace5f631c5f7bfec4e2be61d29639273788b320740ab7845feb850b225648",
+      "bytes": 7876
+    },
+    {
+      "path": "PROGRAMA_V1/player_version.py",
+      "sha256": "d259daa20bf5c3fc8c97b804eb3a3a2c0837f3e778e3e2502cb463cd6ff908b3",
+      "base_sha256": "6825867cdbbf3368f7930382a98d8617da67b5f7de6676eaa028d42e83775688",
+      "bytes": 119
+    },
+    {
+      "path": "PROGRAMA_V1/web/engines/game_profiles.js",
+      "sha256": "6c25f4c185fadc4f6fc64e5df5a23382d9f53802c46735f690bb123270223b99",
+      "base_sha256": null,
+      "bytes": 15325
+    },
+    {
+      "path": "PROGRAMA_V1/web/perfis_jogo_mesa.js",
+      "sha256": "e45e4b0cd0f2c26b4083df1332341df6b4d079383b644531fdb096b7ebe5dc36",
+      "base_sha256": null,
+      "bytes": 18230
+    },
+    {
+      "path": "PROGRAMA_V1/web/index.html",
+      "sha256": "cad3f870fabafb0dc664db3c7419514d467a23289488e89c5f87814c286762f5",
+      "base_sha256": "a7b5869e7a0d588d75d81fdf30a7720e9c62b5508e5f97716bf10e2468aa7a43",
+      "bytes": 8614
+    },
+    {
+      "path": "PROGRAMA_V1/web/mesas_criar.js",
+      "sha256": "e4eb1cd090140b3f3f7009971d0be95455331c7083708ecca44cd9254ae8c2d4",
+      "base_sha256": "06d606200a918ba3c6fe1804879af3d4c11769f6d6b1956e2a5f8d51fc1a264a",
+      "bytes": 16868
+    },
+    {
+      "path": "PROGRAMA_V1/tests/game_profiles.test.js",
+      "sha256": "632b2b0febd615b5c7b00224112d0be4e660979222176a084538a3620b6bde8d",
+      "base_sha256": null,
+      "bytes": 4770
+    },
+    {
+      "path": "PROGRAMA_V1/tests/test_game_profiles_http.py",
+      "sha256": "e28bf455a0733c2d627b7b537aabbdb45294f145c0e05774bc891bfb69ba6766",
+      "base_sha256": null,
+      "bytes": 4937
+    },
+    {
+      "path": "PROGRAMA_V1/tests/browser_game_profiles.py",
+      "sha256": "b178303aee5913efd67d8a73a1069ea931ba11be14758bc2f8ac393b066947db",
+      "base_sha256": null,
+      "bytes": 10020
+    },
+    {
+      "path": "packaging/player.iss",
+      "sha256": "e0675fdf02cf0f458eb6ecd1c7c5af9cbd9dbb86feb4bfab81c3149b99e30648",
+      "base_sha256": "ca3b9fe17db451b4a89e2beb5fe6f37a7a4f479410a7a20d428206531569a61a",
+      "bytes": 1978
+    },
+    {
+      "path": "PERFIS-JOGO-R1.md",
+      "sha256": "a3c1de49fe7d2fc5d54d20f194be8a3ba65aafc948f79395d8decb47efc4e47f",
+      "base_sha256": null,
+      "bytes": 8495
+    },
+    {
+      "path": "PROOF-R1-PUBLIC.json",
+      "sha256": "bb3c14fc4774e0db3695a46b48f075f2d0376f338ff1cb85be5b25d4f72a7f21",
+      "base_sha256": null,
+      "bytes": 2088
+    }
+  ],
+  "proof_sha256": "825d68502bd02a3da3d422b41c94b1bc3b339b658223fd568bbae5613d397e18"
+}
