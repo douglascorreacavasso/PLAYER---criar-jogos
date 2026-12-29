@@ -4,7 +4,7 @@
   #define MyAppVersion PackageVersion
 #endif
 #ifndef MyAppVersion
-  #define MyAppVersion "5.45.4"
+  #define MyAppVersion "5.45.5"
 #endif
 #define MyAppPublisher "Douglas Corrêa Cavasso"
 [Setup]
@@ -42,3 +42,33 @@ Name: "{group}\PLAYER"; Filename: "{app}\PLAYER.exe"
 Name: "{autodesktop}\PLAYER"; Filename: "{app}\PLAYER.exe"; Tasks: desktopicon
 [Run]
 Filename: "{app}\PLAYER.exe"; Description: "Abrir PLAYER"; Flags: nowait postinstall skipifsilent
+
+
+[Code]
+function HasDotNet10(): Boolean;
+var
+  Entry: TFindRec;
+  Root: String;
+begin
+  Result := False;
+  Root := ExpandConstant('{commonpf64}\dotnet\shared\Microsoft.NETCore.App');
+  if not FileExists(ExpandConstant('{commonpf64}\dotnet\dotnet.exe')) then exit;
+  if FindFirst(Root + '\10.*', Entry) then
+  begin
+    try
+      repeat
+        if FileExists(Root + '\' + Entry.Name + '\Microsoft.NETCore.App.deps.json') then
+          Result := True;
+      until Result or not FindNext(Entry);
+    finally
+      FindClose(Entry);
+    end;
+  end;
+end;
+
+function InitializeSetup(): Boolean;
+begin
+  Result := HasDotNet10();
+  if not Result then
+    MsgBox('PLAYER requer .NET Runtime 10 x64 instalado. Nenhum componente sera baixado automaticamente.', mbCriticalError, MB_OK);
+end;

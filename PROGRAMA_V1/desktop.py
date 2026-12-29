@@ -23,6 +23,11 @@ def stop_server(http,thread):
     http.shutdown()
     http.server_close()
     thread.join(5)
+    try:
+        from recipe_graph_service import close_service
+        close_service()
+    except ImportError:
+        pass
 
 def navegador_de_app(url):
     candidates=[
@@ -64,11 +69,36 @@ def self_test(report):
         if not existed:post("/api/player/projeto/salvar",{"projeto":{"id":"r45-installer-proof","nome":"Prova R45","marker":"persistente"}})
         saved=post("/api/player/projeto/ler",{"id":"r45-installer-proof"})["projeto"]
         if saved.get("marker")!="persistente":raise RuntimeError("Dados anteriores não preservados")
-        result={"status":"PASS","version":TAG,"updateStatus":update_status,"frozen":bool(getattr(sys,"frozen",False)),"dataDir":os.environ["PLAYER_DATA_DIR"],"assets":files,"existingProject":existed,"projectRevision":saved["_rev"]}
+        def recipe(route,obj):
+            request=urllib.request.Request(url+"/api/player/recipe-graph/"+route,json.dumps(obj).encode(),{"Content-Type":"application/json","Origin":url})
+            with urllib.request.urlopen(request,timeout=20) as response:return json.load(response)
+        recipe_status=recipe("status",{})
+        contract=recipe("template",{"family":"hay-world","variant":0})["contract"]
+        micro=recipe("run",{"contract":contract,"label":"player-installer-isolated","cold":True,"learn":False})["report"]
+        if not recipe_status["ok"] or micro["outcome"]!="PASSED_MICROTEST" or micro["nativeValidated"]:
+            raise RuntimeError("Bancada de receitas invalida")
+        result={"recipeGraph":{"status":recipe_status,"microtest":micro},"status":"PASS","version":TAG,"updateStatus":update_status,"frozen":bool(getattr(sys,"frozen",False)),"dataDir":os.environ["PLAYER_DATA_DIR"],"assets":files,"existingProject":existed,"projectRevision":saved["_rev"]}
         Path(report).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     finally:stop_server(http,thread)
 
+def serve_test(report):
+    """Explicit isolated GUI QA server; never reaches browser fallback."""
+    profile=Path(os.environ.get("PLAYER_DATA_DIR","")).resolve()
+    dest=Path(report).resolve()
+    if os.environ.get("PLAYER_RECIPE_TEST_SERVER")!="1" or not os.environ.get("PLAYER_DATA_DIR") or dest.parent!=profile or dest.name!="ready.json":
+        raise RuntimeError("Perfil QA explicito obrigatorio")
+    profile.mkdir(parents=True,exist_ok=True)
+    if dest.exists() or (profile/"stop.flag").exists():raise RuntimeError("Perfil QA ja usado")
+    http,thread,url=start_server()
+    try:
+        dest.write_text(json.dumps({"url":url,"version":TAG,"pid":os.getpid(),"frozen":bool(getattr(sys,"frozen",False))}),encoding="utf-8")
+        end=time.monotonic()+180
+        while not (profile/"stop.flag").exists() and time.monotonic()<end:time.sleep(.1)
+    finally:stop_server(http,thread)
+    return 0
+
 def principal():
+    if len(sys.argv)==3 and sys.argv[1]=="--serve-test":return serve_test(sys.argv[2])
     if len(sys.argv)==3 and sys.argv[1]=="--self-test":
         self_test(sys.argv[2]);return 0
     http,thread,url=start_server()

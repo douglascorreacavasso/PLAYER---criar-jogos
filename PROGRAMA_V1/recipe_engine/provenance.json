@@ -1,0 +1,25 @@
+{
+  "schema": "player.recipe.provenance/1",
+  "scope": "portable pure rules and headless contract validation, no native gameplay",
+  "sourceReferenceHashes": {
+    "NERAEL-pulso-semantic-provenance": "e18f98f920068a8ee1fe09224580bf20b90435b957793c3a572d82731489153d",
+    "NERAEL-moldes-provenance": "f69fe005a921313a5973688c66cdb5c89b0b6c18ebd5ac3c2b826fb4009e1c24",
+    "QA79-proof": "98176a853973dddfd8568d459c22ac911c42379b87abc7c73f54fbca5be690c9",
+    "QA80-proof": "05643b595dd68729cab400f307387383eee39e0583e9cde4fb175b21159cb758",
+    "QA81-proof": "5efa32e667c4b6d429bba62c3fe4b127f2d29c18755fb0130c384fadd72ec7b3",
+    "QA82-proof": "0fa07f1cdfb6b1dfe4ddacc6c44963d517c898c1da8c4c6b487fce99817519ba",
+    "QA83-rule": "bb2ae3dac6e5a87f347f0f81ea9cf608c98011492ec21928c19f51dde749da0e",
+    "QA83-gameplay": "240b8acfe33fe11e096bdd6fc9cf06346d359b148edd28d060f1d5bb373dc6a8",
+    "QA83-prereg": "f7950586f6044d8352ed1c60096b91c86f9eeaa67cfa35b3cf2b95d2ec6ee98b",
+    "QA79-lineage-source": "b672f85fd77436e9723ea6a2e83ce3355d6f561d591c4d583ebd17da252320bb",
+    "QA79-contract-source": "0292b79966b6958a4b485e8a657fa53706e775c3f4cfea4636c48ffc340454a9",
+    "Dragon-config": "f26b23307f28d2c0143ab0c4c0e088b86d130f64fef5964b8f2b17e477e4481c",
+    "QA83-Q18Rules": "aef73f4aa20b27a9556823dc16a04792baf6acd155472c840b0dcbcb37dd490d",
+    "QA83-Modelos": "80b449e79095333ba71d17aa6f7868250d93565a92fb77a5c7a68940f30ea108",
+    "QA83-Modos": "e577836901e669670ee1e818b0656f9ed50bfd37ab7b5f2de28f07064f16823d"
+  },
+  "candidateBatchProof": "d3ddef7ea1ae92f711f8a41f21b0e1c8b345c7eb1015fdcb582cdb8df1312e3d",
+  "canonicalCommit": "00dee5cca0625766e4658fe4b5bb42b51ece3bba",
+  "nativeApproval": false,
+  "note": "Historical reference hashes are provenance, not external runtime dependencies; rules verified by local hash and fresh execution."
+}

@@ -9,8 +9,19 @@ python -m pip install -r packaging/requirements-windows.txt
 if ($LASTEXITCODE) { throw "Dependências: $LASTEXITCODE" }
 # packaging/player.ico é o ícone oficial do PLAYER (o controle, recortado), não o banner LOGO_16NOV.png.
 if (!(Test-Path 'packaging/player.ico')) { throw 'packaging/player.ico ausente' }
-python -m PyInstaller --noconfirm --clean --onedir --windowed --name PLAYER --icon packaging/player.ico --add-data 'PROGRAMA_V1/web;web' --collect-all webview --hidden-import servidor PROGRAMA_V1/desktop.py
+# Microtest engine: framework-dependent .NET 10, no game assets or private proofs.
+$dotnet = Join-Path $env:ProgramFiles 'dotnet/dotnet.exe'
+if (!(Test-Path $dotnet)) { throw 'SDK .NET 10 obrigatorio para compilar motor de receitas' }
+& $dotnet build PROGRAMA_V1/recipe_engine/recipegraph.csproj -c Release --nologo -m:1
+if ($LASTEXITCODE) { throw 'Falha na compilacao motor de receitas' }
+$staging = Join-Path (Get-Location) 'build/recipe-engine-stage'
+New-Item -ItemType Directory -Force (Join-Path $staging 'runtime') | Out-Null
+$names = @('Q17Rules.cs','EnderRule.cs','EnderRoute.cs','Q79Contract.cs','Q77LineageRules.cs','HayWorld.cs','GridWorld.cs','TrainWorld.cs','DragonWorld.cs','Q18Rules.cs','Program.cs','provenance.json','source-pins.json')
+foreach ($name in $names) { Copy-Item -LiteralPath (Join-Path 'PROGRAMA_V1/recipe_engine' $name) -Destination (Join-Path $staging $name) -Force }
+foreach ($name in @('recipegraph.dll','recipegraph.deps.json','recipegraph.runtimeconfig.json')) { Copy-Item -LiteralPath (Join-Path 'PROGRAMA_V1/recipe_engine/bin/Release/net10.0' $name) -Destination (Join-Path $staging 'runtime') -Force }
+python -m PyInstaller --noconfirm --clean --onedir --windowed --name PLAYER --icon packaging/player.ico --add-data 'PROGRAMA_V1/web;web' --add-data "$staging;recipe_engine" --collect-all webview --hidden-import servidor --hidden-import recipe_graph_service PROGRAMA_V1/desktop.py
 if ($LASTEXITCODE) { throw "PyInstaller: $LASTEXITCODE" }
+Set-Content -LiteralPath "dist/PLAYER/versao.txt" -Value $version -Encoding ascii
 if ($SemInstalador) { return }
 $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
 if (!(Test-Path $iscc)) { throw "Inno Setup 6 não instalado: $iscc" }

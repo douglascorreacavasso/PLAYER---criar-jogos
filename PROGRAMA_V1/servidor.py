@@ -118,16 +118,16 @@ class Tratador(BaseHTTPRequestHandler):
         if route not in ("/api/player/update/check", "/api/player/update/installer"):
             return self._json({"ok": False, "erro": "Rota desconhecida"}, 404)
         if not UPDATE_ENABLED:
-            return self._json({"ok": False, "erro": "Atualizações disponíveis no PLAYER instalado no Windows."}, 403)
+            return self._json({"ok": False, "erro": "AtualizaÃ§Ãµes disponÃ­veis no PLAYER instalado no Windows."}, 403)
         if not UPDATE_LOCK.acquire(blocking=False):
-            return self._json({"ok": False, "erro": "Já existe uma atualização em andamento."}, 409)
+            return self._json({"ok": False, "erro": "JÃ¡ existe uma atualizaÃ§Ã£o em andamento."}, 409)
         tmp = None
         try:
             candidate = update_service.discover()
             if route.endswith("/check"):
                 return self._json({"ok": True, "version": TAG, "candidate": candidate})
             if not candidate:
-                return self._json({"ok": False, "erro": "Nenhuma versão compatível mais nova."}, 404)
+                return self._json({"ok": False, "erro": "Nenhuma versÃ£o compatÃ­vel mais nova."}, 404)
             tmp = update_service.download_verified(candidate, os.path.join(DADOS, "updates"))
             self.send_response(200)
             self.send_header("Content-Type", "application/octet-stream")
@@ -153,21 +153,35 @@ class Tratador(BaseHTTPRequestHandler):
         try:
             tamanho = int(self.headers.get("Content-Length") or 0)
             if tamanho < 0 or tamanho > MAX_BYTES:
-                raise StoreError("Requisição acima de 64 MiB", 413)
+                raise StoreError("RequisiÃ§Ã£o acima de 64 MiB", 413)
+            if rota.startswith("/api/player/recipe-graph/") and (tamanho <= 0 or tamanho > 100_000):
+                raise StoreError("Contrato acima do limite ou vazio",413)
             corpo = self.rfile.read(tamanho) if tamanho else b"{}"
             b = json.loads(corpo.decode("utf-8"))
             if not isinstance(b, dict):
-                raise StoreError("Objeto JSON necessário")
+                raise StoreError("Objeto JSON necessÃ¡rio")
+            if rota.startswith("/api/player/recipe-graph/"):
+                return self._dispatch(rota,b)
             with LOCK:
                 return self._dispatch(rota, b)
         except StoreError as e:
             return self._json({"ok": False, "erro": str(e)}, e.status)
         except (ValueError, UnicodeError):
-            return self._json({"ok": False, "erro": "JSON ou tamanho inválido"}, 400)
+            return self._json({"ok": False, "erro": "JSON ou tamanho invÃ¡lido"}, 400)
         except OSError:
-            return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
+            return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaÃ§o em disco"}, 500)
 
     def _dispatch(self, rota, b):
+        if rota.startswith("/api/player/recipe-graph/"):
+            if self.command!="POST": return self._json({"ok":False,"erro":"Use POST"},405)
+            if not (_DATA_OVERRIDE or _INSTALLED) or (not _INSTALLED and os.environ.get("PLAYER_RECIPE_GRAPH")!="1") or os.environ.get("PLAYER_RECIPE_GRAPH")=="0":
+                return self._json({"ok":False,"erro":"Candidato isolado desativado"},503)
+            host="127.0.0.1:"+str(self.server.server_port)
+            if self.headers.get("Host")!=host or self.headers.get("Origin")!="http://"+host or self.headers.get("Sec-Fetch-Site") in ("cross-site","same-site"):
+                return self._json({"ok":False,"erro":"Origem externa recusada"},403)
+            if self.headers.get_content_type()!="application/json": return self._json({"ok":False,"erro":"JSON necessario"},415)
+            from recipe_graph_service import dispatch
+            return self._json(dispatch(Path(DADOS),rota.rsplit("/",1)[-1],b))
         if rota.startswith("/api/player/canonical/"):
             if self.command != "POST":
                 return self._json({"ok": False, "erro": "Use POST"}, 405)
@@ -216,7 +230,7 @@ class Tratador(BaseHTTPRequestHandler):
             pesos = ler_json(PESOS, {})
             g = b.get("genero")
             if not isinstance(g, str):
-                raise StoreError("Gênero inválido")
+                raise StoreError("GÃªnero invÃ¡lido")
             g = g.strip().lower()
             if g and b.get("certo") is not False:
                 pesos[g] = int(pesos.get(g, 0)) + 1

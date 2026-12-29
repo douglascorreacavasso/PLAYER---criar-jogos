@@ -1,0 +1,1 @@
+namespace RipMod{public static class Q79Contract{public static bool CanIssue(bool pending,bool hasPath,bool canMove,bool fleeing,bool alive)=>!pending&&!hasPath&&canMove&&fleeing&&alive;public static bool AcceptCallback(bool ok,bool alive,bool targetRoom,bool safe)=>ok&&alive&&targetRoom&&safe;}}
