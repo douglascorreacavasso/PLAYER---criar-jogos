@@ -4,7 +4,7 @@
   const lista = [
     { id: 'comecar', nome: 'Começar', desc: 'Da ideia ao primeiro jogo.', mesas: ['historia', 'cain_historia', 'banco_ideias', 'biblioteca_modelos', 'exemplos', 'perfis_jogo'] },
     { id: 'cena', nome: 'Cena', desc: 'Monte as fases e o mundo.', mesas: ['m2d', 'mapa_jogo', 'm3d', 'modelo_config'] },
-    { id: 'arte', nome: 'Arte', desc: 'Desenhos, texturas, modelos e luz.', mesas: ['desenhar', 'pixel', 'voxel_anima', 'animacao', 'particulas', 'texturestudio', 'malhasprof', 'graficos', 'rig_npc', 'iluminacao_cena'] },
+    { id: 'arte', nome: 'Arte', desc: 'Desenhos, texturas, modelos e luz.', mesas: ['desenhar', 'pixel', 'voxel_anima', 'voxel_foto', 'animacao', 'particulas', 'texturestudio', 'malhasprof', 'graficos', 'rig_npc', 'iluminacao_cena'] },
     { id: 'logica', nome: 'Lógica', desc: 'Como o jogo funciona.', mesas: ['eventos', 'movimento', 'pontuacao', 'controles', 'sons'] },
     { id: 'mimetismo', nome: 'Mimetismo', desc: 'Aprenda com um jogo que já existe.', mesas: ['mimetismo', 'observacao_movimento', 'comparacao_visual', 'sprite_observado', 'fisica_observada', 'componentes_reutilizaveis'] },
     { id: 'publicar', nome: 'Testar e publicar', desc: 'Confira, exporte e recupere.', mesas: ['validacao_jogabilidade', 'exportar_jogo', 'integridade_projeto'] },

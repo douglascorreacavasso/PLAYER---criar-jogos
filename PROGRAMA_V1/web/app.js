@@ -130,7 +130,7 @@
     if (!box) { box = h('section', { class: 'mesa', id: 'mesa-' + id }); $('#palco').append(box); m.montar(box); if (G.PlayerCriaEm) G.PlayerCriaEm.painel(id, box); }
     const ar = G.PlayerAreas.de(id); mostrarArea(ar); ultimaMesa[ar] = id; $$('.area-bt').forEach(b => { b.classList.toggle('on', b.dataset.area === ar); b.setAttribute('aria-current', b.dataset.area === ar ? 'page' : 'false'); });
     $$('.mesa').forEach(s => s.hidden = s !== box); $$('.mesa-bt').forEach(b => b.classList.toggle('on', b.dataset.mesa === id));
-    document.body.classList.toggle('mesa-larga', ['m2d', 'm3d', 'mapa_jogo', 'voxel_anima'].includes(id));
+    document.body.classList.toggle('mesa-larga', ['m2d', 'm3d', 'mapa_jogo', 'voxel_anima', 'voxel_foto'].includes(id));
     atual = id; if (m.abrir) try { m.abrir(projeto); } catch (e) { console.error(e); toast('Erro ao abrir ' + m.nome + ': ' + e.message, 'erro'); }
     if (G.Padrao) G.Padrao.esconderInicio();
     $('#palco').scrollTop = 0;
