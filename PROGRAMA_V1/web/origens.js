@@ -30,7 +30,7 @@
     ],
     m2d: [
       ['.m2d-zoom', 'G', 'Área grande e chegar perto', 'GDevelop: a fase ocupa quase a tela toda.'],
-      ['#m2d-pecas', 'P', 'Peças para pintar a fase'], ['#cena-arvore', 'O', 'Lista de objetos em árvore', 'Godot: painel Cena, à esquerda.'],
+      ['.bc-cab h2', 'N', 'Moldura igual em todas as mesas', 'Ferramentas em grupos à esquerda, trabalho no centro, ajustes à direita.'], ['.bc-grupo:has(#m2d-p-35), .bc-grupo:has(#m2d-p-94), .bc-grupo:has(#m2d-p-111), .bc-grupo:has(#m2d-p-80)', 'P', 'Peças para pintar a fase', 'Agora separadas por chão, perigos, prêmios e começo e fim.', 1], ['#cena-arvore', 'O', 'Lista de objetos em árvore', 'Godot: painel Cena, à esquerda.'],
       ['#cena-inspetor h4', 'O', 'Ajustes do que está selecionado', 'Godot: painel Inspetor, à direita.'], ['#insp-quem', 'N', 'Quem é', 'O bicho ou a pessoa da história já aparece desenhado.'], ['#insp-comp', 'G', 'Comportamento pronto do inimigo', 'GDevelop: aba Comportamentos do objeto.'],
       ['#cena-inspetor .campo:not(:has(#insp-quem))', 'B', 'Velocidade e golpes que aguenta', 'Buildbox: ajustes de movimento e de vida.', 1], ['#insp-todos', 'G', 'Usar em todos os iguais', 'GDevelop: o ajuste vale para o objeto, não só para um.'],
       ['[data-aba="camadas"]', 'G', 'Camadas de fundo', 'GDevelop: painel Camadas. A distância entre elas vem do Godot.'], ['[data-aba="camera"]', 'O', 'Câmera com zoom e suavidade', 'Godot: Camera2D.'],
@@ -39,15 +39,15 @@
       ['#m2d-robo', 'P', 'Robô de teste'], ['#m2d-fase', 'P', 'Escolher a fase'], ['#m2d-nova-fase', 'P', 'Criar fase'], ['#m2d-gerar', 'P', 'Gerar fase sozinho'],
       ['#m2d-ferr-ret', 'P', 'Pintar retângulo'], ['#m2d-desfazer, #m2d-refazer', 'P', 'Desfazer e refazer', '', 1], ['#m2d-larg, #m2d-alt', 'P', 'Tamanho da fase', '', 1],
       ['#m2d-genero', 'P', 'Tipo de jogo'], ['#m2d-ceu, #m2d-ceu2', 'P', 'Cor do céu', '', 1], ['#m2d-rolagem', 'P', 'Quadro da fase'],
-      ['#m2d-carimbos', 'O', 'Carimbos de pedaços da fase', 'Godot: aba Padrões do mapa de blocos.'],
+      ['.bc-grupo:has(#m2d-carimbos-lista)', 'O', 'Carimbos de pedaços da fase', 'Godot: aba Padrões do mapa de blocos.'],
     ],
     m3d: [
-      ['.cab', 'P', 'Mundo 3D'], ['#m3d-arvore', 'O', 'Lista de peças em árvore', 'Godot: painel Cena, à esquerda.'], ['#m3d-busca', 'G', 'Procurar uma peça', 'GDevelop: Pesquisar instâncias.'],
+      ['.bc-grupo:has(#m3d-add)', 'P', 'Colocar peças'], ['.bc-cab h2', 'N', 'Moldura igual em todas as mesas', 'Ferramentas em grupos à esquerda, trabalho no centro, ajustes à direita.'], ['#m3d-arvore', 'O', 'Lista de peças em árvore', 'Godot: painel Cena, à esquerda.'], ['#m3d-busca', 'G', 'Procurar uma peça', 'GDevelop: Pesquisar instâncias.'],
       ['.obj3d .mini', 'G', 'Esconder e travar peça', 'GDevelop: lista de instâncias, olho e cadeado.'], ['#palco #mesa-m3d canvas', 'K', 'Clicar na peça para escolher', 'Blockbench: seleção direto no modelo. A vista 3D já era do PLAYER.'],
       ['#m3d-inspetor', 'O', 'Ajustes da peça ao lado', 'Godot: Inspetor, à direita.'], ['#m3d-setas', 'S', 'Mover por setas', 'Studio Games: Mover XYZ.'], ['#m3d-encaixe', 'S', 'Encaixe', 'Studio Games: opção Encaixe.'],
       ['#m3d-vistas button:nth-child(-n+3)', 'O', 'Vistas prontas', 'Godot: menu Perspectiva, com frente, lado e cima.', 1], ['#m3d-focar', 'S', 'Focar peça', 'Studio Games: Focar seleção. O PLAYER já tinha um parecido.'],
       ['#m3d-duplicar', 'O', 'Duplicar', 'Godot: duplicar nó.'], ['#m3d-escada', 'N', 'Fazer escada', 'Cinco degraus que dão para subir, a partir da peça escolhida.'], ['#m3d-jogar', 'S', 'Testar sem mudar o jogo', 'Studio Games: Modo teste.'],
-      ['#m3d-add, #m3d-tirar, #m3d-desfazer, #m3d-aplicar', 'P', 'Criar, tirar, desfazer e aplicar', '', 1], ['#m3d-studio', 'P', 'Troca com o Studio Games'], ['pre', 'P', 'Conferência do mundo'],
+      ['#m3d-add, #m3d-tirar, #m3d-desfazer, #m3d-aplicar', 'P', 'Criar, tirar, desfazer e aplicar', '', 1], ['.bc-grupo:has(#m3d-studio)', 'P', 'Troca com o Studio Games'], ['pre', 'P', 'Conferência do mundo'],
     ],
     banco_ideias: [
       ['.cab', 'N', 'Banco de ideias', 'Você pediu: mais jogos na base, para o PLAYER criar com variedade.'], ['#bi-lista', 'N', 'Vinte e seis tipos novos', 'Regras escritas do zero, depois de estudar os tipos das imagens que você mandou.'], ['#bi-receitas', 'C', 'Histórias em capítulos', 'Vinte e quatro misturas de tipos.'],
@@ -100,7 +100,7 @@
     ],
     particulas: [
       ['#pa-painel', 'G', 'Ajustes do emissor', 'GDevelop: objeto Emissor de partículas.'], ['#pa-previa', 'G', 'Efeito tocando ao vivo', 'GDevelop: prévia do emissor.'],
-      ['#pa-mom', 'N', 'Efeito ligado a um momento do jogo', 'Sem precisar criar regra.'], ['#pa-rec', 'N', 'Receitas prontas'],
+      ['#pa-mom', 'N', 'Efeito ligado a um momento do jogo', 'Sem precisar criar regra.'], ['.bc-grupo:has([data-rec])', 'N', 'Receitas prontas', 'Separadas por fogo, água, terra e ar, faíscas e luz.', 1], ['.bc-cab h2', 'N', 'Moldura igual em todas as mesas', 'Ferramentas em grupos à esquerda, trabalho no centro, ajustes à direita.'],
     ],
     sons: [
       ['.so-fader', 'O', 'Volume de cada som em colunas', 'Godot: painel Áudio.', 1], ['.so-canal label', 'G', 'Trocar por arquivo seu', 'GDevelop: recursos de áudio do projeto.', 1],
@@ -115,7 +115,7 @@
   };
   const TIPO = { SELECT: 'Lista de escolha', TEXTAREA: 'Caixa de texto', INPUT: 'Campo', CANVAS: 'Prévia', VIDEO: 'Vídeo', PRE: 'Resultado', TABLE: 'Tabela' };
   let ligado = false, pend = 0;
-  const visivel = e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
+  const visivel = e => { const d = e.closest('details:not([open])'); if (d && d !== e && !(e.closest('summary') && e.closest('summary').parentElement === d)) return false; const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
   const textoDe = e => [...e.childNodes].map(n => n.nodeType === 3 ? n.data : /^(SELECT|INPUT|CANVAS|STYLE)$/.test(n.nodeName) ? '' : textoDe(n)).join(' ');
   function nomeDe(e) {
     if (TIPO[e.tagName]) return TIPO[e.tagName];
@@ -140,6 +140,7 @@
   }
   function calcularBase(mesa, id) {
     if (ITENS[id]) return ITENS[id].map(([sel, fonte, nome, onde, todos]) => { const es = $$(sel, mesa).filter(visivel); return { es: todos ? es : es.slice(0, 1), fonte, nome, onde }; }).filter(i => i.es.length);
+    if ($('.bc', mesa)) return [{ es: $$('.bc-cab h2', mesa).filter(visivel).slice(0, 1), fonte: 'N', nome: 'Moldura igual em todas as mesas', onde: 'Ferramentas em grupos à esquerda, trabalho no centro, ajustes à direita.' }, ...$$('.bc-topo,.bc-centro,.bc-baixo,.bc-grupo', mesa).filter(visivel).slice(0, 20).map(e => ({ es: [e], fonte: 'P', nome: e.matches('.bc-grupo') ? $('summary', e).textContent.trim() : e.matches('.bc-topo') ? 'Ações da mesa' : e.matches('.bc-centro') ? 'Área de trabalho' : 'Quadros e tempo' }))].filter(i => i.es.length);
     const resto = restantes(mesa), soltos = resto.length > 14 ? resto.filter(e => e.matches('button,label,input,select')) : [], blocos = resto.filter(e => !soltos.includes(e));
     const itens = blocos.slice(0, 18).map(e => ({ es: [e], fonte: 'P', nome: nomeDe(e) }));
     if (soltos.length) itens.push({ es: soltos, fonte: 'P', nome: 'Demais botões e campos' });

@@ -234,14 +234,18 @@
   }
   // zoom 0 = caber na altura; o ponto do meio fica parado ao chegar perto
   function zoomEd(k) { const r = $('#m2d-rolagem'), t = ed.T, x = (r.scrollLeft + r.clientWidth / 2) / t, y = (r.scrollTop + r.clientHeight / 2) / t; ed.zoom = k ? Math.max(8, Math.min(90, Math.round(t * k))) : 0; desenharEd(); r.scrollTo(x * ed.T - r.clientWidth / 2, y * ed.T - r.clientHeight / 2); }
+  // a mesma textura detalhada do jogo aparece aqui enquanto a fase é montada
+  let detEd = null, detChave = '';
+  function detalheEd() { const f = fase(); if (!f.detalhe || !window.PlayerDetalhe) return null; const k = JSON.stringify(f.detalhe) + Array.isArray(f.chao); if (k !== detChave) { detChave = k; detEd = PlayerDetalhe.pintor(f); } return detEd; }
   function desenharEd() {
     const cv = $('#m2d-canvas'); if (!cv || !App.p) return; const m = fase().mapa, cabe = Math.floor(($('#m2d-rolagem').clientHeight - 12) / m.length), T = ed.T = ed.zoom || Math.max(14, Math.min(72, cabe > 4 ? cabe : App.config.tile2d || 26));
     cv.width = m[0].length * T; cv.height = m.length * T + T; const cx = cv.getContext('2d');
     const gr = cx.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, fase().fundo || '#26283b'); gr.addColorStop(1, fase().fundo2 || '#3b3550'); cx.fillStyle = gr; cx.fillRect(0, 0, cv.width, cv.height);
     if (fase().camadas) PlayerCamadas.desenhar(cx, fase().camadas, cv.width, cv.height, 0, 0);
-    cx.save(); cx.translate(0, T);
+    const det = detalheEd(), cel = (x, y) => (m[y] || [])[x] || '.'; if (det) det.fundo(cx, cv.width, cv.height, 0);
+    cx.save(); cx.translate(0, T); if (det) det.chao(cx, cel, m[0].length, m.length, T, 0, 0, m[0].length, m.length);
     const cores = Object.assign({}, Motor.CORES_PADRAO, App.p.cores);
-    for (let y = 0; y < m.length; y++) for (let x = 0; x < m[y].length; x++) { const ch = m[y][x]; if (ch === '.') continue;
+    for (let y = 0; y < m.length; y++) for (let x = 0; x < m[y].length; x++) { const ch = m[y][x]; if (ch === '.') continue; if (det && ('#B'.includes(ch) || det.peca(cx, ch, x * T, y * T, T, 0, cel, x, y))) continue;
       if ('EV'.includes(ch) && Motor.desenharInimigo(cx, App.p, x * T + 2, y * T, T - 4, T, -1, 'andar', 0)) continue;
       if ('EV'.includes(ch)) { cx.fillStyle = cores[ch]; cx.beginPath(); cx.ellipse(x * T + T / 2, y * T + T * 0.6, T * 0.42, T * 0.36, 0, 0, 7); cx.fill(); }
       else if (ch === 'P') Motor.desenharHeroi(cx, App.p, x * T + 2, y * T, T - 4, T, 1, 'parado', 0);
