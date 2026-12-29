@@ -1,7 +1,7 @@
 /* PLAYER: formas, mudanças e contas para blocos. As funções foram estudadas em MagicaVoxel, Blockbench e Godot; o código é nosso. */
 (function (G) {
   'use strict';
-  const V = () => (typeof module === 'object' && module.exports ? require('./voxel_core.js') : G.PlayerVoxel), lim = (v, a, b) => Math.max(a, Math.min(b, v)), PI2 = Math.PI * 2;
+  let guardaV; const V = () => guardaV || (guardaV = typeof module === 'object' && module.exports ? require('./voxel_core.js') : G.PlayerVoxel), lim = (v, a, b) => Math.max(a, Math.min(b, v)), PI2 = Math.PI * 2;
   const VIZ = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
   // ruído suave para relevo
   function ruido(s) { const R = V().rng(s * 131 + 5), t = Array.from({ length: 289 }, () => R()), q = (x, z) => t[((x % 17 + 17) % 17) * 17 + ((z % 17 + 17) % 17)], l = u => u * u * (3 - 2 * u); const um = (x, z) => { const i = Math.floor(x), j = Math.floor(z), a = l(x - i), b = l(z - j); return (q(i, j) * (1 - a) + q(i + 1, j) * a) * (1 - b) + (q(i, j + 1) * (1 - a) + q(i + 1, j + 1) * a) * b; }; return (x, z, o = 3) => { let v = 0, a = 1, s2 = 0; for (let k = 0; k < o; k++) { v += um(x * 2 ** k + k * 5.3, z * 2 ** k + k * 9.1) * a; s2 += a; a *= .5; } return v / s2; }; }

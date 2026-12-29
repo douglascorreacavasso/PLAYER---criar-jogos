@@ -2,7 +2,7 @@
    Medidas de estudos publicados (FONTES) e contas tiradas com as fábricas de Fórmulas, Regras, Receitas e Metacognição (APRENDIDO). */
 (function (G) {
   'use strict';
-  const V = () => (typeof module === 'object' && module.exports ? require('./voxel_core.js') : G.PlayerVoxel);
+  let guardaV; const V = () => guardaV || (guardaV = typeof module === 'object' && module.exports ? require('./voxel_core.js') : G.PlayerVoxel);
   const PI = Math.PI, S = Math.sin, frac = x => ((x % 1) + 1) % 1, lim = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, liso = t => t * t * (3 - 2 * t);
   const FONTES = {
     aranha: ['Tempos das oito pernas de uma aranha andando', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6766366'],

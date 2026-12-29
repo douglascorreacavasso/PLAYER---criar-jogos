@@ -1,7 +1,7 @@
 /* PLAYER: monta o corpo por membros. Diga quantas pernas, braços, asas, olhos, orelhas, nadadeiras, guelras, rabo ou tentáculos, e o boneco já sai com cada parte no lugar e com o papel certo. */
 (function (G) {
   'use strict';
-  const V = () => (typeof module === 'object' && module.exports ? require('./voxel_core.js') : G.PlayerVoxel), lim = (v, a, b) => Math.max(a, Math.min(b, v));
+  let guardaV; const V = () => guardaV || (guardaV = typeof module === 'object' && module.exports ? require('./voxel_core.js') : G.PlayerVoxel), lim = (v, a, b) => Math.max(a, Math.min(b, v));
   const CAMPOS = [
     ['pares', 'Pares de pernas', 0, 10], ['bracos', 'Pares de braços', 0, 3], ['asas', 'Pares de asas', 0, 2], ['olhos', 'Olhos', 0, 8], ['rabo', 'Partes do rabo', 0, 6], ['nadadeiras', 'Pares de nadadeiras', 0, 3], ['tentaculos', 'Tentáculos', 0, 8], ['chifres', 'Chifres', 0, 3],
   ];
