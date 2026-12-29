@@ -265,13 +265,13 @@
             h('label', {}, 'Vidas ', h('input', { type: 'number', id: 'hud-vidas', min: 1, max: 20, dica: 'Vidas|Quantas vidas o herói tem.', onchange: e => { App.p.regras.vidas = Math.max(1, +e.target.value); App.mudou(); } })),
             h('label', {}, 'Vence quando ', h('select', { id: 'hud-meta', dica: 'Como vence|Chegar à bandeira, pegar moedas ou sobreviver.', onchange: e => { App.p.regras.meta.tipo = e.target.value; App.mudou(); } }, h('option', { value: 'chegada' }, 'chegar à bandeira'), h('option', { value: 'moedas' }, 'pegar moedas'), h('option', { value: 'tempo' }, 'sobreviver até o tempo acabar'))),
             h('label', {}, 'Moedas para vencer (0 = todas) ', h('input', { type: 'number', id: 'hud-n', min: 0, max: 999, onchange: e => { App.p.regras.meta.n = +e.target.value; App.mudou(); } })),
-            h('label', {}, 'Tempo limite em s (0 = sem) ', h('input', { type: 'number', id: 'hud-tempo', min: 0, max: 3600, onchange: e => { App.p.regras.tempo = +e.target.value; App.mudou(); } })),
+            h('label', {}, 'Tempo limite em s (0 = sem) ', h('input', { type: 'number', id: 'hud-tempo-n', min: 0, max: 3600, onchange: e => { App.p.regras.tempo = +e.target.value; App.mudou(); } })),
             h('label', {}, 'Painel em ', h('select', { id: 'hud-posicao', onchange: e => { App.p.hud.posicao = e.target.value; App.mudou(); } }, h('option', { value: 'topo' }, 'cima'), h('option', { value: 'baixo' }, 'baixo'))),
             h('button', { class: 'bt', id: 'hud-bau', dica: 'Guardar no baú|Guarda este estilo de pontuação no baú.', onclick: () => App.Bau.adicionar({ tipo: 'Pontuação', nome: 'Painel ' + Object.values(App.p.hud).join(' + '), descricao: 'estilos do painel', dados: { hud: App.clonar(App.p.hud), regras: App.clonar(App.p.regras) } }) }, '🧰 Guardar no baú'))),
           h('div', { class: 'cartao' }, h('canvas', { id: 'hud-previa', width: 640, height: 220, class: 'quadro', dica: 'Prévia|O painel como vai aparecer no jogo.' }))));
       setInterval(previaHud, 50);
     },
-    abrir() { marcarHud(); const r = App.p.regras; $('#hud-vidas').value = r.vidas; $('#hud-meta').value = r.meta.tipo; $('#hud-n').value = r.meta.n || 0; $('#hud-tempo').value = r.tempo || 0; $('#hud-posicao').value = (App.p.hud && App.p.hud.posicao) || 'topo'; },
+    abrir() { marcarHud(); const r = App.p.regras; $('#hud-vidas').value = r.vidas; $('#hud-meta').value = r.meta.tipo; $('#hud-n').value = r.meta.n || 0; $('#hud-tempo-n').value = r.tempo || 0; $('#hud-posicao').value = (App.p.hud && App.p.hud.posicao) || 'topo'; },
   });
   function marcarHud() { const hud = App.p.hud || {}; for (const k of ['pontos', 'vida', 'tempo', 'tema']) $$('#hud-' + k + ' .op').forEach(b => b.classList.toggle('on', b.dataset.v === (hud[k] || Hud.ESTILOS[k][0].id))); }
   function previaHud() {

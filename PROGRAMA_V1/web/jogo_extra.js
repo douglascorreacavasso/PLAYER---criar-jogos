@@ -46,11 +46,17 @@
     c = Object.assign({}, EFEITO_PADRAO, c); const l = [], n = Math.round(lim(c.n, 0, 80, 14)), vida = lim(c.vida, 0.1, 4, 0.7);
     for (let i = 0; i < n; i++) {
       const a = -Math.PI / 2 + (Math.random() - 0.5) * lim(c.abre, 0, 360, 360) * Math.PI / 180, f = lim(c.forca, 0, 900, 200) * (0.4 + Math.random() * 0.6);
-      l.push({ x, y, vx: Math.cos(a) * f, vy: Math.sin(a) * f, v: vida, total: vida, cor: Math.random() < 0.5 ? c.cor : c.cor2, tam: lim(c.tam, 1, 40, 5), forma: c.forma, grav: lim(c.grav, -1500, 2500, 500) });
+      l.push({ x, y, vx: Math.cos(a) * f, vy: Math.sin(a) * f, v: vida, total: vida, cor: Math.random() < 0.5 ? c.cor : c.cor2, tam: lim(c.tam, 1, 40, 5), forma: c.forma, grav: lim(c.grav, -1500, 2500, 500), ...(c.forma === 'filme' ? { filme: c.filme, quadros: c.quadros } : {}) });
     }
     return l;
   }
+  // efeito em quadros (mesa Elementos): a imagem é uma tira, e a vida da partícula escolhe o quadro
+  const TIRAS = new Map();
+  function tiraDe(u) { if (typeof Image === 'undefined' || !/^data:image\/png;base64,/.test(u || '')) return null; let i = TIRAS.get(u); if (!i) { if (TIRAS.size > 60) TIRAS.clear(); i = new Image(); i.src = u; TIRAS.set(u, i); } return i.complete && i.naturalWidth ? i : null; }
+  function filme(cx, o, x, y, lado, f) { const i = tiraDe(o.filme); if (!i) return; const n = Math.round(lim(o.quadros, 1, 32, 8)), k = Math.min(n - 1, Math.floor(lim(f, 0, 1, 0) * n)), L = i.naturalWidth / n, s = cx.imageSmoothingEnabled; cx.imageSmoothingEnabled = !o.nitido; cx.drawImage(i, k * L, 0, L, i.naturalHeight, x, y, lado, lado); cx.imageSmoothingEnabled = s; }
+  function filmes(cx, lista, T, t) { for (const o of lista || []) { const c = lim(o.c, 1, 20, 3) * T; filme(cx, o, o.x * T + T / 2 - c / 2, (o.y + 1) * T - c, c, (t / lim(o.dur, .2, 10, 1.2)) % 1); } }
   function pintar(cx, p) {
+    if (p.forma === 'filme') { const l = p.tam * 3.2; cx.globalAlpha = 1; filme(cx, p, p.x - l / 2, p.y - l * .6, l, 1 - p.v / p.total); return; }
     const f = Math.max(0, p.v / p.total), r = p.tam * (0.3 + 0.7 * f); cx.globalAlpha = f; cx.fillStyle = p.cor; cx.beginPath();
     if (p.forma === 'quadrado') cx.rect(p.x - r, p.y - r, r * 2, r * 2);
     else if (p.forma === 'estrela') for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.5 : r * 1.3; cx.lineTo(p.x + Math.cos(a) * q, p.y + Math.sin(a) * q); }
@@ -132,7 +138,7 @@
   }
 
   G.PlayerCamadas = { DESENHOS, camada, desenhar: desenharCamadas };
-  G.PlayerParticulas = { EFEITO_PADRAO, soltar, pintar };
+  G.PlayerParticulas = { EFEITO_PADRAO, soltar, pintar, filmes };
   G.PlayerAnimacao = { REPOUSO, valor };
   G.PlayerFluxo = { TIPOS, mapaPadrao, conferir: conferirMapa, pintarTela, jogar };
 })(typeof window !== 'undefined' ? window : globalThis);

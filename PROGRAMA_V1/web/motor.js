@@ -440,11 +440,14 @@
       cx.save(); cx.scale(CAM.zoom, CAM.zoom); desenharMundo(vistaW(), vistaH()); cx.restore();
       desenharPainel(canvas.width, canvas.height);
     }
+    let detalheDe = null, pintorDet = null;
     function desenharMundo(W, H) {
       const gr = cx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, fase.fundo || '#2a2b3d'); gr.addColorStop(1, fase.fundo2 || '#3b3550');
       cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
       // fundo distante (parallax)
-      if (fase.camadas && fase.camadas.length && G.PlayerCamadas) G.PlayerCamadas.desenhar(cx, fase.camadas, W, H, st.cam.x, st.t);
+      const DET = cx && fase.detalhe && G.PlayerDetalhe ? (detalheDe !== fase.detalhe ? (detalheDe = fase.detalhe, pintorDet = G.PlayerDetalhe.pintor(fase)) : pintorDet) : null, celDet = (x, y) => (g.l[y] || [])[x] || '.';
+      if (DET && !DET.cima) DET.fundo(cx, W, H, st.cam.x);
+      else if (fase.camadas && fase.camadas.length && G.PlayerCamadas) G.PlayerCamadas.desenhar(cx, fase.camadas, W, H, st.cam.x, st.t);
       else if (!fase.chao) { cx.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 8; i++) { const bx = ((i * 230 - st.cam.x * 0.3) % (W + 300) + W + 300) % (W + 300) - 150; cx.beginPath(); cx.arc(bx, H * 0.75, 90 + (i % 3) * 30, Math.PI, 0); cx.fill(); } }
       cx.save();
       const tr = st.tremor > 0 ? (Math.random() - 0.5) * 6 : 0;
@@ -452,10 +455,11 @@
       const x0 = Math.max(0, Math.floor(st.cam.x / T) - 1), x1 = Math.min(g.w, Math.ceil((st.cam.x + W) / T) + 1);
       const y0 = Math.max(0, Math.floor(st.cam.y / T) - 1), y1 = Math.min(g.h, Math.ceil((st.cam.y + H) / T) + 2);
       // jogo visto de cima: o chão é desenhado embaixo de tudo, com moitas e pedrinhas sempre no mesmo lugar
-      if (Array.isArray(fase.chao)) { const s = (x, y, k) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5; return v - Math.floor(v); }; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const X = x * T, Y = y * T; cx.fillStyle = fase.chao[s(x >> 1, y >> 1, 1) < .5 ? 0 : 1]; cx.fillRect(X, Y, T + .5, T + .5); const v = s(x, y, 2); if (v < .16) { cx.strokeStyle = 'rgba(255,255,255,.28)'; cx.lineWidth = 1.4; const a = X + s(x, y, 3) * T * .7, b = Y + T * .3 + s(x, y, 4) * T * .5; cx.beginPath(); cx.moveTo(a, b); cx.lineTo(a - 2.5, b - 6); cx.moveTo(a + 3, b); cx.lineTo(a + 3, b - 7); cx.moveTo(a + 6, b); cx.lineTo(a + 8.5, b - 6); cx.stroke(); } else if (v > .93) { cx.fillStyle = 'rgba(0,0,0,.16)'; cx.beginPath(); cx.ellipse(X + T * .5, Y + T * .55, 4, 2.6, 0, 0, 7); cx.fill(); } } }
+      if (DET) DET.chao(cx, celDet, g.w, g.h, T, x0, y0, x1, y1);
+      if (Array.isArray(fase.chao) && !DET) { const s = (x, y, k) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5; return v - Math.floor(v); }; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const X = x * T, Y = y * T; cx.fillStyle = fase.chao[s(x >> 1, y >> 1, 1) < .5 ? 0 : 1]; cx.fillRect(X, Y, T + .5, T + .5); const v = s(x, y, 2); if (v < .16) { cx.strokeStyle = 'rgba(255,255,255,.28)'; cx.lineWidth = 1.4; const a = X + s(x, y, 3) * T * .7, b = Y + T * .3 + s(x, y, 4) * T * .5; cx.beginPath(); cx.moveTo(a, b); cx.lineTo(a - 2.5, b - 6); cx.moveTo(a + 3, b); cx.lineTo(a + 3, b - 7); cx.moveTo(a + 6, b); cx.lineTo(a + 8.5, b - 6); cx.stroke(); } else if (v > .93) { cx.fillStyle = 'rgba(0,0,0,.16)'; cx.beginPath(); cx.ellipse(X + T * .5, Y + T * .55, 4, 2.6, 0, 0, 7); cx.fill(); } } }
       const copa = (x, y) => { const X = x * T + T / 2, Y = y * T + T / 2, v = Math.abs(Math.sin(x * 12.9 + y * 78.2)); cx.fillStyle = 'rgba(0,0,0,.2)'; cx.beginPath(); cx.ellipse(X + 3, Y + T * .36, T * .55, T * .3, 0, 0, 7); cx.fill(); cx.fillStyle = fase.mata; cx.beginPath(); cx.arc(X, Y - 2, T * (.56 + v * .1), 0, 7); cx.fill(); cx.fillStyle = 'rgba(255,255,255,.17)'; cx.beginPath(); cx.arc(X - T * .16, Y - T * .24, T * .28, 0, 7); cx.fill(); };
       const lit=fase.appearance&&G.PlayerTexture&&G.PlayerSceneLight?G.PlayerSceneLight.tilePainter(G.PlayerTexture,fase.appearance,T):null;
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = g.l[y][x]; if (ch !== '.' && ch !== ' ') { if (pecaDesenhada(ch, x * T, y * T)) continue; if (ch === 'B' && fase.mata) { copa(x, y); continue; } const recipe=G.PlayerTexture?.resolveTile(fase,ch,x,y),height=ch==='='?T*.28:T;if(lit&&'#B='.includes(ch)&&lit(cx,recipe,cores[ch],x*T,y*T,T,height))continue;if (!G.PlayerTexture || !G.PlayerTexture.drawTile(cx,recipe,x*T,y*T,T,height)) desenharLadrilho(cx, ch, x * T, y * T, T, cores, st.t); } }
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = g.l[y][x]; if (ch !== '.' && ch !== ' ') { if (pecaDesenhada(ch, x * T, y * T)) continue; if (DET) { if (ch === 'B' && fase.mata) copa(x, y); if ('#B'.includes(ch) || DET.peca(cx, ch, x * T, y * T, T, st.t, celDet, x, y)) continue; } if (ch === 'B' && fase.mata) { copa(x, y); continue; } const recipe=G.PlayerTexture?.resolveTile(fase,ch,x,y),height=ch==='='?T*.28:T;if(lit&&'#B='.includes(ch)&&lit(cx,recipe,cores[ch],x*T,y*T,T,height))continue;if (!G.PlayerTexture || !G.PlayerTexture.drawTile(cx,recipe,x*T,y*T,T,height)) desenharLadrilho(cx, ch, x * T, y * T, T, cores, st.t); } }
       for (const e of st.inimigos) if (e.vivo) desenharSprite('inimigo', e.x, e.y, e.w, e.h, e.vx < 0 ? -1 : 1, 'andar', () => {
         if (desenharInimigo(cx, P, e.x, e.y, e.w, e.h, e.vx < 0 ? -1 : 1, e.inv > 0 ? 'dano' : 'andar', st.t + e.base * 0.13)) return;
         cx.fillStyle = e.tipo === 'V' ? cores.V : cores.E; cx.beginPath(); cx.ellipse(e.x + e.w / 2, e.y + e.h * 0.6, e.w / 2, e.h * 0.42, 0, 0, 7); cx.fill();
@@ -477,6 +481,7 @@
           cx.restore();
         }
       }
+      if (fase.filmes && G.PlayerParticulas) G.PlayerParticulas.filmes(cx, fase.filmes, T, st.t);
       for (const p of st.particulas) { if (p.tam) { G.PlayerParticulas.pintar(cx, p); continue; } cx.globalAlpha = Math.max(0, p.v / 0.6); cx.fillStyle = p.cor; cx.fillRect(p.x, p.y, 3, 3); } cx.globalAlpha = 1;
       if (depura.caixas) { cx.lineWidth = 1.5; const cxa = (c, x, y, w, h) => { cx.strokeStyle = c; cx.strokeRect(x, y, w, h); }; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = g.l[y][x]; if (SOLIDOS.has(ch)) cxa('rgba(76,195,255,.55)', x * T, y * T, T, T); else if (ch === '^') cxa('#ff7a6b', x * T, y * T, T, T); } for (const e of st.inimigos) if (e.vivo) cxa('#ff7a6b', e.x, e.y, e.w, e.h); cxa('#7dff9b', j.x, j.y, j.w, j.h); }
       for (const f of st.falas) { // balão de fala dos blocos

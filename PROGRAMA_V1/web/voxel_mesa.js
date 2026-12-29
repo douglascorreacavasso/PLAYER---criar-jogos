@@ -41,7 +41,7 @@
     const cab = box.querySelector('.cab'), barra = h('div', { class: 'vx-abas', id: 'px-abas', role: 'tablist' }, ...[['1d', '1D · linha', 'Uma linha só de pixels, para fitas de luz e jogos de uma dimensão.'], ['2d', '2D · quadros', 'Desenho quadro a quadro.'], ['3d', '3D · blocos', 'Bonecos feitos de cubinhos, com partes que se mexem.']].map(([k, n, d]) => h('button', { class: 'bt', role: 'tab', id: 'px-aba-' + k, 'data-aba': k, dica: n + '|' + d, onclick: () => trocar(k) }, n)));
     box2 = [...box.children].filter(e => e !== cab); cab.after(barra); box1 = h('div', { class: 'vx-area', id: 'px-1d', hidden: true }); box3 = h('div', { class: 'vx-area', id: 'px-3d', hidden: true }); box.append(box1, box3); trocar('2d');
   }
-  const larga = () => { if (!$('#mesa-pixel').hidden) document.body.classList.toggle('mesa-larga', aba === '3d'); };
+  const larga = () => { if (!$('#mesa-pixel').hidden) document.body.classList.toggle('mesa-larga', aba !== '1d'); };
   function trocar(k) { aba = k; $$('#px-abas .bt').forEach(b => { b.classList.toggle('on', b.dataset.aba === k); b.setAttribute('aria-selected', b.dataset.aba === k); }); box2.forEach(e => e.hidden = k !== '2d'); const cb = $('#cria-em-pixel'); if (cb) cb.hidden = k !== '2d'; box1.hidden = k !== '1d'; box3.hidden = k !== '3d'; larga(); if (k === '1d') { if (!box1.firstChild) montar1(); abrir1(); } if (k === '3d') { abrirAtual(); if (!box3.firstChild) montar3(); T.abrir(); } }
 
   // ================================================================== 1D: uma linha de pixels com quadros no tempo

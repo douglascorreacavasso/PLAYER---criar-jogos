@@ -25,10 +25,10 @@
       { alvo: '#bt-testar', texto: 'Aperte <b>Testar</b> ou F5 para jogar.', feito: () => !$('#teste').hidden },
       { alvo: '#teste-fechar', texto: 'Feche o teste para voltar à fase.', feito: () => $('#teste').hidden }] },
     { id: 'pixel', titulo: 'Desenhar em pixel', resumo: 'Faça um quadro na Mesa Pixel.', pontos: 10, passos: [
-      { alvo: '#area-arte', texto: 'Abra a área <b>Arte</b>.', antes: () => App.ir('m2d'), feito: () => G.PlayerAreas.de(App.mesaAtual) === 'arte' },
+      { alvo: '#area-desenho', texto: 'Abra a área <b>Desenho</b>.', antes: () => App.ir('m2d'), feito: () => G.PlayerAreas.de(App.mesaAtual) === 'desenho' },
       { alvo: '#px-canvas', texto: 'Desenhe na grade com o lápis. Quando terminar, clique em Entendi.', antes: () => App.ir('pixel') }] },
     { id: 'publicar', titulo: 'Conferir e exportar', resumo: 'Veja se dá para terminar e gere o jogo.', pontos: 10, passos: [
-      { alvo: '#area-publicar', texto: 'Abra a área <b>Testar e publicar</b>.', antes: () => App.ir('m2d'), feito: () => G.PlayerAreas.de(App.mesaAtual) === 'publicar' },
+      { alvo: '#area-publicar', texto: 'Abra a área <b>Publicar</b>.', antes: () => App.ir('m2d'), feito: () => G.PlayerAreas.de(App.mesaAtual) === 'publicar' },
       { alvo: '#bt-exportar_jogo', texto: 'Abra <b>Exportar o jogo</b>. No modo aula nada é gravado de verdade.', feito: () => em('exportar_jogo') }] },
   ];
   function contar(ch) { const p = App.p, f = p && p.fases && p.fases[p.faseAtual || 0]; return f ? f.mapa.join('').split(ch).length - 1 : 0; }

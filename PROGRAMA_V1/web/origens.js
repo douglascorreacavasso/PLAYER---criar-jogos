@@ -64,6 +64,14 @@
       ['#va-modos', 'V', 'Girar e mover na cena', 'VoxEdit: manipuladores do Animator.'], ['#va-corpo', 'N', 'Regras do corpo', 'Você pediu: regras tiradas das suas Fábricas de Fórmulas, Regras, Receitas e da Metacognição, com pesquisa sobre corpos de verdade.'], ['#ca-prova', 'N', 'Prova do movimento', 'Confere pé, chão, vez de cada perna, asas e olhos.'], ['#va-teste', 'O', 'Testar no teclado, com passagem suave', 'Godot: árvore de animação com estados parado, andar e correr. O código é nosso.'], ['#va-m-puxar', 'K', 'Puxar a mão ou o pé', 'Blockbench: cinemática inversa. O cálculo é nosso.'], ['#va-canvas', 'V', 'Boneco com esqueleto', 'VoxEdit: rig por nós. O osso é a própria parte.'], ['#va-barra', 'V', 'Tocar, marcar e curva', 'VoxEdit: controles da linha do tempo.'], ['#va-colesp', 'N', 'Colar a pose virada'], ['#va-tempo', 'V', 'Linha do tempo por parte', 'VoxEdit: linha do tempo de 24 quadros por segundo.'],
       ['#va-psec', 'V', 'Árvore de partes', 'VoxEdit: hierarquia de nós.'], ['#va-insp', 'V', 'Giro, lugar e eixo em números', 'VoxEdit: inspetor de nós.'], ['#va-levar', 'N', 'GIF, folha de quadros e mundo 3D'],
     ],
+    chao_paredes: [
+      ['#cp-lugar', 'N', 'Lugar com um toque', 'Troca céu, chão, blocos, cobertura e itens juntos, no jogo em 2D e em 3D.'], ['#cp-tela', 'N', 'A fase de verdade na tela', 'Mostra a sua fase com o material escolhido.'], ['#cp-parte', 'N', 'Parte da fase'],
+      ['#cp-mat', 'N', 'Doze materiais feitos por cálculo', 'Relevo, luz e desgaste calculados no PLAYER. Nenhuma foto é usada.'], ['#cp-topo', 'N', 'O que cresce em cima'], ['#cp-volume', 'N', 'Dar volume e pelo', 'Transforma o personagem liso em personagem com volume.'],
+    ],
+    efeitos_elementos: [
+      ['#el-lista', 'N', 'Um lugar para cada elemento', 'Fogo, água, ar, terra, gelo, raio e luz separados.'], ['#el-tipos', 'N', 'Tipos do elemento'], ['#el-estilo', 'N', 'Três jeitos de desenhar'], ['#el-tela', 'N', 'Efeito grande, ao vivo'],
+      ['#el-fita', 'N', 'Fita de quadros', 'O último quadro emenda no primeiro.'], ['#el-usar', 'N', 'Usar num momento do jogo'], ['#el-por', 'N', 'Pôr num lugar da fase'], ['#el-so-fogo', 'P', 'Luz e fumaça do fogo', 'Vieram do estúdio de fogo que ficava dentro de Texturas.'],
+    ],
     pixel: [
       ['.cab', 'P', 'Mesa Pixel'], ['#px-f-circulo', 'K', 'Formas: círculo', 'Blockbench: ferramenta de formas, no modo Pintar.'], ['#px-f-degrade', 'K', 'Degradê', 'Blockbench: ferramenta de degradê. Em faixas de pixel, do nosso jeito.'],
       ['#px-f-trocar', 'N', 'Trocar uma cor em todos os quadros'], ['#px-usadas', 'K', 'Cores do desenho', 'Blockbench: aba Palette.'], ['#px-na-fase', 'N', 'O desenho dentro do seu jogo', 'No tamanho e no cenário da fase aberta.'],

@@ -179,7 +179,7 @@
   App.mesa('particulas', {
     nome: 'Partículas', icone: '✨', precisaProjeto: true, dica: 'Faíscas, fogo, poeira e confete ligados ao que acontece no jogo.',
     montar(box) {
-      box.append(cab('Partículas', 'Escolha o momento, depois uma receita pronta, e ajuste. O efeito toca sozinho ao lado.'), h('div', { class: 'linha' }, h('div', { id: 'pa-mom', class: 'opcoes' })), h('div', { class: 'linha', id: 'pa-rec' }, h('span', { class: 'fraco' }, 'Receitas:'), ...Object.entries(RECEITAS).map(([n, r]) => h('button', { class: 'bt', onclick: () => { efeito(App.clonar(r)); } }, n))),
+      box.append(cab('Partículas', 'Escolha o momento, depois uma receita pronta, e ajuste. O efeito toca sozinho ao lado.'), h('div', { class: 'linha' }, h('div', { id: 'pa-mom', class: 'opcoes' })), h('div', { class: 'linha', id: 'pa-rec' }, h('span', { class: 'fraco' }, 'Receitas:'), ...Object.entries(RECEITAS).map(([n, r]) => h('button', { class: 'bt', 'data-rec': n, onclick: () => { efeito(App.clonar(r)); } }, n))),
         h('div', { class: 'duas' }, h('canvas', { id: 'pa-previa', width: 620, height: 400, class: 'quadro' }), h('div', { class: 'cartao', id: 'pa-painel' })));
       const laco = agora => { requestAnimationFrame(laco); if (box.hidden || !App.p) return; const d = Math.min(0.05, (agora - pa.ult) / 1000); pa.ult = agora; previaPa(d, agora); }; requestAnimationFrame(laco);
     },
@@ -189,6 +189,7 @@
   function desenharPa() {
     const c = App.p.particulas && App.p.particulas[pa.ev], pn = $('#pa-painel'); $('#pa-mom').replaceChildren(...MOMENTOS.map(([k, n]) => h('button', { class: 'bt' + (k === pa.ev ? ' on' : ''), onclick: () => { pa.ev = k; pa.vivas = []; pa.prox = 0; desenharPa(); } }, n + (App.p.particulas && App.p.particulas[k] ? ' •' : '')))); pn.replaceChildren();
     if (!c) { pn.append(h('p', {}, 'Este momento usa o efeito simples do PLAYER.'), h('p', { class: 'fraco' }, 'Clique em uma receita para trocar.')); return; }
+    if (c.forma === 'filme') { pn.append(h('p', {}, 'Usando ', h('b', {}, c.nome || 'um efeito da mesa Elementos'), '.'), campo('Tamanho', regua(c.tam, 5, 40, 1, v => { c.tam = v; })), h('button', { class: 'bt', onclick: () => App.ir('efeitos_elementos') }, 'Abrir a mesa Elementos'), h('button', { class: 'bt', onclick: () => efeito(null) }, 'Voltar ao simples')); return; }
     const r = (k, n, a, b, s) => campo(n, regua(c[k], a, b, s, v => { c[k] = v; }));
     pn.append(campo('Cores', h('span', {}, cor(c.cor, v => { c.cor = v; }), ' ', cor(c.cor2, v => { c.cor2 = v; }))), campo('Forma', lista([['circulo', 'Bolinha'], ['quadrado', 'Quadrado'], ['estrela', 'Estrela']], c.forma, v => { c.forma = v; })),
       r('n', 'Quantidade', 1, 80, 1), r('forca', 'Força', 0, 900, 10), r('abre', 'Abertura', 0, 360, 5), r('grav', 'Peso', -1000, 2000, 20), r('tam', 'Tamanho', 1, 30, 1), r('vida', 'Duração', 0.1, 3, 0.1), h('button', { class: 'bt', onclick: () => efeito(null) }, 'Voltar ao simples'));
