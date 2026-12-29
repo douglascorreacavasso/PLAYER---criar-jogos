@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-pilha",
+  "nome": "Escalada de Dados",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Os dados agora ficam onde caem. Suba na pilha, fuja da sombra e chegue ao balão antes da maré. O 1 verde é mola, o 6 vermelho quebra o de baixo. Setas e espaço.",
+  "origem": "biblioteca_v2:pilha",
+  "exemploBase": "pilha",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "pilha",
+    "config": {
+      "semente": 1,
+      "colunas": 9,
+      "altura": 12,
+      "intervalo": 0.8,
+      "aviso": 1,
+      "agua": 0.13
+    }
+  },
+  "dificuldadeBase": "normal"
+}

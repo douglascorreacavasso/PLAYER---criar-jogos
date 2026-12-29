@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-sudoku",
+  "nome": "Jardim dos Números",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Cada número aparece uma vez em cada linha, coluna e canteiro. Setas ou mouse escolhem a casa, teclas 1 a 9 plantam. Só existe uma resposta certa.",
+  "origem": "biblioteca_v2:sudoku",
+  "exemploBase": "sudoku",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "sudoku",
+    "config": {
+      "semente": 1,
+      "lado": 9,
+      "vazias": 45,
+      "erros": 3
+    }
+  },
+  "dificuldadeBase": "normal"
+}

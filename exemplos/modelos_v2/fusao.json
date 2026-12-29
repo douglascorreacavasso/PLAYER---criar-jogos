@@ -1,0 +1,36 @@
+{
+  "versao": 1,
+  "id": "base-fusao",
+  "nome": "Fusão de Cristais",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Deslize tudo para um lado: cristais iguais se juntam e viram um maior. Forme o cristal pedido antes de travar. Setas, ou arraste com o mouse.",
+  "origem": "biblioteca_v2:fusao",
+  "exemploBase": "fusao",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "fusao",
+    "config": {
+      "semente": 1,
+      "lado": 4,
+      "meta": 9
+    }
+  },
+  "dificuldadeBase": "normal"
+}

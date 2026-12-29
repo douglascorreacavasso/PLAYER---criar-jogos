@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-cidade",
+  "nome": "Prefeito por um dia",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas movem a obra, Espaço troca o tipo, X constrói. Casa, fazenda e fábrica precisam de uma rua ao lado. Chegue à população pedida com o povo contente.",
+  "origem": "biblioteca_v2:cidade",
+  "exemploBase": "cidade",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "cidade",
+    "config": {
+      "semente": 1,
+      "meta": 80,
+      "dias": 30,
+      "dinheiro": 700,
+      "contente": 50
+    }
+  },
+  "dificuldadeBase": "normal"
+}

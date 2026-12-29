@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-vazas",
+  "nome": "Vazas da Corte",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Siga o naipe da primeira carta; a maior leva a vaza. Na Fuga, copas e a dama de espadas dão pontos ruins. Na Promessa, espadas é trunfo e você diz quantas vai fazer.",
+  "origem": "biblioteca_v2:vazas",
+  "exemploBase": "vazas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "vazas",
+    "config": {
+      "semente": 2,
+      "modo": 0,
+      "maos": 2,
+      "erro": 0.35
+    }
+  },
+  "dificuldadeBase": "normal"
+}

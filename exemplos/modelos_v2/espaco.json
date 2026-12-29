@@ -1,0 +1,40 @@
+{
+  "versao": 1,
+  "id": "base-espaco",
+  "nome": "Esquadrão e chefe",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas movem a nave. Segure X ou Espaço para atirar. Vença as ondas e depois o chefe. Pegue os reforços que caem.",
+  "origem": "biblioteca_v2:espaco",
+  "exemploBase": "espaco",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "espaco",
+    "config": {
+      "semente": 1,
+      "ondas": 3,
+      "inimigos": 7,
+      "veloc": 70,
+      "chefe": 34,
+      "vidas": 4,
+      "tiroInimigo": 1.7
+    }
+  },
+  "dificuldadeBase": "normal"
+}

@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-garrafas",
+  "nome": "Poções Separadas",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Passe o líquido de um frasco para outro da mesma cor, ou para um vazio, até cada frasco ter uma cor só. Clique em um e depois no outro. Seta para cima desfaz.",
+  "origem": "biblioteca_v2:garrafas",
+  "exemploBase": "garrafas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "garrafas",
+    "config": {
+      "semente": 1,
+      "cores": 7,
+      "vazios": 2,
+      "jogadas": 200
+    }
+  },
+  "dificuldadeBase": "normal"
+}

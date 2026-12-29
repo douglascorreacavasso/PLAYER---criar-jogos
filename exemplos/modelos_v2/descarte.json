@@ -1,0 +1,36 @@
+{
+  "versao": 1,
+  "id": "base-descarte",
+  "nome": "Cores e Sinais",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Jogue uma carta da mesma cor ou do mesmo sinal. ⊘ pula, ⇄ inverte, +2 e +4 fazem o próximo comprar, ✦ troca a cor. Vence quem ficar sem cartas.",
+  "origem": "biblioteca_v2:descarte",
+  "exemploBase": "descarte",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "descarte",
+    "config": {
+      "semente": 1,
+      "rivais": 3,
+      "erro": 0.4
+    }
+  },
+  "dificuldadeBase": "normal"
+}

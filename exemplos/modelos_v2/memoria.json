@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-memoria",
+  "nome": "Cartas que lembram",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas escolhem a carta, X vira. Ache todos os pares sem gastar as tentativas.",
+  "origem": "biblioteca_v2:memoria",
+  "exemploBase": "memoria",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "memoria",
+    "config": {
+      "semente": 1,
+      "pares": 8,
+      "tentativas": 24,
+      "espiada": 3
+    }
+  },
+  "dificuldadeBase": "normal"
+}

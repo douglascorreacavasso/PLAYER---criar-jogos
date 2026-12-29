@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-cobra-facil",
+  "nome": "Serpente do canteiro — facil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas viram a serpente. Coma as frutas, cresça e não bata nas pedras nem no próprio corpo. A fruta dourada some logo.",
+  "origem": "biblioteca_v2:cobra",
+  "exemploBase": "cobra",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "cobra",
+    "config": {
+      "semente": 1,
+      "largura": 20,
+      "altura": 11,
+      "frutas": 8,
+      "ritmo": 5,
+      "pedras": 2
+    }
+  },
+  "dificuldadeBase": "facil"
+}

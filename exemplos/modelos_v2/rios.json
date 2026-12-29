@@ -1,0 +1,41 @@
+{
+  "versao": 1,
+  "id": "base-rios",
+  "nome": "Dois Rios",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Água e lava vão descer juntas e não se misturam. Cave canais e erga muros: a água tem que chegar aos jardins, a lava nunca às casas. Segure o clique para cavar. Números 1 a 3 trocam a ferramenta.",
+  "origem": "biblioteca_v2:rios",
+  "exemploBase": "rios",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "rios",
+    "config": {
+      "semente": 3,
+      "jardins": 2,
+      "casas": 1,
+      "golpes": 170,
+      "espera": 45,
+      "lava": 1,
+      "prova": 25,
+      "tempo": 240
+    }
+  },
+  "dificuldadeBase": "normal"
+}

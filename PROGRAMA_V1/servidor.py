@@ -17,6 +17,7 @@ from game_profile_store import GameProfileStore
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from player_version import TAG
 import update_service
+from base_aberta import BaseJogos
 import threading
 import shutil
 import subprocess
@@ -44,6 +45,7 @@ STORE = ProjectStore(PROJETOS, SAIDA)
 
 CANONICAL = CanonicalStore(os.path.join(DADOS, 'canonical'), SAIDA)
 GAME_PROFILES = GameProfileStore(DADOS)
+BASE_JOGOS = BaseJogos(DADOS)
 
 TIPO = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -106,12 +108,33 @@ class Tratador(BaseHTTPRequestHandler):
             return self._arquivo(os.path.join(WEB, "index.html"))
         if caminho.startswith("/api/player/update/"):
             return self._update(caminho)
+        if caminho.startswith("/api/player/referencias/imagem/"):
+            return self._referencia(caminho.rsplit("/", 1)[1])
         if caminho.startswith("/api/"):
             return self.do_POST()
         arquivo = os.path.normpath(os.path.join(WEB, caminho.lstrip("/")))
         if not Path(arquivo).resolve().is_relative_to(Path(WEB).resolve()):
             return self.send_error(403)
         return self._arquivo(arquivo)
+
+    def _local(self):
+        esperado = "127.0.0.1:" + str(self.server.server_port)
+        origem = self.headers.get("Origin")
+        return self.headers.get("Host") == esperado and (not origem or origem == "http://" + esperado) and self.headers.get("Sec-Fetch-Site") not in ("cross-site", "same-site")
+
+    def _referencia(self, ident):
+        if not self._local():
+            return self.send_error(403)
+        achado = BASE_JOGOS.imagem(int(ident)) if ident.isdigit() and len(ident) < 7 else None
+        if not achado:
+            return self.send_error(404)
+        dados = achado[0].read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", achado[1])
+        self.send_header("Content-Length", str(len(dados)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(dados)
 
     def _update(self, route):
         # No browser cross-site GET or arbitrary URL from the client; only the configured release repo.
@@ -234,6 +257,20 @@ class Tratador(BaseHTTPRequestHandler):
                 return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
             result = GAME_PROFILES.read() if rota.endswith("/ler") else GAME_PROFILES.upsert(b.get("revisao"), b.get("perfil"))
             return self._json({"ok": True, "catalogo": result})
+        if rota.startswith("/api/player/base/") or rota.startswith("/api/player/referencias/"):
+            if self.command != "POST":
+                return self._json({"ok": False, "erro": "Use POST"}, 405)
+            if not self._local():
+                return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+            if rota == "/api/player/base/buscar":
+                return self._json({"ok": True, **BASE_JOGOS.buscar(b.get("termo"))})
+            if rota == "/api/player/base/ler":
+                return self._json({"ok": True, "jogos": BASE_JOGOS.ler()})
+            if rota == "/api/player/referencias/estado":
+                return self._json({"ok": True, **BASE_JOGOS.estado()})
+            if rota == "/api/player/referencias/pasta":
+                return self._json({"ok": True, "imagens": BASE_JOGOS.escolher_pasta(b.get("pasta"))})
+            return self._json({"ok": False, "erro": "rota desconhecida"}, 404)
         if rota.startswith("/api/player/canonical/"):
             if self.command != "POST":
                 return self._json({"ok": False, "erro": "Use POST"}, 405)

@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-automato",
+  "nome": "Liga dos Bichinhos",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Compre bichinhos, junte três iguais para crescer, arrume o campo e aperte Lutar: a luta é sozinha. Dois bichos diferentes da mesma família dão bônus. Mouse, ou setas e ação.",
+  "origem": "biblioteca_v2:automato",
+  "exemploBase": "automato",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "automato",
+    "config": {
+      "semente": 1,
+      "rodadas": 8,
+      "coracoes": 3,
+      "ouro": 4,
+      "ganho": 5,
+      "dureza": 0.72
+    }
+  },
+  "dificuldadeBase": "normal"
+}

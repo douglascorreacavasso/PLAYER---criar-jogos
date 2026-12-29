@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-cores",
+  "nome": "Fio de cores",
+  "genero": "mecanica",
+  "dimensao": "1d",
+  "historia": "Tudo acontece em uma linha. ↑ ↓ trocam a sua cor, X dispara. Só a cor igual apaga o invasor. Acertar a cor errada faz ele correr.",
+  "origem": "biblioteca_v2:cores",
+  "exemploBase": "cores",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "cores",
+    "config": {
+      "semente": 1,
+      "invasores": 18,
+      "cores": 3,
+      "veloc": 62,
+      "vidas": 4,
+      "intervalo": 1.35
+    }
+  },
+  "dificuldadeBase": "normal"
+}

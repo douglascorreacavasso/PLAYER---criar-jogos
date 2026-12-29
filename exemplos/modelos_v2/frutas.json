@@ -1,0 +1,35 @@
+{
+  "versao": 1,
+  "id": "base-frutas",
+  "nome": "Pomar na Caixa",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Solte as frutas na caixa. Duas iguais que se encostam viram uma maior. Faça nascer a fruta pedida sem passar da linha. Setas e espaço, ou mouse.",
+  "origem": "biblioteca_v2:frutas",
+  "exemploBase": "frutas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "frutas",
+    "config": {
+      "semente": 1,
+      "meta": 7
+    }
+  },
+  "dificuldadeBase": "normal"
+}

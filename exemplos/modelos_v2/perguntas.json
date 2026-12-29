@@ -1,0 +1,94 @@
+{
+  "versao": 1,
+  "id": "base-perguntas",
+  "nome": "Desafio do sábio",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas escolhem a resposta, X confirma. Responda antes do tempo acabar. As perguntas podem ser trocadas no editor.",
+  "origem": "biblioteca_v2:perguntas",
+  "exemploBase": "perguntas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "perguntas",
+    "config": {
+      "semente": 1,
+      "perguntas": [
+        [
+          "Qual planeta é o maior do Sistema Solar?",
+          "Júpiter",
+          "Terra",
+          "Marte",
+          "Vênus"
+        ],
+        [
+          "Quantos lados tem um hexágono?",
+          "6",
+          "5",
+          "7",
+          "8"
+        ],
+        [
+          "Qual animal é um mamífero que voa?",
+          "Morcego",
+          "Pinguim",
+          "Galinha",
+          "Borboleta"
+        ],
+        [
+          "Quanto é 7 vezes 8?",
+          "56",
+          "54",
+          "48",
+          "64"
+        ],
+        [
+          "Qual é o maior oceano da Terra?",
+          "Pacífico",
+          "Atlântico",
+          "Índico",
+          "Ártico"
+        ],
+        [
+          "A água ferve a quantos graus no nível do mar?",
+          "100 °C",
+          "80 °C",
+          "120 °C",
+          "50 °C"
+        ],
+        [
+          "Qual destes é um instrumento de cordas?",
+          "Violão",
+          "Flauta",
+          "Tambor",
+          "Trompete"
+        ],
+        [
+          "Quantos minutos há em duas horas?",
+          "120",
+          "100",
+          "90",
+          "140"
+        ]
+      ],
+      "tempo": 15,
+      "vidas": 3
+    }
+  },
+  "dificuldadeBase": "normal"
+}

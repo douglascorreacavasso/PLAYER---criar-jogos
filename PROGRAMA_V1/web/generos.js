@@ -4,19 +4,19 @@
 (function (G) {
   const GENEROS = {
     plataforma: { nome: 'Plataforma', dim: '2d', icone: '🏃', desc: 'Visto de lado, com gravidade: correr, pular buracos, pisar nos inimigos e chegar à bandeira.',
-      palavras: ['pular', 'pulo', 'plataforma', 'plataformas', 'buraco', 'buracos', 'fase', 'fases', 'bandeira', 'pisar', 'cair', 'escalar', 'saltar', 'chão', 'lado', 'cogumelo', 'castelo'],
+      palavras: ['pular', 'pulo', 'plataforma', 'plataformas', 'buraco', 'buracos', 'fase', 'fases', 'bandeira', 'pisar', 'cair', 'escalar', 'saltar', 'chão', 'lado', 'cogumelo', 'castelo', 'pula', 'pulando', 'pulam', 'salta', 'saltando', 'escala', 'escalando', 'telhado', 'telhados', 'montanha', 'precipício'],
       mecanicas: ['pulo com tempo de coiote', 'pisar no inimigo', 'moedas', 'espinhos', 'plataformas que atravessa por baixo'], hud: { pontos: 'moedas', vida: 'coracoes', tempo: 'nenhum' } },
     corredor: { nome: 'Corredor sem fim', dim: '2d', icone: '💨', desc: 'O personagem corre sozinho; você só pula na hora certa.',
-      palavras: ['correr', 'corre', 'corrida', 'sem parar', 'infinito', 'automático', 'automaticamente', 'desviar', 'obstáculos', 'obstáculo', 'fugir', 'perseguição', 'runner'],
+      palavras: ['correr', 'corre', 'corrida', 'sem parar', 'infinito', 'automático', 'automaticamente', 'desviar', 'obstáculos', 'obstáculo', 'fugir', 'perseguição', 'runner', 'correndo', 'foge', 'fugindo', 'desvia', 'desviando', 'persegue', 'perseguido', 'perseguida'],
       mecanicas: ['corrida automática', 'pulo', 'espinhos', 'moedas no caminho'], hud: { pontos: 'combo', vida: 'segmentos', tempo: 'relogio' } },
     aventura: { nome: 'Aventura vista de cima', dim: '2d', icone: '🗝', desc: 'Andar nas 4 direções, achar chaves, abrir portas e explorar salas.',
-      palavras: ['explorar', 'mapa', 'cima', 'masmorra', 'chave', 'chaves', 'porta', 'portas', 'missão', 'tesouro', 'aldeia', 'cidade', 'rpg', 'herói', 'heroína', 'salas', 'sala', 'reino', 'espada', 'baú'],
+      palavras: ['explorar', 'mapa', 'cima', 'masmorra', 'chave', 'chaves', 'porta', 'portas', 'missão', 'tesouro', 'aldeia', 'cidade', 'rpg', 'herói', 'heroína', 'salas', 'sala', 'reino', 'espada', 'baú', 'explora', 'explorando', 'procura', 'procurar', 'procurando', 'resgatar', 'resgata', 'salvar', 'vila', 'templo'],
       mecanicas: ['andar em 4 direções', 'chave abre porta', 'água deixa lento', 'tesouros'], hud: { pontos: 'moedas', vida: 'coracoes', tempo: 'nenhum' } },
     labirinto: { nome: 'Labirinto', dim: '2d', icone: '🌀', desc: 'Achar a saída e as estrelas dentro de um labirinto.',
-      palavras: ['labirinto', 'saída', 'caminho', 'perdido', 'corredores', 'achar a saída', 'beco', 'maze'],
+      palavras: ['labirinto', 'saída', 'caminho', 'perdido', 'corredores', 'achar a saída', 'beco', 'maze', 'labirintos', 'perdida', 'perdeu'],
       mecanicas: ['caminhos sem saída', 'coletar tudo', 'tempo limite'], hud: { pontos: 'estrelas', vida: 'nenhum', tempo: 'barra' } },
     nave: { nome: 'Nave (tiro)', dim: '2d', icone: '🚀', desc: 'A tela anda sozinha; você pilota e atira nos inimigos.',
-      palavras: ['nave', 'naves', 'tiro', 'tiros', 'atirar', 'atira', 'espaço', 'asteroide', 'asteroides', 'avião', 'aviões', 'alienígena', 'alienígenas', 'laser', 'galáxia', 'planeta'],
+      palavras: ['nave', 'naves', 'tiro', 'tiros', 'atirar', 'atira', 'espaço', 'asteroide', 'asteroides', 'avião', 'aviões', 'alienígena', 'alienígenas', 'laser', 'galáxia', 'planeta', 'atirando', 'foguete', 'pilota', 'pilotar', 'pilotando', 'invasores'],
       mecanicas: ['rolagem automática', 'tiro', 'inimigos voadores', 'chefe no fim'], hud: { pontos: 'numero', vida: 'barra', tempo: 'nenhum' } },
     '3d': { nome: 'Aventura 3D', dim: '3d', icone: '🧊', desc: 'Mundo em três dimensões, câmera atrás do personagem, pular entre blocos.',
       palavras: ['3d', 'tridimensional', 'terceira pessoa', 'primeira pessoa', 'mundo aberto', 'câmera', 'kart', 'carro', 'carros', 'pista', 'cubos', 'blocos'],
@@ -36,6 +36,8 @@
   const CORES_NOME = { laranja: '#e8b07a', amarelo: '#efd27a', azul: '#9fc5e8', verde: '#a7d39a', vermelho: '#e79a9a', rosa: '#efa8c4', roxo: '#b9a2e0', branco: '#f1efe9', preto: '#6a6470', cinza: '#b2b0b8', marrom: '#b08968' };
 
   const norm = s => String(s || '').toLowerCase();
+  // palavra inteira, aceitando plural: "mar" não pode aparecer dentro de "amarelo", nem "rio" dentro de "vários"
+  const temPalavra = (t, p) => new RegExp('(^|[^a-zà-ú])' + p + '(s|es)?(?![a-zà-ú])').test(t);
   function numero(tok) { if (/^\d+$/.test(tok)) return +tok; return NUMEROS[tok] || null; }
 
   // ------------------------------------------------------------------ identificar o tipo
@@ -60,10 +62,10 @@
     const t = norm(texto); const r = { notas: [] };
     let m;
     if ((m = t.match(/(\d+|\b(?:um|uma|duas|dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez)\b)\s+vidas?/))) { r.vidas = numero(m[1]); r.notas.push(`${r.vidas} vidas`); }
-    if ((m = t.match(/(?:pegar|coletar|juntar|recolher|catar)\s+(?:todas\s+as\s+|as\s+)?(\d+|\b(?:um|uma|duas|dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|vinte|trinta|cem)\b)?\s*(moedas|estrelas|frutas|joias|jóias|itens|cristais|maçãs|peixes)/))) {
+    if ((m = t.match(/(?:peg(?:ar?|ando|ue)|colet(?:ar?|ando|e)|junt(?:ar?|ando|e)|recolh(?:er?|endo)|cat(?:ar?|ando)|ach(?:ar?|ando)|encontr(?:ar?|ando)|busca(?:r|ndo)?|procura(?:r|ndo)?)\s+(?:tod[ao]s\s+[ao]s\s+|[ao]s\s+|v[áa]ri[ao]s\s+|muit[ao]s\s+)?(\d+|\b(?:um|uma|duas|dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|vinte|trinta|cem)\b)?\s*(moedas|estrelas|frutas|joias|jóias|itens|cristais|maçãs|peixes)/))) {
       r.meta = { tipo: 'moedas', n: m[1] ? numero(m[1]) : 0 }; r.item = m[2]; r.notas.push(`vence pegando ${m[1] || 'todas as'} ${m[2]}`);
-    } else if (/(chegar|alcançar|encontrar|achar)\s+(n[ao]|à|a|o)?\s*(bandeira|saída|fim|final|porta|castelo|casa)/.test(t)) { r.meta = { tipo: 'chegada', n: 0 }; r.notas.push('vence chegando ao fim'); }
-    else if (/sobreviver|aguentar/.test(t)) { r.meta = { tipo: 'tempo', n: 0 }; r.notas.push('vence sobrevivendo até o tempo acabar'); }
+    } else if (/(cheg(?:ar?|ando|ue)|alcanç(?:ar?|ando)|encontr(?:ar?|ando)|ach(?:ar?|ando)|volt(?:ar?|ando))\s+(n[ao]|ao|à|a|o|para|pra)?\s*(?:a\s+|o\s+|sua\s+)?(bandeira|saída|fim|final|porta|castelo|casa)/.test(t)) { r.meta = { tipo: 'chegada', n: 0 }; r.notas.push('vence chegando ao fim'); }
+    else if (/sobreviv|aguent/.test(t)) { r.meta = { tipo: 'tempo', n: 0 }; r.notas.push('vence sobrevivendo até o tempo acabar'); }
     if ((m = t.match(/(\d+|\b(?:um|dois|três|tres|cinco|dez|vinte|trinta)\b)\s*(segundos|minutos|minuto)/))) { r.tempo = numero(m[1]) * (m[2].startsWith('min') ? 60 : 1); r.notas.push(`tempo de ${r.tempo} s`); if (r.meta && r.meta.tipo === 'tempo') r.notas.push(''); else if (!r.meta) r.meta = { tipo: 'tempo', n: 0 }; }
     if (/pulo duplo|pular duas vezes|dois pulos/.test(t)) { r.pulosExtras = 1; r.notas.push('pulo duplo'); }
     if (/pulo triplo|três pulos|pular três vezes/.test(t)) { r.pulosExtras = 2; r.notas.push('pulo triplo'); }
@@ -72,15 +74,17 @@
     if (/fácil|facil|criança|crianças|infantil/.test(t)) { r.facil = true; r.notas.push('mais fácil'); }
     if (/espinho|espinhos|lava|armadilha/.test(t)) { r.espinhos = true; r.notas.push('armadilhas'); }
     if (/chave|chaves|porta|portas/.test(t)) { r.chaves = true; r.notas.push('chave e porta'); }
-    if (/água|agua|nadar|rio|lago/.test(t)) { r.agua = true; r.notas.push('água'); }
+    if (['água', 'agua', 'nadar', 'nada', 'rio', 'lago'].some(p => temPalavra(t, p) && !(p === 'nada' && !/ nada (?:no|na|em|pelo|até)/.test(t)))) { r.agua = true; r.notas.push('água'); }
     if (/pixel|retrô|retro|8 ?bits|16 ?bits|antigo/.test(t)) { r.dimensao = 'pixel'; r.notas.push('visual pixel'); }
     if (/\b3d\b|tridimensional/.test(t)) r.dimensao = '3d';
     if ((m = t.match(/(\d+|\b(?:uma|duas|três|tres|quatro|cinco)\b)\s+fases/))) { r.fases = Math.min(8, numero(m[1])); r.notas.push(`${r.fases} fases`); }
-    for (const c in CENARIOS) if (CENARIOS[c].palavras.some(p => t.includes(p))) { r.cenario = c; r.notas.push('cenário: ' + c); break; }
+    for (const c in CENARIOS) if (CENARIOS[c].palavras.some(p => temPalavra(t, p))) { r.cenario = c; r.notas.push('cenário: ' + c); break; }
     if ((m = t.match(/\b(um|uma|o|a)\s+(gato|gata|cachorro|menina|menino|robô|robo|coelho|rato|pinguim|dragão|princesa|cavaleiro|ninja|astronauta|raposa|sapo|bruxa|pirata)\b(?:\s+(laranja|amarelo|amarela|azul|verde|vermelho|vermelha|rosa|roxo|roxa|branco|branca|preto|preta|cinza|marrom))?/))) {
       r.heroi = m[2]; r.notas.push('herói: ' + m[2] + (m[3] ? ' ' + m[3] : ''));
       if (m[3]) r.corJogador = CORES_NOME[m[3].replace(/a$/, 'o')] || CORES_NOME[m[3]];
     }
+    // de quem o herói foge ou contra quem luta
+    if (!r.semInimigos && (m = t.match(/(?:^|[^a-zà-ú])(?:fog[ea]m?|fug(?:ir|indo|iu)|escap(?:ar?|ando)|desvi(?:ar?|ando)|contra|enfrent(?:ar?|ando)|derrot(?:ar?|ando)|lut(?:ar?|ando) com|persegui[dt][oa] por)\s+(?:(?:de|do|da|dos|das|o|a|os|as|um|uma|uns|umas)\s+)?([a-zà-ú]{3,16})/)) && !/^(espinho|buraco|obst[aá]culo|lugar|tudo|todos|casa|cidade|floresta|pris[aã]o|castelo|labirinto|caverna|masmorra|ilha|noite|planeta)s?$/.test(m[1])) { r.vilao = m[1]; r.notas.push('inimigos: ' + m[1]); }
     r.notas = r.notas.filter(Boolean);
     return r;
   }
@@ -189,7 +193,7 @@
       regras: { vidas: regras.vidas || (regras.facil ? 5 : 3), meta: regras.meta || { tipo: genero === 'labirinto' ? 'chegada' : 'chegada', n: 0 }, tempo: regras.tempo || (genero === 'labirinto' ? 90 : 0) },
       hud: Object.assign({ tema: 'suave', posicao: 'topo' }, g.hud),
       sons: { ligado: true, estilo: regras.dimensao === 'pixel' ? 'retro' : 'suave', musica: false, semente: semente % 1000 },
-      corJogador: regras.corJogador || '', heroi: regras.heroi || 'gato',
+      corJogador: regras.corJogador || '', heroi: regras.heroi || 'gato', inimigoTipo: regras.vilao || '',
       blocos: [], sprites: {}, mundo3d: genero === '3d' || regras.dimensao === '3d' ? mundo3dPadrao(semente) : null,
       origem: extra.origem || 'criado do zero',
     };

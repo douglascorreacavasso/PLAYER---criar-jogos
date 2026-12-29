@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-crescer",
+  "nome": "Redemoinho Faminto",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Você é um redemoinho. Engula o que cabe em você, cresça e engula os rivais menores. Fuja dos maiores. Setas, ou segure o mouse na direção.",
+  "origem": "biblioteca_v2:crescer",
+  "exemploBase": "crescer",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "crescer",
+    "config": {
+      "semente": 2,
+      "tempo": 75,
+      "rivais": 4,
+      "objetos": 260,
+      "erro": 0.7
+    }
+  },
+  "dificuldadeBase": "normal"
+}

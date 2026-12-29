@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-dados",
+  "nome": "Parada dos Dados",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Dados gigantes caem no ponto de ônibus. Olhe a sombra, desvie, pule as ondas e junte faíscas até o ônibus chegar. O dado escuro traz uma surpresa. Setas para andar, espaço para pular.",
+  "origem": "biblioteca_v2:dados",
+  "exemploBase": "dados",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "dados",
+    "config": {
+      "semente": 1,
+      "duracao": 60,
+      "ritmo": 1,
+      "queda": 1,
+      "infinito": 0
+    }
+  },
+  "dificuldadeBase": "normal"
+}

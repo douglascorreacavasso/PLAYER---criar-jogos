@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-pares",
+  "nome": "Torre de Pares",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Ache duas pedras iguais que estejam livres: nada em cima e um dos lados aberto. Tire todas. Clique nas duas, ou setas e X. Espaço embaralha.",
+  "origem": "biblioteca_v2:pares",
+  "exemploBase": "pares",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "pares",
+    "config": {
+      "semente": 1,
+      "largura": 12,
+      "desenhos": 18,
+      "trocas": 2
+    }
+  },
+  "dificuldadeBase": "normal"
+}

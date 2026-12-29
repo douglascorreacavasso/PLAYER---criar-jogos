@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-ocioso",
+  "nome": "Fazedor de Nuvens",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Clique na nuvem para fazer gotas. Compre ajudantes que trabalham sozinhos e deixe o deserto verde antes do verão. Pegue o passarinho dourado. Mouse, ou setas e ação.",
+  "origem": "biblioteca_v2:ocioso",
+  "exemploBase": "ocioso",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "ocioso",
+    "config": {
+      "semente": 1,
+      "meta": 20000,
+      "tempo": 150,
+      "toque": 1
+    }
+  },
+  "dificuldadeBase": "normal"
+}

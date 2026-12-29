@@ -1,0 +1,35 @@
+{
+  "versao": 1,
+  "id": "base-piramide",
+  "nome": "Pirâmide de Treze",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Clique em duas cartas livres que somem 13 para tirá-las. O rei vale 13 e sai sozinho. Desmonte a pirâmide antes que o monte acabe. Toda mesa tem solução.",
+  "origem": "biblioteca_v2:piramide",
+  "exemploBase": "piramide",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "piramide",
+    "config": {
+      "semente": 1,
+      "voltas": 2
+    }
+  },
+  "dificuldadeBase": "normal"
+}

@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-furtivo",
+  "nome": "Sombra no Museu",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Pegue todas as joias e saia sem ser visto. O amarelo é o que os guardas enxergam agora. Atrás das estátuas, no escuro, ninguém vê você. Setas, ou segure o mouse.",
+  "origem": "biblioteca_v2:furtivo",
+  "exemploBase": "furtivo",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "furtivo",
+    "config": {
+      "semente": 1,
+      "guardas": 4,
+      "joias": 3,
+      "alcance": 4,
+      "folga": 2
+    }
+  },
+  "dificuldadeBase": "normal"
+}

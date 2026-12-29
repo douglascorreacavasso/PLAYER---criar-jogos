@@ -1,0 +1,36 @@
+{
+  "versao": 1,
+  "id": "base-pintura",
+  "nome": "Tela Secreta",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Os números dizem quantas casas seguidas estão pintadas em cada linha e coluna. Dá para resolver só pensando. X pinta, espaço marca vazio, ou use o mouse.",
+  "origem": "biblioteca_v2:pintura",
+  "exemploBase": "pintura",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "pintura",
+    "config": {
+      "semente": 1,
+      "lado": 10,
+      "erros": 4
+    }
+  },
+  "dificuldadeBase": "normal"
+}

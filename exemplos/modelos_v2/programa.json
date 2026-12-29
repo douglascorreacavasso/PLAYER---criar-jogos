@@ -1,0 +1,40 @@
+{
+  "versao": 1,
+  "id": "base-programa",
+  "nome": "Robô Carteiro",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Monte a lista de ordens para o robô entregar todas as cartas. A caixinha guarda um pedaço que se repete. Mouse, ou setas e ação.",
+  "origem": "biblioteca_v2:programa",
+  "exemploBase": "programa",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "programa",
+    "config": {
+      "semente": 1,
+      "cartas": 3,
+      "muros": 12,
+      "folga": 1,
+      "caixinha": 1,
+      "tentativas": 8,
+      "tempo": 420
+    }
+  },
+  "dificuldadeBase": "normal"
+}

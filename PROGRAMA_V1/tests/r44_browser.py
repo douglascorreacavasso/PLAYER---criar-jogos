@@ -20,18 +20,29 @@ try:
         page=b.new_page(viewport={'width':1440,'height':1000},accept_downloads=True)
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda e:print('JS:',e.text,flush=True) if e.type=='error' else None)
         page.goto('http://127.0.0.1:8899/')
+        # Primeira abertura: passa pelo passo a passo e fecha a tela inicial, como o usuário faz
+        page.locator('.tour-bal').wait_for()
+        for _ in range(12):
+            if not page.locator('.tour-bal').count():break
+            page.keyboard.press('Enter');page.wait_for_timeout(200)
+        assert not page.locator('.tour-capa').count(),'o passo a passo não fechou'
+        page.evaluate('Padrao.esconderInicio()')
+        # O trilho mostra só as mesas da área aberta: abre a área do 3D como o usuário faz
+        page.locator('#areas .area-bt').first.wait_for(state='attached')
+        page.evaluate("document.getElementById('area-'+PlayerAreas.de('m3d')).click()")
         page.locator('#bt-m3d').wait_for(state='attached')
         page.evaluate("""()=>{const p=Generos.projetoDe('3d',{}, {nome:'R44 prova real'});p.regras={...p.regras,meta:{tipo:'chegada'},vidas:3,tempo:120};App.abrirProjeto(p,'m3d');}""")
-        page.get_by_label('Importar cena Studio de blocos').set_input_files(fixture)
+        page.locator('summary',has_text='Trocar com o Studio Games').click()
+        page.get_by_label('Importar cena de blocos').set_input_files(fixture)
         page.locator('[data-w-status]').filter(has_text='Cena Studio em rascunho').wait_for()
         assert 'Mundo válido' in page.locator('[data-w-audit]').inner_text()
         page.screenshot(path=str(out/'player-native-import.png'),full_page=True)
         with page.expect_download() as d:
-            page.get_by_role('button',name='Exportar rascunho de blocos para Studio').click()
+            page.get_by_role('button',name='Exportar para o Studio').click()
         exported=out/'player-return.studio-games.json'
         exported.write_bytes(Path(d.value.path()).read_bytes())
         assert json.loads(exported.read_text())['schema']=='studio.games/1'
-        page.get_by_role('button',name='Jogar rascunho válido').click()
+        page.locator('#m3d-jogar').click()
         try:
             page.locator('#teste-canvas').wait_for(timeout=5000)
         except Exception:

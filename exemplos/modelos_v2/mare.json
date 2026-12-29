@@ -1,0 +1,40 @@
+{
+  "versao": 1,
+  "id": "base-mare",
+  "nome": "Maré Violeta",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Um líquido desce pelo relevo e afoga tudo. Espalhe coletores, leve a rede até as fontes e apague uma por uma. Use o mouse ou as setas. Números 1 a 8 escolhem a peça, clique ou X constrói, roda do mouse aproxima, botão direito arrasta o mapa.",
+  "origem": "biblioteca_v2:mare",
+  "exemploBase": "mare",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "mare",
+    "config": {
+      "semente": 1,
+      "mapa": 6,
+      "forca": 0.9,
+      "vantagem": 0,
+      "tempo": 0,
+      "licoes": 0,
+      "convivem": 0
+    }
+  },
+  "dificuldadeBase": "normal"
+}

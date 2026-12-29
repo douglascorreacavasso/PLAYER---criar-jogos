@@ -78,7 +78,7 @@
       else if(!session.pending(old)){if(!confirm('O projeto atual tem alterações não salvas. Descartar essas alterações?'))return false;session.discard(old);}
       else {toast('Há gravação em andamento; aguarde a conclusão para trocar.','aviso');return false;}
     }
-    projeto=p;atualizarTitulo();
+    projeto=p;delete ultimaMesa.cena;atualizarTitulo();
     for(const id in mesas)if(mesas[id].aoTrocarProjeto)try{mesas[id].aoTrocarProjeto(p);}catch(e){console.warn(id,e);}
     ir(mesa||mesaInicial(p));return true;
   }
@@ -99,14 +99,26 @@
   // ------------------------------------------------------------------ mesas
   const mesas = {}; const ordem = []; let atual = null;
   function mesa(id, def) { mesas[id] = def; ordem.push(id); }
+  // As mesas são agrupadas em áreas (areas.js). O trilho mostra só as mesas da área aberta.
+  let area = null; const ultimaMesa = {};
+  const mesasDaArea = a => G.PlayerAreas.ordenar(a, ordem.filter(id => !mesas[id].oculta));
   function montarTrilho() {
-    const nav = $('#trilho'); nav.innerHTML = '';
-    let grupo = null;
-    for (const id of ordem) {
-      const m = mesas[id]; if (m.oculta) continue;
-      if (m.grupo !== grupo) { grupo = m.grupo; nav.append(h('div', { class: 'grupo' }, grupo)); }
-      nav.append(h('button', { class: 'mesa-bt', id: 'bt-' + id, 'data-mesa': id, dica: m.nome + '|' + (m.dica || ''), onclick: () => ir(id) }, h('span', { class: 'ic' }, m.icone || '◆'), h('span', { class: 'rot' }, m.nome)));
+    const barra = $('#areas'); barra.innerHTML = '';
+    for (const a of G.PlayerAreas.lista) {
+      if (!mesasDaArea(a.id).length) continue;
+      barra.append(h('button', { class: 'area-bt', id: 'area-' + a.id, 'data-area': a.id, dica: a.nome + '|' + a.desc, onclick: () => irArea(a.id) }, a.nome));
     }
+  }
+  function mostrarArea(id) {
+    if (area === id) return;
+    area = id; const a = G.PlayerAreas.lista.find(x => x.id === id), nav = $('#trilho'); nav.innerHTML = '';
+    $('#area-nome').textContent = a.nome; $('#area-desc').textContent = a.desc;
+    for (const m of mesasDaArea(id)) nav.append(h('button', { class: 'mesa-bt', id: 'bt-' + m, 'data-mesa': m, dica: mesas[m].nome + '|' + (mesas[m].dica || ''), onclick: () => ir(m) }, h('span', { class: 'ic' }, mesas[m].icone || '◆'), h('span', { class: 'rot' }, G.PlayerAreas.rotulo(m, mesas[m].nome))));
+    for (const l of a.links || []) nav.append(h('a', { class: 'mesa-bt', href: l.href, target: l.mesmaJanela ? null : '_blank', rel: 'noopener' }, h('span', { class: 'ic' }, '↗'), h('span', { class: 'rot' }, l.nome)));
+  }
+  function irArea(id) {
+    const itens = mesasDaArea(id); if (!itens.length) return;
+    ir(ultimaMesa[id] || G.PlayerAreas.primeira(id, itens, projeto));
   }
   function ir(id) {
     if (!mesas[id]) return;
@@ -115,16 +127,21 @@
     if(projeto?.mechanics&&['m2d','m3d','pixel','validacao_jogabilidade'].includes(id)){toast('Este jogo usa mecânica especializada. Edite suas regras na mesa Editor de jogo-base.','aviso');return;}
     if (atual && mesas[atual] && mesas[atual].fechar) try { mesas[atual].fechar(); } catch (e) { console.warn(e); }
     let box = $('#mesa-' + id);
-    if (!box) { box = h('section', { class: 'mesa', id: 'mesa-' + id }); $('#palco').append(box); m.montar(box); }
+    if (!box) { box = h('section', { class: 'mesa', id: 'mesa-' + id }); $('#palco').append(box); m.montar(box); if (G.PlayerCriaEm) G.PlayerCriaEm.painel(id, box); if (G.PlayerBancada) G.PlayerBancada.arrumar(id, box); }
+    const ar = G.PlayerAreas.de(id); mostrarArea(ar); ultimaMesa[ar] = id; $$('.area-bt').forEach(b => { b.classList.toggle('on', b.dataset.area === ar); b.setAttribute('aria-current', b.dataset.area === ar ? 'page' : 'false'); });
     $$('.mesa').forEach(s => s.hidden = s !== box); $$('.mesa-bt').forEach(b => b.classList.toggle('on', b.dataset.mesa === id));
+    document.body.classList.toggle('mesa-larga', !!(G.PlayerBancada && G.PlayerBancada.tem(id)) || ['mapa_jogo', 'voxel_anima', 'voxel_foto', 'desenhar', 'efeitos_elementos', 'chao_paredes'].includes(id)); document.body.classList.toggle('mesas-em-cima', ar !== 'comecar');
     atual = id; if (m.abrir) try { m.abrir(projeto); } catch (e) { console.error(e); toast('Erro ao abrir ' + m.nome + ': ' + e.message, 'erro'); }
     if (G.Padrao) G.Padrao.esconderInicio();
+    $('#palco').scrollTop = 0;
   }
 
   // ------------------------------------------------------------------ testar o jogo (janela por cima)
   let jogoTeste = null, projetoTeste = null;
-  function testar(p) {
-    p = p || projeto; if (!p) { toast('Abra ou crie um projeto primeiro.', 'aviso'); return; }
+  // Com o mapa do jogo ligado, Testar joga tudo; { soFase: true } joga só a fase aberta.
+  let opTeste = {};
+  function testar(p, o) {
+    opTeste = o || {}; p = p || projeto; if (!p) { toast('Abra ou crie um projeto primeiro.', 'aviso'); return; }
     fecharTeste(); projetoTeste=clonar(p);
     const cap = $('#teste'); cap.hidden = false;
     const area = $('#teste-area'); area.innerHTML = '';
@@ -140,7 +157,9 @@
     const rodar = () => {
       if (jogoTeste && jogoTeste.parar) jogoTeste.parar();
       const roteiro = G.BlocosRun.compilar(pp.blocos || []);
-      jogoTeste = G.Motor.criar(cv, clonar(pp), { roteiro, aoFim: r => { App.ultimoResultado = r; registrarJogada(p, r); }, aoReiniciar: rodar });
+      if (pp.mapaJogo && !opTeste.soFase) {
+        try { jogoTeste = G.PlayerFluxo.jogar(cv, clonar(pp), { aoFase: r => { App.ultimoResultado = r; registrarJogada(p, r); } }); } catch (e) { fecharTeste(); toast('Mapa do jogo: ' + e.message, 'erro'); return; }
+      } else jogoTeste = G.Motor.criar(cv, clonar(pp), { roteiro, aoFim: r => { App.ultimoResultado = r; registrarJogada(p, r); }, aoReiniciar: rodar });
       if (config.musicaTeste) jogoTeste.projeto.sons = Object.assign({}, jogoTeste.projeto.sons, { musica: true });
       jogoTeste.iniciar(); cv.focus();
       App.jogo = jogoTeste;
@@ -208,7 +227,7 @@
     $('#bt-tutorial').onclick = () => G.Padrao.refazerTutorial();
     $('#bt-manual').onclick = async () => { try { const r = await api('/api/player/manual', {}); toast('Manual aberto: ' + r.arquivo); } catch (e) { toast(e.message, 'erro'); } };
     $('#teste-fechar').onclick = fecharTeste;
-    $('#teste-reiniciar').onclick = () => testar(projetoTeste||projeto);
+    $('#teste-reiniciar').onclick = () => testar(projetoTeste||projeto, opTeste);
     $('#teste-pausa').onclick = () => { if (jogoTeste && jogoTeste.estado) jogoTeste.estado.pausa = !jogoTeste.estado.pausa; };
     addEventListener('resize', ajustarTeste);
     addEventListener('keydown', e => {
@@ -223,10 +242,11 @@
   }
 
   const App = {
-    $, $$, h, esc, toast, api, clonar, agora, mesa, ir, mesas, Historico,
+    $, $$, h, esc, toast, api, clonar, agora, mesa, ir, irArea, mesas, Historico,
     get p() { return projeto; }, set p(v) { projeto = v; },
     get mesaAtual() { return atual; },
     get config() { return config; }, CONFIG_PADRAO, salvarConfig, aplicarConfig,
+    reabrir(id) { if (id !== atual || !mesas[id].abrir) return; const p = $('#palco'), y = p.scrollTop; mesas[id].abrir(projeto, true); p.scrollTop = y; },
     mudou: agendarSalvar, salvar, abrirProjeto, abrirPorId, listarProjetos, garantirProjeto, emAula,
     testar, fecharTeste, Bau, gep, salvarArquivo, nomeArquivo, btoaBytes,
     _guardarReal() { projetoReal = projeto; }, _voltarReal() { const r = projetoReal; projetoReal = null; if (r) abrirProjeto(r); else { projeto = null; atualizarTitulo(); } },

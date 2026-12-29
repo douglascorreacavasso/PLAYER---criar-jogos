@@ -1,0 +1,52 @@
+{
+  "versao": 1,
+  "id": "base-rolar",
+  "nome": "Bola nas alturas",
+  "genero": "mecanica",
+  "dimensao": "3d",
+  "historia": "Setas empurram a bola, que tem peso e demora a parar. Espaço pula um vão. Junte todas as gemas e entre no portal, sem cair.",
+  "origem": "biblioteca_v2:rolar",
+  "exemploBase": "rolar",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "rolar",
+    "config": {
+      "semente": 1,
+      "vidas": 4,
+      "tempo": 90,
+      "empurrao": 7,
+      "mapa": [
+        "  .....    ",
+        " .......   ",
+        " ..P..G.   ",
+        " .......   ",
+        "   ...     ",
+        "   ...     ",
+        "   .....   ",
+        "   .G...   ",
+        "   .....   ",
+        "     ...   ",
+        "  ......   ",
+        "  .F..G.   ",
+        "  ......   "
+      ]
+    }
+  },
+  "dificuldadeBase": "normal"
+}

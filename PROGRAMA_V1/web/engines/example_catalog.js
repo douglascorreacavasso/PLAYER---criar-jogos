@@ -1,6 +1,7 @@
 'use strict';
 (function(G){
 const special=['linha','voo','lancamento','engrenagens','misterio','caixas'];
+const especiais=M=>[...special,...Object.keys(M.defs).filter(id=>!special.includes(id))];
 const native=[
  {id:'plataforma',nome:'Ilhas de salto',dim:'pixel',genre:'plataforma',desc:'Correr, saltar um buraco e alcançar a bandeira; arte e fase editáveis.',map:['..................','..................','..P.............F.','######..##########','######..##########'],rules:{vidas:3,meta:{tipo:'chegada'}}},
  {id:'corredor',nome:'Corrida do bosque',dim:'2d',genre:'corredor',desc:'Corrida automática e obstáculo; sobreviver ao tempo.',map:['..............................','..............................','.P.......^..................F.','##############################'],rules:{vidas:3,tempo:2,meta:{tipo:'tempo'}}},
@@ -9,7 +10,7 @@ const native=[
  {id:'nave',nome:'Patrulha estelar',dim:'2d',genre:'nave',desc:'Rolagem e disparos fictícios contra inimigo voador.',map:['########################','........................','..P........V.........F..','........................','########################'],rules:{vidas:3,meta:{tipo:'chegada'}}},
  {id:'3d',nome:'Ilha de plataformas',dim:'3d',genre:'3d',desc:'Mundo de blocos, saltos, gravidade, moedas e chegada.'}
 ];
-function entries(M){return [...special.map(id=>({id,nome:M.defs[id].name,dim:M.defs[id].dim,genre:'mecanica',desc:M.defs[id].help})),...native];}
+function entries(M){return [...especiais(M).map(id=>({id,nome:M.defs[id].name,dim:M.defs[id].dim,genre:'mecanica',grupo:M.defs[id].grupo||'clássico',desc:M.defs[id].help})),...native];}
 function project(M,Generos,id,difficulty='normal'){const e=entries(M).find(e=>e.id===id);if(!e)throw Error('Exemplo inexistente');const p={versao:1,id:Generos.novoId(),nome:e.nome,genero:e.genre,dimensao:e.dim,historia:e.desc,origem:'biblioteca_v2:'+id,exemploBase:id,tile:24,fases:[],faseAtual:0,cores:{},fisica:{},regras:{vidas:3,meta:{tipo:'chegada'}},hud:{},sons:{ligado:false},blocos:[],sprites:{}};
  if(e.genre==='mecanica'){p.mechanics={type:id,config:M.variant(id,difficulty)};p.dificuldadeBase=difficulty;if(difficulty!=='normal')p.nome+=' — '+difficulty;}
  else if(difficulty!=='normal')throw Error('Esta base utiliza a dificuldade padrão');

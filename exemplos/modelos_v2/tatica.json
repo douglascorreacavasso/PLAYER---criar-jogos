@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-tatica",
+  "nome": "Três Contra a Bruma",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Um turno para você, um para a bruma. Escolha o herói, a casa e o alvo. Mata e pedra protegem, e cada arma vence uma outra. Mouse, ou setas e ação.",
+  "origem": "biblioteca_v2:tatica",
+  "exemploBase": "tatica",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "tatica",
+    "config": {
+      "semente": 1,
+      "herois": 3,
+      "inimigos": 4,
+      "dureza": 0.85,
+      "turnos": 20,
+      "erro": 0.5
+    }
+  },
+  "dificuldadeBase": "normal"
+}

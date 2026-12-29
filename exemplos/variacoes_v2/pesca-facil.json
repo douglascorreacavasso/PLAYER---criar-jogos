@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-pesca-facil",
+  "nome": "Pescaria da manhã — facil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → movem o barco, ↓ solta a linha, ↑ recolhe. Peixe fundo vale mais. Com a linha em cima, X compra linha mais comprida. Botas tiram moedas.",
+  "origem": "biblioteca_v2:pesca",
+  "exemploBase": "pesca",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "pesca",
+    "config": {
+      "semente": 1,
+      "meta": 100,
+      "tempo": 100,
+      "cardume": 13,
+      "linha": 190
+    }
+  },
+  "dificuldadeBase": "facil"
+}

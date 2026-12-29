@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-baralho",
+  "nome": "Torre das Cartas",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Você tem 3 de energia por turno. Veja o que a criatura vai fazer, ataque ou levante o escudo, e termine o turno. A cada andar escolha uma carta nova para o baralho.",
+  "origem": "biblioteca_v2:baralho",
+  "exemploBase": "baralho",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "baralho",
+    "config": {
+      "semente": 1,
+      "andares": 5,
+      "vida": 60,
+      "dureza": 1
+    }
+  },
+  "dificuldadeBase": "normal"
+}

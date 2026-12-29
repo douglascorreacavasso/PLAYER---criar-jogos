@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-transito-facil",
+  "nome": "Maestro do trânsito — facil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → escolhem o cruzamento, X troca o sinal. O amarelo dura um instante. Faça passar todos os carros sem deixar nenhuma fila lotar.",
+  "origem": "biblioteca_v2:transito",
+  "exemploBase": "transito",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "transito",
+    "config": {
+      "semente": 1,
+      "carros": 24,
+      "fila": 7,
+      "ritmo": 1.3,
+      "cruzamentos": 1
+    }
+  },
+  "dificuldadeBase": "facil"
+}

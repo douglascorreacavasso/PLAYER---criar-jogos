@@ -1,0 +1,57 @@
+{
+  "versao": 1,
+  "id": "base-missoes",
+  "nome": "Favores da vila",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas andam. X conversa e entrega. Cada morador pede uma coisa; ache pelo mapa, leve de volta e o portão se abre quando todos estiverem contentes. Cuidado com as criaturas.",
+  "origem": "biblioteca_v2:missoes",
+  "exemploBase": "missoes",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "missoes",
+    "config": {
+      "semente": 1,
+      "missoes": [
+        {
+          "quem": "Dona Rosa",
+          "pede": "flor",
+          "qtd": 3,
+          "fala": "Meu jardim secou. Me traz flores?"
+        },
+        {
+          "quem": "Seu Tonho",
+          "pede": "peixe",
+          "qtd": 2,
+          "fala": "Quero fazer uma sopa para todos."
+        },
+        {
+          "quem": "Lia",
+          "pede": "gema",
+          "qtd": 3,
+          "fala": "Os cristais acendem a lanterna da ponte."
+        }
+      ],
+      "criaturas": 4,
+      "vidas": 5,
+      "veloc": 55
+    }
+  },
+  "dificuldadeBase": "normal"
+}
