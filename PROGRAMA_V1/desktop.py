@@ -250,6 +250,9 @@ def self_test_cain(report):
 
 
 def principal():
+    if len(sys.argv)==3 and sys.argv[1]=="--self-test-visual":
+        from visual_frozen_qa import run_visual_self_test
+        run_visual_self_test(sys.argv[2],start_server,stop_server);return 0
     if len(sys.argv)==3 and sys.argv[1]=="--self-test-cain":
         self_test_cain(sys.argv[2]);return 0
     if len(sys.argv)==3 and sys.argv[1]=="--self-test-profiles":
