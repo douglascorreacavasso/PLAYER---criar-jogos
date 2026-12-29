@@ -1,0 +1,83 @@
+name: PLAYER MOTRIZ visual package candidate
+on:
+  push:
+    branches: [candidate/player-motriz-visual-5.45.9]
+    paths:
+      - '.github/workflows/player-motriz-visual-package.yml'
+      - 'packaging/test-visual-upgrade.ps1'
+      - 'PROGRAMA_V1/visual_frozen_qa.py'
+      - 'PROGRAMA_V1/tests/visual_material_browser.py'
+      - 'PROGRAMA_V1/desktop.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B PROGRAMA_V1/tests/visual_material_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-motriz-visual-gui
+          path: visual-gui-evidence/
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1
+            packaging
+            documentos
+      - uses: actions/checkout@v4
+        with:
+          ref: adffd6f5aa7749212fd2b772997002b64cb59116
+          path: old-r24
+          sparse-checkout: |
+            PROGRAMA_V1
+            packaging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inno Setup availability
+        shell: pwsh
+        run: |
+          $iscc=Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) {choco install innosetup --no-progress -y; if ($LASTEXITCODE) {throw 'Inno Setup unavailable'}}
+      - name: Build exact previous R24 source
+        shell: pwsh
+        run: ./old-r24/packaging/build-windows.ps1
+      - name: Build 5.45.9 candidate
+        shell: pwsh
+        run: ./packaging/build-windows.ps1
+      - name: Clean install repair uninstall preservation
+        shell: pwsh
+        run: ./packaging/test-install.ps1
+      - name: R24 upgrade rollback and frozen visual parity
+        shell: pwsh
+        run: ./packaging/test-visual-upgrade.ps1 -OldInstaller (Join-Path $PWD 'old-r24/release/PLAYER-Setup-5.45.8-x64.exe')
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: player-5.45.9-motriz-visual-package
+          path: release/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: player-motriz-visual-qa-errors
+          path: |
+            release/*.json
+            release/*.log
+            ${{ runner.temp }}/player-visual-upgrade/*.log
+            ${{ runner.temp }}/player-visual-upgrade/*.json
