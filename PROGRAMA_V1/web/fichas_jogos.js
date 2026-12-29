@@ -23,7 +23,7 @@
     perguntas: ['❓', /pergunta|quiz|charada|enigma|s[aá]bio|trivia|educa/i, 'acerta o bastante', 'Responder rápido vale mais.', ['noite', 'cidade']],
     cartas: ['🎴', /cartas?|baralho|deck|card game|feiti[cç]os?.{0,12}escolh/i, 'zera a vida do rival', 'Cada elemento ganha de um e perde de outro.', ['caverna', 'deserto', 'noite']],
     cidade: ['🏙️', /prefeit|construir (uma )?cidade|administr|city.?build|simula[cç][aã]o|simulation|business/i, 'junta moradores contentes', 'Casa sem emprego e sem parque não enche.', ['cidade']],
-    bichinho: ['🐣', /bichinho|animal de estima|cuidar|virtual pet|filhote|pet\b/i, 'faz o filhote crescer feliz', 'Comida demais também faz mal.', ['floresta', 'praia']],
+    bichinho: ['🐣', /bichinho|animal de estima|cuidar(?! d[aeo]s? (uma? |minha |meu )?(fazenda|horta|quintal|planta|restaurante|cozinha))|virtual pet|filhote|pet\b/i, 'faz o filhote crescer feliz', 'Comida demais também faz mal.', ['floresta', 'praia']],
     pesca: ['🎣', /pesc(a|ar|aria|ador)|peixes?\b|anzol|fishing/i, 'bate a meta do dia', 'Solte a linha quando o peixe puxa.', ['praia', 'neve']],
     masmorra: ['🗝️', /masmorra|roguelike|dungeon|calabou[cç]o|rpg por turnos|turn.?based/i, 'acha a escada e sai com vida', 'O mundo só anda quando você anda.', ['caverna', 'noite']],
     sobreviver: ['🏕️', /sobreviv|ilha deserta|n[aá]ufrago|fogueira|survival|acampa/i, 'passa todas as noites', 'De dia junte lenha e comida; de noite, fogo aceso.', ['praia', 'floresta', 'neve']],

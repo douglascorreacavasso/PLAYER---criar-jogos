@@ -9,7 +9,7 @@ Street Fighter 6|Luta|Dois lutadores, distância, defesa na hora certa e barra d
 Xonotic|Tiro em primeira pessoa|Movimento rápido em arena, armas no chão e pontos por abate|~visao
 Tyrian|Tiro de nave|Rolagem para cima, ondas de inimigos e melhoria da nave entre fases|espaco
 Fortnite|Batalha até o último|Área segura que encolhe, coleta de armas e construção de abrigo|~horda
-The Secret of Monkey Island|Aventura de apontar|Conversar, juntar objetos e combinar na ordem certa|~misterio ~missoes investigar
+The Secret of Monkey Island|Aventura de apontar|Conversar, juntar objetos e combinar na ordem certa|~misterio ~missoes ~investigar
 Disco Elysium|RPG de conversa|Testes de habilidade dentro do diálogo mudam a história|~investigar
 Diablo II: Resurrected|RPG de ação|Multidões de inimigos, itens sorteados e árvore de poderes|~horda ~masmorra
 Final Fantasy|RPG por turnos|Grupo de heróis, vez de cada um e fraquezas por elemento|~cartas ~tatica
@@ -39,16 +39,16 @@ NetHack|Masmorra por turnos|Mapa sorteado, um passo por vez e morte definitiva|m
 Hades|Ação em salas|Salas curtas, escolha de poder e recomeço mais forte|~horda
 Animal Crossing: New Horizons|Vida na ilha|Decorar, pescar, juntar e conversar com vizinhos|~missoes ~pesca
 Cookie Clicker|Jogo que anda sozinho|Clicar, comprar produtores e crescer sem parar|ocioso
-Dishonored|Furtividade|Passar escondido, vários caminhos e poderes|furtivo
+Dishonored|Furtividade|Passar escondido, vários caminhos e poderes|~furtivo
 DUSK|Tiro em primeira pessoa|Movimento rápido, chaves coloridas e muitos inimigos|~visao
 Firewatch|Caminhada com história|Andar, falar no rádio e descobrir aos poucos|~missoes
-Her Story|Investigação|Buscar palavras em depoimentos e montar a verdade|investigar
+Her Story|Investigação|Buscar palavras em depoimentos e montar a verdade|~investigar
 Return of the Obra Dinn|Investigação|Descobrir nome e destino de cada pessoa por pistas|investigar misterio
 Dead by Daylight|Terror um contra vários|Consertar máquinas e escapar de um perseguidor|~furtivo
 Genshin Impact|Mundo aberto|Explorar, trocar de herói e combinar elementos|~cartas
 Roblox Studio|Criar mundos|Editor de blocos, peças e regras|editor
 The Universim|Jogo de deus|Cuidar de um povo desde a pré-história|~cidade
-Human Resource Machine|Programar|Dar ordens em fila para transformar entrada em saída|programa
+Human Resource Machine|Programar|Dar ordens em fila para transformar entrada em saída|~programa
 The Black Watchmen|Enigma no mundo real|Decifrar códigos fora da tela|~perguntas
 Battle for Wesnoth|Tática por turnos|Casas do mapa, terreno que protege e tropas que aprendem|tatica
 OpenTTD|Transporte|Ligar cidades por rotas e lucrar com cargas|~transito ~fabrica
@@ -56,7 +56,7 @@ SuperTuxKart|Corrida de brincadeira|Pista com itens, derrapagem e atalhos|pista
 0 A.D.|Estratégia em tempo real|Colher, construir quartel e atacar|~mare
 Fire Emblem: Three Houses|Tática com história|Turnos em casas e vantagem entre armas|tatica
 Portal 2|Enigma com espaço|Dois portais ligam lugares e guardam a velocidade|
-Detroit: Become Human|História com escolhas|Decisões mudam cenas e finais|investigar
+Detroit: Become Human|História com escolhas|Decisões mudam cenas e finais|~investigar
 TrackMania Nations Forever|Corrida contra o tempo|Pista curta, repetir até o melhor tempo|pista
 Hole.io|Arena de crescer|Engolir o que cabe, crescer e engolir o maior|crescer
 Agar.io|Arena de crescer|Comer menores, fugir dos maiores|crescer
@@ -76,8 +76,8 @@ Monster Sanctuary|Treinar criaturas|Equipe de três e habilidades que abrem o ma
 Digimon World: Next Order|Treinar criaturas|Cuidar de dois parceiros que evoluem|bichinho
 Dragon City|Coleção|Chocar ovos, cruzar e montar ilhas|~bichinho ~fusao
 Spore|Evolução|Montar a criatura e crescer de célula a civilização|~crescer
-Merge Dragons!|Juntar iguais|Três iguais viram um melhor e limpam o terreno|fusao
-Merge Mansion|Juntar iguais com história|Juntar peças para cumprir pedidos|fusao
+Merge Dragons!|Juntar iguais|Três iguais viram um melhor e limpam o terreno|~fusao
+Merge Mansion|Juntar iguais com história|Juntar peças para cumprir pedidos|~fusao
 2048|Juntar números|Deslizar o tabuleiro e somar iguais|fusao
 Suika Game|Juntar com peso|Soltar frutas que rolam e se juntam|frutas
 Little Alchemy 2|Descobrir misturas|Combinar dois elementos para achar outro|~fusao
@@ -135,7 +135,7 @@ Exploding Kittens|Sorte e fuga|Comprar até alguém tirar a carta ruim|~descarte
 Sushi Go!|Escolha passada|Pegar uma carta, passar o resto e formar grupos|escolha
 SET|Padrões|Achar três cartas todas iguais ou todas diferentes|grupos
 Touhou 15: Legacy of Lunatic Kingdom|Chuva de tiros|Desenhos de tiros e corpo pequeno para desviar|~espaco
-Phoenix Wright: Ace Attorney|Investigação|Achar a contradição e mostrar a prova|investigar
+Phoenix Wright: Ace Attorney|Investigação|Achar a contradição e mostrar a prova|~investigar
 Hitman World of Assassination|Furtividade|Disfarces, rotina dos guardas e vários planos|~furtivo
 Escape from Tarkov|Entrar e sair com itens|Pegar, decidir a hora de sair e perder tudo se cair|~furtivo
 Dark Souls III|Combate difícil|Fôlego, esquiva e aprender o chefe|chefe
@@ -165,7 +165,7 @@ Dicey Dungeons|Combate com dados|Pôr dados em equipamentos para agir|~sete
 Card Crawl|Paciência de masmorra|Gastar cartas da mesa sem morrer|~paciencia
 Cultist Simulator|Cartas narrativas|Pôr cartas em ações com tempo correndo|
 Duelyst II|Tática com cartas|Tropas em casas saídas do baralho|~tatica
-Magic: The Gathering Arena Draft|Escolha passada|Montar o baralho escolhendo de pacotes|escolha
+Magic: The Gathering Arena Draft|Escolha passada|Montar o baralho escolhendo de pacotes|~escolha
 Creeper World 3|Defesa contra líquido|Fluido que sobe pelo relevo, rede de energia e canhões|mare invasora rios
 The Resistance|Dedução social|Equipes, missões e traidores que mentem|
 Death Dice Overdose|Desvio|Dados caem, cápsulas de energia e estado colorido|dados pilha sete`;
