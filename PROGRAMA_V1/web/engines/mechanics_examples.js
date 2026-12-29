@@ -11,7 +11,7 @@ const defs={
 };
 
 // jogos de regra própria (arcade_*.js) entram na mesma lista; sem eles, este motor funciona sozinho
-const X=(()=>{try{return typeof module==='object'&&module.exports?(require('./arcade_acao.js'),require('./arcade_mente.js'),require('./arcade_mundo.js')):G.PlayerArcade;}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;return null;}})()||{ORDEM:[],tem:()=>false};
+const X=(()=>{try{return typeof module==='object'&&module.exports?(require('./arcade_acao.js'),require('./arcade_mente.js'),require('./arcade_mundo.js'),require('./arcade_fluido.js'),require('./arcade_fluido2.js'),require('./arcade_dados.js')):G.PlayerArcade;}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;return null;}})()||{ORDEM:[],tem:()=>false};
 for(const id of X.ORDEM)defs[id]=X.TIPOS[id].defs;
 const difficulties=['facil','normal','dificil'];
 function variant(type,difficulty='normal'){

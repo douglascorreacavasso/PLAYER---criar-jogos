@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-sete",
+  "nome": "Soma Sete",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Empurre os dados: cada empurrão rola o dado e troca o número de cima. Dois vizinhos que somam 7 somem. Fuja da sombra e não deixe a mesa encher. Setas.",
+  "origem": "biblioteca_v2:sete",
+  "exemploBase": "sete",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "sete",
+    "config": {
+      "semente": 1,
+      "meta": 24,
+      "comeco": 11,
+      "intervalo": 2.8,
+      "aviso": 1.6,
+      "cheio": 26
+    }
+  },
+  "dificuldadeBase": "normal"
+}

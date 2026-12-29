@@ -30,6 +30,12 @@
     missoes: ['🏘️', /favores?|miss[oõ]es|vila|aldeia|entregar?|role.?playing|\brpg\b|quest/i, 'cumpre todos os favores', 'Fale com os moradores e devolva o que falta.', ['floresta', 'cidade', 'neve']],
     transito: ['🚦', /tr[aâ]nsito|sem[aá]foro|cruzamento|traffic/i, 'deixa todos os carros passarem', 'Dois botões e muita pressa.', ['cidade']],
     sonda: ['🛰️', /sonda|gravidade|[oó]rbita|foguete|estilingue|planetas?|physics|f[ií]sica/i, 'visita todos os planetas', 'A gravidade dos planetas curva o caminho.', ['espaco']],
+    mare: ['🟣', /mar[eé] violeta|fluido|l[ií]quido.{0,20}(sobe|avan[cç]|invad)|rede de energia|conter a (mar[eé]|gosma|lava)|gosma/i, 'fecha todas as nascentes', 'O líquido desce pelo relevo: segure o alto e empurre.', ['espaco', 'caverna']],
+    invasora: ['🌊', /(ser|sou|eu sou) (a|o) (mar[eé]|gosma|inimig|vil[aã])|inundar|invadir a base/i, 'afoga a base inimiga', 'Agora o líquido é você.', ['espaco', 'noite']],
+    rios: ['🏞️', /\bri[oa]s?\b|\blava\b|vulc[aã]o|canal|irriga|cavar/i, 'rega os jardins e salva as casas', 'Cave o caminho antes que as águas desçam.', ['floresta', 'deserto', 'neve']],
+    dados: ['🎲', /dados? (que )?ca(em|i)|chuva de dados|ponto de [oô]nibus|desviar do que cai/i, 'aguenta até o ônibus chegar', 'Olhe a sombra no chão, não o dado.', ['cidade', 'praia']],
+    pilha: ['🧗', /escal(ar|ada)|subir.{0,16}(torre|pilha|dados)|climb/i, 'chega ao balão antes da maré', 'Cada dado que cai vira degrau.', ['cidade', 'noite']],
+    sete: ['7️⃣', /soma(r)? sete|rolar (os )?dados|empurrar (os )?dados|dice/i, 'limpa a mesa', 'Empurrar o dado muda o número de cima.', ['noite', 'caverna']],
   };
   // receitas: [nome, lugar, tipos em ordem, palavras que chamam]
   const RECEITAS = [
@@ -39,6 +45,7 @@
     ['O jardim proibido', 'floresta', ['trincas', 'cobra', 'missoes'], /jardim|flor|planta/i], ['A muralha de gelo', 'neve', ['sobreviver', 'tijolos', 'torres'], /gelo|neve|frio/i], ['O pedreiro e a serpente', 'deserto', ['cobra', 'pecas', 'tijolos'], /constru|pedreiro|serpente|cobra/i], ['Mestre de cerimônias', 'noite', ['memoria', 'cartas', 'perguntas'], /circo|m[aá]gico|festa|show/i],
     ['A feira dos desafios', 'cidade', ['velha', 'pecas', 'trincas'], /feira|parque|festival|desafio/i], ['O resgate do filhote', 'floresta', ['missoes', 'masmorra', 'bichinho'], /resgat|salvar|perdid/i], ['Cerco ao vale', 'floresta', ['torres', 'horda', 'luta'], /guerra|ex[eé]rcito|reino|castelo|cavaleir/i], ['O pescador e a tempestade', 'praia', ['pesca', 'sobreviver', 'missoes'], /pescador|tempestade|barco/i],
     ['Rota da caravana', 'deserto', ['missoes', 'horda', 'velha'], /deserto|caravana|areia/i], ['O inventor teimoso', 'cidade', ['pecas', 'sonda', 'tijolos'], /invent|rob[oô]|m[aá]quina|cientista/i], ['Três provas do gigante', 'caverna', ['tijolos', 'luta', 'perguntas'], /gigante|prova|monstro/i], ['O correio da neve', 'neve', ['missoes', 'pista', 'sobreviver'], /correio|carta\b|natal/i],
+    ['O planeta que transborda', 'espaco', ['mare', 'rios', 'invasora'], /planeta|transborda|lava|gosma/i], ['A noite dos dados', 'cidade', ['dados', 'pilha', 'sete'], /dados?\b|sorte|[oô]nibus/i],
   ];
   const RECEITAS1 = [['A linha que canta', 'noite', ['ritmo', 'cores', 'linha']], ['Fio de luz', 'cidade', ['linha', 'ritmo', 'cores']], ['O último pulso', 'espaco', ['cores', 'linha', 'ritmo']]];
   const NATIVOS = { plataforma: ['🏃', /plataforma|platform/i], corredor: ['💨', /corredor sem fim|endless|runner/i], aventura: ['🗺️', /aventura vista de cima|top.?down|a[cç][aã]o e aventura|action.?adventure/i], labirinto: ['🌀', /labirinto|maze/i], nave: ['✈️', /\bvoo\b|flight|side.?scroll/i] };

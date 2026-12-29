@@ -1,0 +1,40 @@
+{
+  "versao": 1,
+  "id": "base-invasora",
+  "nome": "Eu Sou a Maré",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Agora o líquido é você. Abra nascentes, mande ondas e esporos, afogue as torres e cubra a base antes do reforço. Mouse ou setas, números 1 a 4, clique ou X.",
+  "origem": "biblioteca_v2:invasora",
+  "exemploBase": "invasora",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "invasora",
+    "config": {
+      "semente": 1,
+      "mapa": 1,
+      "torres": 5,
+      "folego": 5,
+      "reforco": 22,
+      "tempo": 300,
+      "vida": 40
+    }
+  },
+  "dificuldadeBase": "normal"
+}

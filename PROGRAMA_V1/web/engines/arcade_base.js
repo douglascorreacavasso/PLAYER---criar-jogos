@@ -24,7 +24,7 @@
     return { type: id, config: c, state: s, step };
   }
   // o robô joga de verdade, com as mesmas teclas de uma pessoa
-  function provar(id, config, limite = 420) { const g = criar(id, config), m = {}, d = TIPOS[id]; let n = 0; while (!g.state.fim && n++ < limite * 60) g.step(d.robo(g.state, g.config, m, n)); const f = g.state.fim; return { ok: !!(f && f.venceu), t: g.state.t, pontos: Math.round(g.state.pontos), motivo: f ? f.motivo : 'o robô não terminou a tempo' }; }
+  function provar(id, config, limite = TIPOS[id].limite || 420) { const g = criar(id, config), m = {}, d = TIPOS[id]; let n = 0; while (!g.state.fim && n++ < limite * 60) g.step(d.robo(g.state, g.config, m, n)); const f = g.state.fim; return { ok: !!(f && f.venceu), t: g.state.t, pontos: Math.round(g.state.pontos), motivo: f ? f.motivo : 'o robô não terminou a tempo' }; }
   // cria fases até o robô vencer; cada uma sai diferente da outra
   function gerar(id, R, dif, tentativas = 14) { const d = TIPOS[id]; for (let k = 0; k < tentativas; k++) { const c = { ...copia(d.defs.defaults), ...d.gera(R, Math.max(0, dif - k * .03)), semente: 1 + Math.floor(R() * 4e9) }; try { validar(id, c); } catch (e) { continue; } const t = provar(id, c); if (t.ok) return { config: c, prova: t, descartadas: k }; } return null; }
   // toque alternado: aperta por um quadro e solta no outro (para o robô)
