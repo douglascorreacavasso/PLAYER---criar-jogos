@@ -1,0 +1,34 @@
+{
+  "versao": 1,
+  "id": "base-paciencia",
+  "nome": "Paciência do Farol",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Desça as cartas em ordem, trocando vermelho e preto, e suba cada naipe do ás ao rei. Clique na carta e depois no lugar; clicar duas vezes sobe. Toda mesa tem solução.",
+  "origem": "biblioteca_v2:paciencia",
+  "exemploBase": "paciencia",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "paciencia",
+    "config": {
+      "semente": 1
+    }
+  },
+  "dificuldadeBase": "normal"
+}

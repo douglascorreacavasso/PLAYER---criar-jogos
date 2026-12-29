@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-fabrica",
+  "nome": "Esteiras de Latão",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Ligue as minas às máquinas e as máquinas à loja. Segure o mouse e arraste para riscar esteiras. No teclado: setas, ação risca ou põe, pulo troca a ferramenta.",
+  "origem": "biblioteca_v2:fabrica",
+  "exemploBase": "fabrica",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "fabrica",
+    "config": {
+      "semente": 1,
+      "pecas": 2,
+      "meta": 10,
+      "tempo": 120,
+      "pedras": 9
+    }
+  },
+  "dificuldadeBase": "normal"
+}

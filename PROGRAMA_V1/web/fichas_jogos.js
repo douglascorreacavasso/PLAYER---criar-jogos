@@ -36,6 +36,32 @@
     dados: ['🎲', /dados? (que )?ca(em|i)|chuva de dados|ponto de [oô]nibus|desviar do que cai/i, 'aguenta até o ônibus chegar', 'Olhe a sombra no chão, não o dado.', ['cidade', 'praia']],
     pilha: ['🧗', /escal(ar|ada)|subir.{0,16}(torre|pilha|dados)|climb/i, 'chega ao balão antes da maré', 'Cada dado que cai vira degrau.', ['cidade', 'noite']],
     sete: ['7️⃣', /soma(r)? sete|rolar (os )?dados|empurrar (os )?dados|dice/i, 'limpa a mesa', 'Empurrar o dado muda o número de cima.', ['noite', 'caverna']],
+    fusao: ['🔷', /2048|fus[aã]o|juntar (iguais|n[uú]meros iguais)|deslizar (pe[cç]as|n[uú]meros)|merge/i, 'chega ao cristal pedido', 'Guarde o maior cristal em um canto.', ['caverna', 'espaco']],
+    frutas: ['🍉', /frutas? (que )?(ca(em|i)|junt|vira)|pomar|caixa de frutas|suika/i, 'faz a fruta grande', 'Duas iguais viram uma maior.', ['floresta', 'praia']],
+    garrafas: ['🧪', /garrafas?|po[cç](ão|ões|oes)|separar (as )?cores|water sort/i, 'separa todas as cores', 'Guarde uma garrafa vazia para o fim.', ['caverna', 'noite']],
+    sudoku: ['🔢', /sudoku|quadro de n[uú]meros|n[uú]meros sem repetir/i, 'completa o quadro', 'Só há uma resposta: ninguém precisa chutar.', ['floresta', 'neve']],
+    pintura: ['🖼️', /nonogram|picross|tela secreta|desenho escondido|pintar por n[uú]meros/i, 'revela o desenho', 'Os números contam quantas casas seguidas pintar.', ['noite', 'neve']],
+    pares: ['🀄', /mahjong|torre de pares|tirar pares|pe[cç]as empilhadas/i, 'desmonta a torre', 'Só sai a peça com um lado livre.', ['cidade', 'noite']],
+    paciencia: ['🂡', /paci[eê]ncia|solit[aá]rio|solitaire/i, 'monta os quatro montes', 'Vire as cartas escondidas primeiro.', ['praia', 'noite']],
+    piramide: ['🔺', /pir[aâ]mide/i, 'desfaz a pirâmide', 'Duas cartas que somam treze saem juntas.', ['deserto', 'caverna']],
+    vazas: ['♠️', /vazas?|truco|sueca|\bcopas\b|\bbridge\b|trick.?taking/i, 'ganha as rodadas da corte', 'Lembre as cartas que já saíram.', ['noite', 'cidade']],
+    poquer: ['💰', /p[oô]quer|poker|m[aã]o de ouro/i, 'faz os pontos com poucas mãos', 'Os amuletos multiplicam a mão certa.', ['noite', 'deserto']],
+    descarte: ['🎏', /\buno\b|descart(e|ar)|cores e sinais|mau.?mau/i, 'fica sem cartas primeiro', 'Guarde a carta de mudar a cor.', ['cidade', 'praia']],
+    baralho: ['🃟', /montar (o|um|meu) baralho|torre d(as|e) cartas|deck.?build/i, 'chega ao topo da torre', 'Baralho pequeno e certeiro vale mais que grande.', ['caverna', 'noite']],
+    escolha: ['👻', /esp[ií]ritos?|passar as cartas|draft|feira d[oe]s? (esp[ií]ritos|fantasmas)/i, 'monta a melhor feira', 'O que você não pega vai para o vizinho.', ['noite', 'floresta']],
+    grupos: ['🔶', /achar trios|tr[eê]s de tudo|grupos? de tr[eê]s|\bset\b/i, 'acha os trios antes do tempo', 'Tudo igual ou tudo diferente, em cada traço.', ['cidade', 'espaco']],
+    crescer: ['🌪️', /redemoinho|buraco (negro|que)|engolir|agar|crescer comendo/i, 'fica o maior da praça', 'Coma os pequenos e fuja dos maiores.', ['cidade', 'praia']],
+    territorio: ['🖍️', /territ[oó]rio|conquistar (a )?[aá]rea|pintar o (papel|ch[aã]o)|paper\.?io/i, 'pinta a maior parte do papel', 'Saia, cerque e volte antes de cortarem a linha.', ['cidade', 'neve']],
+    furtivo: ['🕵️', /furtiv|escondid[oa]|sem ser visto|espi[aã]o|ladr[aã]o|museu|stealth/i, 'sai sem ninguém ver', 'Espere o guarda virar.', ['noite', 'caverna', 'cidade']],
+    tatica: ['♟️', /t[aá]tic[oa]|turnos? em casas|tropas?|tactics/i, 'expulsa a bruma do vale', 'A mata protege, e cada arma vence outra.', ['floresta', 'neve', 'deserto']],
+    automato: ['🐾', /luta(m)? sozinh|batalha autom[aá]tica|auto.?battler|liga d[oe]s? bich/i, 'vence a liga', 'Três iguais viram um maior.', ['floresta', 'cidade', 'praia']],
+    chefe: ['🔔', /guardi[aã]o|chefe (gigante|final|dif[ií]cil)|souls|duelo com chefe/i, 'derruba o guardião', 'Role na hora do golpe e bata quando ele cansar.', ['noite', 'caverna', 'neve']],
+    fabrica: ['⚙️', /f[aá]brica|esteiras?|automa[cç][aã]o|linha de produ[cç][aã]o|factory/i, 'entrega o pedido no caminhão', 'Ligue a mina à máquina e a máquina à loja.', ['cidade', 'caverna']],
+    cozinha: ['🍳', /cozinh|restaurante|cantina|lanchonete|chef\b|cooking/i, 'serve todos os pratos', 'Corte um enquanto o outro cozinha.', ['cidade', 'praia']],
+    fazenda: ['🌽', /fazend|plantar|colheita|colher|horta|quintal|farm/i, 'enche o cofre antes de acabar a estação', 'Regue todo dia.', ['floresta']],
+    ocioso: ['☁️', /clicker|clicar sem parar|jogo que anda sozinho|nuvens|idle/i, 'faz chover no deserto', 'Compre quem trabalha sozinho.', ['deserto']],
+    investigar: ['🔍', /investig|detetive|mist[eé]rio|suspeit|culpad|crime|pistas\b/i, 'descobre quem foi', 'Junte as pistas antes de acusar.', ['noite', 'praia', 'neve']],
+    programa: ['🤖', /programar|ordens (para|ao) (o )?rob[oô]|rob[oô] carteiro|coding/i, 'faz o robô entregar tudo', 'O pedaço que se repete vai na caixinha.', ['cidade', 'floresta', 'espaco']],
   };
   // receitas: [nome, lugar, tipos em ordem, palavras que chamam]
   const RECEITAS = [
@@ -46,6 +72,8 @@
     ['A feira dos desafios', 'cidade', ['velha', 'pecas', 'trincas'], /feira|parque|festival|desafio/i], ['O resgate do filhote', 'floresta', ['missoes', 'masmorra', 'bichinho'], /resgat|salvar|perdid/i], ['Cerco ao vale', 'floresta', ['torres', 'horda', 'luta'], /guerra|ex[eé]rcito|reino|castelo|cavaleir/i], ['O pescador e a tempestade', 'praia', ['pesca', 'sobreviver', 'missoes'], /pescador|tempestade|barco/i],
     ['Rota da caravana', 'deserto', ['missoes', 'horda', 'velha'], /deserto|caravana|areia/i], ['O inventor teimoso', 'cidade', ['pecas', 'sonda', 'tijolos'], /invent|rob[oô]|m[aá]quina|cientista/i], ['Três provas do gigante', 'caverna', ['tijolos', 'luta', 'perguntas'], /gigante|prova|monstro/i], ['O correio da neve', 'neve', ['missoes', 'pista', 'sobreviver'], /correio|carta\b|natal/i],
     ['O planeta que transborda', 'espaco', ['mare', 'rios', 'invasora'], /planeta|transborda|lava|gosma/i], ['A noite dos dados', 'cidade', ['dados', 'pilha', 'sete'], /dados?\b|sorte|[oô]nibus/i],
+    ['O farol apagado', 'praia', ['investigar', 'furtivo', 'chefe'], /farol|detetive|crime|mist[eé]rio/i], ['A noite no museu', 'noite', ['furtivo', 'pintura', 'garrafas'], /museu|ladr[aã]o|espi[aã]o/i], ['Do campo à mesa', 'floresta', ['fazenda', 'cozinha', 'frutas'], /fazend|cozinh|restaurante|horta/i], ['O engenheiro das nuvens', 'deserto', ['ocioso', 'fabrica', 'programa'], /f[aá]brica|engenheir|nuvem|nuvens/i],
+    ['A bruma no vale', 'neve', ['tatica', 'automato', 'chefe'], /bruma|tropa|batalha|guardi[aã]o/i], ['A torre das cartas', 'caverna', ['paciencia', 'poquer', 'baralho'], /baralho|p[oô]quer|paci[eê]ncia/i], ['Clube dos números', 'noite', ['fusao', 'sudoku', 'grupos'], /n[uú]mero|matem[aá]tica|l[oó]gica/i], ['Quem manda na praça', 'cidade', ['crescer', 'territorio', 'descarte'], /pra[cç]a|rua|bairro/i],
   ];
   const RECEITAS1 = [['A linha que canta', 'noite', ['ritmo', 'cores', 'linha']], ['Fio de luz', 'cidade', ['linha', 'ritmo', 'cores']], ['O último pulso', 'espaco', ['cores', 'linha', 'ritmo']]];
   const NATIVOS = { plataforma: ['🏃', /plataforma|platform/i], corredor: ['💨', /corredor sem fim|endless|runner/i], aventura: ['🗺️', /aventura vista de cima|top.?down|a[cç][aã]o e aventura|action.?adventure/i], labirinto: ['🌀', /labirinto|maze/i], nave: ['✈️', /\bvoo\b|flight|side.?scroll/i] };

@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-grupos",
+  "nome": "Três de Tudo",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Cada carta tem número, cor, forma e recheio. Ache três em que cada um desses traços seja todo igual ou todo diferente. Sempre há um trio na mesa.",
+  "origem": "biblioteca_v2:grupos",
+  "exemploBase": "grupos",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "grupos",
+    "config": {
+      "semente": 1,
+      "meta": 10,
+      "tempo": 90,
+      "bonus": 10,
+      "tracos": 4
+    }
+  },
+  "dificuldadeBase": "normal"
+}

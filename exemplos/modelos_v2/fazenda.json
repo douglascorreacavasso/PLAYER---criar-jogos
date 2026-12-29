@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-fazenda",
+  "nome": "Quintal das Estações",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Escolha a semente, plante, regue todo dia e colha. Cada ação gasta energia; dormir passa o dia. Junte as moedas antes de a estação acabar. Mouse, ou setas e ação.",
+  "origem": "biblioteca_v2:fazenda",
+  "exemploBase": "fazenda",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "fazenda",
+    "config": {
+      "semente": 1,
+      "dias": 14,
+      "energia": 22,
+      "ouro": 25,
+      "meta": 200,
+      "chuva": 0.2
+    }
+  },
+  "dificuldadeBase": "normal"
+}

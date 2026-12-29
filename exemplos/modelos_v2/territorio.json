@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-territorio",
+  "nome": "Tinta no Papel",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Saia da sua cor, faça a volta e feche: tudo que ficou dentro vira seu. Corte a linha dos rivais e não deixe cortarem a sua. Setas ou mouse.",
+  "origem": "biblioteca_v2:territorio",
+  "exemploBase": "territorio",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "territorio",
+    "config": {
+      "semente": 2,
+      "rivais": 3,
+      "meta": 28,
+      "erro": 0.75
+    }
+  },
+  "dificuldadeBase": "normal"
+}

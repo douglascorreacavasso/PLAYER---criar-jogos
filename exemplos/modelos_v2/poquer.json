@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-poquer",
+  "nome": "Mão de Ouro",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Escolha até 5 cartas e jogue a combinação: fichas vezes multiplicador. Alcance o alvo da mesa em 4 mãos, troque cartas ruins e ganhe um amuleto a cada mesa.",
+  "origem": "biblioteca_v2:poquer",
+  "exemploBase": "poquer",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "poquer",
+    "config": {
+      "semente": 1,
+      "rodadas": 5,
+      "meta": 150,
+      "cresce": 1.45,
+      "trocas": 3
+    }
+  },
+  "dificuldadeBase": "normal"
+}

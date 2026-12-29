@@ -1,0 +1,40 @@
+{
+  "versao": 1,
+  "id": "base-cozinha",
+  "nome": "Cantina do Trovão",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Pegue o ingrediente, corte, cozinhe, monte no prato e entregue antes de o cliente cansar. Clique no lugar para ir até lá e usar, ou setas e ação.",
+  "origem": "biblioteca_v2:cozinha",
+  "exemploBase": "cozinha",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "cozinha",
+    "config": {
+      "semente": 1,
+      "meta": 6,
+      "tempo": 120,
+      "paciencia": 48,
+      "cada": 13,
+      "pratos": 3,
+      "folga": 2
+    }
+  },
+  "dificuldadeBase": "normal"
+}

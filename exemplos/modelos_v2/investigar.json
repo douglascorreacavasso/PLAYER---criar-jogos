@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-investigar",
+  "nome": "Quem Apagou o Farol",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Clique nas pessoas e nas coisas para juntar as pistas. Depois descubra onde cada um estava e o que levava, e acuse quem estava no lugar do crime. Só há uma resposta. Mouse, ou setas e ação.",
+  "origem": "biblioteca_v2:investigar",
+  "exemploBase": "investigar",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "investigar",
+    "config": {
+      "semente": 1,
+      "duras": 0,
+      "erros": 2,
+      "tempo": 420
+    }
+  },
+  "dificuldadeBase": "normal"
+}

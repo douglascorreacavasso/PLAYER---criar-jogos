@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-chefe",
+  "nome": "Guardião do Sino",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Aprenda os golpes do guardião. O vermelho no chão mostra onde vai pegar: role para atravessar e bata quando ele cansar. Setas andam, ação ou clique bate, pulo rola, baixo bebe a poção.",
+  "origem": "biblioteca_v2:chefe",
+  "exemploBase": "chefe",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "chefe",
+    "config": {
+      "semente": 1,
+      "vidaChefe": 620,
+      "pocoes": 3,
+      "forca": 1,
+      "ritmo": 1,
+      "ondas": 0
+    }
+  },
+  "dificuldadeBase": "normal"
+}

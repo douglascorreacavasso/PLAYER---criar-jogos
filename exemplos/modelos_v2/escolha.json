@@ -1,0 +1,37 @@
+{
+  "versao": 1,
+  "id": "base-escolha",
+  "nome": "Feira dos Espíritos",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Pegue uma carta e passe o resto ao vizinho. Pares, trios, escadas e lentes valem pontos juntos. Faça a feira que mais pontua.",
+  "origem": "biblioteca_v2:escolha",
+  "exemploBase": "escolha",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "escolha",
+    "config": {
+      "semente": 1,
+      "rivais": 3,
+      "rodadas": 3,
+      "erro": 0.35
+    }
+  },
+  "dificuldadeBase": "normal"
+}
