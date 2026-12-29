@@ -1,0 +1,36 @@
+{
+  "versao": 1,
+  "id": "base-bichinho",
+  "nome": "Meu bichinho",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → escolhem o cuidado, X faz. Não deixe nenhuma barra zerar. Bem cuidado, ele cresce e chega ao último dia.",
+  "origem": "biblioteca_v2:bichinho",
+  "exemploBase": "bichinho",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "bichinho",
+    "config": {
+      "semente": 1,
+      "dias": 5,
+      "pressa": 1
+    }
+  },
+  "dificuldadeBase": "normal"
+}

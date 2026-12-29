@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-sobreviver-dificil",
+  "nome": "Noites na ilha — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas andam. X colhe madeira, pedra e frutas, e também ataca. Espaço monta: fogueira, espada ou cerca, conforme o que você tem. As feras fogem do fogo. Aguente todas as noites.",
+  "origem": "biblioteca_v2:sobreviver",
+  "exemploBase": "sobreviver",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "sobreviver",
+    "config": {
+      "semente": 1,
+      "noites": 5,
+      "feras": 5,
+      "vida": 100,
+      "dia": 20
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

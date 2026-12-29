@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-trincas-facil",
+  "nome": "Jardim das trincas — facil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas movem a mira. X segura a peça e uma seta troca com a vizinha. Junte três ou mais iguais. Quedas em cadeia valem mais.",
+  "origem": "biblioteca_v2:trincas",
+  "exemploBase": "trincas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "trincas",
+    "config": {
+      "semente": 1,
+      "lado": 8,
+      "cores": 5,
+      "jogadas": 30,
+      "meta": 1200
+    }
+  },
+  "dificuldadeBase": "facil"
+}

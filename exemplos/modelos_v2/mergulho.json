@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-mergulho",
+  "nome": "Tesouro no fundo",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas nadam. Leve os tesouros até o barco, poucos por vez, e volte para respirar antes do ar acabar. Bolhas dão ar. X solta tinta e espanta os tubarões.",
+  "origem": "biblioteca_v2:mergulho",
+  "exemploBase": "mergulho",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "mergulho",
+    "config": {
+      "semente": 1,
+      "tesouros": 5,
+      "tubaroes": 3,
+      "ar": 34,
+      "fundura": 950,
+      "vidas": 3
+    }
+  },
+  "dificuldadeBase": "normal"
+}

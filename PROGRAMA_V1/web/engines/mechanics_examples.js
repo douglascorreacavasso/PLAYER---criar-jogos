@@ -10,9 +10,13 @@ const defs={
  caixas:{dim:'2d',name:'Depósito de caixas',help:'Setas movem. Empurre (não puxe) cada caixa até um alvo; caixas e paredes são sólidas.',defaults:{map:['#######','#.....#','#.P...#','#.B.G.#','#.B.G.#','#.....#','#######'],limit:100}}
 };
 
+// jogos de regra própria (arcade_*.js) entram na mesma lista; sem eles, este motor funciona sozinho
+const X=(()=>{try{return typeof module==='object'&&module.exports?(require('./arcade_acao.js'),require('./arcade_mente.js'),require('./arcade_mundo.js')):G.PlayerArcade;}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;return null;}})()||{ORDEM:[],tem:()=>false};
+for(const id of X.ORDEM)defs[id]=X.TIPOS[id].defs;
 const difficulties=['facil','normal','dificil'];
 function variant(type,difficulty='normal'){
  if(!Object.prototype.hasOwnProperty.call(defs,type)||!difficulties.includes(difficulty))throw Error('Variação inválida');
+ if(X.tem(type))return X.variar(type,difficulty);
  const c=copy(defs[type].defaults);
  if(difficulty==='normal')return c;
  const easy=difficulty==='facil';
@@ -28,6 +32,7 @@ function variant(type,difficulty='normal'){
 }
 function validate(type,c){
  if(!Object.prototype.hasOwnProperty.call(defs,type)||!c||typeof c!=='object'||Array.isArray(c))throw Error('Modelo de mecânica inválido');
+ if(X.tem(type))return X.validar(type,copy(c));
  const fail=()=>{throw Error('Parâmetros inválidos para '+type);};
  switch(type){
  case 'linha':if(!int(c.length,8,40)||!Array.isArray(c.coins)||c.coins.length>10||new Set(c.coins).size!==c.coins.length||c.coins.some(x=>!int(x,1,c.length-2))||!int(c.gate,1,c.length-2)||!int(c.period,2,8)||!int(c.limit,c.length,200))fail();if(c.guards!==undefined&&(!Array.isArray(c.guards)||c.guards.length>6||c.guards.some(g=>!g||!int(g.a,1,c.length-2)||!int(g.b,g.a,c.length-2)||!int(g.f===undefined?0:g.f,0,80))))fail();if(c.shelters!==undefined&&(!Array.isArray(c.shelters)||c.shelters.length>12||c.shelters.some(x=>!int(x,1,c.length-2))))fail();break;
@@ -43,8 +48,11 @@ function validate(type,c){
 const guardaEm=(g,t)=>{const n=g.b-g.a;if(n<=0)return g.a;const k=(t+(g.f||0))%(2*n);return g.a+(k<=n?k:2*n-k);};
 const COR=/^#[0-9a-f]{6}$/i;
 // jogo de várias fases da mesma mecânica: confere e copia só o que é conhecido
-function sequencia(m){const limpa=q=>{const r={type:m.type,config:validate(m.type,q.config)};if(typeof q.nome==='string')r.nome=q.nome.slice(0,80);if(q.tema&&typeof q.tema==='object'){r.tema={};for(const k of ['fundo','fundo2','trilha','heroi','guarda','moeda'])if(COR.test(q.tema[k]||''))r.tema[k]=q.tema[k];}return r;},r=limpa(m);if(m.proximas!==undefined){if(!Array.isArray(m.proximas)||m.proximas.length>11)throw Error('Sequência de fases inválida');r.proximas=m.proximas.map(q=>{const {type,...o}=limpa(q);return o;});}if(typeof m.historia==='string')r.historia=m.historia.slice(0,500);return r;}
+const FIG=/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/;
+function limpaArte(a){const r={};if(a&&typeof a==='object')for(const quem of ['heroi','vilao','morador']){if(!a[quem]||typeof a[quem]!=='object')continue;const o={};for(const pose of ['parado','andar','pulo','dano']){const l=a[quem][pose];if(Array.isArray(l)&&l.length&&l.length<=8&&l.every(x=>typeof x==='string'&&x.length<400000&&FIG.test(x)))o[pose]=[...l];}if(o.parado)r[quem]=o;}return Object.keys(r).length?r:null;}
+function sequencia(m){const limpa=q=>{const tipo=q.type||m.type,r={type:tipo,config:validate(tipo,q.config)};if(typeof q.nome==='string')r.nome=q.nome.slice(0,80);if(q.tema&&typeof q.tema==='object'){r.tema={};for(const k of ['fundo','fundo2','trilha','heroi','guarda','moeda','chao','bloco','inimigo','item','extra','texto'])if(COR.test(q.tema[k]||''))r.tema[k]=q.tema[k];}return r;},r=limpa(m);if(m.proximas!==undefined){if(!Array.isArray(m.proximas)||m.proximas.length>11)throw Error('Sequência de fases inválida');r.proximas=m.proximas.map(q=>{const {type,...o}=limpa(q);if(type!==m.type)o.type=type;return o;});}const arte=limpaArte(m.arte);if(arte)r.arte=arte;if(typeof m.historia==='string')r.historia=m.historia.slice(0,500);return r;}
 function create(type,config){
+ if(X.tem(type))return X.criar(type,validate(type,config));
  const c=validate(type,config),s={t:0,pausa:false,fim:null,pontos:0,vidas:1,moedas:0},prev={};const end=(win,motivo)=>{if(!s.fim)s.fim={venceu:win,motivo,t:s.t,pontos:s.pontos,vidas:win?1:0,moedas:s.moedas};};
  if(type==='linha')Object.assign(s,{x:0,turn:0,coins:[],gateOpen:false});
  if(type==='voo')Object.assign(s,{x:65,y:225,vy:0,passed:0});

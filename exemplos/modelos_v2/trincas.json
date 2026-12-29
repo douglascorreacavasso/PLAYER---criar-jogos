@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-trincas",
+  "nome": "Jardim das trincas",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas movem a mira. X segura a peça e uma seta troca com a vizinha. Junte três ou mais iguais. Quedas em cadeia valem mais.",
+  "origem": "biblioteca_v2:trincas",
+  "exemploBase": "trincas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "trincas",
+    "config": {
+      "semente": 1,
+      "lado": 8,
+      "cores": 6,
+      "jogadas": 26,
+      "meta": 1500
+    }
+  },
+  "dificuldadeBase": "normal"
+}

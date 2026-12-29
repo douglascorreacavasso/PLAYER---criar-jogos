@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-tijolos-dificil",
+  "nome": "Muralha de cristal — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → movem a base, X ou Espaço solta a bola. Quebre todos os tijolos. Os blocos especiais soltam ajuda.",
+  "origem": "biblioteca_v2:tijolos",
+  "exemploBase": "tijolos",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "tijolos",
+    "config": {
+      "semente": 1,
+      "linhas": 7,
+      "colunas": 12,
+      "veloc": 310,
+      "base": 92,
+      "vidas": 3
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

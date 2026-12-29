@@ -1,0 +1,38 @@
+{
+  "versao": 1,
+  "id": "base-ritmo-dificil",
+  "nome": "Pulso no alvo — dificil",
+  "genero": "mecanica",
+  "dimensao": "1d",
+  "historia": "A luz corre na linha. Aperte X quando ela passar dentro da faixa clara. A faixa muda de lugar e encolhe a cada acerto.",
+  "origem": "biblioteca_v2:ritmo",
+  "exemploBase": "ritmo",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "ritmo",
+    "config": {
+      "semente": 1,
+      "acertos": 18,
+      "veloc": 430,
+      "faixa": 72,
+      "erros": 3
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

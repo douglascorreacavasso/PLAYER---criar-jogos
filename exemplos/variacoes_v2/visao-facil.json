@@ -1,0 +1,51 @@
+{
+  "versao": 1,
+  "id": "base-visao-facil",
+  "nome": "Porão em primeira pessoa — facil",
+  "genero": "mecanica",
+  "dimensao": "3d",
+  "historia": "↑ ↓ andam, ← → viram, X atira, Espaço dá um passo de lado. Ache a chave e depois a saída. O mapa pequeno mostra por onde você já passou.",
+  "origem": "biblioteca_v2:visao",
+  "exemploBase": "visao",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "visao",
+    "config": {
+      "semente": 1,
+      "vida": 160,
+      "balas": 40,
+      "forca": 8,
+      "veloc": 1.1,
+      "mapa": [
+        "###########",
+        "#P..#....M#",
+        "#.#.#.###.#",
+        "#.#...#...#",
+        "#.#####.#.#",
+        "#...M...#.#",
+        "###.#####.#",
+        "#...#..o..#",
+        "#.###.###.#",
+        "#..K#....F#",
+        "###########"
+      ]
+    }
+  },
+  "dificuldadeBase": "facil"
+}

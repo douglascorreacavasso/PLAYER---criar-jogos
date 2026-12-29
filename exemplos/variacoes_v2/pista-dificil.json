@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-pista-dificil",
+  "nome": "Pista da serra — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → trocam de lado, ↑ acelera, ↓ freia. Desvie dos carros, pegue moedas e chegue antes do tempo acabar.",
+  "origem": "biblioteca_v2:pista",
+  "exemploBase": "pista",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "pista",
+    "config": {
+      "semente": 1,
+      "distancia": 3400,
+      "tempo": 66,
+      "transito": 44,
+      "velMax": 70,
+      "vidas": 3
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

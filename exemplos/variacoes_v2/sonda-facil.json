@@ -1,0 +1,47 @@
+{
+  "versao": 1,
+  "id": "base-sonda-facil",
+  "nome": "Sonda entre planetas — facil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → miram, ↑ ↓ mudam a força, X lança a sonda do planeta azul. A gravidade do sol e dos planetas curva o caminho. Visite todos os planetas marcados.",
+  "origem": "biblioteca_v2:sonda",
+  "exemploBase": "sonda",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "sonda",
+    "config": {
+      "semente": 1,
+      "planetas": 4,
+      "alvos": 2,
+      "sondas": 10,
+      "gravidade": 260000,
+      "giro": 0.6,
+      "fases": [
+        0.4,
+        2.1,
+        4,
+        5.3,
+        1.2,
+        3.4
+      ]
+    }
+  },
+  "dificuldadeBase": "facil"
+}

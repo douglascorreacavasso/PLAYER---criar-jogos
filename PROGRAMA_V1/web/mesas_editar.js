@@ -89,11 +89,12 @@
       cv.addEventListener('pointerup', e => { if (des && ['linha', 'ret', 'circulo', 'degrade'].includes(px.ferr)) aplicar(ini, cel(e), true); des = false; });
       box.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'z') desfazerPx(); if (e.ctrlKey && e.key === 'y') refazerPx(); });
       novoDesenho(App.config.pixelTamanho || 32);
-      setInterval(animarPrevia, 60);
+      setInterval(animarPrevia, 60); window.PlayerVoxelMesa?.abas(box);
     },
+    abrir() { window.PlayerVoxelMesa?.aoAbrir(); },
   });
   function novoDesenho(n) { px = Object.assign(px || {}, { n, quadros: [Array(n * n).fill(null)], q: 0, ferr: (px && px.ferr) || 'lapis', hist: App.Historico(), t0: performance.now() }); desenharQuadros(); desenharPx(); }
-  App.pixelTamanho = () => px ? px.n : 32; App.pixelPor = l => { guardarPx(); px.quadros = l; px.q = 0; desenharQuadros(); desenharPx(); }; App.pixelVoltar = () => desfazerPx();
+  App.pixelTamanho = () => px ? px.n : 32; App.pixelAtual = () => px ? { n: px.n, q: px.quadros[px.q] } : null; App.pixelPor = l => { guardarPx(); px.quadros = l; px.q = 0; desenharQuadros(); desenharPx(); }; App.pixelVoltar = () => desfazerPx();
   const qAtual = () => px.quadros[px.q];
   function guardarPx() { px.hist.guardar({ quadros: px.quadros, q: px.q }); }
   function desfazerPx() { const v = px.hist.desfazer({ quadros: px.quadros, q: px.q }); if (v) { px.quadros = v.quadros; px.q = Math.min(v.q, v.quadros.length - 1); desenharQuadros(); desenharPx(); } }

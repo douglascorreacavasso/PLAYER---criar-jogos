@@ -1,0 +1,51 @@
+{
+  "versao": 1,
+  "id": "base-masmorra",
+  "nome": "Masmorra esquecida",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas andam uma casa por vez; ande contra o monstro para atacar. X bebe poção, Espaço espera. Ache a chave, abra a saída. O escuro só some por onde você passa.",
+  "origem": "biblioteca_v2:masmorra",
+  "exemploBase": "masmorra",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "masmorra",
+    "config": {
+      "semente": 1,
+      "vida": 30,
+      "ataque": 5,
+      "monstro": 10,
+      "forca": 4,
+      "mapa": [
+        "#################",
+        "#P....#.....#..o#",
+        "#.....#..M..#...#",
+        "#..o........#.M.#",
+        "#.....#.....#...#",
+        "###.#####.####.##",
+        "#.....#.........#",
+        "#..M..#..G..#...#",
+        "#...........#.M.#",
+        "#..K..#.....#..F#",
+        "#################"
+      ]
+    }
+  },
+  "dificuldadeBase": "normal"
+}

@@ -1,7 +1,10 @@
 'use strict';
 const M=require('../web/engines/mechanics_examples.js'),C=require('../web/engines/example_catalog.js'),assert=require('node:assert/strict');let n=0,won=0;
 const ok=(v,m)=>{assert.ok(v,m);n++;},tap=(g,k)=>{g.step({[k]:true});g.step({});};
-for(const type of Object.keys(M.defs))for(const difficulty of M.difficulties){
+const antigas=['linha','voo','lancamento','engrenagens','misterio','caixas'];
+// os jogos novos são vencidos pelo próprio robô, com as mesmas teclas de uma pessoa
+const A=require('../web/engines/arcade_base.js');for(const type of A.ORDEM)for(const difficulty of M.difficulties){const c=M.variant(type,difficulty),t=A.provar(type,c);ok(t.ok,type+' '+difficulty+': '+t.motivo);ok(JSON.stringify(M.variant(type,difficulty))===JSON.stringify(c));const a=M.create(type,c),b=M.create(type,c);for(let i=0;i<300;i++){const e={dir:i%7<3,acao:i%5===0,cima:i%11<4};a.step(e);b.step(e);}ok(JSON.stringify(a.state)===JSON.stringify(b.state),type+' repetível');let ruim=false;try{M.validate(type,{...c,inventado:1});}catch(e){ruim=true;}ok(ruim,type+' recusa campo desconhecido');}
+for(const type of antigas)for(const difficulty of M.difficulties){
  const config=M.variant(type,difficulty),original=JSON.stringify(config),g=M.create(type,config),s=g.state;
  if(type==='linha'){for(let i=0;i<config.limit&&!s.fim;i++)tap(g,'dir');ok(s.coins.length===config.coins.length);}
  if(type==='voo'){for(let i=0;i<1800&&!s.fim;i++){const q=config.gates.find(q=>s.x-10<q.x+30),y=q?q.y:225;g.step({pulo:s.y>y+12&&s.vy>20&&i%2===0});}ok(s.passed===config.gates.length,type+difficulty);}

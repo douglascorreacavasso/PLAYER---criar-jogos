@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-pecas",
+  "nome": "Pedreiro do céu",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → movem a peça, ↑ gira, ↓ desce rápido, Espaço solta de uma vez. Complete linhas para limpar o muro.",
+  "origem": "biblioteca_v2:pecas",
+  "exemploBase": "pecas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "pecas",
+    "config": {
+      "semente": 1,
+      "linhas": 15,
+      "largura": 10,
+      "altura": 18,
+      "queda": 0.7,
+      "formas": 7
+    }
+  },
+  "dificuldadeBase": "normal"
+}

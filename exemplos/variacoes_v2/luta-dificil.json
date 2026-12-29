@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-luta-dificil",
+  "nome": "Arena dos rivais — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → andam. X soco, ↑ chute, Espaço pula, segure ↓ para defender. Com a energia cheia, ↓ e X soltam o golpe especial. Vence quem ganhar dois assaltos.",
+  "origem": "biblioteca_v2:luta",
+  "exemploBase": "luta",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "luta",
+    "config": {
+      "semente": 1,
+      "assaltos": 2,
+      "tempo": 60,
+      "vida": 100,
+      "esperteza": 8,
+      "forca": 12
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

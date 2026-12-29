@@ -6,7 +6,7 @@
   const { h, $, $$ } = App;
   const FONTES = {
     P: { nome: 'Já era do PLAYER', cor: '#93a3bd' }, N: { nome: 'Ideia nova', cor: '#ff7ab8' }, C: { nome: 'Criatividade do PLAYER', cor: '#ffcf4a' },
-    G: { nome: 'GDevelop', cor: '#a78bfa' }, O: { nome: 'Godot', cor: '#4cc3ff' }, B: { nome: 'Buildbox', cor: '#ff9a4d' }, S: { nome: 'Studio Games', cor: '#6fd68a' }, K: { nome: 'Blockbench', cor: '#5fe0d0' },
+    G: { nome: 'GDevelop', cor: '#a78bfa' }, O: { nome: 'Godot', cor: '#4cc3ff' }, B: { nome: 'Buildbox', cor: '#ff9a4d' }, S: { nome: 'Studio Games', cor: '#6fd68a' }, K: { nome: 'Blockbench', cor: '#5fe0d0' }, V: { nome: 'VoxEdit', cor: '#ffe14d' },
   };
   // [seletor, fonte, o que é, de onde exatamente, marcar todos os iguais]
   const ITENS = {
@@ -49,9 +49,27 @@
       ['#m3d-duplicar', 'O', 'Duplicar', 'Godot: duplicar nó.'], ['#m3d-escada', 'N', 'Fazer escada', 'Cinco degraus que dão para subir, a partir da peça escolhida.'], ['#m3d-jogar', 'S', 'Testar sem mudar o jogo', 'Studio Games: Modo teste.'],
       ['#m3d-add, #m3d-tirar, #m3d-desfazer, #m3d-aplicar', 'P', 'Criar, tirar, desfazer e aplicar', '', 1], ['#m3d-studio', 'P', 'Troca com o Studio Games'], ['pre', 'P', 'Conferência do mundo'],
     ],
+    banco_ideias: [
+      ['.cab', 'N', 'Banco de ideias', 'Você pediu: mais jogos na base, para o PLAYER criar com variedade.'], ['#bi-lista', 'N', 'Vinte e seis tipos novos', 'Regras escritas do zero, depois de estudar os tipos das imagens que você mandou.'], ['#bi-receitas', 'C', 'Histórias em capítulos', 'Vinte e quatro misturas de tipos.'],
+      ['#bi-refs', 'N', 'Suas referências do Pinterest', 'Só as cores e medidas entram. As imagens ficam na sua pasta.'], ['#bi-pasta', 'N', 'Ligar a pasta das imagens'], ['#bi-base', 'N', 'Consulta a uma base aberta', 'Wikidata, livre e sem senha.'],
+    ],
+    biblioteca_modelos: [
+      ['#mesa-biblioteca_modelos > h2', 'P', 'Biblioteca de jogos-base'], ['[data-example-filter]', 'P', 'Filtro por dimensão'], ['[data-example-grupo]', 'N', 'Filtro por grupo'], ['[data-example-list]', 'N', 'De 12 para 38 jogos-base', 'Os 12 primeiros já existiam. Os 26 novos têm regras escritas do zero.'],
+    ],
+    voxel_anima: [
+      ['.cab', 'N', 'Animar blocos', 'Você pediu: a mesa do segundo programa, onde o boneco 3D entrava para ser animado.'], ['#va-topo', 'C', 'PLAYER cria o movimento', 'Muda força, ritmo e atraso até ficar outro.'], ['#va-movs', 'V', 'Lista de movimentos', 'VoxEdit: lista de animações do Animator.'], ['#va-prontos', 'N', 'Doze movimentos prontos', 'Montados para as partes do seu boneco.'], ['#va-uso', 'N', 'Usar no jogo'],
+      ['#va-modos', 'V', 'Girar e mover na cena', 'VoxEdit: manipuladores do Animator.'], ['#va-m-puxar', 'K', 'Puxar a mão ou o pé', 'Blockbench: cinemática inversa. O cálculo é nosso.'], ['#va-canvas', 'V', 'Boneco com esqueleto', 'VoxEdit: rig por nós. O osso é a própria parte.'], ['#va-barra', 'V', 'Tocar, marcar e curva', 'VoxEdit: controles da linha do tempo.'], ['#va-colesp', 'N', 'Colar a pose virada'], ['#va-tempo', 'V', 'Linha do tempo por parte', 'VoxEdit: linha do tempo de 24 quadros por segundo.'],
+      ['#va-psec', 'V', 'Árvore de partes', 'VoxEdit: hierarquia de nós.'], ['#va-insp', 'V', 'Giro, lugar e eixo em números', 'VoxEdit: inspetor de nós.'], ['#va-levar', 'N', 'GIF, folha de quadros e mundo 3D'],
+    ],
     pixel: [
       ['.cab', 'P', 'Mesa Pixel'], ['#px-f-circulo', 'K', 'Formas: círculo', 'Blockbench: ferramenta de formas, no modo Pintar.'], ['#px-f-degrade', 'K', 'Degradê', 'Blockbench: ferramenta de degradê. Em faixas de pixel, do nosso jeito.'],
       ['#px-f-trocar', 'N', 'Trocar uma cor em todos os quadros'], ['#px-usadas', 'K', 'Cores do desenho', 'Blockbench: aba Palette.'], ['#px-na-fase', 'N', 'O desenho dentro do seu jogo', 'No tamanho e no cenário da fase aberta.'],
+      ['#px-abas', 'N', 'O mesmo desenho em 1D, 2D e 3D', 'Você pediu. Um modo leva para o outro.'],
+      ['#l1-ferr', 'P', 'Ferramentas de pintar', 'As da Mesa Pixel, agora em uma linha.'], ['#l1-mexer', 'N', 'Empurrar, virar e espelhar a linha'], ['#l1-prontos', 'C', 'PLAYER cria o movimento da linha'], ['#l1-canvas', 'N', 'Quadros no tempo', 'A linha em cima e o tempo descendo.'], ['#l1-levar', 'N', 'Levar a linha para 2D e 3D', 'Em 3D a linha gira e vira peça redonda.'],
+      ['#vx-topo', 'C', 'PLAYER cria um boneco de blocos', 'Já cortado em partes e com movimentos.'], ['#vx-modos', 'V', 'Modos criar, pintar, apagar e selecionar', 'VoxEdit: barra de modos do Modeler.'], ['#vx-ferr', 'V', 'Formas, face, balde, conta-gotas e eixo', 'VoxEdit: ferramentas do Modeler. Cone e pedaço solto são nossos.'], ['#vx-altura', 'N', 'Altura da forma'], ['#vx-espelho', 'V', 'Espelho nos três eixos', 'VoxEdit: Mirror.'],
+      ['#vx-sel', 'V', 'Copiar, cortar, colar e inverter', 'VoxEdit: seleção de voxels.'], ['#vx-parte-sel', 'N', 'Virar parte', 'Você pediu: recortar blocos inteiros e animar o pedaço.'], ['#vx-vistas', 'V', 'Vistas e janelas ao mesmo tempo', 'VoxEdit: uma, duas ou quatro vistas.'], ['#vx-so', 'N', 'Só esta parte'],
+      ['#vx-cores', 'V', 'Paleta e troca de cor', 'VoxEdit: Color Palette.'], ['#vx-luz', 'V', 'Cor que brilha', 'VoxEdit: Emissive.'], ['#vx-psec', 'V', 'Lista de partes', 'VoxEdit: lista de modelos, com olho e cadeado.'], ['#vx-separar', 'N', 'Separar sozinho', 'Acha cabeça, braços e pernas pela forma.'], ['#vx-forma', 'V', 'Tamanho, girar, virar e aparar', 'VoxEdit: Resize, Rotate, Flip e Trim.'],
+      ['#vx-uso', 'N', 'Usar no jogo 2D ou 3D'], ['#vx-trocas', 'V', 'Trazer e levar .vox', 'VoxEdit: importar e exportar .vox. A conversa com o desenho 2D é nossa.'],
       ['#px-f-lapis, #px-f-borracha, #px-f-balde, #px-f-conta, #px-f-linha, #px-f-ret, #px-f-espelho', 'P', 'Ferramentas de pintar', '', 1], ['#px-canvas', 'P', 'Prancheta'], ['#px-quadros', 'P', 'Quadros'], ['#px-previa', 'P', 'Prévia animada'], ['#px-usar', 'P', 'Usar no jogo'],
     ],
     mapa_jogo: [

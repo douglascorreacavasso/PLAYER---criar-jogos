@@ -1,0 +1,51 @@
+{
+  "versao": 1,
+  "id": "base-visao-dificil",
+  "nome": "Porão em primeira pessoa — dificil",
+  "genero": "mecanica",
+  "dimensao": "3d",
+  "historia": "↑ ↓ andam, ← → viram, X atira, Espaço dá um passo de lado. Ache a chave e depois a saída. O mapa pequeno mostra por onde você já passou.",
+  "origem": "biblioteca_v2:visao",
+  "exemploBase": "visao",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "visao",
+    "config": {
+      "semente": 1,
+      "vida": 80,
+      "balas": 16,
+      "forca": 16,
+      "veloc": 1.4,
+      "mapa": [
+        "###########",
+        "#P..#....M#",
+        "#.#.#.###.#",
+        "#.#...#...#",
+        "#.#####.#.#",
+        "#...M...#.#",
+        "###.#####.#",
+        "#...#..o..#",
+        "#.###.###.#",
+        "#..K#....F#",
+        "###########"
+      ]
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "id": "base-horda-dificil",
+  "nome": "Noite da horda — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas andam. Segure X para atirar no mais próximo. Espaço dá um salto de fuga. Aguente todas as ondas.",
+  "origem": "biblioteca_v2:horda",
+  "exemploBase": "horda",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "horda",
+    "config": {
+      "semente": 1,
+      "ondas": 6,
+      "quantos": 9,
+      "veloc": 58,
+      "vida": 90,
+      "pente": 12
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

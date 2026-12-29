@@ -1,0 +1,122 @@
+{
+  "versao": 1,
+  "id": "base-perguntas-dificil",
+  "nome": "Desafio do sábio — dificil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas escolhem a resposta, X confirma. Responda antes do tempo acabar. As perguntas podem ser trocadas no editor.",
+  "origem": "biblioteca_v2:perguntas",
+  "exemploBase": "perguntas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "perguntas",
+    "config": {
+      "semente": 1,
+      "perguntas": [
+        [
+          "Qual animal é um mamífero que voa?",
+          "Morcego",
+          "Pinguim",
+          "Galinha",
+          "Borboleta"
+        ],
+        [
+          "Quanto é 7 vezes 8?",
+          "56",
+          "54",
+          "48",
+          "64"
+        ],
+        [
+          "Qual é o maior oceano da Terra?",
+          "Pacífico",
+          "Atlântico",
+          "Índico",
+          "Ártico"
+        ],
+        [
+          "A água ferve a quantos graus no nível do mar?",
+          "100 °C",
+          "80 °C",
+          "120 °C",
+          "50 °C"
+        ],
+        [
+          "Qual destes é um instrumento de cordas?",
+          "Violão",
+          "Flauta",
+          "Tambor",
+          "Trompete"
+        ],
+        [
+          "Quantos minutos há em duas horas?",
+          "120",
+          "100",
+          "90",
+          "140"
+        ],
+        [
+          "O que as plantas usam para fazer seu alimento?",
+          "Luz do sol",
+          "Areia",
+          "Vento",
+          "Barulho"
+        ],
+        [
+          "Qual é a capital do Brasil?",
+          "Brasília",
+          "Rio de Janeiro",
+          "São Paulo",
+          "Salvador"
+        ],
+        [
+          "Quantas patas tem uma aranha?",
+          "8",
+          "6",
+          "10",
+          "4"
+        ],
+        [
+          "Qual cor surge de azul com amarelo?",
+          "Verde",
+          "Roxo",
+          "Laranja",
+          "Marrom"
+        ],
+        [
+          "Qual gás precisamos para respirar?",
+          "Oxigênio",
+          "Hélio",
+          "Neônio",
+          "Hidrogênio"
+        ],
+        [
+          "Quanto é a metade de 90?",
+          "45",
+          "40",
+          "50",
+          "35"
+        ]
+      ],
+      "tempo": 9,
+      "vidas": 2
+    }
+  },
+  "dificuldadeBase": "dificil"
+}

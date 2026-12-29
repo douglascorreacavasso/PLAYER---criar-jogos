@@ -1,0 +1,72 @@
+{
+  "versao": 1,
+  "id": "base-torres-facil",
+  "nome": "Guardiões do vale — facil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "Setas escolhem o lugar, Espaço troca a torre, X constrói ou melhora. As ondas vêm sozinhas pelo caminho. Não deixe passar ninguém.",
+  "origem": "biblioteca_v2:torres",
+  "exemploBase": "torres",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "torres",
+    "config": {
+      "semente": 1,
+      "ondas": 4,
+      "vidas": 15,
+      "moedas": 220,
+      "forca": 0.8,
+      "caminho": [
+        [
+          0,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    }
+  },
+  "dificuldadeBase": "facil"
+}

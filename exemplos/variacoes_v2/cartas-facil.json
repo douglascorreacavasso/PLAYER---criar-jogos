@@ -1,0 +1,49 @@
+{
+  "versao": 1,
+  "id": "base-cartas-facil",
+  "nome": "Duelo dos elementos — facil",
+  "genero": "mecanica",
+  "dimensao": "2d",
+  "historia": "← → escolhem a carta, X joga, Espaço passa a vez. Água vence fogo, fogo vence terra, terra vence ar, ar vence água: vantagem dá dano dobrado. Dois elementos seguidos diferentes criam uma combinação.",
+  "origem": "biblioteca_v2:cartas",
+  "exemploBase": "cartas",
+  "tile": 24,
+  "fases": [],
+  "faseAtual": 0,
+  "cores": {},
+  "fisica": {},
+  "regras": {
+    "vidas": 3,
+    "meta": {
+      "tipo": "chegada"
+    }
+  },
+  "hud": {},
+  "sons": {
+    "ligado": false
+  },
+  "blocos": [],
+  "sprites": {},
+  "mechanics": {
+    "type": "cartas",
+    "config": {
+      "semente": 1,
+      "vida": 65,
+      "rival": 45,
+      "forca": 5,
+      "baralho": [
+        "fagulha",
+        "chuva",
+        "gota",
+        "onda",
+        "raiz",
+        "muro",
+        "rajada",
+        "raio",
+        "cura",
+        "sombra"
+      ]
+    }
+  },
+  "dificuldadeBase": "facil"
+}
