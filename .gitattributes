@@ -9,3 +9,6 @@ PROGRAMA_V1/servidor.py	-text
 PROGRAMA_V1/web/engines/cain_game_creative.js	-text
 PROGRAMA_V1/web/perfis_jogo_mesa.js	-text
 packaging/player.iss	-text
+
+# Preserve exact MOTRIZ specialist source bytes
+PROGRAMA_V1/visual_motriz/*.py -text

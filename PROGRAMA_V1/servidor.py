@@ -17,6 +17,7 @@ from game_profile_store import GameProfileStore
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from player_version import TAG
 import update_service
+import visual_material_service
 import threading
 import shutil
 import subprocess
@@ -172,6 +173,9 @@ class Tratador(BaseHTTPRequestHandler):
             return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
 
     def _dispatch(self, rota, b):
+        if rota == "/api/player/visual/material":
+            try: return self._json({"ok": True, "result": visual_material_service.propose(b)})
+            except (ValueError, TypeError): raise StoreError("Pedido visual inválido ou recusado",400)
         if rota == "/api/player/cain_r24/gerar":
             expected_host = "127.0.0.1:" + str(self.server.server_port)
             origin = self.headers.get("Origin")

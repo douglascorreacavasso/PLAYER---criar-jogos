@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "name": "jardim",
+      "score": {
+        "baseline": 0.938027,
+        "selected": 0.938027,
+        "candidates": 7
+      },
+      "scope": "albedo procedural original; métricas de cor e perfil heurístico, sem arte certificada ou material físico",
+      "mae_reference": 0,
+      "mae_native_preset": 30.462890625,
+      "renderSHA256": "80740418eb1c911ddc66358565bb8530958e8df29133899f334db91d0464980d",
+      "recipe_roundtrip": true
+    },
+    {
+      "name": "tecido",
+      "score": {
+        "baseline": 0.852861,
+        "selected": 0.870483,
+        "candidates": 7
+      },
+      "scope": "albedo procedural original; métricas de cor e perfil heurístico, sem arte certificada ou material físico",
+      "mae_reference": 0,
+      "mae_native_preset": 49.079671223958336,
+      "renderSHA256": "b9eb98611d4d5311fa7d24d212445b357237523942406ccd3a1958c8a7e0999c",
+      "recipe_roundtrip": true
+    },
+    {
+      "name": "decoracao",
+      "score": {
+        "baseline": 0.931359,
+        "selected": 0.951413,
+        "candidates": 7
+      },
+      "scope": "albedo procedural original; métricas de cor e perfil heurístico, sem arte certificada ou material físico",
+      "mae_reference": 0,
+      "mae_native_preset": 67.130126953125,
+      "renderSHA256": "c0bf0e2533948c2f7bbac461cd76d3d952f6730980e6a90272d677859fa027d3",
+      "recipe_roundtrip": true
+    }
+  ],
+  "negative_http": true,
+  "no_preview_saves": true
+}
