@@ -2,9 +2,9 @@
 'use strict';
 (function (G) {
   const lista = [
-    { id: 'comecar', nome: 'Começar', desc: 'Da ideia ao primeiro jogo.', mesas: ['historia', 'cain_historia', 'desenhar', 'biblioteca_modelos', 'exemplos', 'perfis_jogo'] },
+    { id: 'comecar', nome: 'Começar', desc: 'Da ideia ao primeiro jogo.', mesas: ['historia', 'cain_historia', 'biblioteca_modelos', 'exemplos', 'perfis_jogo'] },
     { id: 'cena', nome: 'Cena', desc: 'Monte as fases e o mundo.', mesas: ['m2d', 'mapa_jogo', 'm3d', 'modelo_config'] },
-    { id: 'arte', nome: 'Arte', desc: 'Desenhos, texturas, modelos e luz.', mesas: ['pixel', 'animacao', 'particulas', 'texturestudio', 'malhasprof', 'graficos', 'rig_npc', 'iluminacao_cena'] },
+    { id: 'arte', nome: 'Arte', desc: 'Desenhos, texturas, modelos e luz.', mesas: ['desenhar', 'pixel', 'animacao', 'particulas', 'texturestudio', 'malhasprof', 'graficos', 'rig_npc', 'iluminacao_cena'] },
     { id: 'logica', nome: 'Lógica', desc: 'Como o jogo funciona.', mesas: ['eventos', 'movimento', 'pontuacao', 'controles', 'sons'] },
     { id: 'mimetismo', nome: 'Mimetismo', desc: 'Aprenda com um jogo que já existe.', mesas: ['mimetismo', 'observacao_movimento', 'comparacao_visual', 'sprite_observado', 'fisica_observada', 'componentes_reutilizaveis'] },
     { id: 'publicar', nome: 'Testar e publicar', desc: 'Confira, exporte e recupere.', mesas: ['validacao_jogabilidade', 'exportar_jogo', 'integridade_projeto'] },
@@ -12,7 +12,7 @@
       { nome: 'Bancada universal', href: 'canonical_workbench.html' }, { nome: 'Projeto do Studio Games', href: 'studio-bridge.html', mesmaJanela: true },
       { nome: 'Grafo de experiência', href: 'development_graph.html' }, { nome: 'Diagnóstico de sombras', href: 'shadow-check.html' }] },
   ];
-  const rotulos = { m2d: 'Fases 2D', m3d: 'Mundo 3D', modelo_config: 'Regras do jogo-base', biblioteca_modelos: 'Modelos de jogos', texturestudio: 'Texturas', malhasprof: 'Modelos 3D', graficos: 'Formas e materiais',
+  const rotulos = { desenhar: 'Estúdio de desenho', m2d: 'Fases 2D', m3d: 'Mundo 3D', modelo_config: 'Regras do jogo-base', biblioteca_modelos: 'Modelos de jogos', texturestudio: 'Texturas', malhasprof: 'Modelos 3D', graficos: 'Formas e materiais',
     rig_npc: 'Personagens 3D', iluminacao_cena: 'Luz e atmosfera', movimento: 'Movimento', mimetismo: 'Copiar uma tela', observacao_movimento: 'Movimento em vídeo', comparacao_visual: 'Comparar imagens',
     sprite_observado: 'Sprites e animações', fisica_observada: 'Física e mecânicas', componentes_reutilizaveis: 'Peças guardadas', validacao_jogabilidade: 'Dá para terminar?', exportar_jogo: 'Exportar o jogo', integridade_projeto: 'Salvar e recuperar' };
   const de = mesa => (lista.find(a => a.mesas.includes(mesa)) || { id: 'laboratorio' }).id;

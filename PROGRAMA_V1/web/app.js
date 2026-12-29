@@ -127,9 +127,10 @@
     if(projeto?.mechanics&&['m2d','m3d','pixel','validacao_jogabilidade'].includes(id)){toast('Este jogo usa mecânica especializada. Edite suas regras na mesa Editor de jogo-base.','aviso');return;}
     if (atual && mesas[atual] && mesas[atual].fechar) try { mesas[atual].fechar(); } catch (e) { console.warn(e); }
     let box = $('#mesa-' + id);
-    if (!box) { box = h('section', { class: 'mesa', id: 'mesa-' + id }); $('#palco').append(box); m.montar(box); }
+    if (!box) { box = h('section', { class: 'mesa', id: 'mesa-' + id }); $('#palco').append(box); m.montar(box); if (G.PlayerCriaEm) G.PlayerCriaEm.painel(id, box); }
     const ar = G.PlayerAreas.de(id); mostrarArea(ar); ultimaMesa[ar] = id; $$('.area-bt').forEach(b => { b.classList.toggle('on', b.dataset.area === ar); b.setAttribute('aria-current', b.dataset.area === ar ? 'page' : 'false'); });
     $$('.mesa').forEach(s => s.hidden = s !== box); $$('.mesa-bt').forEach(b => b.classList.toggle('on', b.dataset.mesa === id));
+    document.body.classList.toggle('mesa-larga', ['m2d', 'm3d', 'mapa_jogo'].includes(id));
     atual = id; if (m.abrir) try { m.abrir(projeto); } catch (e) { console.error(e); toast('Erro ao abrir ' + m.nome + ': ' + e.message, 'erro'); }
     if (G.Padrao) G.Padrao.esconderInicio();
     $('#palco').scrollTop = 0;
@@ -245,6 +246,7 @@
     get p() { return projeto; }, set p(v) { projeto = v; },
     get mesaAtual() { return atual; },
     get config() { return config; }, CONFIG_PADRAO, salvarConfig, aplicarConfig,
+    reabrir(id) { if (id !== atual || !mesas[id].abrir) return; const p = $('#palco'), y = p.scrollTop; mesas[id].abrir(projeto, true); p.scrollTop = y; },
     mudou: agendarSalvar, salvar, abrirProjeto, abrirPorId, listarProjetos, garantirProjeto, emAula,
     testar, fecharTeste, Bau, gep, salvarArquivo, nomeArquivo, btoaBytes,
     _guardarReal() { projetoReal = projeto; }, _voltarReal() { const r = projetoReal; projetoReal = null; if (r) abrirProjeto(r); else { projeto = null; atualizarTitulo(); } },

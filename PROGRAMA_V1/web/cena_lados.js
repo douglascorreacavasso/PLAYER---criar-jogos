@@ -50,7 +50,7 @@
     const f = fase(), cs = f.camadas || []; c.append(h('p', { class: 'fraco' }, 'Do fundo para a frente. Quanto mais lenta, mais longe parece.'));
     cs.forEach((l, i) => c.append(h('div', { class: 'camada' }, h('div', { class: 'linha' }, h('b', {}, PlayerCamadas.DESENHOS[l.tipo].nome), h('button', { 'aria-label': 'Mostrar ou esconder', onclick: () => { l.visivel = l.visivel === false; App.mudou(); redesenhar(); } }, l.visivel === false ? '◌' : '👁'), h('button', { 'aria-label': 'Mais ao fundo', disabled: i === 0 ? true : null, onclick: () => { cs.splice(i - 1, 0, cs.splice(i, 1)[0]); App.mudou(); redesenhar(); } }, '↑'), h('button', { 'aria-label': 'Tirar', onclick: () => { cs.splice(i, 1); App.mudou(); redesenhar(); } }, '×')),
       campo('Cor', h('input', { type: 'color', value: l.cor, oninput: e => { l.cor = e.target.value; App.mudou(); App.cena.desenhar(); } })), campo('Velocidade', regua(l.vel, 0, 1, 0.05, v => { l.vel = v; })), campo('Altura', regua(l.alt, 0.1, 1, 0.05, v => { l.alt = v; App.cena.desenhar(); })))));
-    c.append(h('h5', {}, 'Colocar'), h('div', { class: 'linha' }, ...Object.entries(PlayerCamadas.DESENHOS).map(([k, d]) => h('button', { class: 'bt', 'data-camada': k, onclick: () => { f.camadas = cs.concat(PlayerCamadas.camada(k)); App.mudou(); redesenhar(); } }, d.nome))));
+    c.append(h('h5', {}, 'Colocar'), h('div', { class: 'linha' }, ...Object.entries(PlayerCamadas.DESENHOS).filter(([, d]) => !d.doEstudio).map(([k, d]) => h('button', { class: 'bt', 'data-camada': k, onclick: () => { f.camadas = cs.concat(PlayerCamadas.camada(k)); App.mudou(); redesenhar(); } }, d.nome))));
   }
   function painelCamera(c) {
     const k = App.p.camera = App.p.camera || { zoom: 1, suavidade: 8 };

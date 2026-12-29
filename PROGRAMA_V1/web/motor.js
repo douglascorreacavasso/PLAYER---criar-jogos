@@ -445,14 +445,17 @@
       cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
       // fundo distante (parallax)
       if (fase.camadas && fase.camadas.length && G.PlayerCamadas) G.PlayerCamadas.desenhar(cx, fase.camadas, W, H, st.cam.x, st.t);
-      else { cx.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 8; i++) { const bx = ((i * 230 - st.cam.x * 0.3) % (W + 300) + W + 300) % (W + 300) - 150; cx.beginPath(); cx.arc(bx, H * 0.75, 90 + (i % 3) * 30, Math.PI, 0); cx.fill(); } }
+      else if (!fase.chao) { cx.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 8; i++) { const bx = ((i * 230 - st.cam.x * 0.3) % (W + 300) + W + 300) % (W + 300) - 150; cx.beginPath(); cx.arc(bx, H * 0.75, 90 + (i % 3) * 30, Math.PI, 0); cx.fill(); } }
       cx.save();
       const tr = st.tremor > 0 ? (Math.random() - 0.5) * 6 : 0;
       cx.translate(Math.round(-st.cam.x + tr), Math.round(-st.cam.y));
       const x0 = Math.max(0, Math.floor(st.cam.x / T) - 1), x1 = Math.min(g.w, Math.ceil((st.cam.x + W) / T) + 1);
       const y0 = Math.max(0, Math.floor(st.cam.y / T) - 1), y1 = Math.min(g.h, Math.ceil((st.cam.y + H) / T) + 2);
+      // jogo visto de cima: o chão é desenhado embaixo de tudo, com moitas e pedrinhas sempre no mesmo lugar
+      if (Array.isArray(fase.chao)) { const s = (x, y, k) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5; return v - Math.floor(v); }; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const X = x * T, Y = y * T; cx.fillStyle = fase.chao[s(x >> 1, y >> 1, 1) < .5 ? 0 : 1]; cx.fillRect(X, Y, T + .5, T + .5); const v = s(x, y, 2); if (v < .16) { cx.strokeStyle = 'rgba(255,255,255,.28)'; cx.lineWidth = 1.4; const a = X + s(x, y, 3) * T * .7, b = Y + T * .3 + s(x, y, 4) * T * .5; cx.beginPath(); cx.moveTo(a, b); cx.lineTo(a - 2.5, b - 6); cx.moveTo(a + 3, b); cx.lineTo(a + 3, b - 7); cx.moveTo(a + 6, b); cx.lineTo(a + 8.5, b - 6); cx.stroke(); } else if (v > .93) { cx.fillStyle = 'rgba(0,0,0,.16)'; cx.beginPath(); cx.ellipse(X + T * .5, Y + T * .55, 4, 2.6, 0, 0, 7); cx.fill(); } } }
+      const copa = (x, y) => { const X = x * T + T / 2, Y = y * T + T / 2, v = Math.abs(Math.sin(x * 12.9 + y * 78.2)); cx.fillStyle = 'rgba(0,0,0,.2)'; cx.beginPath(); cx.ellipse(X + 3, Y + T * .36, T * .55, T * .3, 0, 0, 7); cx.fill(); cx.fillStyle = fase.mata; cx.beginPath(); cx.arc(X, Y - 2, T * (.56 + v * .1), 0, 7); cx.fill(); cx.fillStyle = 'rgba(255,255,255,.17)'; cx.beginPath(); cx.arc(X - T * .16, Y - T * .24, T * .28, 0, 7); cx.fill(); };
       const lit=fase.appearance&&G.PlayerTexture&&G.PlayerSceneLight?G.PlayerSceneLight.tilePainter(G.PlayerTexture,fase.appearance,T):null;
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = g.l[y][x]; if (ch !== '.' && ch !== ' ') { const recipe=G.PlayerTexture?.resolveTile(fase,ch,x,y),height=ch==='='?T*.28:T;if(lit&&'#B='.includes(ch)&&lit(cx,recipe,cores[ch],x*T,y*T,T,height))continue;if (!G.PlayerTexture || !G.PlayerTexture.drawTile(cx,recipe,x*T,y*T,T,height)) desenharLadrilho(cx, ch, x * T, y * T, T, cores, st.t); } }
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const ch = g.l[y][x]; if (ch !== '.' && ch !== ' ') { if (pecaDesenhada(ch, x * T, y * T)) continue; if (ch === 'B' && fase.mata) { copa(x, y); continue; } const recipe=G.PlayerTexture?.resolveTile(fase,ch,x,y),height=ch==='='?T*.28:T;if(lit&&'#B='.includes(ch)&&lit(cx,recipe,cores[ch],x*T,y*T,T,height))continue;if (!G.PlayerTexture || !G.PlayerTexture.drawTile(cx,recipe,x*T,y*T,T,height)) desenharLadrilho(cx, ch, x * T, y * T, T, cores, st.t); } }
       for (const e of st.inimigos) if (e.vivo) desenharSprite('inimigo', e.x, e.y, e.w, e.h, e.vx < 0 ? -1 : 1, 'andar', () => {
         if (desenharInimigo(cx, P, e.x, e.y, e.w, e.h, e.vx < 0 ? -1 : 1, e.inv > 0 ? 'dano' : 'andar', st.t + e.base * 0.13)) return;
         cx.fillStyle = e.tipo === 'V' ? cores.V : cores.E; cx.beginPath(); cx.ellipse(e.x + e.w / 2, e.y + e.h * 0.6, e.w / 2, e.h * 0.42, 0, 0, 7); cx.fill();
@@ -493,12 +496,17 @@
         cx.font = '16px Segoe UI, sans-serif'; cx.fillText(st.fim.motivo + ' · ' + st.pontos + ' pontos · Enter para jogar de novo', W / 2, H / 2 + 22); cx.textAlign = 'left';
       }
     }
+    // item desenhado no estúdio (moeda, chave, porta…): entra no lugar do desenho padrão, sem mudar a colisão
+    function pecaDesenhada(ch, x, y) {
+      const l = imgs['peca_' + ch] && imgs['peca_' + ch].parado, im = l && l.length ? l[Math.floor(st.t * 8) % l.length] : null; if (!im || !im.complete || !im.naturalWidth) return false;
+      const k = T / Math.max(im.naturalWidth, im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k; cx.imageSmoothingEnabled = P.dimensao !== 'pixel'; cx.drawImage(im, x + (T - w) / 2, y + T - h, w, h); return true;
+    }
     function desenharSprite(nome, x, y, w, h, dir, pose, padrao) {
       const conj = imgs[nome];
       const lista = conj && (conj[pose] && conj[pose].length ? conj[pose] : conj.parado);
       const im = lista && lista.length ? lista[Math.floor(st.t * 8) % lista.length] : null;
       if (im && im.complete && im.naturalWidth && im.naturalHeight) {
-        const ar = im.naturalWidth / im.naturalHeight; const hh = h * 1.05, ww = hh * ar;
+        const ar = im.naturalWidth / im.naturalHeight; const esc = P.sprites && P.sprites[nome] && +P.sprites[nome].escala, hh = h * 1.05 * (esc >= .5 && esc <= 3 ? esc : 1), ww = hh * ar; // desenho maior que o corpo, sem mudar a colisão
         cx.save(); cx.imageSmoothingEnabled = !(P.dimensao === 'pixel'); cx.translate(x + w / 2, y + h); cx.scale(dir < 0 ? -1 : 1, 1);
         cx.drawImage(im, -ww / 2, -hh, ww, hh); cx.restore();
       } else padrao();

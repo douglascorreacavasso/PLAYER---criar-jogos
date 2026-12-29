@@ -72,7 +72,7 @@ function showProject(p){
  const area=get('#gp-project-open');area.replaceChildren(h('h3',{},'Projeto aberto'));
  if(!p){area.append(h('p',{class:'fraco'},'Nenhum projeto.'));return;}
  if(!p.perfisJogo){area.append(h('p',{},p.nome+' · sem perfil atribuído. O projeto será preservado.'));return;}
- if(p.creativeRecipe)area.append(h('p',{},'Receita CAIN R19: '+p.creativeRecipe.selected+' • '+p.creativeRecipe.evidence.test.reason));
+ if(p.creativeRecipe)area.append(h('p',{},'Receita criativa: '+p.creativeRecipe.selected+' • '+p.creativeRecipe.evidence.test.reason));
  const snapshot=p.perfisJogo;const selections=Array.isArray(snapshot.selecao)?snapshot.selecao:[];
  area.append(h('p',{},p.nome+' · '+selections.map(s=>s.perfil?.nome+' (rev. '+s.perfil?.revisao+')').join(' + ')),
  h('p',{class:'fraco'},'O snapshot histórico não muda ao editar o catálogo.'),
@@ -90,13 +90,13 @@ function createGame(){
 // CAIN R19 is a local opt-in in the existing profile workspace. Original creation remains unchanged.
 let caRun=null,caChoice='',caFeedback=[];
 function caEngines(){return {...getEngines(),PlayerGameProfiles:P,CAIN_CREATIVE:window.CAIN_CREATIVE,Motor};}
-function caOptions(){return {title:get('#gp-name').value.trim()||'Novo cenário CAIN',history:get('#gp-story').value,goal:get('#ca-goal').value,seed:get('#gp-seed').value.trim()?Number(get('#gp-seed').value):2026,budget:24};}
+function caOptions(){return {title:get('#gp-name').value.trim()||'Novo cenário',history:get('#gp-story').value,goal:get('#ca-goal').value,seed:get('#gp-seed').value.trim()?Number(get('#gp-seed').value):2026,budget:24};}
 function caRender(){
  const area=get('#ca-result');area.replaceChildren();get('#ca-open').disabled=true;
  if(!caRun){area.append(h('p',{class:'fraco'},'Nenhuma proposta gerada.'));return;}
  const r=caRun;
- if(r.r24)area.append(h('p',{},'CAIN R24: '+r.r24.plannerCalls+' transições + '+r.r24.geometryTrials+' mapas novos; referência R19 '+r.r24.referenceR19Calls+' avaliações. Rede: partida a frio.'));
- area.append(h('p',{},'Busca CAIN: '+r.oracleCalls+' avaliações • '+r.candidates.length+' opções testadas com vitória • comparação sobre o mesmo conjunto.'),
+ if(r.r24)area.append(h('p',{},'Mapa inédito: '+r.r24.plannerCalls+' transições + '+r.r24.geometryTrials+' mapas novos; referência R19 '+r.r24.referenceR19Calls+' avaliações. Rede: partida a frio.'));
+ area.append(h('p',{},'Busca criativa: '+r.oracleCalls+' avaliações • '+r.candidates.length+' opções testadas com vitória • comparação sobre o mesmo conjunto.'),
  h('p',{class:'fraco'},r.r24?'Busca adicional R24: diversidade '+r.metrics.portfolioDiversity+' • utilidade '+r.metrics.portfolioMean:'Diversidade (proxy) top 4: '+r.metrics.baselineDiversity+' → '+r.metrics.portfolioDiversity+' • utilidade média: '+r.metrics.baselineMean+' → '+r.metrics.portfolioMean));
  if(!r.candidates.length){area.append(h('p',{class:'aviso'},'Sem candidato aprovado pelo teste após feedback. Ajuste a composição ou semente.'));return;}
  if(!r.candidates.some(c=>c.id===caChoice))caChoice=r.candidates[0].id;
@@ -112,7 +112,7 @@ function caRender(){
  get('#ca-open').disabled=false;
 }
 async function caGenerate(r24=false){
- if(App.emAula()){status('Modo aula: criação CAIN não executada.','aviso');return;}
+ if(App.emAula()){status('Modo aula: criação não executada.','aviso');return;}
  try{const old=await App.api('/api/player/cain_feedback/ler',{});caFeedback=Array.isArray(old.feedback)?old.feedback:[];caRun=PlayerCainCreative.run(getComposition(),caOptions(),caEngines(),caFeedback);if(r24===true||!caRun.candidates.length){try{const response=await App.api('/api/player/cain_r24/gerar',{composition:getComposition(),options:caOptions()});if(response.run?.candidates.length||!caRun.candidates.length)caRun=response.run;}catch(e){if(r24===true)status('R24 indisponível; R19 preservado: '+e.message,'aviso');}}caChoice='';caRender();status('Propostas testadas pelo motor PLAYER: '+caRun.engine+(r24===true&&!caRun.r24?' (R24 sem mapa aprovado ou indisponível; R19 preservado)':''));}
  catch(e){caRun=null;caChoice='';caRender();status(e.message,'erro');}
 }
@@ -133,13 +133,13 @@ function caOpen(){
   const now=PlayerCainCreative.request(getComposition(),caOptions());
   if(JSON.stringify(now)!==JSON.stringify(caRun.request))throw Error('Pedido alterado. Gere novamente antes de criar.');
   const p=PlayerCainCreative.select(caRun,caChoice,caFeedback);
-  if(!App.abrirProjeto(p))return;App.mudou();App.toast('Cenário CAIN aberto no editor real; F5 para jogar, Salvar para manter a receita.');
+  if(!App.abrirProjeto(p))return;App.mudou();App.toast('Cenário aberto no editor real; F5 para jogar, Salvar para manter a receita.');
  }catch(e){status(e.message,'erro');}
 }
 function caRecipe(){
  if(!caRun||!caChoice)return;
  try{const p=PlayerCainCreative.select(caRun,caChoice,caFeedback);const blob=new Blob([JSON.stringify(p.creativeRecipe,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='PLAYER-CAIN-'+caChoice+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){status(e.message,'erro');}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='PLAYER-criacao-'+caChoice+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){status(e.message,'erro');}
 }
 
 function editor(source){
@@ -225,7 +225,7 @@ App.mesa('perfis_jogo',{nome:'Perfis de jogos',grupo:'Começar',icone:'◈',dica
    h('label',{},'História e objetivo (opcional; não executa IA livre)',h('textarea',{id:'gp-story',rows:3,maxlength:5000})),
    h('label',{},'Semente (opcional, bases nativas)',h('input',{id:'gp-seed',type:'number',min:1,max:999999999,step:1}))),
    h('button',{id:'gp-create',class:'bt forte',onclick:createGame,disabled:true},'Criar jogo com esta composição'),h('p',{class:'fraco'},'Para testar, use F5 ou Testar. Salve para manter o snapshot de perfis. Nenhuma alteração automática do projeto aberto.')),
- h('section',{class:'gp-panel',style:{marginTop:'12px'}},h('h3',{},'4 — Criatividade CAIN R19 / R24 (opcional)'),h('p',{class:'fraco'},'Aventura / labirinto 2D. CAIN gera alternativas de geometria e PLAYER testa o jogo real. O fluxo original acima permanece disponível; não altera IA/ML nem o grafo.'),h('label',{},'Objetivo real',h('select',{id:'ca-goal'},opt('chegada','Chegar à saída'),opt('moedas','Coletar moedas'))),h('button',{id:'ca-generate',class:'bt forte',onclick:()=>caGenerate(false)},'Gerar alternativas com CAIN'),h('button',{id:'ca-r24',onclick:()=>caGenerate(true)},'Gerar mapa inédito com CAIN R24'),h('div',{id:'ca-result','aria-live':'polite'}),h('label',{},'Feedback (até 300 caracteres)',h('textarea',{id:'ca-feedback',rows:2,maxlength:300})),h('div',{class:'gp-row'},h('button',{id:'ca-accept',onclick:()=>caVote('accept')},'Gostei da opção'),h('button',{id:'ca-reject',onclick:()=>caVote('reject')},'Rejeitar opção'),h('button',{id:'ca-recipe',onclick:caRecipe},'Exportar receita JSON'),h('button',{id:'ca-open',class:'bt forte',disabled:true,onclick:caOpen},'Criar e abrir opção testada'))),
+ h('section',{class:'gp-panel',style:{marginTop:'12px'}},h('h3',{},'4 — PLAYER cria a partir do perfil (opcional)'),h('p',{class:'fraco'},'Aventura / labirinto 2D. O PLAYER gera alternativas de geometria e testa o jogo real. O fluxo original acima permanece disponível; não altera IA/ML nem o grafo.'),h('label',{},'Objetivo real',h('select',{id:'ca-goal'},opt('chegada','Chegar à saída'),opt('moedas','Coletar moedas'))),h('button',{id:'ca-generate',class:'bt forte',onclick:()=>caGenerate(false)},'✨ PLAYER cria alternativas'),h('button',{id:'ca-r24',onclick:()=>caGenerate(true)},'✨ PLAYER cria um mapa inédito'),h('div',{id:'ca-result','aria-live':'polite'}),h('label',{},'Feedback (até 300 caracteres)',h('textarea',{id:'ca-feedback',rows:2,maxlength:300})),h('div',{class:'gp-row'},h('button',{id:'ca-accept',onclick:()=>caVote('accept')},'Gostei da opção'),h('button',{id:'ca-reject',onclick:()=>caVote('reject')},'Rejeitar opção'),h('button',{id:'ca-recipe',onclick:caRecipe},'Exportar receita JSON'),h('button',{id:'ca-open',class:'bt forte',disabled:true,onclick:caOpen},'Criar e abrir opção testada'))),
  h('section',{id:'gp-project-open',class:'gp-panel',style:{marginTop:'12px'}}),
  h('section',{class:'gp-panel',style:{marginTop:'12px'}},h('h3',{},'Projetos salvos por perfil'),h('div',{class:'gp-row'},h('select',{id:'gp-saved-filter','aria-label':'Filtrar projetos por perfil',onchange:listProjects},opt('all','Todos os jogos')),h('button',{id:'gp-saved-refresh',onclick:listProjects},'Listar projetos')),h('div',{id:'gp-saved-list'})));
  get('#gp-base').value=base;get('#gp-mode').value=mode;drawCatalog();drawSelection();preview();refreshProjectFilter();

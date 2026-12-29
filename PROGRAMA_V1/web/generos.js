@@ -84,7 +84,7 @@
       if (m[3]) r.corJogador = CORES_NOME[m[3].replace(/a$/, 'o')] || CORES_NOME[m[3]];
     }
     // de quem o herói foge ou contra quem luta
-    if (!r.semInimigos && (m = t.match(/(?:fog[ea]m?|fug(?:ir|indo|iu)|escap(?:ar?|ando)|desvi(?:ar?|ando)|contra|enfrent(?:ar?|ando)|derrot(?:ar?|ando)|lut(?:ar?|ando) com|persegui[dt][oa] por)\s+(?:(?:de|do|da|dos|das|o|a|os|as|um|uma|uns|umas)\s+)?([a-zà-ú]{3,16})/)) && !/^(espinho|buraco|obst[aá]culo|lugar|tudo|todos|casa|cidade|floresta|pris[aã]o|castelo|labirinto|caverna|masmorra|ilha|noite|planeta)s?$/.test(m[1])) { r.vilao = m[1]; r.notas.push('inimigos: ' + m[1]); }
+    if (!r.semInimigos && (m = t.match(/(?:^|[^a-zà-ú])(?:fog[ea]m?|fug(?:ir|indo|iu)|escap(?:ar?|ando)|desvi(?:ar?|ando)|contra|enfrent(?:ar?|ando)|derrot(?:ar?|ando)|lut(?:ar?|ando) com|persegui[dt][oa] por)\s+(?:(?:de|do|da|dos|das|o|a|os|as|um|uma|uns|umas)\s+)?([a-zà-ú]{3,16})/)) && !/^(espinho|buraco|obst[aá]culo|lugar|tudo|todos|casa|cidade|floresta|pris[aã]o|castelo|labirinto|caverna|masmorra|ilha|noite|planeta)s?$/.test(m[1])) { r.vilao = m[1]; r.notas.push('inimigos: ' + m[1]); }
     r.notas = r.notas.filter(Boolean);
     return r;
   }

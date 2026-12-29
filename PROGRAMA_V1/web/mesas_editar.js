@@ -93,6 +93,7 @@
     },
   });
   function novoDesenho(n) { px = Object.assign(px || {}, { n, quadros: [Array(n * n).fill(null)], q: 0, ferr: (px && px.ferr) || 'lapis', hist: App.Historico(), t0: performance.now() }); desenharQuadros(); desenharPx(); }
+  App.pixelTamanho = () => px ? px.n : 32; App.pixelPor = l => { guardarPx(); px.quadros = l; px.q = 0; desenharQuadros(); desenharPx(); }; App.pixelVoltar = () => desfazerPx();
   const qAtual = () => px.quadros[px.q];
   function guardarPx() { px.hist.guardar({ quadros: px.quadros, q: px.q }); }
   function desfazerPx() { const v = px.hist.desfazer({ quadros: px.quadros, q: px.q }); if (v) { px.quadros = v.quadros; px.q = Math.min(v.q, v.quadros.length - 1); desenharQuadros(); desenharPx(); } }
@@ -191,11 +192,12 @@
           h('button', { class: 'bt', id: 'm2d-raiox', dica: 'Raio-X da fase|O robô joga e desenha por onde passou, onde errou e onde a fase fica vazia.', onclick: () => App.cenaLados.raioX() }, '🩻 Raio-X'),
           h('button', { class: 'bt', id: 'm2d-robo', dica: 'Robô de teste|Um robô joga a fase sozinho e diz se dá para terminar.', onclick: () => { const r = provarFase(App.p); $('#m2d-info').textContent = r.ok ? '✓ O robô terminou a fase em ' + r.t.toFixed(1) + ' s.' : '⚠ O robô não terminou: ' + r.motivo + '.'; } }, '🤖 robô testa'),
           h('button', { class: 'bt forte', id: 'm2d-testar', dica: 'Testar|Joga a fase agora (F5).', onclick: () => App.testar(null, { soFase: true }) }, '▶ Testar esta fase')),
-        h('div', { class: 'cena-corpo' }, h('div', { class: 'cartao', id: 'cena-arvore' }), h('div', { class: 'quadro-rolagem', id: 'm2d-rolagem' }, h('canvas', { id: 'm2d-canvas', class: 'quadro', dica: 'Fase|Clique para pintar a peça escolhida; direito apaga.' })), h('div', { class: 'cartao', id: 'cena-inspetor' })),
+        h('div', { class: 'cena-corpo' }, h('div', { class: 'cartao', id: 'cena-arvore' }), h('div', { class: 'quadro-rolagem', id: 'm2d-rolagem' }, h('canvas', { id: 'm2d-canvas', class: 'quadro', dica: 'Fase|Clique para pintar a peça escolhida; direito apaga.' }), h('div', { class: 'm2d-zoom' }, h('button', { class: 'bt', id: 'm2d-menos', 'aria-label': 'Afastar', onclick: () => zoomEd(.8) }, '－'), h('button', { class: 'bt', id: 'm2d-caber', dica: 'Caber na altura|Mostra a fase inteira de cima a baixo.', onclick: () => zoomEd(0) }, 'Caber'), h('button', { class: 'bt', id: 'm2d-mais', 'aria-label': 'Chegar perto', onclick: () => zoomEd(1.25) }, '＋'))), h('div', { class: 'cartao', id: 'cena-inspetor' })),
         h('div', { class: 'fraco', id: 'm2d-info' }, ''), App.carimbos.montar());
       $$('#m2d-pecas .ic-peca').forEach(c => { const cx = c.getContext('2d'); cx.fillStyle = '#26283b'; cx.fillRect(0, 0, 22, 22); if (c.dataset.ch !== '.') Motor.desenharLadrilho(cx, c.dataset.ch, 0, 0, 22, Motor.CORES_PADRAO, 0); if ('EVP'.includes(c.dataset.ch)) { cx.fillStyle = Motor.CORES_PADRAO[c.dataset.ch]; cx.beginPath(); cx.arc(11, 12, 8, 0, 7); cx.fill(); } });
       ed = { peca: '#', ret: false, hist: App.Historico() };
       App.cena = { fase, guardar: guardarEd, desenhar: desenharEd, get T() { return ed.T; }, get selecionar() { return !!ed.sel; }, set selecionar(v) { ed.sel = v; } };
+      let alto = 0; new ResizeObserver(() => { const n = $('#m2d-rolagem').clientHeight; if (Math.abs(n - alto) > 3 && !box.hidden && App.p && !ed.zoom) { alto = n; desenharEd(); } }).observe($('#m2d-rolagem')); $('#m2d-rolagem').addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zoomEd(e.deltaY < 0 ? 1.15 : .87); }, { passive: false });
       const cv = $('#m2d-canvas'); let pint = false, ini = null, botao = 0, cari = false;
       const cel = e => { const r = cv.getBoundingClientRect(), T = ed.T; return [Math.floor((e.clientX - r.left) * cv.width / r.width / T), Math.floor((e.clientY - r.top) * cv.height / r.height / T) - 1]; };
       cv.addEventListener('contextmenu', e => e.preventDefault());
@@ -229,8 +231,10 @@
     $('#m2d-ceu').value = f.fundo || '#26283b'; $('#m2d-ceu2').value = f.fundo2 || '#3b3550';
     desenharEd();
   }
+  // zoom 0 = caber na altura; o ponto do meio fica parado ao chegar perto
+  function zoomEd(k) { const r = $('#m2d-rolagem'), t = ed.T, x = (r.scrollLeft + r.clientWidth / 2) / t, y = (r.scrollTop + r.clientHeight / 2) / t; ed.zoom = k ? Math.max(8, Math.min(90, Math.round(t * k))) : 0; desenharEd(); r.scrollTo(x * ed.T - r.clientWidth / 2, y * ed.T - r.clientHeight / 2); }
   function desenharEd() {
-    const cv = $('#m2d-canvas'); if (!cv || !App.p) return; const m = fase().mapa, T = ed.T = Math.max(12, Math.min(32, App.config.tile2d || 26));
+    const cv = $('#m2d-canvas'); if (!cv || !App.p) return; const m = fase().mapa, cabe = Math.floor(($('#m2d-rolagem').clientHeight - 12) / m.length), T = ed.T = ed.zoom || Math.max(14, Math.min(72, cabe > 4 ? cabe : App.config.tile2d || 26));
     cv.width = m[0].length * T; cv.height = m.length * T + T; const cx = cv.getContext('2d');
     const gr = cx.createLinearGradient(0, 0, 0, cv.height); gr.addColorStop(0, fase().fundo || '#26283b'); gr.addColorStop(1, fase().fundo2 || '#3b3550'); cx.fillStyle = gr; cx.fillRect(0, 0, cv.width, cv.height);
     if (fase().camadas) PlayerCamadas.desenhar(cx, fase().camadas, cv.width, cv.height, 0, 0);

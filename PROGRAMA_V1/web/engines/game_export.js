@@ -6,9 +6,9 @@ function required(p){const luz=p.mapaJogo?p.fases?.some(f=>f.appearance):p.fases
 function project(p,{audit,world,mechanics=G.PlayerMechanics}){
  if(!p||typeof p.nome!=='string'||!p.nome.trim())throw Error('Projeto inválido');
  const mode=p.mechanics?'mechanics':is3D(p)?'3d':'2d',warnings=[],q={nome:p.nome.slice(0,200),genero:mode==='3d'?'3d':p.genero,dimensao:mode==='3d'?'3d':p.dimensao,regras:copy(p.regras||{})};
- if(mode==='mechanics'){if(!mechanics)throw Error('Motor de mecânicas indisponível');q.mechanics={type:p.mechanics.type,config:mechanics.validate(p.mechanics.type,p.mechanics.config)};}
+ if(mode==='mechanics'){if(!mechanics)throw Error('Motor de mecânicas indisponível');q.mechanics=mechanics.sequencia(p.mechanics);}
  else if(mode==='3d'){
-  const a=world.audit(p.mundo3d);if(!a.ok)throw Error(a.errors.join('; '));q.mundo3d=a.world;warnings.push('Prévia 3D de blocos: rig e NPCs complexos não exportados; iluminação e materiais são aproximações.');
+  const a=world.audit(p.mundo3d);if(!a.ok)throw Error(a.errors.join('; '));q.mundo3d=a.world;if(a.world.proximos!==undefined){if(!Array.isArray(a.world.proximos)||a.world.proximos.length>11)throw Error('Sequência de mundos inválida');q.mundo3d.proximos=a.world.proximos.map((w,i)=>{const b=world.audit(w);if(!b.ok)throw Error('Mundo '+(i+2)+': '+b.errors.join('; '));delete b.world.proximos;return b.world;});}warnings.push('Prévia 3D de blocos: rig e NPCs complexos não exportados; iluminação e materiais são aproximações.');
  }else{
   const inteiro=!!p.mapaJogo,indices=inteiro?p.fases.map((_,i)=>i):[p.faseAtual||0];
   for(const i of indices){const a=audit.inspect(p,i);if(!a.ok)throw Error((inteiro?p.fases[i].nome+': ':'')+a.errors.join('; '));warnings.push(...a.warnings.map(w=>inteiro?p.fases[i].nome+': '+w:w));}
@@ -17,6 +17,7 @@ function project(p,{audit,world,mechanics=G.PlayerMechanics}){
   for(const u of Object.values(p.sons?.arquivos||{}))if(typeof u!=='string'||u.length>3000000||!/^data:audio\/[a-z0-9.+-]+(?:;codecs=[a-z0-9]+)?;base64,[A-Za-z0-9+/]+={0,2}$/i.test(u))throw Error('Som inválido: importe um arquivo de áudio de até 2 MB');
   for(const k of ['cores','fisica','hud','sons','corJogador','heroi','inimigoTipo','sprites','blocos','camera','particulas','animacoes','controles'])if(p[k]!==undefined)q[k]=copy(p[k]);
   if(p.fases.length>1&&!inteiro)warnings.push('Somente a fase atual será exportada. Para levar o jogo todo, ligue as fases na mesa Mapa do jogo.');
+  for(const f of q.fases)for(const c of f.camadas||[])if(c.img!==undefined&&(typeof c.img!=='string'||c.img.length>4000000||!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(c.img)))throw Error('Cenário inválido: use um desenho feito no estúdio');
   let frames=0;for(const actor of Object.values(q.sprites||{})){for(const urls of Object.values(actor.quadros||{})){
    if(!Array.isArray(urls)||urls.length>64)throw Error('Animação inválida para exportação');for(const u of urls){if(typeof u!=='string'||u.length>2000000||!/^data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(u))throw Error('Sprite externo ou inválido: importe uma imagem local antes de exportar');if(++frames>512)throw Error('Limite de 512 quadros');
   }}}

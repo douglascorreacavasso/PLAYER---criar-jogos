@@ -5,12 +5,21 @@
   const DESENHOS = {
     estrelas: { nome: 'Estrelas', cor: '#ffffff', vel: 0.05 }, nuvens: { nome: 'Nuvens', cor: '#dfe8f5', vel: 0.15 }, montanhas: { nome: 'Montanhas', cor: '#3d4a70', vel: 0.25 },
     predios: { nome: 'Prédios', cor: '#1d2138', vel: 0.35 }, arvores: { nome: 'Árvores', cor: '#24513f', vel: 0.5 }, ondas: { nome: 'Ondas', cor: '#2f6f94', vel: 0.4 },
+    imagem: { nome: 'Desenho seu', cor: '#ffffff', vel: 0.2, doEstudio: true },
   };
   const acaso = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
   function camada(tipo) { const d = DESENHOS[tipo] || DESENHOS.montanhas; return { tipo: DESENHOS[tipo] ? tipo : 'montanhas', cor: d.cor, vel: d.vel, alt: 0.4, visivel: true }; }
+  // cenário desenhado no estúdio: a imagem ocupa a altura da tela e se repete para os lados, espelhada, para não aparecer emenda
+  const fundos = new Map();
+  function pintarFundo(cx, c, W, H, camX) {
+    if (typeof c.img !== 'string' || !c.img.startsWith('data:image/') || typeof Image === 'undefined') return;
+    let im = fundos.get(c.img); if (!im) { if (fundos.size > 24) fundos.clear(); im = new Image(); im.src = c.img; fundos.set(c.img, im); } if (!im.complete || !im.naturalWidth) return;
+    const w = im.naturalWidth * H / im.naturalHeight, des = camX * (+c.vel || 0); for (let i = Math.floor(des / w); i * w - des < W; i++) { const x = i * w - des; cx.save(); if (i % 2) { cx.translate(x + w, 0); cx.scale(-1, 1); cx.drawImage(im, 0, 0, w + 1, H); } else cx.drawImage(im, x, 0, w + 1, H); cx.restore(); }
+  }
   function desenharCamadas(cx, camadas, W, H, camX, t) {
     for (const c of camadas) {
       if (c.visivel === false || !DESENHOS[c.tipo]) continue;
+      if (c.tipo === 'imagem') { pintarFundo(cx, c, W, H, camX); continue; }
       const passo = { estrelas: 47, nuvens: 260, montanhas: 210, predios: 74, arvores: 88, ondas: 90 }[c.tipo], des = camX * (+c.vel || 0) + (c.tipo === 'nuvens' ? t * 6 : 0);
       const base = H, alto = H * Math.max(0.05, Math.min(1, +c.alt || 0.4)), i0 = Math.floor(des / passo) - 1, i1 = Math.ceil((des + W) / passo) + 1;
       cx.save(); cx.fillStyle = c.cor; cx.globalAlpha = c.tipo === 'nuvens' ? 0.35 : c.tipo === 'estrelas' ? 0.8 : 1;

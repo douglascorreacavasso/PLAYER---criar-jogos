@@ -5,24 +5,31 @@
 (function (G) {
   const { h, $, $$ } = App;
   const FONTES = {
-    P: { nome: 'Já era do PLAYER', cor: '#93a3bd' }, N: { nome: 'Ideia nova', cor: '#ff7ab8' }, C: { nome: 'Seu motor CAIN', cor: '#ffcf4a' },
+    P: { nome: 'Já era do PLAYER', cor: '#93a3bd' }, N: { nome: 'Ideia nova', cor: '#ff7ab8' }, C: { nome: 'Criatividade do PLAYER', cor: '#ffcf4a' },
     G: { nome: 'GDevelop', cor: '#a78bfa' }, O: { nome: 'Godot', cor: '#4cc3ff' }, B: { nome: 'Buildbox', cor: '#ff9a4d' }, S: { nome: 'Studio Games', cor: '#6fd68a' }, K: { nome: 'Blockbench', cor: '#5fe0d0' },
   };
   // [seletor, fonte, o que é, de onde exatamente, marcar todos os iguais]
   const ITENS = {
     historia: [
       ['.cab', 'P', 'Tela “Era uma vez”', 'Mantida como você pediu.'], ['#hist-texto', 'P', 'Caixa da história', 'Mantida.'],
-      ['#hist-cain', 'C', 'CAIN cria o resto', 'Leva a história para o modo criativo.'], ['#hist-identificar', 'P', 'Identificar o tipo de jogo'],
+      ['#hist-cain', 'C', 'PLAYER cria o resto', 'Leva a história para o modo criativo.'], ['#hist-identificar', 'P', 'Identificar o tipo de jogo'],
       ['#hist-perfis', 'P', 'Criar por perfis'], ['#hist-exemplo', 'P', 'Ver um exemplo'], ['#hist-resultado', 'P', 'Regras que o PLAYER entendeu'],
     ],
     cain_historia: [
-      ['#cain-texto', 'P', 'Caixa “Era uma vez”', 'A mesma ideia da sua tela preferida.'], ['#cain-criar', 'C', 'Criar três jogos', 'Busca de mapas do CAIN, mais regras novas de invenção.'],
-      ['#cain-outros', 'N', 'Pedir outros três'], ['#cain-leitura', 'N', 'Você disse / o CAIN inventou', 'Separa o que é seu do que foi inventado.'],
+      ['#cria-texto', 'P', 'Caixa “Era uma vez”', 'A mesma ideia da sua tela preferida.'], ['.cria-campos', 'N', 'Parâmetros, todos opcionais', 'Seu pedido: dimensão, mundo, tipo, lugar, estilo, dificuldade, fases e de onde tirar as ideias.'], ['#cria-criar', 'C', 'Criar três jogos', 'A parte criativa do PLAYER junta tudo o que ele tem.'], ['#cria-surpresa', 'N', 'Criar sem dizer nada', 'Seu pedido: ele inventa até a história.'],
+      ['#cria-outros', 'N', 'Pedir outros três'], ['#cria-leitura', 'N', 'Você disse / o PLAYER inventou', 'Separa o que é seu do que foi inventado.'],
       ['.cain-jogo .selo', 'C', 'Fiel, surpresa e extremo', 'Três graus de criatividade.', 1], ['.cain-jogo > canvas', 'B', 'Escolher um jogo pela capa', 'Buildbox: começar escolhendo um modelo pronto.', 1],
       ['.cain-minis', 'N', 'Fases testadas por robô', 'Só aparece jogo que dá para terminar.', 1], ['.cain-jogo > details', 'N', 'Lista do que foi inventado', '', 1],
       ['.cain-jogo > .linha', 'N', 'Jogar antes de escolher', 'Depois abre como projeto comum, para mudar tudo.', 1],
     ],
+    desenhar: [
+      ['#es-modo-1d', 'N', 'Desenho em 1D', 'Seu pedido: uma faixa de cores no tempo, com ferramentas próprias.'], ['#es-modo-2d', 'N', 'Desenho em 2D', 'Seu pedido: nível CorelDRAW. As funções de curvas, nós, camadas e recortes seguem as dele, refeitas do zero.'],
+      ['#es-modo-3d', 'K', 'Desenho em 3D', 'Blockbench: editar, pintar e escolher face no próprio modelo. As funções de esculpir, extrudar e furar seguem ideias do Blender, refeitas do zero.'],
+      ['#es-alvo', 'N', 'O que estou desenhando', 'Seu pedido: personagem, item, cenário ou fase.'], ['#es-cria', 'C', 'PLAYER cria', 'A parte criativa inventa um desenho aqui.'],
+      ['#es-importa', 'N', 'Importar bonecos e imagens', 'Seu pedido: trazer de outro jogo.'], ['#es-converte', 'N', 'Converter entre 1D, 2D e 3D', 'Seu pedido: conversão automática.'], ['#es-exporta', 'K', 'Exportar', 'Blockbench: sair para jogo e para impressão 3D.'], ['#es-usar', 'P', 'Usar no jogo', 'O PLAYER já fazia isso na Mesa Pixel.'],
+    ],
     m2d: [
+      ['.m2d-zoom', 'G', 'Área grande e chegar perto', 'GDevelop: a fase ocupa quase a tela toda.'],
       ['#m2d-pecas', 'P', 'Peças para pintar a fase'], ['#cena-arvore', 'O', 'Lista de objetos em árvore', 'Godot: painel Cena, à esquerda.'],
       ['#cena-inspetor h4', 'O', 'Ajustes do que está selecionado', 'Godot: painel Inspetor, à direita.'], ['#insp-quem', 'N', 'Quem é', 'O bicho ou a pessoa da história já aparece desenhado.'], ['#insp-comp', 'G', 'Comportamento pronto do inimigo', 'GDevelop: aba Comportamentos do objeto.'],
       ['#cena-inspetor .campo:not(:has(#insp-quem))', 'B', 'Velocidade e golpes que aguenta', 'Buildbox: ajustes de movimento e de vida.', 1], ['#insp-todos', 'G', 'Usar em todos os iguais', 'GDevelop: o ajuste vale para o objeto, não só para um.'],
@@ -99,6 +106,10 @@
     ver(mesa); return r;
   }
   function calcular(mesa, id) {
+    const barra = $('#cria-em-' + id, mesa), itens = calcularBase(mesa, id);
+    return barra && visivel(barra) ? [{ es: [barra], fonte: 'C', nome: 'PLAYER cria', onde: 'A parte criativa do PLAYER trabalha dentro desta ferramenta.' }, ...itens.filter(i => !i.es.some(e => barra.contains(e))).map(i => ({ ...i, es: i.es.map(e => e.contains(barra) ? $('h2', e) || e : e) }))] : itens;
+  }
+  function calcularBase(mesa, id) {
     if (ITENS[id]) return ITENS[id].map(([sel, fonte, nome, onde, todos]) => { const es = $$(sel, mesa).filter(visivel); return { es: todos ? es : es.slice(0, 1), fonte, nome, onde }; }).filter(i => i.es.length);
     const resto = restantes(mesa), soltos = resto.length > 14 ? resto.filter(e => e.matches('button,label,input,select')) : [], blocos = resto.filter(e => !soltos.includes(e));
     const itens = blocos.slice(0, 18).map(e => ({ es: [e], fonte: 'P', nome: nomeDe(e) }));
