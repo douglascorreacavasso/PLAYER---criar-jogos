@@ -52,7 +52,8 @@
     "cloud1225_cognitive_r43_neural_negative",
     "cloud1225_factory_r461",
     "cloud1225_factory_r461_limits",
-    "atlas_r7"
+    "atlas_r7",
+    "cain_r7_vision"
   ],
   "nodes": [
     {
@@ -986,6 +987,19 @@
         "prototypes": 6,
         "approved": 0
       }
+    },
+    {
+      "id": "cain_r7_vision",
+      "type": "experiment",
+      "label": "CAIN · Atlas R7 em 3D",
+      "status": "partial",
+      "detail": "225 imagens processadas. CAIN R19 selecionou três percursos por ficha. Conectividade em grade validada. Travessia 3D automatizada nos três modos da ficha 01.01. Sem nota de fidelidade visual ou validação dos demais gêneros.",
+      "metrics": {
+        "images": 225,
+        "paths": 675,
+        "candidates": 32400,
+        "completed_runs": 3
+      }
     }
   ],
   "edges": [
@@ -1868,6 +1882,16 @@
       "source": "project",
       "target": "atlas_r7",
       "relation": "playable_prototypes"
+    },
+    {
+      "source": "atlas_r7",
+      "target": "cain_r7_vision",
+      "relation": "visual_prototype"
+    },
+    {
+      "source": "material_stone",
+      "target": "cain_r7_vision",
+      "relation": "visual_prototype"
     }
   ]
 }

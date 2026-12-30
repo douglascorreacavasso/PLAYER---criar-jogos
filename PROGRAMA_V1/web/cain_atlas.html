@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAIN · Oficina de mundos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101619;color:#e9e6db;font:15px/1.45 system-ui}
+header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding:13px 2vw;border-bottom:1px solid #344043}header b{margin-right:auto;color:#ffca87;letter-spacing:3px}
+a{color:#acd6d0}button,select,label{border:1px solid #536365;background:#1a272b;color:inherit;font:inherit;border-radius:6px;padding:7px 10px;cursor:pointer;max-width:100%}
+button:hover,label:hover,.active{background:#ecc18a;color:#131a1f}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:14px 2vw}
+h1{font:30px Georgia;margin:0 0 12px}p{margin:8px 0;color:#c2cdce}
+aside{background:#192326;padding:14px;border-radius:10px;max-height:86vh;overflow:auto}
+small,summary{color:#eabb79;letter-spacing:1px}summary{cursor:pointer}
+img{width:100%;border-radius:5px;margin-top:9px;max-height:32vh;object-fit:contain}
+#stage{position:relative;overflow:hidden;border-radius:9px;background:#070c10;margin:12px 0;aspect-ratio:1.45}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#hud,#hint{position:absolute;left:12px;pointer-events:none;background:#0b1118c9;padding:7px 10px;border-radius:6px}
+#hud{top:12px;color:#ffd199}#hint{bottom:12px;max-width:95%}
+#stage:fullscreen{width:100vw;height:100vh}
+#touch{display:none;position:absolute;bottom:45px;right:8px}
+@media(pointer:coarse){#touch{display:flex}#touch button{touch-action:none}}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{max-height:none}#stage{aspect-ratio:1.55}body{font-size:13px}h1{font-size:22px}}
+</style>
+<header><a href="atlas_r7.html">← Biblioteca</a><b>CAIN / ATLAS</b>
+<select id="refs" aria-label="Ficha"></select><label>Usar outra imagem<input hidden id="upload" type="file" accept="image/png,image/jpeg,image/webp"></label></header>
+<main><section>
+<h1 id="title">Oficina de mundos</h1>
+<nav><button class="active" data-mode="0">Imagem base</button><button data-mode="1">Busca de selos</button><button data-mode="2">Contra o tempo</button></nav>
+<div id="stage">
+<canvas tabindex="0"></canvas>
+<div id="hud">Analisando referência…</div><div id="hint"></div>
+<div id="touch"><button id="walk">↑</button><button id="hit">Atacar</button><button id="block">Defesa</button></div>
+</div>
+<footer><button id="restart">Recomeçar</button><button id="full">Tela cheia</button><button id="save">Salvar receita</button><span id="keys">WASD ou setas · Arraste para olhar · Shift corre · Espaço ataca · F defende · Q mira</span></footer>
+</section>
+<aside>
+<small>REFERÊNCIA LOCAL</small><img id="ref" alt="Imagem usada para análise">
+<p id="source"></p><details><summary>Ficha e regras</summary><p id="brief"></p></details>
+<hr><small>MEDIÇÕES DA IMAGEM</small><p id="stats"></p>
+<small>COMPARAÇÃO INICIAL</small><p id="compare"></p>
+<small>INFERÊNCIAS DO CAIN</small><p id="info"></p>
+<details><summary>Memória de materiais</summary><p id="knowledge"></p></details>
+<p>Estudo autoral. Profundidade, espaços ocultos e regras de jogo são hipóteses. Sem aprovação visual.</p>
+</aside></main>
+<script src="vendor/three.min.js"></script>
+<script src="engines/cain_r19_creative_briefs.js"></script>
+<script src="engines/cain_materials.js"></script>
+<script src="engines/cain_vision.js"></script>
+<script src="atlas_local/index.js"></script>
+<script src="cain_atlas.js"></script>
+</html>

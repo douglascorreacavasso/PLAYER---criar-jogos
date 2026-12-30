@@ -19,7 +19,13 @@ New-Item -ItemType Directory -Force (Join-Path $staging 'runtime') | Out-Null
 $names = @('Q17Rules.cs','EnderRule.cs','EnderRoute.cs','Q79Contract.cs','Q77LineageRules.cs','HayWorld.cs','GridWorld.cs','TrainWorld.cs','DragonWorld.cs','Q18Rules.cs','Program.cs','provenance.json','source-pins.json')
 foreach ($name in $names) { Copy-Item -LiteralPath (Join-Path 'PROGRAMA_V1/recipe_engine' $name) -Destination (Join-Path $staging $name) -Force }
 foreach ($name in @('recipegraph.dll','recipegraph.deps.json','recipegraph.runtimeconfig.json')) { Copy-Item -LiteralPath (Join-Path 'PROGRAMA_V1/recipe_engine/bin/Release/net10.0' $name) -Destination (Join-Path $staging 'runtime') -Force }
-python -m PyInstaller --noconfirm --clean --onedir --windowed --name PLAYER --icon packaging/player.ico --add-data 'PROGRAMA_V1/web;web' --add-data "$staging;recipe_engine" --collect-all webview --hidden-import servidor --hidden-import recipe_graph_service PROGRAMA_V1/desktop.py
+# Referências do usuário ficam apenas na máquina de desenvolvimento.
+$webArgs = @()
+Get-ChildItem -LiteralPath 'PROGRAMA_V1/web' | Where-Object Name -ne 'atlas_local' | ForEach-Object {
+    $dest = if ($_.PSIsContainer) { "web/$($_.Name)" } else { 'web' }
+    $webArgs += @('--add-data', "$($_.FullName);$dest")
+}
+python -m PyInstaller --noconfirm --clean --onedir --windowed --name PLAYER --icon packaging/player.ico @webArgs --add-data "$staging;recipe_engine" --collect-all webview --hidden-import servidor --hidden-import recipe_graph_service PROGRAMA_V1/desktop.py
 if ($LASTEXITCODE) { throw "PyInstaller: $LASTEXITCODE" }
 Set-Content -LiteralPath "dist/PLAYER/versao.txt" -Value $version -Encoding ascii
 if ($SemInstalador) { return }

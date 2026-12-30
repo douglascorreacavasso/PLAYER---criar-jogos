@@ -7,3 +7,5 @@ _build_instalador/
 /release/
 /PLAYER.spec
 __pycache__/
+
+/PROGRAMA_V1/web/atlas_local/

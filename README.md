@@ -45,3 +45,19 @@ node PROGRAMA_V1/tests/development_graph.test.js
 ```
 
 O grafo incorpora 25 registros técnicos da instalação 5.45.8, sem URLs privadas, além do registro experimental R7. Esses registros descrevem experiências de desenvolvimento e não alteram os pesos neurais.
+
+## CAIN e o Atlas 3D
+
+Abra [Oficina de mundos](PROGRAMA_V1/web/cain_atlas.html) no Edge com WebGL 2. Use **Usar outra imagem** para testar um PNG, JPEG ou WebP local. Para habilitar a lista do atlas no seu computador, rode na raiz do projeto o comando abaixo com o caminho do documento.
+
+```sh
+python scripts/extrair_atlas_local.py caminho-do-atlas-R7.docx
+```
+
+O extrator cria a pasta local ignorada pelo Git e excluída do empacotamento Windows. O modo avulso não exige o documento. A receita JSON salva medições e o percurso, sem a fotografia.
+
+A análise usa luminância, contraste, distribuição de cor, regiões quentes e perfil das bordas. A escolha de material usa palavras da ficha e um resumo dos oito registros de materiais do PLAYER. O adaptador CAIN R19 busca percursos em grade. O renderizador Three.js constrói a cena por regras programadas, com pórtico, pátio ou bosque, relevo e texturas derivados de amostras de contraste. Essa abordagem não estima profundidade métrica nem recupera detalhes ocultos.
+
+A ficha 01.01 recebeu o primeiro estudo jogável. O modo base usa combate e repouso quando previstos pela ficha. As duas variações usam selos e limite de tempo. As demais fichas são estudos de exploração no mesmo motor, sem equivalência aos jogos de referência. A comparação de bordas usa o primeiro quadro, normalizado em 192 × 144, e depende do enquadramento. A aprovação visual segue pendente.
+
+Com o atlas extraído, Playwright e Edge disponíveis, execute `python PROGRAMA_V1/tests/cain_atlas_browser.py`. O teste verifica as 225 imagens, três rotas por ficha e as três travessias da primeira ficha. O navegador usa renderização por software durante esse teste.
