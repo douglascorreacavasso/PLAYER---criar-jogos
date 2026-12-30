@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYER · Oficina do Atlas</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui;background:#091b21;color:#dbeae6;margin:auto;max-width:1400px;padding:3vw}
+nav,header,footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+nav{justify-content:space-between;border-bottom:1px solid #477073;padding-bottom:14px}
+a{text-decoration:none;color:#99e8ca}a:hover{text-decoration:underline}
+h1,h2{font:36px Georgia;color:#ffedc9;margin:.5em 0}
+h2{font-size:23px;overflow-wrap:anywhere}
+strong,small{color:#efbe78;letter-spacing:.1em}
+p{color:#b9cac7;margin:.5em 0}
+input,select,button{border-radius:8px;padding:10px;font:inherit;background:#18343d;border:1px solid #436570;color:inherit}
+input{flex:1;min-width:170px}
+main{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-top:22px}
+article{display:flex;flex-direction:column;padding:14px;background:#122d35;border:1px solid #34565e;border-radius:14px}
+article img{width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:8px;margin:0 0 12px}
+footer{margin-top:auto;padding-top:12px}
+footer a{background:#21454b;padding:7px 10px;border-radius:7px}
+progress{width:100%;accent-color:#77d0b7;margin:.8em 0 1em}
+</style>
+<nav><a href="atlas_r7.html">← Biblioteca</a><a href="enigmas.html">Casa dos enigmas →</a></nav>
+<h1>Oficina do Atlas</h1>
+<p id="summary"></p>
+<progress max="675"></progress>
+<header><input type="search" placeholder="Buscar ficha, título ou gênero" aria-label="Buscar">
+<select aria-label="Cobertura"><option value="all">Todas as fichas</option><option value="own">Com jogos próprios</option><option value="pending">Sem jogo próprio</option><option value="open">Travessia pendente</option></select><strong></strong></header>
+<p>As imagens mostram estudos 3D do motor de exploração. Cada ficha tem três percursos. A travessia testa o caminho até o fim. A qualidade visual e as regras do gênero exigem avaliação separada.</p>
+<main></main>
+<script src="data/atlas_index.js"></script>
+<script src="atlas_local/lote/status.js"></script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const index=window.ATLAS_INDEX,all=Object.entries(index);
+let total=0;
+function show(){
+ const jobs=window.LOTE_R7||{};
+ total=Object.values(jobs).filter(x=>x.won).length;
+ $('progress').value=total;
+ $('#summary').textContent=total+' de '+(all.length*3)+' percursos concluídos pelo robô nesta cópia. '+all.filter(([,v])=>v.prototipos.length).length+' fichas têm jogos próprios. Nenhuma aprovação visual automática.';
+ const query=fold($('input').value),kind=$('select').value;
+ const fragment=document.createDocumentFragment();
+ for(const [id,v] of all){
+  const tasks=[0,1,2].map(m=>jobs[id+'-'+m]);
+  const wins=tasks.filter(x=>x?.won).length,own=v.prototipos.length;
+  if(kind==='own'&&!own||kind==='pending'&&own||kind==='open'&&wins===3)continue;
+  if(!fold([id,v.titulo,v.genero,...v.prototipos].join(' ')).includes(query))continue;
+  const card=document.createElement('article');
+  function el(tag,text,parent=card){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+  if(tasks[0]?.render){
+   const img=el('img','');img.loading='lazy';img.alt='Estudo de percurso '+id;img.src='atlas_local/lote/'+id+'-0.jpg';
+  }
+  el('small',id+'  /  '+wins+' de 3 travessias');
+  el('h2',v.titulo.includes('não confirmado')?v.genero:v.titulo);
+  if(!v.titulo.includes('não confirmado'))el('p',v.genero);
+  if(own){
+   el('small','JOGOS PRÓPRIOS');
+   v.prototipos.forEach((name,i)=>{
+    const link=el('a',name);
+    link.href=id==='01.01'?'inspirados.html#'+(i?'vigilia':'rosacea'):id==='NEW-001'||id==='CARD-012'?'atlas_r7.html#'+(i+(id==='NEW-001'?3:0)):'enigmas.html#'+id+'/'+i;
+   });
+  }else el('p','Jogo próprio pendente');
+  const foot=el('footer','');
+  tasks.forEach((task,i)=>{
+   const link=el('a',['Explorar','Selos','Tempo'][i],foot);
+   link.href='cain_atlas.html#'+id+'/'+i;link.title=task?.result||'Sem resultado';
+  });
+  fragment.append(card);
+ }
+ $('strong').textContent=fragment.childElementCount+' fichas';$('main').replaceChildren(fragment);
+}
+$('input').oninput=$('select').onchange=show;show();
+const poll=setInterval(()=>{
+ if(total===all.length*3||!window.LOTE_R7){clearInterval(poll);return}
+ if(document.hidden)return;
+ const script=document.createElement('script');
+ script.src='atlas_local/lote/status.js?t='+Date.now();script.onload=()=>{script.remove();show()};script.onerror=()=>script.remove();
+ document.body.append(script);
+},12000);
+</script>
+</html>

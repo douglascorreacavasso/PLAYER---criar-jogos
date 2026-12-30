@@ -23,6 +23,26 @@ Estado: documentação inicial de adequação, 15/12/2026. Nenhuma homologação
 ## Referência óptica verificável
 Abra `PROGRAMA_V1/web/vision-reference.html` para revisar manifest.json, reference.json e observed.png exportados por OTA/OCROTA/VOTRA. Confere SHA-256 e mostra malha aramada e textura original, sem colisão, sem rig e sem modificar o importador de sólidos. Use servidor local seguro se WebCrypto não estiver disponível via file://.
 
+## Casa dos enigmas
+
+Abra [enigmas.html](PROGRAMA_V1/web/enigmas.html) localmente. Cada jogo tem três modos. A biblioteca soma 13 jogos em oito fichas. Os modos são contados separadamente no inventário.
+
+| Ficha | Base | Variação 1 | Variação 2 |
+|---|---|---|---|
+| NEW-031 | [Sudoku](evidencias/enigmas/NEW-031.png) | Soma de vizinhos | Pistas ocultas |
+| NEW-032 | [Nonograma](evidencias/enigmas/NEW-032.png) | Pintura espelhada | Fundo invertido |
+| NEW-033 | [Caixas](evidencias/enigmas/NEW-033.png) | Tração magnética | Deslizamento no gelo |
+| NEW-027 | [Líquidos](evidencias/enigmas/NEW-027.png) | Transferência unitária | Vaso bloqueado |
+| CARD-004 | [Pirâmide](evidencias/enigmas/CARD-004.png) | Soma 14 | Pares iguais |
+
+![Cais de cobre](evidencias/enigmas/NEW-033.png)
+
+A [Oficina do Atlas](PROGRAMA_V1/web/oficina.html) filtra as fichas com jogos próprios, jogos pendentes e travessias. Com o atlas local extraído, execute `python scripts/lote_atlas.py` com Edge e Playwright. A execução salva as prévias, as receitas e o progresso em `PROGRAMA_V1/web/atlas_local/lote`, fora do Git. O comando retoma o lote. Use `--refazer` depois de modificar o motor. A oficina mostra o progresso da cópia local.
+
+O [relatório do lote](experiencias/lote_r7.json) registra 675 travessias concluídas em 225 fichas. O robô percorre a rota simulando controles no motor, com acesso à posição e aos pontos do caminho. Uma travessia completa verifica que o percurso é navegável. Não valida o gênero original, o acabamento visual ou a experiência de um jogador humano.
+
+Execute `node PROGRAMA_V1/tests/enigmas.test.js` para verificar os desafios e `python PROGRAMA_V1/tests/enigmas_browser.py` para testar os controles.
+
 ## Jogos inspirados na ficha 01.01
 
 Para jogar, baixe a branch, extraia a pasta e abra [inspirados.html](PROGRAMA_V1/web/inspirados.html) no navegador com WebGL 2. Os dois jogos independem do documento original. No GitHub, as imagens abaixo são capturas do jogo.
@@ -55,7 +75,7 @@ Para repetir os testes, use Node em `PROGRAMA_V1/tests/brasa.test.js` e Python c
 
 ## Biblioteca experimental do Atlas R7
 
-Abra [os oito protótipos locais](PROGRAMA_V1/web/atlas_r7.html) com o navegador ou entre em **Exemplos jogáveis → Abrir biblioteca ampliada → Atlas R7**. Os jogos funcionam em uma janela dentro do editor. O editor de projetos ainda não importa suas fases.
+Abra [os 13 jogos experimentais](PROGRAMA_V1/web/atlas_r7.html) com o navegador ou entre em **Exemplos jogáveis → Abrir biblioteca ampliada → Atlas R7**. Os jogos funcionam em uma janela dentro do editor. O editor de projetos ainda não importa suas fases.
 
 | Ficha | Base autoral | Variações jogáveis |
 | --- | --- | --- |
@@ -65,7 +85,7 @@ Abra [os oito protótipos locais](PROGRAMA_V1/web/atlas_r7.html) com o navegador
 
 Use setas e Enter ou toque nas cartas. Na cidade, arraste ou use as setas. O jogo salva recordes no navegador quando há armazenamento disponível.
 
-O [inventário](experiencias/atlas_r7.json) acompanha as 225 fichas do R7. Três têm protótipos vinculados neste lote. As listas de aprovação estão vazias. Há seis jogos 2D e dois jogos em WebGL. Faltam a comparação visual, a validação em aparelho físico e os demais jogos. Nenhuma imagem do documento foi distribuída.
+O [inventário](experiencias/atlas_r7.json) acompanha as 225 fichas do R7. Oito têm protótipos vinculados neste lote. As listas de aprovação estão vazias. Há 11 jogos 2D e dois jogos em WebGL. Faltam a comparação visual, a validação em aparelho físico e os demais jogos. Nenhuma imagem do documento foi distribuída.
 
 Para reconstruir o inventário, execute `python scripts/inventario_atlas_r7.py caminho-do-atlas.docx` na raiz. Para validar a biblioteca, execute os testes abaixo.
 

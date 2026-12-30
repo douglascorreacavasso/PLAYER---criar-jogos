@@ -474,6 +474,14 @@ for(const [id,code] of [['walk','KeyW'],['hit','Space'],['block','KeyF']]){
  const o=$('#'+id);o.onpointerdown=e=>{e.preventDefault();o.setPointerCapture(e.pointerId);keys.add(code)};o.onlostpointercapture=()=>keys.delete(code);
 }
 new ResizeObserver(resize).observe(stage);
-if(catalog.length)load(catalog[0]);
+function initial(){
+ const [id,m]=location.hash.slice(1).split('/');
+ const i=Math.max(0,catalog.findIndex(item=>item.id===id));
+ mode=['1','2'].includes(m)?Number(m):0;
+ $('#refs').value=i;
+ document.querySelectorAll('[data-mode]').forEach(btn=>btn.classList.toggle('active',+btn.dataset.mode===mode));
+ load(catalog[i]);
+}
+if(catalog.length)initial();
 else{$('#refs').hidden=true;$('#hud').textContent='Use uma imagem local para começar.';ref.hidden=true;$('#upload').addEventListener('change',()=>ref.hidden=false)}
 })();

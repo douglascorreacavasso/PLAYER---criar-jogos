@@ -897,7 +897,11 @@
   "NEW-027": {
     "titulo": "Water Sort Puzzle",
     "genero": "Ordenação por cor",
-    "prototipos": [],
+    "prototipos": [
+      "Alquimia",
+      "Gota a gota",
+      "Vasos selados"
+    ],
     "aprovados": []
   },
   "NEW-028": {
@@ -909,19 +913,31 @@
   "NEW-031": {
     "titulo": "Sudoku",
     "genero": "Sudoku",
-    "prototipos": [],
+    "prototipos": [
+      "Nove luas",
+      "Vizinhos",
+      "Eclipse"
+    ],
     "aprovados": []
   },
   "NEW-032": {
     "titulo": "Picross S6",
     "genero": "Nonograma / Picross",
-    "prototipos": [],
+    "prototipos": [
+      "Tapeçaria",
+      "Espelho",
+      "Negativo"
+    ],
     "aprovados": []
   },
   "NEW-033": {
     "titulo": "Sokoban",
     "genero": "Puzzle de blocos empurráveis",
-    "prototipos": [],
+    "prototipos": [
+      "Cais de cobre",
+      "Ímã",
+      "Gelo à deriva"
+    ],
     "aprovados": []
   },
   "NEW-034": {
@@ -1065,7 +1081,11 @@
   "CARD-004": {
     "titulo": "Pyramid Solitaire",
     "genero": "Paciência Pyramid",
-    "prototipos": [],
+    "prototipos": [
+      "Treze sóis",
+      "Quatorze",
+      "Gêmeos"
+    ],
     "aprovados": []
   },
   "CARD-005": {

@@ -13,6 +13,11 @@ lines = ["".join(t.text or "" for t in p.findall(".//{*}t")).strip()
 games = {"01.01": ["Rosácea das Marés", "Vigília das Cinzas"],
          "CARD-012": ["Estuário", "Maré móvel", "Duelo de bordo"],
          "NEW-001": ["Porto Circular", "Reserva verde", "Corrida das docas"]}
+import subprocess
+logic = Path(__file__).resolve().parents[1]/'PROGRAMA_V1/web/engines/atlas_logic.js'
+catalog = subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).games))',str(logic)])
+for ref, genre, *modes in json.loads(catalog):
+    games[ref] = modes
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):
@@ -28,3 +33,6 @@ if len(rows) != 225 or not games.keys() <= rows.keys():
     raise ValueError("Estrutura diferente do R7")
 out = Path(__file__).resolve().parents[1] / "experiencias/atlas_r7.json"
 out.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
+
+index = logic.parents[1]/'data/atlas_index.js'
+index.write_text('window.ATLAS_INDEX='+json.dumps(rows,ensure_ascii=False,indent=2)+';\n',encoding='utf8')

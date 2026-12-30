@@ -276,4 +276,5 @@ games.forEach(([name,desc],i)=>{
  }
  $('section').append(article);
 });
+if(/^#[0-5]$/.test(location.hash))start(Number(location.hash.slice(1)));
 })();

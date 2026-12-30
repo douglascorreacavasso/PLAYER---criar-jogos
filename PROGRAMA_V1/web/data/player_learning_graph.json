@@ -54,7 +54,8 @@
     "cloud1225_factory_r461_limits",
     "atlas_r7",
     "cain_r7_vision",
-    "brasa_01"
+    "brasa_01",
+    "atlas_r7_lote"
   ],
   "nodes": [
     {
@@ -1015,6 +1016,18 @@
         "tests_motriz": 6,
         "inspired_games": 2
       }
+    },
+    {
+      "id": "atlas_r7_lote",
+      "type": "experiment",
+      "label": "Atlas R7 · travessias e enigmas",
+      "status": "partial",
+      "detail": "225 referências processadas em três modos do mesmo motor. Percursos validados por robô com a rota conhecida. 5 jogos de lógica com 15 modos. Faltam jogos próprios para 217 fichas.",
+      "metrics": {
+        "completed_runs": 675,
+        "independent_families": 5,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -1912,6 +1925,11 @@
       "source": "cain_r7_vision",
       "target": "brasa_01",
       "relation": "evaluated_recipe"
+    },
+    {
+      "source": "cain_r7_vision",
+      "target": "atlas_r7_lote",
+      "relation": "playtest"
     }
   ]
 }
