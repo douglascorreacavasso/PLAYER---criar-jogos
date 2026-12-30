@@ -27,9 +27,9 @@ function texture(v,r,floor,rand){
   for(let k=0;k<3;k++)im.data[4*(y*n+x)+k]=base[k]*.75+75+z;
   im.data[4*(y*n+x)+3]=255;
  }
- ctx.putImageData(im,0,0);
+ Pillars.relief(im);ctx.putImageData(im,0,0);
  const map=new T.CanvasTexture(c);map.wrapS=map.wrapT=T.RepeatWrapping;
- map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
+ map.colorSpace=T.SRGBColorSpace;map.anisotropy=Pillars.active?.aniso??4;
  if(floor)map.repeat.set(18,18);
  return map;
 }
@@ -44,7 +44,7 @@ function build(r,v){
   const m=new T.MeshStandardMaterial({color,...props});mats.push(m);return m;
  }
  const wall=texture(v,r,false,rand),floor=texture(v,r,true,rand);maps.push(wall,floor);
- const stone=mat(0xa0a7ac,{map:wall,bumpMap:wall,bumpScale:.13,roughness:.73});
+ const stone=mat(0xa0a7ac,{map:wall,bumpMap:wall,bumpScale:Pillars.active?.bump??.13,roughness:Pillars.active?.rough??.55});
  const trim=mat(0xd2d0c4,{map:wall,bumpMap:wall,bumpScale:.1});
  const black=mat(0x252830,{metalness:.58,roughness:.36}),bronze=mat(0xa97b49,{metalness:.62});
  const steel=mat(0x778291,{metalness:.65,roughness:.43,bumpMap:wall,bumpScale:.024}),cloth=mat(0x333738,{map:wall,bumpMap:wall,bumpScale:.02}),dark=mat(0x202932);
@@ -364,6 +364,7 @@ function build(r,v){
    camera.position.x+=sx;camera.position.z+=sz;target.x+=sx*.36;target.z+=sz*.36;
   }
   camera.lookAt(target);camera.setViewOffset(1000,1000,Math.round((v.center-.5)*54),0,1000,1000);hero.root.visible=arm>1.1;
+  if(end==='Travessia completa')Pillars.finish();
   const hud='Vida '+hp+'  ·  Vigor '+Math.ceil(stamina)+(r.combat?'  ·  Guardião '+enemy+'/3  ·  Retornos '+deaths:r.mode===1?'  ·  Selos '+(3-missing)+'/3':'')+(r.mode===2?'  ·  '+Math.ceil(r.route.length*2.6+20-elapsed)+' s':'');
   const hint=end||(notice?'Aproxime-se da fogueira para lançar.':hearth.ice>.01?'O gelo está derretendo.':!hearth.lit?(foe.root.visible?'Fogueira apagada. Derrote o guardião sem repouso.':'Fogueira apagada. Siga as marcas turquesa.'):'')||(foe.root.visible?(rest?'Ponto de repouso ativo. Derrote o guardião.':'Aproxime-se do fogo e enfrente o guardião.'):missing?'Recolha os três selos e alcance o farol.':'Siga as marcas turquesa até o farol.');
   if($('#hud').textContent!==hud)$('#hud').textContent=hud;
@@ -409,6 +410,7 @@ function start(){
  if(!vision)return;
  cancelAnimationFrame(frame);keys.clear();game?.dispose();game=null;
  try{
+  Pillars.mount(current.id+'-'+mode);
   recipe=CainVision.design(vision,current,mode);recipe.motriz=window.MOTRIZ_RECIPE;
   const r=recipe,v=vision;
   $('#title').textContent=(r.cathedral?'Vigília das Cinzas':'Travessia · '+r.id)+' / '+['Passagem','Os três selos','Última luz'][mode];

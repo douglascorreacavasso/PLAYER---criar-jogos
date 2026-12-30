@@ -1,0 +1,11039 @@
+{
+  "01.01-0": {
+    "source": "jogo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.01-1": {
+    "source": "jogo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.01-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.02-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "01.02-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.02-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.03-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "01.03-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "01.03-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.04-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.04-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.04-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "01.05-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.05-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "01.05-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "01.06-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.06-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.06-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "01.07-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.07-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.07-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "01.08-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.08-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "01.08-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.01-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "02.01-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.01-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "02.02-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "02.02-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "02.02-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "02.03-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.03-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.03-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.04-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.04-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.04-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.05-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.05-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.05-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "02.06-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.06-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.06-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.07-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.07-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.07-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.08-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "02.08-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "02.08-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.01-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "03.01-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "03.01-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "03.02-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.02-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.02-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.03-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "03.03-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.03-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "03.04-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "03.04-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.04-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.05-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.05-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.05-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.06-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.06-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "03.06-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.07-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.07-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.07-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.08-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.08-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "03.08-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.01-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.01-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "04.01-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.02-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.02-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.02-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "04.03-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.03-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.03-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "04.04-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.04-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.04-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.05-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "04.05-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.05-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.06-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.06-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.06-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.07-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.07-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.07-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.08-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "04.08-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "04.08-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.01-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.01-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "05.01-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.02-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.02-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.02-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "05.03-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.03-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.03-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.04-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.04-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.04-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "05.05-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.05-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.05-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "05.06-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.06-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.06-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.07-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.07-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "05.07-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "05.08-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.08-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "05.08-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.01-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.01-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.01-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.02-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.02-1": {
+    "source": "estudo",
+    "alerts": [
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.02-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.03-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.03-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.03-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.04-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.04-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.04-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.05-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.05-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.05-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.06-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.06-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.06-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.07-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.07-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.07-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.08-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.08-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.08-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.09-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.09-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.09-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.10-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.10-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.10-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.11-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.11-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.11-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.12-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.12-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.12-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.13-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.13-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.13-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.14-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.14-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.14-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.15-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.15-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.15-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.16-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.16-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.16-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.17-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.17-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.17-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "06.18-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.18-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.18-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.19-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.19-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "06.19-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "07.01-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.01-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.01-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.02-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.02-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.02-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.03-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.03-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.03-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.04-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.04-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.04-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.05-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.05-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "07.05-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "07.06-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.06-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "07.06-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.07-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "07.07-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.07-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.08-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.08-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.08-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.09-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.09-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "07.09-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-001-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-001-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-001-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-002-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-002-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-002-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-003-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-003-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-003-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-004-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-004-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-004-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-005-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-005-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-005-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-006-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-006-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-006-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-007-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-007-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-007-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-053-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-053-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-053-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-008-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-008-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-008-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-009-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-009-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-009-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-010-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-010-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-010-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-051-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-051-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-051-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-011-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-011-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-011-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-012-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-012-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-012-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-013-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-013-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-013-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-047-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-047-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-047-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-050-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-050-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-050-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-014-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-014-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-014-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-015-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-015-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-015-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-016-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-016-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-016-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-017-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-017-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-017-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-048-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-048-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-048-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-018-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-018-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-018-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-019-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-019-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-019-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-020-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-020-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-020-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-021-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-021-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-021-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-022-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-022-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-022-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-023-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-023-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-023-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-052-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-052-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-052-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-024-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-024-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-024-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-025-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-025-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-025-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-026-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-026-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-026-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-027-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-027-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-027-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-028-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-028-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-028-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-049-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-049-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-049-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-054-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-054-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-054-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-029-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-029-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-029-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-030-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-030-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-030-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-031-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-031-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-031-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-032-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-032-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-032-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-033-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-033-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-033-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-034-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-034-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-034-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-035-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-035-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-035-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-036-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-036-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-036-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-037-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-037-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-037-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-038-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-038-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-038-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-039-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-039-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-039-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-040-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-040-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-040-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-041-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-041-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-041-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-042-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-042-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-042-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-043-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-043-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-043-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-044-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-044-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-044-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-045-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-045-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-045-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-046-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-046-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "WEB-046-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-001-0": {
+    "source": "jogo",
+    "alerts": [
+      "periodicidade",
+      "subamostragem"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-001-1": {
+    "source": "jogo",
+    "alerts": [
+      "periodicidade",
+      "subamostragem"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-001-2": {
+    "source": "jogo",
+    "alerts": [
+      "subamostragem"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-002-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-002-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-002-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-003-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-003-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-003-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-004-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-004-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-004-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-005-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-005-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-005-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-006-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-006-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-006-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-007-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-007-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-007-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-008-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-008-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-008-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-009-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-009-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-009-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-010-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-010-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-010-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-011-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-011-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-011-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-012-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-012-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-012-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-013-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-013-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-013-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-014-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-014-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-014-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-015-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-015-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-015-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-016-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-016-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-016-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-017-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-017-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-017-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-018-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-018-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-018-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-019-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-019-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-019-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-020-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-020-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-020-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-021-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-021-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-021-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-022-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-022-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-022-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-023-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-023-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-023-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-024-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-024-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-024-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-025-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-025-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-025-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-026-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-026-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-026-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-027-0": {
+    "source": "jogo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-027-1": {
+    "source": "jogo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-027-2": {
+    "source": "jogo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-028-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-028-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-028-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-031-0": {
+    "source": "jogo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-031-1": {
+    "source": "jogo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-031-2": {
+    "source": "jogo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-032-0": {
+    "source": "jogo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-032-1": {
+    "source": "jogo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-032-2": {
+    "source": "jogo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-033-0": {
+    "source": "jogo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-033-1": {
+    "source": "jogo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-033-2": {
+    "source": "jogo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-034-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-034-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-034-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-035-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-035-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-035-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-036-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-036-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-036-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-037-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-037-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-037-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-038-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-038-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-038-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-044-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-044-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-044-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-029-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-029-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-029-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-030-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-030-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-030-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-039-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-039-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-039-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-040-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-040-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-040-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-041-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-041-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-041-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-042-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-042-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-042-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-043-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-043-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "NEW-043-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-001-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-001-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-001-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-002-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-002-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-002-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-003-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-003-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-003-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-004-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-004-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-004-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-005-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-005-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-005-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-006-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-006-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-006-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-007-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-007-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "GAP-007-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-001-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-001-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-001-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-002-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-002-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-002-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-003-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-003-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-003-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-004-0": {
+    "source": "jogo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-004-1": {
+    "source": "jogo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-004-2": {
+    "source": "jogo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-005-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-005-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-005-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-006-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-006-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-006-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-007-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-007-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-007-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-008-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-008-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-008-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-009-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-009-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-009-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-010-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-010-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-010-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-011-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-011-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-011-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-012-0": {
+    "source": "jogo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-012-1": {
+    "source": "jogo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-012-2": {
+    "source": "jogo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-027-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-027-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-027-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-031-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-031-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-031-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-013-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-013-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-013-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-014-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-014-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-014-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-015-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-015-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-015-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-016-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-016-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-016-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-030-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-030-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-030-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-032-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-032-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-032-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-017-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-017-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-017-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-018-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-018-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-018-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-019-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-019-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-019-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-020-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-020-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-020-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-021-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-021-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-021-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-022-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-022-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-022-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-023-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-023-1": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-023-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-024-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-024-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-024-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-029-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-029-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-029-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-025-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-025-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-025-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-026-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-026-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-026-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-028-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-028-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "CARD-028-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-001-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-001-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-001-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-002-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-002-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-002-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-003-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-003-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-003-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-004-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-004-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-004-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-005-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-005-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-005-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-006-0": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-006-1": {
+    "source": "estudo",
+    "alerts": [
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-006-2": {
+    "source": "estudo",
+    "alerts": [],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-007-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-007-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-007-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-008-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-008-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-008-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-009-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-009-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-009-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "recorte-tonal",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-017-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-017-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-017-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-018-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-018-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-018-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-019-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-019-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-019-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-010-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-010-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-010-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-011-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-011-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-011-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-012-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-012-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-012-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-013-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-013-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-013-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-014-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-014-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-014-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      2,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-015-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "analogo",
+    "route": [
+      0,
+      1,
+      4,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-015-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-015-2": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-016-0": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-016-1": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo",
+      "risco"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar_dividido",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-016-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "triadico",
+    "route": [
+      0,
+      1,
+      3,
+      5,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-020-0": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "atual",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-020-1": {
+    "source": "estudo",
+    "alerts": [
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "tetradico",
+    "route": [
+      0,
+      1,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  },
+  "HYB-020-2": {
+    "source": "estudo",
+    "alerts": [
+      "costura",
+      "cromatismo"
+    ],
+    "contrast": 14.790999,
+    "palette": "complementar",
+    "route": [
+      0,
+      2,
+      4,
+      6,
+      7
+    ],
+    "endings": 2
+  }
+}

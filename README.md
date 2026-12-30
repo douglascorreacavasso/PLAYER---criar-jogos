@@ -4,6 +4,26 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Cartas da maré
+
+Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar a branch. A [Oficina](PROGRAMA_V1/web/oficina.html) separa campanhas, estudos de travessia e jogos próprios.
+
+![Guarda da passagem](evidencias/campanhas/guarda.png)
+
+As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
+
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 23 entradas próprias em oito fichas. As outras 217 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+
+### Como reproduzir a análise
+
+O [MOTRIZ](https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/tree/3df81438badb8a2bc86285798d468a8ec7a7adec) fornece dez detectores de textura, dez de complexidade e dez de história. Para regenerar os perfis, configure MOTRIZ_SRC, FOTON_SRC (revisão 2bafbb9) e CROMAVEU_SRC (Studio 0.51.7, diretório candidate) com os respectivos projetos. Use Python com NumPy, OpenCV, Pillow, Playwright, Edge e as dependências dos estúdios. Com o lote privado do Atlas em atlas_local/lote, execute scripts/quadros_player.py, scripts/pilares.py e scripts/relief.py, nessa ordem. Os arquivos gerados já estão incluídos para jogar offline.
+
+O FOTON aplica curva, contraste e nitidez aos dez materiais. O CROMAVÉU compara aparência e avalia as paletas. O PLAYER usa mapas de luminância locais no WebGL. A análise visual partiu de 23 quadros de jogos e 652 estudos reduzidos a 24 × 24. Os detectores narrativos e de complexidade avaliam os caminhos anotados e o grafo de decisões da campanha. Os [alertas](experiencias/pilares_resumo.json) são indícios para revisão. Veja o [registro por perfil](experiencias/pilares_aplicacao.json).
+
+### Testes e aprendizado
+
+Execute `node PROGRAMA_V1/tests/expedition.test.js --report` para gerar os [resultados das 1.350 etapas](experiencias/expedicoes.json). A busca inicial por distância perdeu 18 etapas de infiltração. Considerar a fase das patrulhas reduziu esse total a uma. Recuperar uma vida ao coletar selos ou chaves resolveu o caso restante. O robô conhece os alvos ocultos e a sequência dos interruptores. Os testes demonstram soluções possíveis sem assistência, sem medir a dificuldade para um jogador novo. Execute `python PROGRAMA_V1/tests/campanhas_browser.py` para conferir recuo, toque simulado e dois finais no Edge. O grafo registra a experiência sem alterar pesos neurais.
+
 ## Acesso e distribuição
 Programa local; instalador único e regressões ainda devem ser verificados. Manter motores existentes.
 

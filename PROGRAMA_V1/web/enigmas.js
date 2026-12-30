@@ -16,6 +16,7 @@ function btn(p,t,fn,cls=''){
  const o=el(p,'button',t,cls);o.onclick=fn;return o;
 }
 function begin(newSeed=0){
+ Pillars.mount(M.games[k][0]+'-'+m);
  seed=newSeed;selected=null;history=[];mark=false;message='';
  s=M.create(k,m,seed);render();
 }
@@ -36,6 +37,7 @@ function choose(i){
  render();
 }
 function render(){
+ if(s.won())Pillars.finish();
  const group=M.games[k];
  $('h1').textContent=group[m+2];
  $('#id').textContent=group[0]+'  /  '+group[1];

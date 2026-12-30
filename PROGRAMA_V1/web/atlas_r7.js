@@ -207,11 +207,13 @@ function draw(){
   paintCity(s);
   hud=s.actors[0].points+' pts　•　'+(mode===5?'Rivais '+s.actors.slice(1).map(a=>a.points).join(' / ')+'　•　'+(75-sec)+' s':s.items.filter(t=>!t.gone&&(mode!==4||t.type!=='tree')).length+' restantes　•　'+(mode===4?s.trees+'/3 árvores':sec+' s'));
  }
+ Pillars.paint(ctx);
  if($('#score').textContent!==hud)$('#score').textContent=hud;
  if(s.end){
   rect(0,0,720,450,'#001620ba');label(s.end,360,224,'bold 36px Georgia','#ffeac3');
   label('Reiniciar para jogar outra vez',360,264,'18px system-ui','#a2eacc');
   if(['Vitória','Coleção completa'].includes(s.end)){
+   Pillars.finish();
    const value=mode<3?s.tries:mode===5?s.actors[0].points:Math.ceil(s.time);
    try{
     const prev=Number(localStorage.getItem(key));
@@ -257,6 +259,7 @@ function tick(now){
  draw();if(!state.end)frame=requestAnimationFrame(tick);
 }
 function start(i){
+ Pillars.mount((i<3?'CARD-012-':'NEW-001-')+i%3);
  cancelAnimationFrame(frame);mode=i;cursor=0;keys.clear();target=null;
  key='player.r7.'+i+(i<3?'.'+size.value:'');
  state=i<3?deck(i,+size.value):city(i);

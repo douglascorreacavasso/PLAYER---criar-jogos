@@ -1,0 +1,196 @@
+{
+  "profiles": 675,
+  "games": 23,
+  "checked": {
+    "costura": 675,
+    "periodicidade": 675,
+    "direcao": 675,
+    "recorte-tonal": 675,
+    "microdetalhe": 675,
+    "bandas": 675,
+    "cromatismo": 675,
+    "subamostragem": 675,
+    "rugosidade": 675,
+    "normais": 675,
+    "becos": 675,
+    "gargalos": 675,
+    "ciclos": 675,
+    "economia": 675,
+    "reserva": 675,
+    "dominancia": 675,
+    "ramificacao": 675,
+    "dificuldade": 675,
+    "risco": 675,
+    "redundancia": 675,
+    "elenco": 675,
+    "causalidade": 675,
+    "promessas": 675,
+    "cronologia": 675,
+    "climax": 675,
+    "eco-verbal": 675,
+    "consequencias": 675,
+    "protagonismo": 675,
+    "objetivos": 675,
+    "exposicao": 675
+  },
+  "alerts": {
+    "costura": 319,
+    "cromatismo": 593,
+    "risco": 25,
+    "recorte-tonal": 15,
+    "periodicidade": 2,
+    "subamostragem": 3
+  },
+  "materials": [
+    {
+      "index": 0,
+      "ota": {
+        "color_mae": 0.6666666666666666,
+        "band_relative_error": 0.08886854615376201,
+        "orientation_l1": 0.0025498345494270325,
+        "edge_relative_error": 0.14440970719438828
+      },
+      "foton": {
+        "mae_rgb": 0.011325322568806168,
+        "psnr_db": 36.76737105166009,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 151.62454223632812
+    },
+    {
+      "index": 1,
+      "ota": {
+        "color_mae": 1.0,
+        "band_relative_error": 0.06784036674068848,
+        "orientation_l1": 0.006413400173187256,
+        "edge_relative_error": 0.14449590566206952
+      },
+      "foton": {
+        "mae_rgb": 0.0092102798761106,
+        "psnr_db": 37.99240012466472,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 112.16059875488281
+    },
+    {
+      "index": 2,
+      "ota": {
+        "color_mae": 1.3333333333333333,
+        "band_relative_error": 0.034163722473580606,
+        "orientation_l1": 0.010889910161495209,
+        "edge_relative_error": 0.15964735833480992
+      },
+      "foton": {
+        "mae_rgb": 0.01242828369140625,
+        "psnr_db": 35.86507894527164,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 63.812225341796875
+    },
+    {
+      "index": 3,
+      "ota": {
+        "color_mae": 1.0,
+        "band_relative_error": 0.07595961806150603,
+        "orientation_l1": 0.005357809364795685,
+        "edge_relative_error": 0.1496984718626294
+      },
+      "foton": {
+        "mae_rgb": 0.011667189255259397,
+        "psnr_db": 36.52784558004595,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 136.8575897216797
+    },
+    {
+      "index": 4,
+      "ota": {
+        "color_mae": 1.0,
+        "band_relative_error": 0.053234936325216975,
+        "orientation_l1": 0.006556302309036255,
+        "edge_relative_error": 0.14694008422954827
+      },
+      "foton": {
+        "mae_rgb": 0.011849536771088643,
+        "psnr_db": 36.454982749466836,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 80.80841827392578
+    },
+    {
+      "index": 5,
+      "ota": {
+        "color_mae": 1.3333333333333333,
+        "band_relative_error": 0.09463932225243062,
+        "orientation_l1": 0.006840087473392487,
+        "edge_relative_error": 0.14546860018620197
+      },
+      "foton": {
+        "mae_rgb": 0.01185511670081444,
+        "psnr_db": 36.54229102362648,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 147.12918090820312
+    },
+    {
+      "index": 6,
+      "ota": {
+        "color_mae": 1.0,
+        "band_relative_error": 0.06560984082228112,
+        "orientation_l1": 0.008747316896915436,
+        "edge_relative_error": 0.14560270359743877
+      },
+      "foton": {
+        "mae_rgb": 0.011117967593124488,
+        "psnr_db": 36.89684473105196,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 87.94316101074219
+    },
+    {
+      "index": 7,
+      "ota": {
+        "color_mae": 1.0,
+        "band_relative_error": 0.08989883409558426,
+        "orientation_l1": 0.0032090134918689728,
+        "edge_relative_error": 0.14335771347946663
+      },
+      "foton": {
+        "mae_rgb": 0.011450983184614991,
+        "psnr_db": 36.70923793041209,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 145.01724243164062
+    },
+    {
+      "index": 8,
+      "ota": {
+        "color_mae": 1.6666666666666667,
+        "band_relative_error": 0.08006781919922418,
+        "orientation_l1": 0.0056743323802948,
+        "edge_relative_error": 0.14698938308366755
+      },
+      "foton": {
+        "mae_rgb": 0.012548533919589972,
+        "psnr_db": 36.015860956293636,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 130.0
+    },
+    {
+      "index": 9,
+      "ota": {
+        "color_mae": 1.0,
+        "band_relative_error": 0.074044664510113,
+        "orientation_l1": 0.004265777766704559,
+        "edge_relative_error": 0.14981468258088754
+      },
+      "foton": {
+        "mae_rgb": 0.012043582691865808,
+        "psnr_db": 36.16894288456278,
+        "identicas_rgb_visivel": false
+      },
+      "p90": 164.57217407226562
+    }
+  ]
+}

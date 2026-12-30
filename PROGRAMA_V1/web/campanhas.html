@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartas da maré · PLAYER</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#19383b,transparent 68%),#081619;color:#faedd4;margin:auto;max-width:1140px;padding:3vw;font:16px/1.5 system-ui}a,small{color:var(--accent,#85dac6)}nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding-bottom:18px;border-bottom:1px solid #ffe7bd33}button,select{font:inherit;border-radius:6px;padding:.55em .85em;color:inherit;border:1px solid #a8cdc547;background:#122a30;max-width:100%;cursor:pointer}button:hover:enabled,button:focus-visible,button.active{border-color:var(--accent);background-color:#284548}button:disabled{opacity:.55;cursor:auto}h1,h2{font:normal clamp(27px,3.3vw,46px)/1.12 Georgia;margin:12px 0}h2{font-size:26px}small{font-size:12px;letter-spacing:.14em;font-weight:bold}main{display:grid;grid-template-columns:1.4fr 1fr;gap:4%;margin-top:26px}#board{display:grid;grid-template-columns:repeat(7,1fr);padding:2%;gap:3px;background:linear-gradient(#122f35a1,#041f29c2),var(--mat) center/cover;border:1px solid #b88649;border-radius:12px;box-shadow:0 16px 36px #0004;margin:13px 0}
+#board button{padding:0;aspect-ratio:1;min-width:0;display:grid;place-items:center;background:#071c232b;border-color:#fbeed323;font:600 clamp(17px,2.4vw,35px) Georgia}
+#board button:hover:enabled,#board button:focus-visible,#board button.sel{box-shadow:inset 0 0 0 2px var(--accent);background:#85eada40}
+#board button:disabled{opacity:.86}i{display:grid;place-items:center;width:80%;height:80%;border:2px solid #f1c780;border-radius:50%;background:radial-gradient(circle at 38% 20%,#f3c06c,#a65c28 69%,#552810);box-shadow:0 4px 0 #44290d,0 8px 9px #0007,inset 0 0 0 3px #55281045;color:#211a0d;font-style:normal}i.teal{background:radial-gradient(circle at 35% 15%,#b2ead2,#459787 70%,#12333b);border-color:#98ecdb;color:#09282e;border-radius:20%}i.red{background:#993c25;color:#fff0dc}
+p{color:#c2d5d2}#story{font:21px/1.45 Georgia;color:#f9edd7}#options button{display:block;width:100%;text-align:left;margin-bottom:10px;color:#ffda9f}#options span{display:block;font-size:14px;color:#b4cfc9}#note{color:#ffd28d;min-height:24px}#stats{color:var(--accent);font-size:14px}#meta{margin:22px 0 8px}#rules{font-size:15px}select{width:355px}aside{padding-top:6px}
+@media(max-width:760px){main{display:flex;flex-direction:column;gap:20px}aside{order:-1}body.play aside{order:1}#board button{font-size:5vw}#story{font-size:18px}select{width:100%}nav{font-size:14px}}
+</style>
+<nav><a href="oficina.html">← Oficina</a><small>PLAYER　/　CARTAS DA MARÉ</small><select aria-label="Ficha do Atlas"></select></nav>
+<main><section><small id="genre"></small><h1></h1><div id="stats"></div><div id="board"></div>
+<div class="bar"><button id="undo">Recuar</button><button id="retry">Repetir etapa</button><button id="reset">Reiniciar</button></div>
+<p id="note" role="status"></p></section>
+<aside><div class="bar" id="modes"></div><div id="meta"></div><h2></h2><p id="story"></p><div id="options"></div><strong id="task"></strong><p id="rules"></p><p id="memory"></p></aside></main>
+<script src="data/atlas_index.js"></script><script src="data/pilares.js"></script><script src="engines/expedition.js"></script><script src="campanhas.js"></script></html>

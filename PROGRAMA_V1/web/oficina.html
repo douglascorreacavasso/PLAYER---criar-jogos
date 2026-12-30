@@ -65,6 +65,7 @@ function show(){
     link.href=id==='01.01'?'inspirados.html#'+(i?'vigilia':'rosacea'):id==='NEW-001'||id==='CARD-012'?'atlas_r7.html#'+(i+(id==='NEW-001'?3:0)):'enigmas.html#'+id+'/'+i;
    });
   }else el('p','Jogo próprio pendente');
+  el('a','Jogar campanha →').href='campanhas.html#'+id+'/0';
   const foot=el('footer','');
   tasks.forEach((task,i)=>{
    const link=el('a',['Explorar','Selos','Tempo'][i],foot);

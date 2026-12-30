@@ -55,7 +55,8 @@
     "atlas_r7",
     "cain_r7_vision",
     "brasa_01",
-    "atlas_r7_lote"
+    "atlas_r7_lote",
+    "player_pilares"
   ],
   "nodes": [
     {
@@ -1028,6 +1029,22 @@
         "independent_families": 5,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_pilares",
+      "type": "experiment",
+      "label": "Atlas R7 · materiais e campanhas",
+      "status": "partial",
+      "detail": "30 motores em 675 perfis. Em 18 etapas a rota curta cruzou as patrulhas. Planejar também pelo turno e recuperar vida nos selos. Os testes conhecem alvos e interruptores. Ainda faltam jogos próprios em 217 fichas.",
+      "metrics": {
+        "detectors": 30,
+        "materials": 10,
+        "native_frames": 23,
+        "study_frames": 652,
+        "shared_rulesets": 11,
+        "solved_stages": 1350,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -1929,6 +1946,11 @@
     {
       "source": "cain_r7_vision",
       "target": "atlas_r7_lote",
+      "relation": "playtest"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "player_pilares",
       "relation": "playtest"
     }
   ]

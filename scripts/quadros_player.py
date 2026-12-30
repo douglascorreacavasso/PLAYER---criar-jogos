@@ -1,0 +1,23 @@
+"""Captura dos quadros iniciais jogáveis para a bancada dos três pilares."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json
+root=Path(__file__).resolve().parents[1]
+web=root/'PROGRAMA_V1/web'
+out=web/'atlas_local/quadro'
+out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+    browser=p.chromium.launch(channel='msedge',headless=True,args=['--enable-unsafe-swiftshader'])
+    page=browser.new_page(viewport={'width':1080,'height':780})
+    page.set_default_timeout(8000)
+    for ref,item in json.loads((root/'experiencias/atlas_r7.json').read_bytes()).items():
+        for i,game in enumerate(item['prototipos']):
+            if ref=='01.01':url='inspirados.html#'+['rosacea','vigilia'][i];selector='canvas'
+            elif ref in ('CARD-012','NEW-001'):url='atlas_r7.html#'+str(i+(3 if ref=='NEW-001' else 0));selector='#field'
+            else:url='enigmas.html#'+ref+'/'+str(i);selector='#board'
+            file,anchor=url.split('#')
+            page.goto('about:blank')
+            page.goto((web/file).as_uri()+'#'+anchor)
+            page.wait_for_timeout(150)
+            page.locator(selector).screenshot(path=str(out/(ref+'-'+str(i)+'.png')))
+    browser.close()
