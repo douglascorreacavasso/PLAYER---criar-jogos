@@ -3,7 +3,11 @@ const assert=require('node:assert/strict');
 const {deck,city,fits}=require('../web/atlas_r7.js');
 const catalog=require('../../experiencias/atlas_r7.json');
 assert.equal(Object.keys(catalog).length,225);
-assert.equal(Object.values(catalog).flatMap(r=>r.prototipos).length,23);
+assert.equal(Object.entries(catalog).filter(([id])=>!id.startsWith('03.')).flatMap(([,r])=>r.prototipos).length,23);
+const {chapters}=require('../web/engines/tide.js');
+assert.equal(chapters.length,8);
+chapters.forEach((c,i)=>assert.deepEqual(catalog['03.0'+(i+1)].prototipos,c.slice(0,3)));
+assert.equal(Object.values(catalog).filter(r=>!r.prototipos.length).length,209);
 for(const size of [6,8,10])for(const mode of [0,1,2]){
  const d=deck(mode,size,()=>.99);
  d.pick(0);d.pick(0);assert.deepEqual(d.open,[0]);

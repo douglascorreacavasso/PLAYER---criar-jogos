@@ -101,49 +101,81 @@ window.ATLAS_INDEX={
   "03.01": {
     "titulo": "Jogo não confirmado",
     "genero": "Bullet Hell (Danmaku)",
-    "prototipos": [],
+    "prototipos": [
+      "Relógio abissal",
+      "Pêndulo de prata",
+      "Minuto roubado"
+    ],
     "aprovados": []
   },
   "03.02": {
     "titulo": "Jogo não confirmado",
     "genero": "Bullet Hell (Danmaku)",
-    "prototipos": [],
+    "prototipos": [
+      "As duas coroas",
+      "Tratado de sal",
+      "Voto de âmbar"
+    ],
     "aprovados": []
   },
   "03.03": {
     "titulo": "Jogo não confirmado",
     "genero": "Bullet Hell (Danmaku)",
-    "prototipos": [],
+    "prototipos": [
+      "Cartas celestes",
+      "Vigília das Plêiades",
+      "Correio de luz"
+    ],
     "aprovados": []
   },
   "03.04": {
     "titulo": "Jogo não confirmado",
     "genero": "Bullet Hell (Danmaku)",
-    "prototipos": [],
+    "prototipos": [
+      "Doca de coral",
+      "Evacuação do dique",
+      "A última comporta"
+    ],
     "aprovados": []
   },
   "03.05": {
     "titulo": "Jogo não confirmado",
     "genero": "Bullet Hell (Danmaku)",
-    "prototipos": [],
+    "prototipos": [
+      "Sol de cobre",
+      "Comboio da aurora",
+      "Cinzas solares"
+    ],
     "aprovados": []
   },
   "03.06": {
     "titulo": "Jogo não confirmado",
     "genero": "Bullet Hell (Danmaku)",
-    "prototipos": [],
+    "prototipos": [
+      "Orquídea polar",
+      "Jardim à deriva",
+      "Pólen das luas"
+    ],
     "aprovados": []
   },
   "03.07": {
     "titulo": "Jogo não confirmado",
     "genero": "Bullet Hell (Danmaku)",
-    "prototipos": [],
+    "prototipos": [
+      "Hélice do poente",
+      "Fio de retorno",
+      "Vento contrário"
+    ],
     "aprovados": []
   },
   "03.08": {
     "titulo": "Jogo não confirmado",
     "genero": "Bullet Hell (Danmaku)",
-    "prototipos": [],
+    "prototipos": [
+      "Espelhos do estreito",
+      "Balsa de cristal",
+      "Reflexo final"
+    ],
     "aprovados": []
   },
   "04.01": {

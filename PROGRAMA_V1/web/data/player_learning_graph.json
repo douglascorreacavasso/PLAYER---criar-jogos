@@ -56,7 +56,8 @@
     "cain_r7_vision",
     "brasa_01",
     "atlas_r7_lote",
-    "player_pilares"
+    "player_pilares",
+    "player_ondas"
   ],
   "nodes": [
     {
@@ -1045,6 +1046,21 @@
         "solved_stages": 1350,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_ondas",
+      "type": "experiment",
+      "label": "Oito marés · Égide e Farol",
+      "status": "partial",
+      "detail": "O movimento relativo detecta cruzamentos entre quadros. Projetar 17 alternativas antes de cada onda permite ajustar cadência. A previsão linear não garante fuga de curvas e feixes. O robô usa posições e velocidades internas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "chapters": 8,
+        "bot_wins": 24,
+        "parity_cases": 360,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -1951,6 +1967,11 @@
     {
       "source": "atlas_r7_lote",
       "target": "player_pilares",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_pilares",
+      "target": "player_ondas",
       "relation": "playtest"
     }
   ]

@@ -18,6 +18,9 @@ logic = Path(__file__).resolve().parents[1]/'PROGRAMA_V1/web/engines/atlas_logic
 catalog = subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).games))',str(logic)])
 for ref, genre, *modes in json.loads(catalog):
     games[ref] = modes
+chapters = subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).chapters))',str(logic.with_name('tide.js'))])
+for i, chapter in enumerate(json.loads(chapters),1):
+    games[f'03.{i:02}'] = chapter[:3]
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

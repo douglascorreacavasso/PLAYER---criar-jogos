@@ -1,0 +1,242 @@
+{
+  "03.01-0": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.57,
+    "graze": 9,
+    "saved": 0,
+    "hp": 0,
+    "waves": 20,
+    "thin": 0
+  },
+  "03.01-1": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.57,
+    "graze": 17,
+    "saved": 6,
+    "hp": 120,
+    "waves": 19,
+    "thin": 0
+  },
+  "03.01-2": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 31.4,
+    "graze": 30,
+    "saved": 0,
+    "hp": 120,
+    "waves": 48,
+    "thin": 0
+  },
+  "03.02-0": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.57,
+    "graze": 23,
+    "saved": 0,
+    "hp": 0,
+    "waves": 18,
+    "thin": 0
+  },
+  "03.02-1": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.48,
+    "graze": 26,
+    "saved": 6,
+    "hp": 120,
+    "waves": 17,
+    "thin": 0
+  },
+  "03.02-2": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 30,
+    "graze": 78,
+    "saved": 0,
+    "hp": 120,
+    "waves": 43,
+    "thin": 0
+  },
+  "03.03-0": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.73,
+    "graze": 16,
+    "saved": 0,
+    "hp": 0,
+    "waves": 19,
+    "thin": 0
+  },
+  "03.03-1": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.28,
+    "graze": 26,
+    "saved": 6,
+    "hp": 120,
+    "waves": 19,
+    "thin": 0
+  },
+  "03.03-2": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 30,
+    "graze": 63,
+    "saved": 0,
+    "hp": 120,
+    "waves": 45,
+    "thin": 0
+  },
+  "03.04-0": {
+    "result": "vitória",
+    "life": 4,
+    "seconds": 12.82,
+    "graze": 19,
+    "saved": 0,
+    "hp": 0,
+    "waves": 18,
+    "thin": 1
+  },
+  "03.04-1": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 13.9,
+    "graze": 26,
+    "saved": 6,
+    "hp": 120,
+    "waves": 19,
+    "thin": 0
+  },
+  "03.04-2": {
+    "result": "vitória",
+    "life": 4,
+    "seconds": 30,
+    "graze": 60,
+    "saved": 0,
+    "hp": 120,
+    "waves": 42,
+    "thin": 1
+  },
+  "03.05-0": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 15.73,
+    "graze": 20,
+    "saved": 0,
+    "hp": 0,
+    "waves": 23,
+    "thin": 0
+  },
+  "03.05-1": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.82,
+    "graze": 20,
+    "saved": 6,
+    "hp": 120,
+    "waves": 19,
+    "thin": 0
+  },
+  "03.05-2": {
+    "result": "vitória",
+    "life": 3,
+    "seconds": 30,
+    "graze": 57,
+    "saved": 0,
+    "hp": 120,
+    "waves": 44,
+    "thin": 0
+  },
+  "03.06-0": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 13.62,
+    "graze": 9,
+    "saved": 0,
+    "hp": 0,
+    "waves": 21,
+    "thin": 0
+  },
+  "03.06-1": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.47,
+    "graze": 14,
+    "saved": 6,
+    "hp": 120,
+    "waves": 19,
+    "thin": 0
+  },
+  "03.06-2": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 30,
+    "graze": 41,
+    "saved": 0,
+    "hp": 120,
+    "waves": 45,
+    "thin": 0
+  },
+  "03.07-0": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 13.25,
+    "graze": 9,
+    "saved": 0,
+    "hp": 0,
+    "waves": 34,
+    "thin": 0
+  },
+  "03.07-1": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 11.7,
+    "graze": 19,
+    "saved": 6,
+    "hp": 120,
+    "waves": 29,
+    "thin": 0
+  },
+  "03.07-2": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 30,
+    "graze": 35,
+    "saved": 0,
+    "hp": 120,
+    "waves": 75,
+    "thin": 0
+  },
+  "03.08-0": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 13.53,
+    "graze": 18,
+    "saved": 0,
+    "hp": 0,
+    "waves": 20,
+    "thin": 0
+  },
+  "03.08-1": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 12.53,
+    "graze": 26,
+    "saved": 6,
+    "hp": 120,
+    "waves": 17,
+    "thin": 0
+  },
+  "03.08-2": {
+    "result": "vitória",
+    "life": 5,
+    "seconds": 30,
+    "graze": 60,
+    "saved": 0,
+    "hp": 120,
+    "waves": 43,
+    "thin": 0
+  }
+}

@@ -4,6 +4,18 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Oito marés · fichas 03.01 a 03.08
+
+Baixe esta branch e abra [mares.html](PROGRAMA_V1/web/mares.html) no navegador. Cada capítulo apresenta uma formação de projéteis e três objetivos. No duelo, alinhe o tiro automático com o núcleo. No resgate, intercepte seis cápsulas. Em rasantes, sobreviva por 30 segundos e passe perto de 30 tiros. Arraste na arena ou use WASD, setas, Shift para precisão e Espaço para descarregar o pulso. P pausa o voo.
+
+![Orquídea polar](evidencias/mares/polar.png)
+
+O [MOTRIZ](https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/tree/14959867de260fd8e735aa0d82af60a68cefe2eb) fornece o código dos supermotores Égide e Farol. A implementação offline usa a fonte comum de ondas com uma exportação adicional para os testes Node. O Égide considera o movimento relativo entre quadros. O Farol avalia 17 alternativas a cada onda, aproximando as trajetórias por segmentos por 0,4 s. Feixes, ricochetes e mudanças de rumo podem invalidar a previsão.
+
+* Execute `node PROGRAMA_V1/tests/tide.test.js --report` para reproduzir os [24 voos](experiencias/ondas.json). O robô calcula o movimento com acesso às posições e velocidades internas.
+* Com Node 22.15+ e MOTRIZ_SRC apontando para o repositório MOTRIZ, `node PROGRAMA_V1/tests/ondas_paridade.mjs` compara 360 casos.
+* Com Playwright e Edge, `python PROGRAMA_V1/tests/mares_browser.py` percorre todos os links de modo e exercita teclado e toque simulado em dois capítulos. [Ver tela móvel](evidencias/mares/toque.png).
+
 ## Cartas da maré
 
 Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar a branch. A [Oficina](PROGRAMA_V1/web/oficina.html) separa campanhas, estudos de travessia e jogos próprios.
@@ -12,7 +24,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 23 entradas próprias em oito fichas. As outras 217 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 47 entradas de protótipo em 16 fichas, incluindo os 24 modos de Oito marés. As outras 209 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

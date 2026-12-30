@@ -62,7 +62,7 @@ function show(){
    el('small','JOGOS PRÓPRIOS');
    v.prototipos.forEach((name,i)=>{
     const link=el('a',name);
-    link.href=id==='01.01'?'inspirados.html#'+(i?'vigilia':'rosacea'):id==='NEW-001'||id==='CARD-012'?'atlas_r7.html#'+(i+(id==='NEW-001'?3:0)):'enigmas.html#'+id+'/'+i;
+    link.href=id.startsWith('03.')?'mares.html#'+id+'/'+i:id==='01.01'?'inspirados.html#'+(i?'vigilia':'rosacea'):id==='NEW-001'||id==='CARD-012'?'atlas_r7.html#'+(i+(id==='NEW-001'?3:0)):'enigmas.html#'+id+'/'+i;
    });
   }else el('p','Jogo próprio pendente');
   el('a','Jogar campanha →').href='campanhas.html#'+id+'/0';

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oito marés · PLAYER</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 25% 45%,#172344,#070b19 65%);color:#f6f2ff;font:16px/1.55 system-ui;margin:0}main{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,640px) minmax(295px,1fr);align-items:center;gap:4vw;padding:24px}canvas{width:100%;height:auto;display:block;border-radius:18px;touch-action:none;box-shadow:0 0 0 1px #455678,0 24px 72px #0008}a,small{color:var(--c,#8cf3ed);font-weight:600}a{text-decoration:none}small{letter-spacing:.14em;font-size:12px}h1{font:normal 44px/1.08 Georgia;margin:10px 0 18px}p{color:#bcc6e0;margin:12px 0}button,select{cursor:pointer;color:inherit;background:#131c34;border:1px solid #36425f;padding:10px;border-radius:8px;font:inherit}button:hover,button.on{border-color:var(--c);color:var(--c)}select{width:100%;margin:18px 0}button:disabled{opacity:.55}nav,.controls{display:flex;gap:6px;margin:12px 0}button{flex:1}#play{background:var(--c);color:#0c1428;font-weight:bold;flex:1.5}#story{font:21px/1.38 Georgia;color:#eff3ff}#status{font-size:14px;color:var(--c)}#tips{border-top:1px solid #323b55;padding-top:14px;font-size:14px}#hold{display:none}
+@media(min-width:781px){canvas{width:auto;max-height:calc(100dvh - 146px);max-width:100%;margin:auto}}
+@media(max-width:780px){main{display:flex;flex-direction:column;gap:12px;padding:12px}aside,section{width:min(100%,540px)}canvas{max-height:68dvh;width:auto;max-width:100%;margin:auto}aside{display:flex;flex-direction:column}nav{font-size:14px}h1{font-size:30px}select{margin:8px 0}#hold{display:block}.controls{margin:8px 0}#status{text-align:center}}
+@media(max-height:500px) and (orientation:landscape){main{display:grid;grid-template-columns:42% 55%;gap:3%;align-items:start;padding:6px}section{position:sticky;top:4px}canvas{max-height:74dvh;max-width:100%;width:auto;margin:auto}.controls{font-size:12px;margin:5px 0}.controls button{padding:5px}#status{font-size:11px}}
+</style>
+<main><section>
+<canvas width="960" height="1080" aria-label="Arena de projéteis. Arraste para pilotar."></canvas>
+<div class="controls"><button id="play">Iniciar</button><button id="pulse">Pulso</button><button id="reset">Reiniciar</button></div>
+<div id="status" role="status"></div></section>
+<aside>
+<a href="oficina.html">← Oficina</a>
+<select aria-label="Capítulo"></select>
+<small>OITO MARÉS　/　ATLAS R7</small>
+<h1></h1>
+<nav><button>Duelo</button><button>Resgate</button><button>Rasantes</button></nav>
+<p id="story"></p><strong id="task"></strong>
+<p id="rule"></p>
+<p id="tips">Arraste na arena ou use WASD e setas. Shift dá precisão. Só o centro branco da nave recebe dano. Passe perto dos tiros para carregar o pulso. Com 100%, use Espaço ou Pulso para limpar a tela.</p>
+<a id="campaign">Jogar campanha da ficha →</a>
+</aside></main>
+<script src="data/pilares.js"></script><script src="engines/ondas.js"></script><script src="engines/tide.js"></script><script src="mares.js"></script></html>
