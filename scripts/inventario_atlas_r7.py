@@ -10,7 +10,8 @@ with zipfile.ZipFile(sys.argv[1]) as doc:
     root = ET.fromstring(doc.read("word/document.xml"))
 lines = ["".join(t.text or "" for t in p.findall(".//{*}t")).strip()
          for p in root.findall(".//{*}p")]
-games = {"CARD-012": ["Estuário", "Maré móvel", "Duelo de bordo"],
+games = {"01.01": ["Rosácea das Marés", "Vigília das Cinzas"],
+         "CARD-012": ["Estuário", "Maré móvel", "Duelo de bordo"],
          "NEW-001": ["Porto Circular", "Reserva verde", "Corrida das docas"]}
 rows = {}
 for end, line in enumerate(lines):

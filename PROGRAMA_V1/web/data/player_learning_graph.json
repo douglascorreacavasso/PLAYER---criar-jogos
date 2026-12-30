@@ -53,7 +53,8 @@
     "cloud1225_factory_r461",
     "cloud1225_factory_r461_limits",
     "atlas_r7",
-    "cain_r7_vision"
+    "cain_r7_vision",
+    "brasa_01"
   ],
   "nodes": [
     {
@@ -1000,6 +1001,20 @@
         "candidates": 32400,
         "completed_runs": 3
       }
+    },
+    {
+      "id": "brasa_01",
+      "type": "experiment",
+      "label": "BRASA · corpo, chama e regras 01.01",
+      "status": "partial",
+      "detail": "Modelo humano articulado e fogo procedural. Desvio do recorte de fogo em dois quadros reservados. Medida local sem aprovação visual. Regras de água e gelo válidas para esta fogueira virtual. Perfil equino sem modelo animado.",
+      "metrics": {
+        "reserve_before": 0.1217747,
+        "reserve_after": 0.005625,
+        "head_units": 7.46,
+        "tests_motriz": 6,
+        "inspired_games": 2
+      }
     }
   ],
   "edges": [
@@ -1892,6 +1907,11 @@
       "source": "material_stone",
       "target": "cain_r7_vision",
       "relation": "visual_prototype"
+    },
+    {
+      "source": "cain_r7_vision",
+      "target": "brasa_01",
+      "relation": "evaluated_recipe"
     }
   ]
 }

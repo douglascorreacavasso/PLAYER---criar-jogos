@@ -23,18 +23,49 @@ Estado: documentação inicial de adequação, 15/12/2026. Nenhuma homologação
 ## Referência óptica verificável
 Abra `PROGRAMA_V1/web/vision-reference.html` para revisar manifest.json, reference.json e observed.png exportados por OTA/OCROTA/VOTRA. Confere SHA-256 e mostra malha aramada e textura original, sem colisão, sem rig e sem modificar o importador de sólidos. Use servidor local seguro se WebCrypto não estiver disponível via file://.
 
+## Jogos inspirados na ficha 01.01
+
+Para jogar, baixe a branch, extraia a pasta e abra [inspirados.html](PROGRAMA_V1/web/inspirados.html) no navegador com WebGL 2. Os dois jogos independem do documento original. No GitHub, as imagens abaixo são capturas do jogo.
+
+### Rosácea das Marés
+
+Gire os espelhos e leve o feixe de luz até o cristal de saída. São três câmaras. Use toque, mouse ou setas e Espaço.
+
+![Tabuleiro com espelhos e feixe](evidencias/brasa/rosacea.png)
+
+### Vigília das Cinzas
+
+Leve os cristais ao altar e pule os anéis de fogo. Arraste ou use WASD e Espaço.
+
+![Arena de resgate](evidencias/brasa/vigilia.png)
+
+### Catedral e motor BRASA
+
+Na [cena experimental](PROGRAMA_V1/web/cain_atlas.html), aproxime-se do fogo e use **E** para água ou **G** para gelo. A fogueira apagada deixa de restaurar vida. Reiniciar recupera o estado inicial. O efeito é uma regra fictícia desta cena.
+
+| Fogueira acesa | Vapor e fumaça após a água |
+|---|---|
+| ![Fogueira](evidencias/brasa/fogueira.png) | ![Vapor](evidencias/brasa/vapor.png) |
+
+O [BRASA](motriz/brasa/0.1.0) pontua a diferença entre recortes de brilho, contraste e branco excessivo. A [receita](experiencias/motriz_brasa.json) usa o planejador V32 integrado ao APRENDIZ, Luz e Material Visual, o avaliador de fórmulas e o motor de regras do MOTRIZ. Dois quadros orientam a seleção e outros dois testam a escolha. O desvio de 0,1218 para 0,0056 se refere apenas à fogueira em um enquadramento. A análise metacognitiva verifica o grafo e registra os ensaios em memória local. O motor permanece candidato.
+
+As [regras e medições](experiencias/regras_corpo_fogo.json) usam [proporções para desenho](https://www.proko.com/course-lesson/human-proportions-average-figure), [fases do passo](https://pmc.ncbi.nlm.nih.gov/articles/PMC10113840/) e [balanço dos braços](https://pubmed.ncbi.nlm.nih.gov/21945656/). Os limites são escolhas artísticas. A [referência equina](https://pubs.extension.wsu.edu/product/beginning-horsemanship-mm/) fundamenta dois padrões de apoio, sem modelo equino. A pesquisa de fontes foi manual. A aplicação avalia as regras localmente.
+
+Para repetir os testes, use Node em `PROGRAMA_V1/tests/brasa.test.js` e Python com Playwright e Edge em `PROGRAMA_V1/tests/brasa_browser.py`. Para recalibrar, use Python com NumPy, Pillow, Playwright, o R7 extraído e o histórico Git contendo 50d96c7a. Configure MOTRIZ_SRC para o [MOTRIZ](https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/tree/e95f9c23c58d10f58f661233d8cf014d3cd79295) e META_SRC para a [Fábrica de Metacognição](https://github.com/douglascorreacavasso/Fabrica_Metacognicao/tree/48261bcbd8f00ad4f500304e235e4c2bb2090989). Rode `python scripts/motriz_brasa.py` e `python scripts/regras_corpo_fogo.py`.
+
 ## Biblioteca experimental do Atlas R7
 
-Abra [os seis protótipos locais](PROGRAMA_V1/web/atlas_r7.html) com o navegador ou entre em **Exemplos jogáveis → Abrir biblioteca ampliada → Atlas R7**. Os jogos funcionam em uma janela dentro do editor. O editor de projetos ainda não importa suas fases.
+Abra [os oito protótipos locais](PROGRAMA_V1/web/atlas_r7.html) com o navegador ou entre em **Exemplos jogáveis → Abrir biblioteca ampliada → Atlas R7**. Os jogos funcionam em uma janela dentro do editor. O editor de projetos ainda não importa suas fases.
 
 | Ficha | Base autoral | Variações jogáveis |
 | --- | --- | --- |
+| 01.01 | Estudo 3D da catedral | Rosácea das Marés e Vigília das Cinzas |
 | CARD-012 | Estuário | Maré móvel e Duelo de bordo |
 | NEW-001 | Porto Circular | Reserva verde e Corrida das docas |
 
 Use setas e Enter ou toque nas cartas. Na cidade, arraste ou use as setas. O jogo salva recordes no navegador quando há armazenamento disponível.
 
-O [inventário](experiencias/atlas_r7.json) acompanha as 225 fichas do R7. Apenas duas têm protótipos vinculados neste lote. As listas de aprovação estão vazias. Arte 2D própria, mapas fixos e rivais com seleção automática de alvos. Faltam a comparação visual, a validação em aparelho físico e os demais jogos. Nenhuma imagem do documento foi distribuída.
+O [inventário](experiencias/atlas_r7.json) acompanha as 225 fichas do R7. Três têm protótipos vinculados neste lote. As listas de aprovação estão vazias. Há seis jogos 2D e dois jogos em WebGL. Faltam a comparação visual, a validação em aparelho físico e os demais jogos. Nenhuma imagem do documento foi distribuída.
 
 Para reconstruir o inventário, execute `python scripts/inventario_atlas_r7.py caminho-do-atlas.docx` na raiz. Para validar a biblioteca, execute os testes abaixo.
 

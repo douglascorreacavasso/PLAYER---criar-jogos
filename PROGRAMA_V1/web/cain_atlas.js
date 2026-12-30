@@ -183,11 +183,43 @@ function build(r,v){
   mats.push(material);const sprite=new T.Sprite(material);scene.add(sprite);
   sprite.position.set(x,y,z);sprite.scale.set(w,h,1);return sprite;
  }
- glow(fx,.9,fz,4.2,4.9,.51);
- const flames=Array.from({length:54},()=>glow(fx,.3,fz,.6,1,.74));
+ const preset=window.MOTRIZ_RECIPE;
+ const halo=glow(fx,.82,fz,3.6,3.9,preset.halo);
+ const hearth=PlayerHearth.create();
+ const vaporCanvas=document.createElement('canvas');
+ vaporCanvas.width=vaporCanvas.height=128;
+ const mistCtx=vaporCanvas.getContext('2d');
+ const smokeRand=random(612);
+ for(let i=0;i<190;i++){
+  const a=smokeRand()*PI*2,d=smokeRand()*42;
+  const x=64+d*Math.cos(a),y=64+d*Math.sin(a),rad=5+smokeRand()*17;
+  const grad=mistCtx.createRadialGradient(x,y,0,x,y,rad);
+  grad.addColorStop(0,'rgba(255,255,255,.31)');grad.addColorStop(1,'rgba(255,255,255,0)');
+  mistCtx.fillStyle=grad;mistCtx.fillRect(x-rad,y-rad,rad*2,rad*2);
+ }
+ const vaporMap=new T.CanvasTexture(vaporCanvas);maps.push(vaporMap);
+ const smoke=Array.from({length:24},(_,i)=>{
+  const sprite=glow(fx,.5,fz,1,1,0);
+  sprite.material.blending=T.NormalBlending;sprite.material.map=vaporMap;sprite.material.toneMapped=false;
+  sprite.material.color.setHex(i%2?0x687381:0xddeafa);
+  return sprite;
+ });
+ const iceMat=mat(0x83dbff,{transparent:true,opacity:.82,roughness:.12});
+ const iceShard=mesh(rock,iceMat,fx,.39,fz+.33,.1,.1,.1,scene);
+ const waterMat=mat(0x8edbff,{transparent:true,opacity:.72});
+ const puddle=mesh(cyl,waterMat,fx,.022,fz+.15,.1,.018,.1,scene);
+ const droplets=Array.from({length:16},()=>mesh(ball,waterMat,fx,.45,fz,.04,.08,.04,scene));
+ let toss=0,kind='',notice=0;
+
+ const flames=[MotrizFlame.source(scene,mats,fx,.18,fz,1.09,0,preset)];
+ const charcoal=mat(0x341b10,{map:wall,bumpMap:wall,bumpScale:.04,emissive:0x391307});
+ for(let j=0;j<15;j++){
+  const a=j*2.4;
+  mesh(rock,charcoal,fx+Math.cos(a)*.41,.15,fz+Math.sin(a)*.41,.22,.14,.18);
+ }
  for(let j=0;j<9;j++){
-  const log=mesh(cyl,dark,fx+Math.cos(j*2.4)*.27,.37,fz+Math.sin(j*2.4)*.27,.083,1.46,.083,scene);
-  log.rotation.z=1.11;log.rotation.y=j*2.4;
+  const log=mesh(cyl,charcoal,fx+Math.cos(j*2.4)*.27,.37,fz+Math.sin(j*2.4)*.27,.083,1.46,.083,scene);
+  log.rotation.z=.96;log.rotation.y=j*2.4;
  }
  if(r.cathedral)for(let j=0;j<5;j++){
   const z=-1.1-j*1.8;
@@ -196,8 +228,11 @@ function build(r,v){
  }
  for(const a of [-1,1]){
   box(bronze,a*2.3,2.45,-.6,.1,.9,.15);
-  mesh(rock,gold,a*2.3,2.93,-.6,.11,.28,.11);
-  glow(a*2.3,2.93,-.54,1.6,2,.86);
+  const tx=a*2.3;
+  for(let k=0;k<3;k++)column(bronze,tx,2.75+k*.062,-.6,.115+k*.041,.065);
+  flames.push(MotrizFlame.source(scene,mats,tx,2.85,-.6,.47,3+a,preset));
+  glow(tx,3.06,-.54,1.6,2,preset.halo);
+  const torch=new T.PointLight(0xff912e,5.6,5,2);torch.position.set(tx,3.12,-.6);scene.add(torch);
  }
 
  for(let i=0;i<22;i++){
@@ -219,47 +254,7 @@ function build(r,v){
   matrices.forEach((x,i)=>set.setMatrixAt(i,x));
   set.castShadow=set.receiveShadow=true;staticGeo.add(set);
  }
- function fighter(enemy){
-  const root=group(),metal=enemy?black:steel;
-  const body=group(root);
-  mesh(ball,metal,0,1.17,0,.34,.42,.23,body);
-  mesh(cyl,bronze,0,.94,0,.29,.095,.226,body);
-  mesh(ball,metal,0,1.7,0,.204,.248,.207,body);
-  mesh(cyl,bronze,0,1.72,0,.214,.04,.218,body);
-  box(enemy?gold:dark,0,1.69,-.19,.27,.052,.052,body);
-  mesh(cyl,metal,0,1.47,0,.21,.1,.21,body);
-  for(let i=-3;i<=3;i++){
-   const a=i*.44;box(metal,.202*Math.sin(a),1.62,.202*Math.cos(a),.067,.18,.04,body);
-  }
-  for(let i=0;i<4;i++)mesh(cyl,i===1?bronze:metal,0,1.39+i*.035,0,.29-i*.016,.055,.266-i*.013,body);
-  const legs=[],hands=[];
-  for(const s of [-1,1]){
-   const leg=group(root);leg.position.set(s*.154,.9,0);legs.push(leg);
-   mesh(ball,dark,0,-.21,0,.145,.288,.149,leg);
-   mesh(cyl,metal,0,-.59,0,.123,.44,.125,leg);
-   mesh(ball,metal,0,-.45,-.05,.134,.14,.138,leg);
-   mesh(ball,black,0,-.804,-.045,.135,.11,.21,leg);
-   const arm=group(body);arm.position.set(s*.352,1.4,0);hands.push(arm);
-   mesh(ball,metal,0,0,0,.182,.163,.183,arm);
-   for(let i=0;i<4;i++)mesh(cyl,i===3?bronze:metal,0,-.04-i*.052,0,.192-i*.01,.042,.2-i*.01,arm);
-   for(let i=0;i<3;i++)mesh(cyl,bronze,0,-.39-i*.078,0,.114,.023,.114,arm);
-   mesh(cyl,dark,0,-.22,0,.103,.34,.11,arm);
-   mesh(cyl,metal,0,-.465,0,.107,.24,.107,arm);
-   mesh(ball,black,0,-.61,0,.114,.12,.124,arm);
-  }
-  mesh(ball,metal,-.12,-.5,0,.09,.49,.385,hands[0]);
-  mesh(ball,bronze,-.193,-.5,0,.056,.16,.16,hands[0]);
-  box(bronze,0,-.6,-.14,.38,.065,.06,hands[1]);
-  box(enemy?gold:steel,0,-.6,-.76,.09,.035,1.22,hands[1]);
-  for(let j=-6;j<=6;j++){
-   const drape=box(enemy?dark:cloth,j*.047,.876,.247+.024*Math.cos(j*2),.058,1.19+rand()*.08-Math.abs(j)*.033,.04,body,j*.019);
-   drape.rotation.x=-.14;
-  }
-  for(const side of [-1,1])box(bronze,side*.069,1.18,.26,.016,.264,.02,body,side*-.57);
-  if(enemy)root.scale.setScalar(1.32);
-  return {root,legs,hands,body};
- }
- const hero=fighter(false),foe=fighter(true);
+ const hero=PlayerRig.create(scene,keep,'knight',wall),foe=PlayerRig.create(scene,keep,'guardian',wall);
  foe.root.position.set(0,0,-1.9);foe.root.rotation.y=PI;foe.root.visible=r.combat;
  const pos=hero.root.position;
  const spawn=new T.Vector3(-2.1,0,7.65);pos.copy(spawn);
@@ -278,6 +273,12 @@ function build(r,v){
   if(free(pos.x,pos.z+z))pos.z+=z;
  }
  const target=new T.Vector3();
+ function pour(item){
+  if(end)return;
+  if(distance(fx,fz)>4){notice=2;return}
+  if(toss>0)return;
+  toss=.58;kind=item;
+ }
  function step(dt){
   clock+=dt;
   if(end)return;
@@ -288,10 +289,11 @@ function build(r,v){
   const side=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
   yaw+=dt*1.95*(Number(keys.has('ArrowLeft'))-Number(keys.has('ArrowRight')));
   const running=keys.has('ShiftLeft')&&stamina>2&&!!(forward||side);
+  const beforeX=pos.x,beforeZ=pos.z;
   const speed=dt*(running?6.4:3.8)/Math.max(1,Math.hypot(side,forward));
   move((side*Math.cos(yaw)-forward*Math.sin(yaw))*speed,(-forward*Math.cos(yaw)-side*Math.sin(yaw))*speed);
   hero.root.rotation.y=yaw;
-  hero.legs.forEach((leg,j)=>leg.rotation.x=(forward||side)?Math.sin(clock*(running?13:9)+j*PI)*.56:0);
+
   attack=Math.max(0,attack-dt);cool=Math.max(0,cool-dt);
   const defend=keys.has('KeyF')&&stamina>1;
   stamina=Math.max(0,Math.min(100,stamina+dt*(running?-16:defend?-5:18)));
@@ -301,9 +303,23 @@ function build(r,v){
     if(--enemy===0){foe.root.visible=false;lock=false}
    }
   }
-  hero.hands[1].rotation.x=.25+Math.sin(attack/.56*PI)*1.55;
-  hero.hands[0].rotation.x=defend?1.35:0;
-  if(distance(fx,fz)<1.7){rest=true;hp=stamina=100}
+  hero.animate(dt,clock,Math.hypot(pos.x-beforeX,pos.z-beforeZ)/(dt||1),Math.sin(attack/.56*PI),defend);
+  foe.animate(dt,clock,active&&range>1.52?1.5:0,cool>.8?Math.sin((1.15-cool)/.35*PI):0);
+  if(toss>0){toss=Math.max(0,toss-dt);if(!toss)hearth.add(kind)}
+  notice=Math.max(0,notice-dt);hearth.step(dt);
+  const t=1-toss/.58;
+  const px=pos.x+(fx-pos.x)*t,pz=pos.z+(fz-pos.z)*t,py=1.28-t+.95*Math.sin(t*PI);
+  droplets.forEach((d,i)=>{
+   d.visible=toss>0&&kind==='water';d.position.set(px+.14*Math.sin(i),py+.13*Math.cos(i*2),pz+.08*Math.cos(i));
+  });
+  puddle.visible=hearth.water>.005;
+  puddle.scale.set(1.4*Math.sqrt(hearth.water),.018,1.21*Math.sqrt(hearth.water));
+  const throwing=kind==='ice'&&toss>0;
+  iceShard.visible=throwing||hearth.ice>.001;
+  iceShard.position.set(throwing?px:fx,throwing?py:.34,throwing?pz:fz+.25);
+  iceShard.scale.setScalar(.33*(throwing?1:Math.cbrt(hearth.ice)));
+  if(!hearth.lit)rest=false;
+  if(hearth.lit&&distance(fx,fz)<1.7){rest=true;hp=stamina=100}
   if(foe.root.visible){
    if(pos.z<2.4||enemy<3)active=true;
    if(active){
@@ -312,7 +328,7 @@ function build(r,v){
      const nx=e.x+(pos.x-e.x)/range*dt*1.5,nz=e.z+(pos.z-e.z)/range*dt*1.5;
      if(allowed(nx,nz))e.set(nx,0,nz);
     }else if(!cool){hp-=defend?4:26;cool=1.15}
-    foe.hands[1].rotation.x=cool>.8?1.4:.3;
+
     if(hp<=0){
      deaths++;pos.copy(spawn);if(rest)pos.set(fx-.9,0,fz);
      hp=stamina=100;enemy=3;e.set(0,0,-1.9);active=lock=false;
@@ -323,12 +339,16 @@ function build(r,v){
   const missing=pickups.filter(o=>o.visible).length;
   if(distance(...goal)<1.6&&!missing&&!foe.root.visible)end='Travessia completa';
   if(r.mode===2&&elapsed>r.route.length*2.6+20)end='Tempo esgotado';
-  fire.intensity=56+Math.sin(clock*11)*5+Math.sin(clock*17)*4;
-  flames.forEach((o,i)=>{
-   const t=(clock*(.61+i*.009)+i*.237)%1;
-   o.position.set(fx+Math.sin(i*9)*.48*(1-t)+Math.sin(9*t+i)*.09,.19+t*(1.87+.59*Math.sin(i)),fz+Math.cos(i)*.3*(1-t));
-   o.scale.set(.57*(1-t),.95*(1-t),1);o.material.opacity=.62*(1-t*.66);
+  smoke.forEach((o,i)=>{
+   const u=(clock*(.27+.003*i)+i*.618)%1;
+   o.position.set(fx+Math.sin(clock+i)*u*.44+.43*u,.33+u*3.25,fz+Math.cos(i)*.35);
+   o.scale.setScalar(.93+u*1.42);o.material.rotation=i+clock*.24;
+   o.material.opacity=(i%2?hearth.smoke:hearth.steam)*.37*Math.sin(u*PI);
   });
+  sparks.visible=hearth.lit;halo.material.opacity=preset.halo*hearth.intensity;
+  charcoal.emissiveIntensity=hearth.heat;
+  fire.intensity=hearth.intensity*preset.illuminance*(1+.073*Math.sin(clock*7)+.052*Math.sin(clock*13));
+  flames.forEach((update,i)=>update(clock,i?1:hearth.intensity));
   sparks.children.forEach((o,i)=>{
    const t=(clock*(.9+i*.029)+i*.413)%1;
    o.position.y=.16+t*2.6;o.scale.set(.018*(1-t),.04*(1-t),.018*(1-t));
@@ -337,7 +357,7 @@ function build(r,v){
   let arm=5.02;
   for(let d=.2;d<=5.02;d+=.15)if(!allowed(pos.x+Math.sin(yaw)*d,pos.z+Math.cos(yaw)*d)){arm=d-.15;break}
   camera.position.set(pos.x+Math.sin(yaw)*arm,1.58+arm*(.12+pitch),pos.z+Math.cos(yaw)*arm);
-  target.set(pos.x-Math.sin(yaw)*5,3.52-pitch*5,pos.z-Math.cos(yaw)*5);
+  target.set(pos.x-Math.sin(yaw)*5,2.48-pitch*5,pos.z-Math.cos(yaw)*5);
   const offset=arm*.26;
   const sx=Math.cos(yaw)*offset,sz=-Math.sin(yaw)*offset;
   if(allowed(camera.position.x+sx,camera.position.z+sz)){
@@ -345,11 +365,12 @@ function build(r,v){
   }
   camera.lookAt(target);camera.setViewOffset(1000,1000,Math.round((v.center-.5)*54),0,1000,1000);hero.root.visible=arm>1.1;
   const hud='Vida '+hp+'  ·  Vigor '+Math.ceil(stamina)+(r.combat?'  ·  Guardião '+enemy+'/3  ·  Retornos '+deaths:r.mode===1?'  ·  Selos '+(3-missing)+'/3':'')+(r.mode===2?'  ·  '+Math.ceil(r.route.length*2.6+20-elapsed)+' s':'');
-  const hint=end||(foe.root.visible?(rest?'Ponto de repouso ativo. Derrote o guardião.':'Aproxime-se do fogo e enfrente o guardião.'):missing?'Recolha os três selos e alcance o farol.':'Siga as marcas turquesa até o farol.');
+  const hint=end||(notice?'Aproxime-se da fogueira para lançar.':hearth.ice>.01?'O gelo está derretendo.':!hearth.lit?(foe.root.visible?'Fogueira apagada. Derrote o guardião sem repouso.':'Fogueira apagada. Siga as marcas turquesa.'):'')||(foe.root.visible?(rest?'Ponto de repouso ativo. Derrote o guardião.':'Aproxime-se do fogo e enfrente o guardião.'):missing?'Recolha os três selos e alcance o farol.':'Siga as marcas turquesa até o farol.');
   if($('#hud').textContent!==hud)$('#hud').textContent=hud;
   if($('#hint').textContent!==hint)$('#hint').textContent=hint;
+  $('#hint').style.left='auto';$('#hint').style.right='10px';
  }
- return {step,scene,camera,turn:(x,y)=>{yaw-=x*.006;pitch=Math.max(-.35,Math.min(.65,pitch+y*.003))},
+ return {step,scene,camera,pour,turn:(x,y)=>{yaw-=x*.006;pitch=Math.max(-.35,Math.min(.65,pitch+y*.003))},
   focus:()=>lock=!lock,dispose:()=>{staticGeo.children.forEach(o=>o.dispose());[...geo,...mats,...maps].forEach(o=>o.dispose())}};
 }
 let last,acc;
@@ -388,7 +409,7 @@ function start(){
  if(!vision)return;
  cancelAnimationFrame(frame);keys.clear();game?.dispose();game=null;
  try{
-  recipe=CainVision.design(vision,current,mode);
+  recipe=CainVision.design(vision,current,mode);recipe.motriz=window.MOTRIZ_RECIPE;
   const r=recipe,v=vision;
   $('#title').textContent=(r.cathedral?'Vigília das Cinzas':'Travessia · '+r.id)+' / '+['Passagem','Os três selos','Última luz'][mode];
   $('#stats').textContent=v.width+' × '+v.height+' px · contraste local '+v.edge.toFixed(1)+' · centro quente em '+Math.round(v.light[0]*100)+'%, '+Math.round(v.light[1]*100)+'%.';
@@ -440,7 +461,9 @@ $('#save').onclick=()=>{
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
  link.download='CAIN-'+recipe.id+'-'+mode+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);canvas.focus();
 };
-canvas.onkeydown=e=>{if(e.code==='KeyQ'&&!e.repeat)game?.focus();if(e.code!=='Tab'){e.preventDefault();keys.add(e.code)}};
+$('#water').onclick=()=>{game?.pour('water');canvas.focus()};
+$('#ice').onclick=()=>{game?.pour('ice');canvas.focus()};
+canvas.onkeydown=e=>{if(!e.repeat&&['KeyE','KeyG'].includes(e.code))game?.pour(e.code==='KeyE'?'water':'ice');if(e.code==='KeyQ'&&!e.repeat)game?.focus();if(e.code!=='Tab'){e.preventDefault();keys.add(e.code)}};
 window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('blur',()=>keys.clear());canvas.onblur=()=>keys.clear();
 let drag;

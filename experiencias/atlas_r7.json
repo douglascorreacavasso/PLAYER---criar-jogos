@@ -2,7 +2,10 @@
   "01.01": {
     "titulo": "Jogo não confirmado",
     "genero": "Soulslike",
-    "prototipos": [],
+    "prototipos": [
+      "Rosácea das Marés",
+      "Vigília das Cinzas"
+    ],
     "aprovados": []
   },
   "01.02": {

@@ -33,11 +33,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 <div id="hud">Analisando referência…</div><div id="hint"></div>
 <div id="touch"><button id="walk">↑</button><button id="hit">Atacar</button><button id="block">Defesa</button></div>
 </div>
-<footer><button id="restart">Recomeçar</button><button id="full">Tela cheia</button><button id="save">Salvar receita</button><span id="keys">WASD ou setas · Arraste para olhar · Shift corre · Espaço ataca · F defende · Q mira</span></footer>
+<footer><button id="water">Água · E</button><button id="ice">Gelo · G</button><button id="restart">Recomeçar</button><button id="full">Tela cheia</button><button id="save">Salvar receita</button><span id="keys">WASD ou setas · Arraste para olhar · Shift corre · Espaço ataca · F defende · Q mira</span></footer>
 </section>
 <aside>
 <small>REFERÊNCIA LOCAL</small><img id="ref" alt="Imagem usada para análise">
 <p id="source"></p><details><summary>Ficha e regras</summary><p id="brief"></p></details>
+<hr><small>JOGOS INSPIRADOS EM 01.01</small>
+<p><a href="inspirados.html#rosacea">Rosácea das Marés</a><br><a href="inspirados.html#vigilia">Vigília das Cinzas</a></p>
 <hr><small>MEDIÇÕES DA IMAGEM</small><p id="stats"></p>
 <small>COMPARAÇÃO INICIAL</small><p id="compare"></p>
 <small>INFERÊNCIAS DO CAIN</small><p id="info"></p>
@@ -49,5 +51,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 <script src="engines/cain_materials.js"></script>
 <script src="engines/cain_vision.js"></script>
 <script src="atlas_local/index.js"></script>
+<script src="engines/player_rig.js"></script><script src="engines/hearth.js"></script><script src="engines/motriz_recipe.js"></script>
+<script src="engines/motriz_flame.js"></script>
 <script src="cain_atlas.js"></script>
 </html>
