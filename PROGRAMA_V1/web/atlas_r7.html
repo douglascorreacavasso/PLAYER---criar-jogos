@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYER · Acervo R7</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#0b2026;color:#ffefd1;font:16px system-ui;max-width:1100px;padding:2vw}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}
+small,b{color:#86d7bd;letter-spacing:.12em;font-size:12px}
+h1,h2,p{margin:.45em 0}
+h1,h2{font-family:Georgia,serif;font-weight:400}
+p{line-height:1.45;color:#bed3cb}
+button,select{border:1px solid #54837d;border-radius:9px;padding:10px 14px;color:inherit;background:#163941;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{background:#245559}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:20px}
+article{display:flex;flex-direction:column;background:#112f37;padding:14px;border:1px solid #275057;border-radius:16px}
+article p{flex:1}
+article button{background:#ebae65;color:#15272c;border:none;margin-top:10px;font-weight:700}
+article button:hover,article button:focus-visible{background:#ffcf8e}
+canvas{display:block;width:100%;border-radius:10px;margin-bottom:12px}
+#field{touch-action:none;width:min(100%,calc((100dvh - 132px)*1.6));margin:8px auto;min-width:240px}
+#score{font-weight:600;color:#ffcc80}
+[hidden]{display:none}
+@media(max-height:480px){body{padding:3px}nav{font-size:13px;gap:4px}button,select{padding:5px}#field{width:min(100%,calc((100dvh - 82px)*1.6))}#help{font-size:12px;text-align:center}}
+</style>
+<main>
+<header><div><small>PLAYER　 /　 ATLAS R7</small><h1>Biblioteca experimental</h1></div><b>06 JOGOS EM TESTE</b></header>
+<p>Escolha um jogo. Os recordes ficam neste navegador.</p>
+<section></section>
+</main>
+<div id="play" hidden>
+<nav><button id="back">← Acervo</button><button id="reset">Reiniciar</button>
+<select id="size" aria-label="Tamanho do baralho"><option value="6">12 cartas</option><option value="8" selected>16 cartas</option><option value="10">20 cartas</option></select>
+<span id="score" aria-live="polite"></span></nav>
+<canvas id="field" width="1440" height="900" tabindex="0"></canvas>
+<p id="help"></p>
+</div>
+<script src="atlas_r7.js"></script>
+</html>

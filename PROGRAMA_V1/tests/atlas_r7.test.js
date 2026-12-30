@@ -1,0 +1,40 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {deck,city,fits}=require('../web/atlas_r7.js');
+const catalog=require('../../experiencias/atlas_r7.json');
+assert.equal(Object.keys(catalog).length,225);
+assert.equal(Object.values(catalog).flatMap(r=>r.prototipos).length,6);
+for(const size of [6,8,10])for(const mode of [0,1,2]){
+ const d=deck(mode,size,()=>.99);
+ d.pick(0);d.pick(0);assert.deepEqual(d.open,[0]);
+ d.pick(1);d.pick(2);assert.deepEqual(d.open,[0,1]);
+ d.step(.7);
+ assert.equal(d.turn,mode===2?1:0);
+ assert.equal(d.cards[0],mode===1?d.cols-1:0);
+ for(let i=0;i<size;i++){
+  d.pick(d.cards.indexOf(i));d.pick(d.cards.lastIndexOf(i));d.step(.7);
+ }
+ assert.ok(d.end);assert.equal(d.found.size,2*size);
+ assert.equal(d.points[d.turn],size);
+}
+const timed=deck(1,8);timed.step(90);timed.pick(0);assert.deepEqual(timed.open,[]);
+assert.ok(!fits({x:0,y:0,r:10},{x:5,y:0,r:6}));
+assert.ok(fits({x:0,y:0,r:10},{x:3,y:0,r:6}));
+const duel=city(5);
+Object.assign(duel.actors[0],{r:35,points:50});
+Object.assign(duel.actors[1],{x:360,y:225,points:12});
+duel.step(1/60);assert.equal(duel.actors[1].alive,false);
+assert.equal(duel.actors[1].points,0);
+assert.equal(duel.actors.reduce((sum,a)=>sum+a.points,0),62+duel.items.filter(t=>t.gone).reduce((n,t)=>n+t.value,0));
+for(let mode=3;mode<=5;mode++){
+ const s=city(mode),a=s.actors[0];
+ for(let i=0;i<18000&&!s.end;i++){
+  const cost=t=>Math.hypot(a.x-t.x,a.y-t.y)/Math.sqrt(t.value);
+  const t=s.items.filter(t=>!t.gone&&t.r<a.r&&(mode!==4||t.type!=='tree')).sort((x,y)=>cost(x)-cost(y))[0];
+  s.step(1/60,t?t.x-a.x:0,t?t.y-a.y:0);
+ }
+ console.log(mode,s.end,s.time,s.trees,s.actors.map(a=>a.points));
+ assert.equal(s.end,'Vitória');
+ assert.equal(s.actors.reduce((n,a)=>n+a.points,0),mode===4?288:336);
+ const result=JSON.stringify(s);s.step(1/60,1,0);assert.equal(JSON.stringify(s),result);
+}

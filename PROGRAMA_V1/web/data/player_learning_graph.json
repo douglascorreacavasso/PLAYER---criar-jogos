@@ -26,7 +26,33 @@
     "studio_v12_guided",
     "r13_volume",
     "r14_class_volume",
-    "r15_material_transfer"
+    "r15_material_transfer",
+    "cloud1225_recipe_merge",
+    "cloud1225_dragon_r2",
+    "cloud1225_portals_r3",
+    "cloud1225_door_r4",
+    "cloud1225_door_r52",
+    "cloud1225_selector_r1",
+    "masmorra1225_final_r39",
+    "masmorra1225_r40_1",
+    "masmorra1225_r40_horn",
+    "masmorra1225_r41_hub",
+    "masmorra1225_r42_hub",
+    "masmorra1225_r43",
+    "masmorra1225_r44_hub",
+    "masmorra1225_r45_hub",
+    "masmorra1225_r46_hub",
+    "masmorra1225_r47_hub",
+    "masmorra1225_r48_hub",
+    "masmorra1225_r49_hub",
+    "masmorra1225_r50_hub",
+    "cloud1225_semantic_r3",
+    "cloud1225_semantic_r3_neural_negative",
+    "cloud1225_cognitive_r43",
+    "cloud1225_cognitive_r43_neural_negative",
+    "cloud1225_factory_r461",
+    "cloud1225_factory_r461_limits",
+    "atlas_r7"
   ],
   "nodes": [
     {
@@ -596,6 +622,370 @@
         "mixed_objects": 2
       },
       "source": "https://github.com/douglascorreacavasso/PLAYER---criar-jogos/blob/main/experiencias/player_material_transfer_r15.json"
+    },
+    {
+      "id": "cloud1225_recipe_merge",
+      "type": "experiment",
+      "label": "Cloud 25/12 — receitas cumulativas",
+      "status": "corrected",
+      "detail": "47 contratos puros distintos reabertos pelo motor C# exato; 11 canônicos +36 servidor; 11 execuções repetidas de readback não reponderadas; 12 negativos e12 holdout separados; não é execução Unity, sem pesos neurais.",
+      "metrics": {
+        "contracts": 47,
+        "graph_edges": 8,
+        "cloud_learning": 36,
+        "canonical_learning": 11,
+        "duplicate_contracts": 11,
+        "negative_receipts": 12,
+        "holdout_receipts": 12
+      }
+    },
+    {
+      "id": "cloud1225_dragon_r2",
+      "type": "experiment",
+      "label": "Cloud R2 — geometria Dragon",
+      "status": "partial",
+      "detail": "68 testes puros C# reais; 40 fit e28 factor, 22 caixas recusadas. Não homologou fit/ataque/FX no jogo.",
+      "metrics": {
+        "checks_passed": 68,
+        "fit_rejected": 22
+      }
+    },
+    {
+      "id": "cloud1225_portals_r3",
+      "type": "experiment",
+      "label": "Cloud R3 — folga de portais",
+      "status": "partial",
+      "detail": "12 portais /60 bandas de projeção conservadora, 2 riscos interiores; não prova colisão física. R29 depois identificou parede nativa atravessada pela rota bruta.",
+      "metrics": {
+        "portals": 12,
+        "bands": 60,
+        "interior_aabb_risk": 2
+      }
+    },
+    {
+      "id": "cloud1225_door_r4",
+      "type": "experiment",
+      "label": "Cloud R4 — grafo de portas verificadas",
+      "status": "corrected",
+      "detail": "109/109: 96 cenários sintéticos,12 controles e regressão parcial R29 parede. 35 rotas ótimas,74 sem rota comprovada. Não é homologação de mapa nativo.",
+      "metrics": {
+        "checks_passed": 109,
+        "optimal_routes": 35,
+        "abstentions": 74
+      }
+    },
+    {
+      "id": "cloud1225_door_r52",
+      "type": "experiment",
+      "label": "Cloud R5.2 — rota executável persistida",
+      "status": "partial",
+      "detail": "260/260 incluindo 109 regressões R4, 120 novos e31 controles; netstandard2.1. Cache de contexto pronto mais rápido em fixtures, custo completo negativo; sem ganho universal/nativo. Rota só válida com prova atual de ator/porta/cápsula/estado.",
+      "metrics": {
+        "checks_passed": 260,
+        "new_graphs": 120,
+        "old_regression": 109,
+        "controls": 31
+      }
+    },
+    {
+      "id": "cloud1225_selector_r1",
+      "type": "experiment",
+      "label": "Seletor neural R1 — abstenção",
+      "status": "rejected",
+      "detail": "72 grafos mensurados, D48/U1 claros,23 ambíguos; não havia suporte de classes suficiente; nenhum peso treinado.",
+      "metrics": {
+        "training_graphs": 72,
+        "clear_D": 48,
+        "clear_U": 1,
+        "ambiguous": 23
+      }
+    },
+    {
+      "id": "masmorra1225_final_r39",
+      "type": "experiment",
+      "label": "Masmorra FINAL-R39",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado dad62eeafa74ce87fe74dcbcb908b5ba51c8b88d8c59ad84efa98f2cb4630a30 candidato 06385df7d706f1dc6fade94fa4fc8703f4a27f9486cd340120e70a06d218cde5; 572/581 verificações observadas em 20 fases. Reprovações reais: QA98 actual shared-door physical entry module 910122; QA98 actual shared-door physical entry module 910121; QA98 actual shared-door physical entry module 910123; QA98 actual shared-door physical entry module 910125; QA98 actual shared-door physical entry module 910124; QA94 all six modules entered by actual native actor; QA77 full three permitted binary splits, confirmed runner arrivals and durable cap; QA39 natural Mirror practice popularity tier3 eligibility; QA80 exact native attack18 reference exists. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 572,
+        "total": 581,
+        "failed": 9,
+        "phases": 20,
+        "duration_s": 1683.95
+      }
+    },
+    {
+      "id": "masmorra1225_r40_1",
+      "type": "experiment",
+      "label": "Masmorra R40-1",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado 072a55c4e526c1e5e5a4d8fe7d50d706306ee39276283cb692efbd70dbbb9d16 candidato 0e5283541bca3a779e65f62cae1697d45f3dbf81c152dffdc72ec4f61f280b6a; 233/242 verificações observadas em 9 fases. Reprovações reais: QA98 actual shared-door physical entry module 910122; QA98 actual shared-door physical entry module 910121; QA98 actual shared-door physical entry module 910123; QA98 actual shared-door physical entry module 910125; QA98 actual shared-door physical entry module 910124; QA94 all six modules entered by actual native actor; QA107 existing actor unchanged across repeated application; QA107 exact native interval and stats restored; QA39 natural Mirror practice popularity tier3 eligibility. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 233,
+        "total": 242,
+        "failed": 9,
+        "phases": 9,
+        "duration_s": 1045.98
+      }
+    },
+    {
+      "id": "masmorra1225_r40_horn",
+      "type": "experiment",
+      "label": "Masmorra R40-HORN",
+      "status": "pending",
+      "detail": "Recibo nativo sanitizado 84c0a8da41b535fe4743969a1cc84130b1d2e4a3f976c6705aa86b23a3cec5e7 candidato 29dcdfbb1c6ded95d10e4a7d55d3cdf3d0eb3b20520aefa7fa8372a0637ba3f3; 0/0 verificações observadas em 0 fases. Sem detalhes de fases neste recibo; não inferir aprovação. Isolamento False; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 0,
+        "total": 0,
+        "failed": 0,
+        "phases": 0,
+        "duration_s": 47.21
+      }
+    },
+    {
+      "id": "masmorra1225_r41_hub",
+      "type": "experiment",
+      "label": "Masmorra R41-HUB",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado 021e8db5833f775b5441d3b56202f639e668d6cabad2558560bddbac4d4305f6 candidato a2c079276a1d3b40fde421d2fdd49026af81b68302b7010aa0c5b66a20358393; 45/51 verificações observadas em 3 fases. Reprovações reais: QA47 first expansion; QA107 retained baseline numeric attributes unchanged across UI activation; QA107 retained actor attributes after mode release; QA92 natural Mirror first split two distinct same-room actors; QA92 complete natural Mirror binary lineage and terminal 7 unique; QA96 Creative Mirror increasing actual reward by generation (not normal progression). Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 45,
+        "total": 51,
+        "failed": 6,
+        "phases": 3,
+        "duration_s": 339.29
+      }
+    },
+    {
+      "id": "masmorra1225_r42_hub",
+      "type": "experiment",
+      "label": "Masmorra R42-HUB",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado 86d16d1b55389355a27c46e02937ed4ef6db6e2ce7908ad3cebe9c140fe461d3 candidato d631dd67b98cada92b7da38868d0ff6c87d7eb090a81f70a6e8ec9429a4165cc; 103/113 verificações observadas em 2 fases. Reprovações reais: QA94 native initial waypoint 910123; QA90 native directed physical entry module 910123; QA98 actual shared-door physical entry module 910124; QA98 actual shared-door physical entry module 910121; QA98 actual shared-door physical entry module 910122; QA98 actual shared-door physical entry module 910125; QA98 actual shared-door physical entry module 910120; QA100 actual native Hero trigger event and no observed duplicate daily visitor GUID increment; QA94 all six modules entered by actual native actor; QA113 controlled native increasing actual XP/gold reward by generation. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 103,
+        "total": 113,
+        "failed": 10,
+        "phases": 2,
+        "duration_s": 153.63
+      }
+    },
+    {
+      "id": "masmorra1225_r43",
+      "type": "experiment",
+      "label": "Masmorra R43",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado 658a992629a4c12f66a0e1e0ff41adf4d37e2b0f0c891ab24891cbceaa3864b0 candidato 7c878527f8eec91e28bf909bdc7485c9fd36c1b0aeb55b3baedc3bc1be80c303; 112/120 verificações observadas em 2 fases. Reprovações reais: QA98 actual shared-door physical entry module 910123; QA98 actual shared-door physical entry module 910124; QA98 actual shared-door physical entry module 910121; QA98 actual shared-door physical entry module 910122; QA98 actual shared-door physical entry module 910125; QA98 actual shared-door physical entry module 910120; QA100 actual native Hero trigger event and no observed duplicate daily visitor GUID increment; QA94 all six modules entered by actual native actor. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 112,
+        "total": 120,
+        "failed": 8,
+        "phases": 2,
+        "duration_s": 137.46
+      }
+    },
+    {
+      "id": "masmorra1225_r44_hub",
+      "type": "experiment",
+      "label": "Masmorra R44-HUB",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado fb7423571ed58e96d1b7873002b65e56e28a19dfce6e3454e650e6e2b71144f2 candidato 2920ccd43ca3bf0b12b8c0dc84a54e3f9c38fee227504939412077e1f4e2bbeb; 73/81 verificações observadas em 1 fases. Reprovações reais: QA98 actual shared-door physical entry module 910123; QA98 actual shared-door physical entry module 910124; QA98 actual shared-door physical entry module 910121; QA98 actual shared-door physical entry module 910122; QA98 actual shared-door physical entry module 910125; QA98 actual shared-door physical entry module 910120; QA100 actual native Hero trigger event and no observed duplicate daily visitor GUID increment; QA94 all six modules entered by actual native actor. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 73,
+        "total": 81,
+        "failed": 8,
+        "phases": 1,
+        "duration_s": 88.95
+      }
+    },
+    {
+      "id": "masmorra1225_r45_hub",
+      "type": "experiment",
+      "label": "Masmorra R45-HUB",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado 801e38a40d8dd5dba9b0a502d2ae493466d6585e71e36d9a45dce6ec564e9082 candidato 507e96a9f0268c96305e0f1c1eead0392c5531e87a2137dc9aa598648b5ae2f6; 128/136 verificações observadas em 1 fases. Reprovações reais: QA98 actual shared-door physical entry module 910124; QA98 actual shared-door physical entry module 910121; QA98 actual shared-door physical entry module 910122; QA98 actual shared-door physical entry module 910125; QA98 actual shared-door physical entry module 910120; QA98 actual shared-door physical entry module 910123; QA100 actual native Hero trigger event and no observed duplicate daily visitor GUID increment; QA94 all six modules entered by actual native actor. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 128,
+        "total": 136,
+        "failed": 8,
+        "phases": 1,
+        "duration_s": 193.99
+      }
+    },
+    {
+      "id": "masmorra1225_r46_hub",
+      "type": "experiment",
+      "label": "Masmorra R46-HUB",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado bfc59fdfcd3b17bf7e101d9bd3cc9178a02077e47545ff5304da65d4719088ba candidato ec6817d82eaf343d8a4c293e13ff6a66ccb7163247fe9fec749ba62616845817; 131/137 verificações observadas em 1 fases. Reprovações reais: QA98 actual shared-door physical entry module 910121; QA98 actual shared-door physical entry module 910122; QA98 actual shared-door physical entry module 910125; QA98 actual shared-door physical entry module 910120; QA98 actual shared-door physical entry module 910123; QA94 all six modules entered by actual native actor. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 131,
+        "total": 137,
+        "failed": 6,
+        "phases": 1,
+        "duration_s": 139.7
+      }
+    },
+    {
+      "id": "masmorra1225_r47_hub",
+      "type": "experiment",
+      "label": "Masmorra R47-HUB",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado 99ca1d87bb7bc8c6de6b5b758f47f563f6041f766ac4d936fef9d665fde7b6d4 candidato e1a07c868a1da87ac8df76c30a734cf473a1cf49d67bc8c6c60dc012aa0c9e8a; 132/137 verificações observadas em 1 fases. Reprovações reais: QA98 actual shared-door physical entry module 910122; QA98 actual shared-door physical entry module 910125; QA98 actual shared-door physical entry module 910120; QA98 actual shared-door physical entry module 910123; QA94 all six modules entered by actual native actor. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 132,
+        "total": 137,
+        "failed": 5,
+        "phases": 1,
+        "duration_s": 141.45
+      }
+    },
+    {
+      "id": "masmorra1225_r48_hub",
+      "type": "experiment",
+      "label": "Masmorra R48-HUB",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado 48590b7479b8c17dd2d4a59f0434a5033b2d55830b4cbccbb6a8fc5e52d2ec8d candidato 4bf8a465621d3a2d725ea337de92d22489f38f8fcf0120e984b6d2cc93a63c98; 15/16 verificações observadas em 1 fases. Reprovações reais: QA116 actual all CaveBlock bounds avoided before build. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 15,
+        "total": 16,
+        "failed": 1,
+        "phases": 1,
+        "duration_s": 56.63
+      }
+    },
+    {
+      "id": "masmorra1225_r49_hub",
+      "type": "experiment",
+      "label": "Masmorra R49-HUB",
+      "status": "partial",
+      "detail": "Recibo nativo sanitizado 64c1b42e662bde33b0dfc1d2675aabd4715e3aaea708b0e198ea2d937f13333e candidato e374c09b64efe52a8dc9529b241243f5a3c117e45c143356ee91d51ab8999c3f; 83/87 verificações observadas em 4 fases. Reprovações reais: QA111 native shared circulation door 0; QA111 native shared circulation door 0; QA111 native shared circulation door 0; QA122 actual physical exit to native initial room 910123. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 83,
+        "total": 87,
+        "failed": 4,
+        "phases": 4,
+        "duration_s": 86.93
+      }
+    },
+    {
+      "id": "masmorra1225_r50_hub",
+      "type": "experiment",
+      "label": "Masmorra R50-HUB",
+      "status": "conditional_user_approval",
+      "detail": "Recibo nativo sanitizado 41698314992d3c405c69e285842f9fc5eedbc1cb26bb16684188cd5ae0d50943 candidato 0835b292d4ad7c3109d6af09ecaab2f743111841a94a7f0e0203c5a4acf2971d; 116/120 verificações observadas em 4 fases. Reprovações reais: QA122 actual physical exit to native initial room 910122; QA122 actual physical exit to native initial room 910125; QA122 actual physical exit to native initial room 910120; QA122 actual physical exit to native initial room 910123. Isolamento True; restauração prefs True; instalação/promoção não realizada. Registros repetidos são novas versões/execuções, não rótulos para NN.",
+      "metrics": {
+        "passed": 116,
+        "total": 120,
+        "failed": 4,
+        "phases": 4,
+        "duration_s": 135.41
+      }
+    },
+    {
+      "id": "cloud1225_semantic_r3",
+      "type": "experiment",
+      "label": "Cloud R3: rota contextual preparada",
+      "status": "corrected",
+      "detail": "120/120 rotas sintéticas completas verificadas por Bellman-Ford, 840 guardas de contexto; 60 grafos disjuntos. Índice preparado e cache de rota pronta: 4,34x/5,72x vs native EnderRoute, 193x/170x cache quente vs recomputação no kernel. Cache equivalente controle; preparação fria 2,106/1,101ms. QA físico em dois processos carregou rota exata e 47 recibos antigos, 8 arestas, 3 segmentos. Sem validação jogo nativo; estabilidade UI somente. ZIP próprio SHA 0a4147024b3bd973d669bd75c066a038eff504acec9601b7d29053a63574ac42.",
+      "metrics": {
+        "queries": 120,
+        "exact": 120,
+        "guards": 840,
+        "median_prepared_cal_ms": 0.03647,
+        "median_prepared_hold_ms": 0.02582,
+        "median_warm_cal_ms": 0.00018845,
+        "median_warm_hold_ms": 0.00015175
+      }
+    },
+    {
+      "id": "cloud1225_semantic_r3_neural_negative",
+      "type": "experiment",
+      "label": "Cloud R3: seletor neural reprovado",
+      "status": "rejected",
+      "detail": "R2 MLP realmente treinada com 43 parâmetros, SHA f40ce7387c09c8b35212fdcd13e3e6b72c922aaed4ef149591eb93f08190a372. Peso preservado no perfil experimental; R2 calibração 14,5% mais lenta. R3 modelo pré-computado 22,3%/23,8% mais lento na mediana cal/hold; não ativado. Não confundir indexação exata/cache com ganho de pesos. Nenhum peso modificado neste grafo de UI.",
+      "metrics": {
+        "parameters": 43,
+        "r2_slow_pct": 14.5,
+        "r3_cal_slow_pct": 22.3,
+        "r3_hold_slow_pct": 23.8
+      }
+    },
+    {
+      "id": "cloud1225_cognitive_r43",
+      "type": "experiment",
+      "label": "Cloud R4.3: seis motores cognitivos QA",
+      "status": "corrected",
+      "detail": "Candidato fonte/EXE 5.45.5-cognitive-qa.1 testado frozen HTTP/Edge e ação tipada após reinício; scheduler SQLite, grafo 76 nós/58 relações/51 memórias 3D, 73 eventos, 13 tarefas verificadas, 2 negativas e 2 bloqueios. R17 47/8/3 preservado. MLP 83 parâmetros consultivo, KD incremental 4200/4200, rota pronta com zero expansão; 2 composições aprendidas, APRNDIZ fonte pinada propôs objetivo parcial e 2/2 passos executados sem treino holdout. Não é homologação Unity/jogo. EXE SHA b55de73a6dd7238f72681a1ca3946d1376ea1de103ead153a507db7fde763bb7; pacote cloud SHA e4a5af42b92e2aed392e42611686c08e2c1fd82781b10af39ea0f4a0d3d5cfd1; não promoveu instalação.",
+      "metrics": {
+        "candidate_nodes": 76,
+        "candidate_edges": 58,
+        "indexed_memories": 51,
+        "events": 73,
+        "verified_jobs": 13,
+        "failed_jobs": 2,
+        "blocked_jobs": 2,
+        "incremental_index_exact": 4200
+      }
+    },
+    {
+      "id": "cloud1225_cognitive_r43_neural_negative",
+      "type": "experiment",
+      "label": "Cloud R4.3: rede sem ganho temporal",
+      "status": "rejected",
+      "detail": "MLP 16→3→8 realmente treinada (83 parâmetros, 47 recibos, 10 vetores únicos). Holdout 24 paráfrases: KD ponderado 17/24 versus sem peso 15/24, visita mediana 16/47 versus scan; tempo com inferência .205/.254ms versus sem peso .202/.248ms e scan ponderado .177/.201ms. Sem ganho temporal, autoridade de execução desativada; peso influencia ranking consultivo. Pesos preservados no candidato, não atualizados pelo grafo UI; não confundir exatidão KD com inteligência geral.",
+      "metrics": {
+        "trained_parameters": 83,
+        "unique_vectors": 10,
+        "holdout_queries": 24,
+        "weighted_correct": 17,
+        "unweighted_correct": 15,
+        "weighted_kd_p50_ms": 0.2053605,
+        "weighted_kd_p95_ms": 0.253664
+      }
+    },
+    {
+      "id": "cloud1225_factory_r461",
+      "type": "experiment",
+      "label": "Cloud R4.6.1: quatro fabricas canônicas",
+      "status": "corrected",
+      "detail": "Candidato learning-only EXE R4.6.1 SHA28e2c46b230932d0d4f24ad5de5cc40c9ed71ce2df0d8fec573114b88ad6b0cc; sete fontes canônicas pinadas (Receitas V31/V32, Fórmulas engine, Regras MRE, MMC30 evolucao); ordem metacog→regra→formula/skip→receita→native→conformidade/reflexão antes grafo. R4.6 frozen 82 nós/68 links/55 memórias, 4 composições, 19 verificadas, 8 final/6 negativos/4 preflight, 6 assertions/8 reflections; R17 47/8/3 preservado, 0 novo peso ativo. R4.6.1 guarda revision antes microteste e pin adulterado bloqueados sem recibo. Nenhuma promoção estável ou jogo.",
+      "metrics": {
+        "candidate_nodes": 82,
+        "candidate_edges": 68,
+        "candidate_memory": 55,
+        "verified": 19,
+        "factory_final": 8,
+        "factory_preflight": 4,
+        "factory_negatives": 6
+      }
+    },
+    {
+      "id": "cloud1225_factory_r461_limits",
+      "type": "experiment",
+      "label": "Cloud R4.6.1: guardas e custo de fábricas",
+      "status": "partial",
+      "detail": "Fórmula falsa, regra source, ciclo receita e rota impossível rejeitados; meta registra falhas sem aprendizado. R4.6 frozen n12 A frio60,59ms/B warm53,97/D1 primeira factory88,03/D2 repetida46,01ms p50; D2 melhor que B nesse teste. Recovery 24/24 receipts com fábrica revalidada, 25 únicos após restart. R4.6.1 n4 B49,62/D1 122,79/D2 54,01ms, repetição não mostrou vantagem nesta amostra. Não afirmar ganho universal; não ativa NN nem auto-reprogramação.",
+      "metrics": {
+        "r46_n": 12,
+        "r46_repeat_p50_ms": 46.00805,
+        "r46_warm_p50_ms": 53.9743,
+        "r461_n": 4,
+        "r461_repeat_p50_ms": 54.0054,
+        "r461_warm_p50_ms": 49.62495,
+        "recovered": 24
+      }
+    },
+    {
+      "id": "atlas_r7",
+      "type": "experiment",
+      "label": "Atlas R7 · memória e absorção urbana",
+      "status": "partial",
+      "detail": "CARD-012 e NEW-001. Preservar pares resolvidos ao girar a linha, bloquear a terceira carta, usar contenção total e transferir pontos uma vez. Protótipos sem homologação visual.",
+      "metrics": {
+        "prototypes": 6,
+        "approved": 0
+      }
     }
   ],
   "edges": [
@@ -1148,6 +1538,336 @@
       "source": "guard",
       "target": "r15_material_transfer",
       "relation": "constrains"
+    },
+    {
+      "source": "project",
+      "target": "cloud1225_recipe_merge",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "cloud1225_recipe_merge",
+      "relation": "constrains"
+    },
+    {
+      "source": "project",
+      "target": "cloud1225_dragon_r2",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "cloud1225_dragon_r2",
+      "relation": "constrains"
+    },
+    {
+      "source": "project",
+      "target": "cloud1225_portals_r3",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "cloud1225_portals_r3",
+      "relation": "constrains"
+    },
+    {
+      "source": "project",
+      "target": "cloud1225_door_r4",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "cloud1225_door_r4",
+      "relation": "constrains"
+    },
+    {
+      "source": "project",
+      "target": "cloud1225_door_r52",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "cloud1225_door_r52",
+      "relation": "constrains"
+    },
+    {
+      "source": "cloud1225_portals_r3",
+      "target": "cloud1225_door_r4",
+      "relation": "informs"
+    },
+    {
+      "source": "cloud1225_door_r4",
+      "target": "cloud1225_door_r52",
+      "relation": "verified_regression"
+    },
+    {
+      "source": "project",
+      "target": "cloud1225_selector_r1",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "cloud1225_selector_r1",
+      "relation": "constrains"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_final_r39",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_final_r39",
+      "relation": "constrains"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r40_1",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r40_1",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_final_r39",
+      "target": "masmorra1225_r40_1",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r40_horn",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r40_horn",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r40_1",
+      "target": "masmorra1225_r40_horn",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r41_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r41_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r40_horn",
+      "target": "masmorra1225_r41_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r42_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r42_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r41_hub",
+      "target": "masmorra1225_r42_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r43",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r43",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r42_hub",
+      "target": "masmorra1225_r43",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r44_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r44_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r43",
+      "target": "masmorra1225_r44_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r45_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r45_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r44_hub",
+      "target": "masmorra1225_r45_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r46_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r46_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r45_hub",
+      "target": "masmorra1225_r46_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r47_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r47_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r46_hub",
+      "target": "masmorra1225_r47_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r48_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r48_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r47_hub",
+      "target": "masmorra1225_r48_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r49_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r49_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r48_hub",
+      "target": "masmorra1225_r49_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "project",
+      "target": "masmorra1225_r50_hub",
+      "relation": "records_learning_evidence"
+    },
+    {
+      "source": "guard",
+      "target": "masmorra1225_r50_hub",
+      "relation": "constrains"
+    },
+    {
+      "source": "masmorra1225_r49_hub",
+      "target": "masmorra1225_r50_hub",
+      "relation": "tested_after"
+    },
+    {
+      "source": "cloud1225_door_r52",
+      "target": "masmorra1225_r50_hub",
+      "relation": "technical_context_not_native_validation"
+    },
+    {
+      "source": "cloud1225_door_r52",
+      "target": "cloud1225_semantic_r3",
+      "relation": "prepared_context_cache_followup"
+    },
+    {
+      "source": "cloud1225_recipe_merge",
+      "target": "cloud1225_semantic_r3",
+      "relation": "cumulative_readback_preserved"
+    },
+    {
+      "source": "cloud1225_selector_r1",
+      "target": "cloud1225_semantic_r3_neural_negative",
+      "relation": "negative_neural_evidence_followup"
+    },
+    {
+      "source": "cloud1225_semantic_r3",
+      "target": "cloud1225_semantic_r3_neural_negative",
+      "relation": "ablation_separates_cache_from_weights"
+    },
+    {
+      "source": "cloud1225_semantic_r3",
+      "target": "cloud1225_cognitive_r43",
+      "relation": "cognitive_scheduler_followup"
+    },
+    {
+      "source": "cloud1225_recipe_merge",
+      "target": "cloud1225_cognitive_r43",
+      "relation": "cumulative_readback_preserved"
+    },
+    {
+      "source": "cloud1225_semantic_r3_neural_negative",
+      "target": "cloud1225_cognitive_r43_neural_negative",
+      "relation": "negative_neural_followup"
+    },
+    {
+      "source": "cloud1225_cognitive_r43",
+      "target": "cloud1225_cognitive_r43_neural_negative",
+      "relation": "ablation_separates_operational_and_neural_approval"
+    },
+    {
+      "source": "cloud1225_cognitive_r43",
+      "target": "cloud1225_factory_r461",
+      "relation": "canonical_factory_pipeline_followup"
+    },
+    {
+      "source": "cloud1225_recipe_merge",
+      "target": "cloud1225_factory_r461",
+      "relation": "causal_receipts_preserved"
+    },
+    {
+      "source": "cloud1225_cognitive_r43_neural_negative",
+      "target": "cloud1225_factory_r461_limits",
+      "relation": "preserves_neural_limits"
+    },
+    {
+      "source": "cloud1225_factory_r461",
+      "target": "cloud1225_factory_r461_limits",
+      "relation": "factory_gates_and_comparative_limits"
+    },
+    {
+      "source": "project",
+      "target": "atlas_r7",
+      "relation": "playable_prototypes"
     }
   ]
 }

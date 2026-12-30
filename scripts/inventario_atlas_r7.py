@@ -1,0 +1,29 @@
+"""Registra as fichas R7 sem redistribuir imagens ou o texto do atlas."""
+import json
+import re
+import sys
+import zipfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+with zipfile.ZipFile(sys.argv[1]) as doc:
+    root = ET.fromstring(doc.read("word/document.xml"))
+lines = ["".join(t.text or "" for t in p.findall(".//{*}t")).strip()
+         for p in root.findall(".//{*}p")]
+games = {"CARD-012": ["Estuário", "Maré móvel", "Duelo de bordo"],
+         "NEW-001": ["Porto Circular", "Reserva verde", "Corrida das docas"]}
+rows = {}
+for end, line in enumerate(lines):
+    if not line.startswith("Validação:"):
+        continue
+    start = next(i for i in (end-9, end-11)
+                 if re.fullmatch(r"[A-Z]+-\d{3}|\d\d\.\d\d", lines[i]))
+    ref = lines[start]
+    if ref in rows:
+        raise ValueError(ref)
+    rows[ref] = dict(titulo=lines[start+2], genero=lines[start+4],
+                     prototipos=games.get(ref, []), aprovados=[])
+if len(rows) != 225 or not games.keys() <= rows.keys():
+    raise ValueError("Estrutura diferente do R7")
+out = Path(__file__).resolve().parents[1] / "experiencias/atlas_r7.json"
+out.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
