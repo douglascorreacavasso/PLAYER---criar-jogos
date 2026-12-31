@@ -14,11 +14,14 @@ try:
         browser=pw.chromium.launch(executable_path=os.environ.get('PLAYER_CHROMIUM'),headless=True,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
         page=browser.new_page(viewport={'width':1324,'height':1050},device_scale_factor=1)
         errors=[];page.on('pageerror',lambda exc:errors.append(str(exc)))
+        page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' and ('THREE.WebGL' in msg.text or 'Shader Error' in msg.text) else None)
         page.goto(f'http://127.0.0.1:{srv.server_port}/oficina.html',wait_until='domcontentloaded')
         page.locator('a[href="n10/index.html"]').click()
         page.wait_for_url('**/n10/index.html')
         page.wait_for_function("document.querySelector('#scene').dataset.level==='10' || document.querySelector('#scene').dataset.error",timeout=90000)
         canvas=page.locator('#scene')
+        camera=json.loads(canvas.get_attribute('data-camera'));from math import radians,tan
+        assert abs(tan(radians(camera['fov'])/2)*camera['aspect']-36/(2*52))<1e-7,camera
         assert not canvas.get_attribute('data-error'),page.locator('#status').inner_text()
         with page.expect_download() as event:
             page.locator('a[download][href="contract.json"]').click()
@@ -41,6 +44,6 @@ try:
         absent=browser.new_page(viewport={'width':900,'height':800});absent.route('**/assets/metal_nor.jpg',lambda route:route.fulfill(status=404,body=''))
         absent.goto(f'http://127.0.0.1:{srv.server_port}/n10/index.html');absent.wait_for_function("document.querySelector('#scene').dataset.error",timeout=90000)
         assert absent.locator('#n10').is_disabled() and absent.locator('#scene').get_attribute('data-level')=='1'
-        receipt={'scope':'WebGL candidate laboratory, not Cycles/GI or gameplay FPS','stats':stats,'pixelMeanDifference':changed,'orbitDifference':orbit,'resetDifference':reset,'missingAssetsRefused':True,'images':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in out.glob('webgl*.png')}}
+        receipt={'scope':'WebGL candidate laboratory, not Cycles/GI or gameplay FPS','stats':stats,'camera':camera,'pixelMeanDifference':changed,'orbitDifference':orbit,'resetDifference':reset,'missingAssetsRefused':True,'images':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in out.glob('webgl*.png')}}
         (out/'webgl-report.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt),flush=True);browser.close()
 finally:srv.shutdown();srv.server_close();tmp.cleanup()

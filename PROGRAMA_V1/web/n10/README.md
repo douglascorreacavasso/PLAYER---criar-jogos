@@ -14,7 +14,7 @@ cd PROGRAMA_V1/web/n10
 blender -b -P n10_cycles.py -- --contract contract.json --assets assets --out n10-cycles.png --level 10 --samples 512
 blender -b -P n10_cycles.py -- --contract contract.json --assets assets --out n1-cycles.png --level 1 --samples 64
 ```
-O arquivo JSON ao lado da captura registra versão, amostras, resolução, hash de contrato e imagem. Cycles usa AgX, luzes de área, múltiplos saltos para difusão/reflexão/transmissão e vidro espesso. WebGL usa ACESFilmic, ambiente HDRI com PMREM, sombras PCF e transmissão por tela (aproximação, não GI física). O WebGL preserva a câmera e permite girar.
+O arquivo JSON ao lado da captura registra versão, amostras, resolução, hash de contrato e imagem. Cycles usa AgX, luzes de área, múltiplos saltos para difusão/reflexão/transmissão e vidro espesso. WebGL usa ACESFilmic, ambiente HDRI com PMREM, sombras PCF com raio de filtro 5, câmera com FOV derivado de lente/sensor/aspecto e transmissão por tela (aproximação, não GI física). O WebGL preserva a câmera e permite girar. O vidro usa malha de parede interna/externa com faces frontais e espessura aproximada, evitando a duplicação de passagens de transmissão; não é refração física por volume.
 
 ## Materiais
 - [Hangar Concrete Floor](https://polyhaven.com/a/hangar_concrete_floor), Dimitrios Savva, escala 2×2 m.
