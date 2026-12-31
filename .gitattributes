@@ -1,2 +1,16 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Portable recipe provenance includes historic line endings: keep exact bytes.
+PROGRAMA_V1/recipe_engine/Q17Rules.cs -text
+PROGRAMA_V1/recipe_engine/EnderRule.cs -text
+PROGRAMA_V1/recipe_engine/EnderRoute.cs -text
+PROGRAMA_V1/recipe_engine/Q79Contract.cs -text
+PROGRAMA_V1/recipe_engine/Program.cs -text
+PROGRAMA_V1/recipe_engine/HayWorld.cs -text
+PROGRAMA_V1/recipe_engine/Q77LineageRules.cs -text
+PROGRAMA_V1/recipe_engine/GridWorld.cs -text
+PROGRAMA_V1/recipe_engine/TrainWorld.cs -text
+PROGRAMA_V1/recipe_engine/DragonWorld.cs -text
+PROGRAMA_V1/recipe_engine/Q18Rules.cs -text
+PROGRAMA_V1/recipe_engine/provenance.json -text
