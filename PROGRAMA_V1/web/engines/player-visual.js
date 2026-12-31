@@ -6,6 +6,7 @@ const PlayerVisual=(()=>{
   original:Object.freeze({dpr:1.6,anisotropy:8,detail:1,environment:0,adaptive:false}),
   balanced:Object.freeze({dpr:1.45,anisotropy:8,detail:.52,environment:.6,adaptive:true}),
   cinema:Object.freeze({dpr:1.8,anisotropy:16,detail:.68,environment:.85,adaptive:true}),
+  'cinema-previous':Object.freeze({dpr:1.8,anisotropy:16,detail:.68,environment:.85,adaptive:true}),
   economy:Object.freeze({dpr:1,anisotropy:2,detail:.46,environment:.45,adaptive:true})
  });
  const valid=mode=>Object.prototype.hasOwnProperty.call(profiles,mode);
@@ -71,7 +72,8 @@ const PlayerVisual=(()=>{
   return t;
  }
  function create(T,renderer){
-  let mode='balanced',theme=0,scene=null,probe=null,probeState='not-created',surfaces=[],textures=[],boxes=[];
+  let mode='balanced',theme=0,scene=null,probe=null,interiorProbe=null,probeState='not-created',surfaces=[],textures=[],boxes=[],architectureDetail=null;
+  const enhanced=()=>mode!=='original'&&mode!=='cinema-previous';
   let focus=18,exposureValue=1,last=null,originalTone=renderer.toneMapping,originalExposure=renderer.toneMappingExposure,stats={},shaderActive=false;
   const uniformDistance={value:18},uniformFloor={value:1};
   function installSurface(material){
@@ -87,8 +89,8 @@ const PlayerVisual=(()=>{
    };
    material.customProgramCacheKey=()=> 'playerVisualSurface-v1';
   }
-  function buildProbe(sky){
-   if(!T.PMREMGenerator||!T.DataTexture||!renderer.capabilities.isWebGL2){probeState='unsupported';return}
+  function buildProbe(sky,interior=false){
+   if(!T.PMREMGenerator||!T.DataTexture||!renderer.capabilities.isWebGL2){if(!interior)probeState='unsupported';return}
    let generator,texture;
    try{
     const w=128,h=64,pixels=new Uint8Array(w*h*4),base=new T.Color(sky),floor=new T.Color(0x918575);
@@ -100,12 +102,13 @@ const PlayerVisual=(()=>{
      color.copy(floor).lerp(base,clamp(direction.y*.5+.5,0,1)).multiplyScalar(.65);
      const lobe=Math.pow(Math.max(0,direction.dot(sunDir)),22),fill=Math.pow(Math.max(0,direction.x),12);
      color.r+=lobe*.5+fill*.11;color.g+=lobe*.39+fill*.16;color.b+=lobe*.24+fill*.24;
+     if(interior){const ceiling=Math.pow(Math.max(0,direction.y),.65),strip=Math.pow(Math.max(0,1-Math.abs(direction.x)*8),3)*ceiling;const bounce=.035*Math.max(0,-direction.y);color.multiplyScalar(.96);color.r+=.18*strip+bounce; color.g+=.20*strip+bounce*.85; color.b+=.22*strip+bounce*.68;}
      const i=(y*w+x)*4;pixels[i]=255*clamp(color.r,0,1);pixels[i+1]=255*clamp(color.g,0,1);pixels[i+2]=255*clamp(color.b,0,1);pixels[i+3]=255;
     }
     texture=new T.DataTexture(pixels,w,h,T.RGBAFormat,T.UnsignedByteType);
     texture.mapping=T.EquirectangularReflectionMapping;texture.needsUpdate=true;
-    generator=new T.PMREMGenerator(renderer);probe=generator.fromEquirectangular(texture);probeState='procedural-ldr';
-   }catch(error){probeState='fallback';if(probe)probe.dispose();probe=null}
+    generator=new T.PMREMGenerator(renderer);const result=generator.fromEquirectangular(texture);if(interior)interiorProbe=result;else{probe=result;probeState='procedural-ldr'}
+   }catch(error){if(interior){if(interiorProbe)interiorProbe.dispose();interiorProbe=null}else{probeState='fallback';if(probe)probe.dispose();probe=null}}
    finally{if(texture)texture.dispose();if(generator)generator.dispose()}
   }
   function apply(){
@@ -113,7 +116,8 @@ const PlayerVisual=(()=>{
    uniformFloor.value=p.detail;
    renderer.toneMapping=p.adaptive&&T.ACESFilmicToneMapping!==undefined?T.ACESFilmicToneMapping:originalTone;
    renderer.toneMappingExposure=p.adaptive?exposureValue:originalExposure;
-   if(scene)scene.environment=p.environment&&probe?probe.texture:null;
+   if(scene)scene.environment=p.environment&&probe?(enhanced()&&interiorProbe?interiorProbe.texture:probe.texture):null;
+   if(architectureDetail)architectureDetail.set(enhanced(),mode);
    if(scene){
     const updated=new Set();
     scene.traverse(o=>{
@@ -121,18 +125,19 @@ const PlayerVisual=(()=>{
      m.envMapIntensity=p.environment||1;
      const r=m.userData.playerRoughness;
      if(r){m.roughnessMap=p.adaptive?r.map:null;m.roughness=p.adaptive?1:r.original}
+     if(typeof PlayerSurface!=='undefined')PlayerSurface.apply(m,enhanced());
      m.needsUpdate=true;
     });
    }
    for(const [tex,original] of textures){tex.anisotropy=mode==='original'?original:Math.max(1,Math.min(max||1,p.anisotropy));tex.needsUpdate=true}
   }
-  function reset(next,sky,nextTheme,architecture,owned){
+  function reset(next,sky,nextTheme,architecture,owned,detail=null){
    if(scene)scene.environment=null;
-   if(probe)probe.dispose();probe=null;probeState='not-created';
+   if(probe)probe.dispose();if(interiorProbe)interiorProbe.dispose();probe=null;interiorProbe=null;probeState='not-created';architectureDetail=detail;
    scene=next;theme=nextTheme;boxes=architecture.map(b=>b.slice());surfaces=[];textures=[];
    focus=18;exposureValue=1;last=null;shaderActive=false;
    for(const value of owned){if(value.isMeshStandardMaterial)installSurface(value);if(value.isTexture)textures.push([value,value.anisotropy])}
-   buildProbe(sky);apply();
+   buildProbe(sky);if(theme===2&&probe)buildProbe(sky,true);apply();
   }
   function setMode(next){mode=valid(next)?next:'balanced';apply();return mode}
   function pixelRatio(dpr){return Math.max(.5,Math.min(getProfile(mode).dpr,finite(dpr,1)))}
@@ -142,7 +147,7 @@ const PlayerVisual=(()=>{
    const distance=target?.distance??32;focus=initial?distance:smooth(focus,distance,dt,.18);uniformDistance.value=focus;
    const targetExposure=exposure(theme,...dir.toArray());exposureValue=initial?targetExposure:smooth(exposureValue,targetExposure,dt,.45);
    renderer.toneMappingExposure=p.adaptive?exposureValue:originalExposure;
-   stats={mode,focusDistance:focus,targetDistance:distance,architectureHit:!!target?.hit,exposure:renderer.toneMappingExposure,anisotropy:textures[0]?.[0].anisotropy??1,probe:probeState,environment:!!scene?.environment,detailFloor:uniformFloor.value,roughnessMaps:surfaces.filter(m=>!!m.roughnessMap).length,pixelRatio:renderer.getPixelRatio()};
+   stats={mode,focusDistance:focus,targetDistance:distance,architectureHit:!!target?.hit,exposure:renderer.toneMappingExposure,anisotropy:textures[0]?.[0].anisotropy??1,probe:probeState,environment:!!scene?.environment,detailFloor:uniformFloor.value,roughnessMaps:surfaces.filter(m=>!!m.roughnessMap).length,independentNormalMaps:surfaces.filter(m=>!!m.normalMap).length,contactStrips:enhanced()?(architectureDetail?.contactStrips??0):0,hardware:enhanced()&&mode!=='economy'?(architectureDetail?.bolts??0):0,interiorProbe:!!(enhanced()&&interiorProbe),pixelRatio:renderer.getPixelRatio()};
    return stats;
   }
   function snapshot(){return {...stats,shaderActive}}

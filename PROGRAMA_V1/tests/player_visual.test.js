@@ -51,3 +51,33 @@ test('independent roughness fields are deterministic, bounded, opaque and materi
  assert.throws(()=>V.roughnessField('metal',2048,0),RangeError);
  assert.throws(()=>V.roughnessField('unknown',64,0),RangeError);
 });
+
+const Surface=require('../web/engines/player-surface.js');
+test('independent albedo normal roughness and occlusion fields, deterministic and distinct by material',()=>{
+ const signatures=new Set();
+ for(const kind of ['metal','plate','stone','floor','snow']){
+  const a=Surface.fields(kind,64,123),b=Surface.fields(kind,64,123);
+  assert.deepEqual(a,b);
+  assert.notDeepEqual(a.color,a.rough);assert.notDeepEqual(a.color,a.normal);assert.notDeepEqual(a.rough,a.ao);
+  for(const key of ['color','normal','rough','ao']){
+   assert.equal(a[key].length,64*64*4);
+   for(let i=0;i<a[key].length;i+=4)assert.equal(a[key][i+3],255);
+  }
+  for(let i=0;i<a.normal.length;i+=4){
+   const norm=Math.hypot(a.normal[i]/127.5-1,a.normal[i+1]/127.5-1,a.normal[i+2]/127.5-1);
+   assert.ok(Math.abs(norm-1)<.012);
+   assert.ok(a.normal[i+2]>=128);
+  }
+  signatures.add(Array.from(a.color.slice(0,100)).join(','));
+ }
+ assert.equal(signatures.size,5);
+ assert.throws(()=>Surface.fields('invalid',64,0),RangeError);
+ assert.throws(()=>Surface.fields('metal',100,0),RangeError);
+});
+test('contact texture is bounded, tapered and contains no color lighting changes',()=>{
+ const f=Surface.contactField(64),alpha=(x,y)=>f[(y*64+x)*4+3];
+ assert.ok(alpha(32,32)>alpha(32,1));
+ assert.ok(alpha(32,32)>alpha(1,32));
+ for(let i=0;i<f.length;i+=4){assert.equal(f[i],20);assert.ok(f[i+3]<=100)}
+});
+test('previous cinema profile retains same settings independently of enhanced materials',()=>assert.deepEqual(V.profiles['cinema-previous'],V.profiles.cinema));
