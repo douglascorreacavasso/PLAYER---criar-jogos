@@ -1,0 +1,200 @@
+{
+  "schema": "player-ideas-batch1/1",
+  "state": "candidate_pending_ci_not_installed",
+  "base": "223a2935a41a0a73d3e7e557bd67575f6e917322",
+  "scope": [
+    "P09 Pixel R2",
+    "P10 Vetor R2",
+    "P19 Execução simultânea R2",
+    "T04 decal R1"
+  ],
+  "originalsPreserved": true,
+  "nativeHostPins": {
+    "lineEndings": "CRLF compared to Windows pins; preserved compatible main API",
+    "changedIndex": "aditive anchors only",
+    "texturasCore": "original main preserved; native worker regression required"
+  },
+  "files": [
+    {
+      "path": "PROGRAMA_V1/web/gif.js",
+      "sourceLabel": "pixel/web/gif.js",
+      "sourceSha256": "00b0262bbaaf43679d90a66d635b213714149798be8d310e37e77669282e51e2",
+      "integratedSha256": "918cc41056df44d2b0c9c357ed4014eddcf1532bf887a48ee960c2b04d639f4f",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/mesas_editar.js",
+      "sourceLabel": "pixel/web/mesas_editar.js",
+      "sourceSha256": "cb2e1a1f55f3dfd0ddee0ea1a4de9324da3443b8472882f5cd880897121b42e6",
+      "integratedSha256": "506f05b88ce7a7354d49466f800827dedf6e8505198090e7da8aa32dce460fae",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/engines/pixel_doc.js",
+      "sourceLabel": "pixel/web/engines/pixel_doc.js",
+      "sourceSha256": "5d547215a222b8344cf07210ad35e486fcf85aa1dfc24b7f94b8c155220c0401",
+      "integratedSha256": "f630b43e61804ea2f8287b3f3dfe32e591b93543a16d2b5b065dba71e4836670",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/engines/vector2d_core.js",
+      "sourceLabel": "vector/engines/vector2d_core.js",
+      "sourceSha256": "6b98b45b06d2ee4609aaffcc3897b756af8b15018c26f9a773a4fe79ab2b0c5d",
+      "integratedSha256": "99f1fe207645d2b99f2b67588d696b8a1d518ec9a5aed600ec11a9fa8d2cb930",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/vector2d_mesa.js",
+      "sourceLabel": "vector/vector2d_mesa.js",
+      "sourceSha256": "176240042604a01ae2fe6b300e4c335c02759a1af0c8c009c3e23fec8283c023",
+      "integratedSha256": "5e2d3061c1a9c6f1a84b93fa34230f31a1590a8e7dd32ae21252004a46d2463a",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/engines/parallel_queue.js",
+      "sourceLabel": "parallel/engines/parallel_queue.js",
+      "sourceSha256": "e694716ce3020461cb4fb900c7a08280ce4954960f2dc4febbe85e36ee9a2f57",
+      "integratedSha256": "6390f9353062014ef50de9a2c1dac7dd102ba67a0bb28c4be117b45b031de8e2",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/engines/parallel_client.js",
+      "sourceLabel": "parallel/engines/parallel_client.js",
+      "sourceSha256": "d404d5181da945f9d7e3e138fd9f05bf1fc9ce7969a5cb66afab2f969e8f879f",
+      "integratedSha256": "216cb1fcb57cb05a9c97b534856366e4b09c99e56e5752e6aade6b75c0e4e070",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/engines/parallel_worker.js",
+      "sourceLabel": "parallel/engines/parallel_worker.js",
+      "sourceSha256": "f648835b77371cce216ee3fc402ac0c722707d2fa68b9af408c505a8567b8896",
+      "integratedSha256": "3c36ceff071617a1210ff66f88276e911209fb57e98d1459e7d11e0b73fe100c",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/parallel_jobs_mesa.js",
+      "sourceLabel": "parallel/parallel_jobs_mesa.js",
+      "sourceSha256": "3a3a767fe4ae8e08b37ab8b10900c567bdb22ac51cfa4221faed0f22278cd6b8",
+      "integratedSha256": "76e09352b0667fd4a588b8f7072050cc2f1cef5b83bc12cd2f284e4320ee324b",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/engines/decal_uv.js",
+      "sourceLabel": "material/engines/decal_uv.js",
+      "sourceSha256": "8dfc260eb2a794d0fb6dc6290e2df8d7c9e11ea0e7fe3fc7cb5e37c2210842f9",
+      "integratedSha256": "ac58fbc468ee4a7f7af0fb95cfbea3e1601f5a078d4db7a0f9484cbf4d73d452",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/web/decal_uv_mesa.js",
+      "sourceLabel": "material/decal_uv_mesa.js",
+      "sourceSha256": "7e4f8fce0c8a211434c98f27068e656f7a3187c0fc960dbb0a4861d016dc31a1",
+      "integratedSha256": "4c033a477af257d565c3b10a4af34602b039690b8e3c92cdb7104656d680bb8d",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/ideas-fixtures/P09-PIXEL-FIXTURE.html",
+      "sourceLabel": "pixel/web/P09-PIXEL-FIXTURE.html",
+      "sourceSha256": "603d73a537135f6ad24ff585a972c1e6f4b9c7976c785df98194c74987e14a60",
+      "integratedSha256": "603d73a537135f6ad24ff585a972c1e6f4b9c7976c785df98194c74987e14a60",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/ideas-fixtures/parallel_queue-r1.js",
+      "sourceLabel": "parallel/baseline/parallel_queue-r1.js",
+      "sourceSha256": "3fadf6d341c695630449426001206ee59be247d7388e162f7381566baabc8b75",
+      "integratedSha256": "d4cf0697d2f09d9f27da386c757c2deda05c7f89e85d462de97395af417eb371",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p09_pixel_doc.test.js",
+      "sourceLabel": "pixel/tests/pixel_doc.test.js",
+      "sourceSha256": "b81eec7d835e3ee37b6978ec2f418e5f8fca7a363088ddf1d248c79e33bd7810",
+      "integratedSha256": "b81eec7d835e3ee37b6978ec2f418e5f8fca7a363088ddf1d248c79e33bd7810",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p09_sheet.test.js",
+      "sourceLabel": "pixel/tests/sheet.test.js",
+      "sourceSha256": "88453dc9e4ad75395d6efba627746bc8b914c8f423dd438913753c15f454cc99",
+      "integratedSha256": "67d0287ebc27880e8868efe8846338929e908b421a86caef555df1cb008f39a8",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p10_vector2d.test.js",
+      "sourceLabel": "vector/test_vector2d.js",
+      "sourceSha256": "09aa7b9fd0301d21422f368527aca6891c2d135a892fc1397e472b78933f1b81",
+      "integratedSha256": "eb734e2e3989fb79fee7a4c368c2c496ea630e149ac0f7370c2127bbd6461f4e",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p10_svg_roundtrip.test.js",
+      "sourceLabel": "vector/test_svg_roundtrip.js",
+      "sourceSha256": "a3aaab206e43c619267dc9ce0966fde89260bfed7d0346c11bec795349761170",
+      "integratedSha256": "85b3670726d3e5ce7c1d808a28dbc315edef691aa8cd0af8a4bab297cbf2e2e5",
+      "change": "candidate normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p09_gif_qa.py",
+      "sourceLabel": "pixel/tests/gif_qa.py",
+      "sourceSha256": "5f3431e79ba6da0abb4461d67bc67e1eb5253b678633d1c56868f7eadb328740",
+      "integratedSha256": "7f5604fbd43240ae23c85cc02bbf5ae928a0308380581bfb06d6c63119ab06ec",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p09_store_test.py",
+      "sourceLabel": "pixel/tests/pixel_store_test.py",
+      "sourceSha256": "3ad6192c83cbd31404772eea381c61b701bba58543abb566d9b327f6a8deb02d",
+      "integratedSha256": "58410a11594b39dd2730d5be35c9a364fd51452a2f71ae21dbf8586931fbd3c7",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p09_native_ui.py",
+      "sourceLabel": "pixel/tests/native_ui_qa.py",
+      "sourceSha256": "eefb7f4d4e2acd932b562808ac73c6faf4008131452048caae012d268ee8b2cd",
+      "integratedSha256": "367a011a2f9986bf84d56ef49ef5b40bbc485d458e69c808ccac5ca3cf0b53e4",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p10_native_ui.py",
+      "sourceLabel": "vector/qa_host.py",
+      "sourceSha256": "8ffc9c943458976685fa7b6a9c1e105cf76d6bc07585475406688bac1033299f",
+      "integratedSha256": "9800e4b65a47e44e259cda5ab995caa3f67f089cb7dac83acbd1a64cbe45ca2b",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p19_native_ui.py",
+      "sourceLabel": "parallel/qa_parallel.py",
+      "sourceSha256": "278e4921a8b626dc5fe436f14419bc2ade4698c0ace787e878734a440825cdbe",
+      "integratedSha256": "44d6acbc74a5c870774270579e19260ca59b4bcb705fcea001e05bb4b4bdeb64",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_p19_faults.cjs",
+      "sourceLabel": "parallel/qa_faults.cjs",
+      "sourceSha256": "39bc3f47407cdff19f629efd984db4bf4cebeea783f1c0eb8ca17d728910ef4d",
+      "integratedSha256": "5934154ac10b16abf20dbe3245376b61672c295291e718fcfe43c6c589d5c325",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_t04_decal_native_ui.py",
+      "sourceLabel": "material/qa_host.py",
+      "sourceSha256": "ae29f0db00c1eef114cb7f2e15e1d339a6a4577973309a152f0ed438c1c05cfb",
+      "integratedSha256": "6668337fe041e6642382634037e590d90864e52373f3bd473b21e9057abe32c9",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    },
+    {
+      "path": "PROGRAMA_V1/tests/player_t04_decal.cjs",
+      "sourceLabel": "material/test_decal.cjs",
+      "sourceSha256": "95b3973e9a430c611d1842ebb31fe045a8751efd45bc2d81b256b997d0a53c4a",
+      "integratedSha256": "b2b1a41c1c2d5545ef3acede7c77d8efc4e4e5ce7647964072d66a4029b0fd14",
+      "change": "ported to integrated source where necessary; runtime normalized LF"
+    }
+  ],
+  "remaining": [
+    "T03 canonical 3D reconciliation, preserve overlapping P18 T02/T03 edits",
+    "T04 CC0 admission, GI receipt guard, PBR oracle, LOD, GLB maps, additional rendering",
+    "P18 homologation consolidation all eleven mesas, Blender external runtime not blindly bundled",
+    "full original project validation and Windows installation"
+  ]
+}

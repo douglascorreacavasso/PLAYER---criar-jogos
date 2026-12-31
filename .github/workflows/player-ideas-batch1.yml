@@ -1,0 +1,73 @@
+name: PLAYER integrated ideas batch 1
+on:
+  push:
+    branches: ['cloud/player-ideas-batch1-20261231']
+  pull_request:
+    paths:
+      - 'PROGRAMA_V1/web/index.html'
+      - 'PROGRAMA_V1/web/mesas_editar.js'
+      - 'PROGRAMA_V1/tests/player_p09*'
+      - 'PROGRAMA_V1/tests/player_p10*'
+      - 'PROGRAMA_V1/tests/player_p19*'
+      - 'PROGRAMA_V1/tests/player_t04*'
+      - 'PROGRAMA_V1/tests/player_ideas*'
+      - '.github/workflows/player-ideas-batch1.yml'
+permissions:
+  contents: read
+jobs:
+  modules:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [pixel, vector, parallel, decal, integrated]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up native browser
+        run: |
+          pip install playwright==1.51.0 Pillow==11.1.0 psutil==6.1.1
+          python -m playwright install --with-deps chromium
+      - name: Run native suite
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          case "$SUITE" in
+            pixel)
+              node PROGRAMA_V1/tests/player_p09_pixel_doc.test.js
+              node PROGRAMA_V1/tests/player_p09_sheet.test.js
+              python PROGRAMA_V1/tests/player_p09_gif_qa.py
+              python PROGRAMA_V1/tests/player_p09_store_test.py
+              python PROGRAMA_V1/tests/player_p09_native_ui.py
+              ;;
+            vector)
+              node PROGRAMA_V1/tests/player_p10_vector2d.test.js
+              node PROGRAMA_V1/tests/player_p10_svg_roundtrip.test.js
+              python PROGRAMA_V1/tests/player_p10_native_ui.py
+              ;;
+            parallel)
+              python PROGRAMA_V1/tests/player_p19_native_ui.py
+              node PROGRAMA_V1/tests/player_p19_faults.cjs
+              ;;
+            decal)
+              python PROGRAMA_V1/tests/player_t04_decal_native_ui.py
+              node PROGRAMA_V1/tests/player_t04_decal.cjs
+              ;;
+            integrated)
+              python PROGRAMA_V1/tests/player_ideas_integrated_browser.py
+              ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-ideas-${{ matrix.suite }}-proof
+          path: evidencias/player-ideias/
+          if-no-files-found: warn

@@ -23,6 +23,19 @@
       cache.set(k, melhor); return melhor;
     };
   }
+  function exact(quadros){
+    if(!Array.isArray(quadros)||!quadros.length||quadros.length>16)throw Error('GIF: quadros inválidos');
+    const W=quadros[0].width,H=quadros[0].height,cores=new Map(),rgb=[];
+    if(!Number.isInteger(W)||!Number.isInteger(H)||W<1||H<1||W>512||H>512)throw Error('GIF: dimensão fora do limite');
+    for(const q of quadros){
+      if(q.width!==W||q.height!==H||q.data.length!==W*H*4)throw Error('GIF: quadros incompatíveis');
+      for(let i=0;i<q.data.length;i+=4){const [r,g,b,a]=q.data.subarray(i,i+4);if(a!==0&&a!==255)throw Error('GIF: alpha fracionário');
+        if(a===0)continue;const k=(r<<16)|(g<<8)|b;
+        if(!cores.has(k)){if(rgb.length===255)throw Error('GIF exato: acima de 255 cores; exporte PNG');rgb.push([r,g,b]);cores.set(k,rgb.length);}
+      }
+    }
+    return {rgb,idx:(r,g,b,a)=>a===0?0:cores.get((r<<16)|(g<<8)|b)};
+  }
   function lzw(indices, minBits) {
     const saida = []; let cur = 0, nb = 0;
     const emitir = (code, tam) => { cur |= code << nb; nb += tam; while (nb >= 8) { saida.push(cur & 255); cur >>>= 8; nb -= 8; } };
@@ -44,7 +57,7 @@
   }
   function criar(quadros, op) {
     op = op || {}; const W = quadros[0].width, H = quadros[0].height;
-    const pal = paleta(quadros), idx = indice(pal);
+    const pal = op.exactPalette===true?exact(quadros):paleta(quadros), idx = op.exactPalette===true?pal.idx:indice(pal);
     const b = [];
     const s = t => { for (const c of t) b.push(c.charCodeAt(0)); };
     const u16 = v => b.push(v & 255, (v >> 8) & 255);
