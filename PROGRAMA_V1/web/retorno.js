@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const $=q=>document.querySelector(q),S=Salvage,select=$('select'),stage=$('#stage'),keys=new Set();
-const renderer=Outpost($('#view')),radar=$('#radar').getContext('2d'),quality=$('#visual-quality');
+const renderer=Outpost($('#view'),()=>{dirty=true}),radar=$('#radar').getContext('2d'),quality=$('#visual-quality');
 const texts=['Recolha duas caixas e volte ao ponto verde.','Conecte três relés na ordem indicada pelo sinal.','Derrube drones e colete dois núcleos dos destroços.'];
 let s,playing,ref,last=0,bank=0,pending={},drag=null,bagTotal=0,dirty=true;
 function text(q,t){const el=$(q);if(el.textContent!==t)el.textContent=t}
@@ -63,7 +63,7 @@ function hud(){
  radar.fillStyle='#77fff5';radar.beginPath();radar.moveTo(0,-2);radar.lineTo(1.2,1.2);radar.lineTo(0,.65);radar.lineTo(-1.2,1.2);radar.fill();radar.restore();
 }
 function frame(now){
- const delta=Math.min(.15,(now-last)/1000);last=now;
+ const frameIntervalMs=now-last,delta=Math.min(.15,frameIntervalMs/1000);last=now;
  const held=k=>Number(keys.has(k)),forward=held('KeyW')-held('KeyS'),side=held('KeyD')-held('KeyA');
  if(playing){
   bank+=delta;
@@ -73,7 +73,7 @@ function frame(now){
    if(s.end){finish();break}
   }
  }
- if(dirty){renderer.paint(s,playing&&(forward||side));const v=renderer.visualStats();$('#view').dataset.visual=JSON.stringify(v);text('#visual-info',v.mode==='original'?'Comparação original · sem adaptação.':'Foco pela câmera: '+v.focusDistance.toFixed(1)+' m · '+(v.environment?'reflexo ambiental':'luz direta')+' · sem rastreamento ocular.');hud();dirty=false}
+ if(dirty){renderer.paint(s,playing&&(forward||side));const v={...renderer.visualStats(),frameIntervalMs,playing};$('#view').dataset.visual=JSON.stringify(v);text('#visual-info',v.mode==='n10'?(v.n10Status==='active'?'N10 fotográfico · concreto e metal 2K, HDRI real · WebGL, não Cycles':v.n10Status==='loading'?'Verificando sete arquivos locais N10…':v.n10Status==='unsupported'?'N10 candidato somente no Galpão 06.14 · Cinema preservado.':'N10 indisponível: '+(v.n10Error||'prepare o pacote local')+' · Cinema preservado.'):v.mode==='original'?'Comparação original · sem adaptação.':'Foco pela câmera: '+v.focusDistance.toFixed(1)+' m · '+(v.environment?'reflexo ambiental':'luz direta')+' · sem rastreamento ocular.');hud();dirty=false}
  requestAnimationFrame(frame);
 }
 S.zones.forEach(([name],k)=>select.add(new Option(S.id(k)+' · '+name,k)));

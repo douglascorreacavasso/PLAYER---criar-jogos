@@ -1,17 +1,45 @@
 'use strict';
-function Outpost(canvas){
+function Outpost(canvas,onChange=()=>{}){
  const T=THREE,renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  const cam=new T.PerspectiveCamera(68,1,.035,180),visual=PlayerVisual.create(T,renderer);
  let scene,tools,gun,flash,owned=new Set(),drones,boxes,marker,light,spin;
+ let requested='balanced',pack=null,packPromise=null,photoState='idle',photoError='',photoEligible=false,photoBindings=[],photoMaterials=new Map(),photoLights=null,photoGlass=null,photoActive=false,paintCount=0,measure={};
  const own=o=>(owned.add(o),o);
+ function restorePhoto(){
+  if(!photoActive)return;
+  for(const b of photoBindings)b.obj.material=b.original;
+  if(photoGlass)photoGlass.visible=false;
+  if(photoLights){photoLights.hemi.intensity=photoLights.hemiBase;photoLights.sun.intensity=photoLights.sunBase;photoLights.sun.shadow.radius=photoLights.radius;}
+  renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.needsUpdate=true;photoActive=false;
+ }
+ function activatePhoto(){
+  if(!pack||!photoEligible||requested!=='n10'||!scene)return;
+  for(const b of photoBindings){const key=b.kind+'-'+b.shape;
+   if(!photoMaterials.has(key))photoMaterials.set(key,own(PlayerN10Game.material(T,pack,b.kind,b.shape)));
+   b.obj.material=photoMaterials.get(key);
+  }
+  if(photoGlass){photoGlass.visible=true;photoGlass.traverse(o=>{if(o.material?.isMeshPhysicalMaterial)o.material.envMapIntensity=.72;});}
+  scene.environment=pack.target.texture;
+  photoLights.hemi.intensity=.78;photoLights.sun.intensity=2.0;
+  renderer.shadowMap.type=T.PCFShadowMap;photoLights.sun.shadow.radius=4;renderer.shadowMap.needsUpdate=true;
+  photoActive=true;photoState='active';onChange();
+ }
+ function requestPhoto(){
+  if(requested!=='n10')return;
+  if(!photoEligible){photoState='unsupported';return;}
+  if(pack){activatePhoto();return;}
+  photoState='loading';photoError='';
+  if(!packPromise)packPromise=PlayerN10Game.load(T,renderer).then(value=>{pack=value;packPromise=null;if(requested==='n10'&&photoEligible)activatePhoto();return value;}).catch(error=>{packPromise=null;photoError=error.message;if(requested==='n10'&&photoEligible){photoState='fallback';onChange();}});
+ }
+ window.addEventListener('pagehide',event=>{if(!event.persisted&&pack)pack.dispose();});
  function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   renderer.setPixelRatio(visual.pixelRatio(devicePixelRatio));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  }
  function build(s){
-  for(const item of owned)item.dispose();owned.clear();
-  const S=Salvage,k=s.k,theme=S.zones[k][1],mill=theme===2,snow=theme===3;
+  restorePhoto();for(const item of owned)item.dispose();owned.clear();photoBindings=[];photoMaterials=new Map();photoGlass=null;photoLights=null;photoState='idle';photoError='';
+  const S=Salvage,k=s.k,theme=S.zones[k][1],mill=theme===2,snow=theme===3;photoEligible=k===13&&mill;
   const profile=PILARES[S.id(k)+'-'+s.m];
   let seed=profile.seed;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const pi=Math.PI,sky=[0xb2d5df,0xffbf88,0xc8d0d3,0xc9e2fa][theme];
@@ -53,11 +81,12 @@ function Outpost(canvas){
   const iron=mat(0x19232e,{metalness:.36}),rust=mat(0xd07d36),silver=mat(0xb9cacc,{metalness:.53}),dark=mat(0x101820);
   const mint=neon(0x66ffe3),yellow=neon(0xffcf49),orange=neon(0xff4a26),white=neon(0xfff5ca);
   box(scene,floor,0,-.18,0,150,.36,150);
-  scene.add(new T.HemisphereLight(sky,0xb8a590,mill?1.22:1.65));
+  const hemi=new T.HemisphereLight(sky,0xb8a590,mill?1.22:1.65);scene.add(hemi);
   const sun=own(new T.DirectionalLight(theme===1?0xffb875:0xffefd4,theme===1?3.2:2.55));
   sun.position.set(-19,theme===1?13:28,-22);sun.castShadow=true;
   Object.assign(sun.shadow.camera,{left:-29,right:29,top:29,bottom:-29,near:.5,far:85});
   sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.034;sun.shadow.bias=-.00025;scene.add(sun);
+  photoLights={hemi,sun,hemiBase:hemi.intensity,sunBase:sun.intensity,radius:sun.shadow.radius};
   const skybox=own(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{horizon:{value:new T.Color(sky)},zenith:{value:new T.Color([0x397fae,0x845685,0x62738d,0x4380ae][theme])},sun:{value:sun.position.clone().normalize()}},
    vertexShader:'varying vec3 p; void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:'varying vec3 p;uniform vec3 horizon,zenith,sun;void main(){vec3 d=normalize(p);float v=max(0.,dot(d,sun));vec3 c=mix(horizon,zenith,pow(max(0.,d.y),.53))+vec3(1.,.73,.38)*(pow(v,18.)*.34+pow(v,320.)*.8+smoothstep(.9988,.9992,v));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'}));
@@ -198,6 +227,26 @@ function Outpost(canvas){
    const o=own(new T.InstancedMesh(g,m,list.length));list.forEach((matrix,i)=>o.setMatrixAt(i,matrix));
    o.castShadow=g!==leaf&&m!==hills&&!m.isMeshBasicMaterial;o.receiveShadow=true;scene.add(o);
   }
+  if(photoEligible){
+   // Inspection covers mounted on the existing wall footprint, purely decorative; no new obstacle.
+   photoGlass=group(scene);photoGlass.visible=false;
+   const glass=own(new T.MeshPhysicalMaterial({color:0xeff9ff,metalness:0,roughness:.09,transmission:.88,thickness:.035,ior:1.46,side:T.FrontSide,envMapIntensity:.72}));
+   const backing=mat(0x284350,{roughness:.68}),seal=mat(0x142329,{roughness:.83});
+   const nearby=s.walls.filter(([x,z])=>Math.abs(x)===4&&z===12);
+   for(const [x,z,w,h] of nearby){const sign=x<0?1:-1,side=x+sign*w;const panelZ=z+.15;
+    box(photoGlass,backing,side+sign*.028,1.41,panelZ,.05,1.18,.82);
+    for(const dz of [-.43,.43])box(photoGlass,metal,side+sign*.055,1.41,panelZ+dz,.09,1.27,.07);
+    for(const dy of [-.62,.62])box(photoGlass,metal,side+sign*.055,1.41+dy,panelZ,.09,.07,.94);
+    for(const dz of [-.35,.35])box(photoGlass,seal,side+sign*.068,1.41,panelZ+dz,.025,1.08,.025);
+    for(const dy of [-.3,0,.3])box(photoGlass,plate,side+sign*.06,1.41+dy,panelZ,.035,.036,.67);
+    const pane=box(photoGlass,glass,side+sign*.095,1.41,panelZ,.034,1.08,.7);pane.castShadow=false;
+   }
+   // Capture only architecture and the decorative cover. Actor/weapon/gameplay meshes are created below and untouched.
+   scene.traverse(o=>{const m=o.material;if(m!==floor&&m!==metal&&m!==plate&&m!==stone)return;
+    if(o.geometry!==cube&&o.geometry!==tube)return;
+    photoBindings.push({obj:o,original:m,kind:m===floor||m===stone?'concrete':'metal',shape:o.geometry===tube?'tube':'box'});
+   });
+  }
   const ring=own(new T.RingGeometry(1.96,2.1,64));make(scene,ring,mint,0,.035,16,1,1,1).rotation.x=-pi/2;
   for(const a of [-1,1]){box(scene,metal,a*2,.96,16,.18,1.92,.18);box(scene,mint,a*2,1.8,16,.19,.5,.19)}
   drones=new Map();
@@ -243,11 +292,11 @@ function Outpost(canvas){
   flash=make(gun,rock,white,0,.03,-.88,.12,.12,.28);
   light=new T.PointLight(0xb0ebff,2,3);tools.add(light);tools.add(new T.HemisphereLight(0xf8fbff,0x807568,2));
   const detail=PlayerSurface.addDetail(T,scene,architecture,theme,own);
-  visual.reset(scene,sky,theme,architecture,owned,detail);renderer.shadowMap.needsUpdate=true;resize();
+  visual.reset(scene,sky,theme,architecture,owned,detail);renderer.shadowMap.needsUpdate=true;resize();if(requested==='n10')requestPhoto();
  }
  const fixed=new T.PerspectiveCamera(65,1,.025,5);
  function paint(s,moving){
-  const t=s.tick/30,view=SView(s);
+  const started=performance.now(),t=s.tick/30,view=SView(s);
   cam.position.set(s.x,1.56+(moving?.035*Math.sin(t*11):0),s.z);cam.rotation.set(0,-s.yaw,0,'YXZ');
   for(const [d,{root,eye,beam}] of drones){
    root.visible=d.hp>0;root.position.set(d.x,1.57+.08*Math.sin(3*t+d.index),d.z);
@@ -265,12 +314,16 @@ function Outpost(canvas){
   }
   marker.position.set(view.x,5,view.z);marker.visible=Salvage.distance(s,view)>2;
   visual.update(cam,performance.now());renderer.autoClear=true;renderer.render(scene,cam);
+  const worldCalls=renderer.info.render.calls,worldTriangles=renderer.info.render.triangles;
   fixed.aspect=cam.aspect;fixed.updateProjectionMatrix();
   gun.position.x=Math.min(.34,.23*cam.aspect);gun.position.y=-.38+(moving?.012*Math.cos(10*t):0);
   gun.position.z=-.75+s.flash*.021;gun.rotation.x=s.reload?-.65*Math.sin(pi*s.reload/(Salvage.zones[s.k][1]===1?48:35)):0;
   flash.visible=s.flash>0;light.intensity=s.flash?5:1.1;
   renderer.autoClear=false;renderer.clearDepth();renderer.render(tools,fixed);
+  measure={paintNumber:++paintCount,cpuSubmitMs:performance.now()-started,worldDrawCalls:worldCalls,worldTriangles,allocatedTextures:renderer.info.memory.textures,camera:[s.x,cam.position.y,s.z],yaw:s.yaw};
  }
  function SView(s){return Salvage.objective(s)||s.exit}
- return {resize,build,paint,setQuality(mode){visual.setMode(mode);resize()},visualStats:visual.snapshot};
+ return {resize,build,paint,setQuality(mode){
+  restorePhoto();requested=mode;photoState='idle';photoError='';visual.setMode(mode==='n10'?'cinema':mode);if(mode==='n10')requestPhoto();resize();onChange();
+ },visualStats(){const q=visual.snapshot();return {...q,...measure,mode:requested,n10Status:requested==='n10'?photoState:'idle',n10Error:photoError,n10Bindings:photoActive?photoBindings.length:0,n10Instances:photoActive?photoBindings.reduce((n,b)=>n+(b.obj.isInstancedMesh?b.obj.count:1),0):0,n10Compiled:photoActive?[...photoMaterials.values()].filter(m=>m.userData.n10Compiled).length:0,n10TextureSize:photoActive?2048:0,n10AssetCount:photoActive?pack.assets.length:0,n10Glass:photoActive&&!!photoGlass?.visible,probe:photoActive?'photographic-hdr':q.probe,environment:photoActive||q.environment};}};
 }

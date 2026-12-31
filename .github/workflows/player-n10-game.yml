@@ -1,0 +1,48 @@
+name: PLAYER N10 gameplay proof
+on:
+  push:
+    branches: ['cloud/player-n10-game-20261231']
+  pull_request:
+    paths:
+      - 'PROGRAMA_V1/web/engines/player-n10-game.js'
+      - 'PROGRAMA_V1/web/engines/outpost.js'
+      - 'PROGRAMA_V1/web/retorno.html'
+      - 'PROGRAMA_V1/web/retorno.js'
+      - 'PROGRAMA_V1/tests/player_n10_game_*'
+      - '.github/workflows/player-n10-game.yml'
+permissions:
+  contents: read
+jobs:
+  gameplay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test metric mapping and 57 route regressions
+        run: |
+          node --test PROGRAMA_V1/tests/player_n10_game_unit.test.js
+          node PROGRAMA_V1/tests/salvage.test.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision same pinned CC0 assets
+        run: |
+          python PROGRAMA_V1/web/n10/n10_prepare.py
+          python PROGRAMA_V1/web/n10/n10_prepare.py --verify-only
+      - name: Install real browser
+        run: |
+          pip install playwright==1.51.0 Pillow==11.1.0
+          python -m playwright install --with-deps chromium
+      - name: Real PLAYER N10 gameplay, controls, route and fallback
+        run: python PROGRAMA_V1/tests/player_n10_game_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-n10-gameplay-proof
+          path: evidencias/player-n10-game/
+          if-no-files-found: warn
