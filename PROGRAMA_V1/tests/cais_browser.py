@@ -18,27 +18,45 @@ with sync_playwright() as pw:
  assert not errors
 
  p.wait_for_selector('#go:enabled')
- p.screenshot(path=str(out/'inicio.png'))
+
+ def check(name):
+  p.wait_for_timeout(200)
+  p.screenshot(path=str(out/(name+'.png')))
+  bad=p.evaluate('''Array.from(document.querySelectorAll("button,a")).filter(b=>b.offsetWidth&&(b.offsetWidth<44||b.offsetHeight<44||b.getBoundingClientRect().right>innerWidth+1)).map(b=>b.id||b.innerText)''')
+  assert not bad,bad
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ check('inicio')
+ p.click('#big');p.click('#motion');p.click('#motion');p.click('#big')
  p.click('#go')
- p.screenshot(path=str(out/'porto.png'))
+ check('porto')
+ p.wait_for_function('''() => {
+  const fx=document.querySelector('#fx');
+  return fx.getContext('2d').getImageData(0,0,fx.width,fx.height).data.some(n=>n>0)
+ }''')
+ p.screenshot(path=str(out/'impacto.png'))
  p.keyboard.down('d')
- p.wait_for_timeout(450)
+ p.wait_for_timeout(330)
  p.keyboard.up('d')
  p.keyboard.press('j')
- p.wait_for_timeout(500)
  p.keyboard.press('Escape')
- assert p.inner_text('h1')=='Pausa'
- p.set_viewport_size(dict(width=1040,height=620))
- p.select_option('#zone','1')
- p.select_option('#mode','2')
- p.wait_for_timeout(500)
+ assert p.text_content('h1')=='Pausa'
+ p.click('#go');p.click('#pause');p.click('#restart');p.click('#pause');p.click('#back')
+ p.set_viewport_size(dict(width=375,height=812))
+ p.tap('#zone button:last-child')
+ p.tap('#mode button:last-child')
+ check('vertical')
  p.tap('#go')
- p.screenshot(path=str(out/'lona.png'))
+ check('luta_vertical')
+ p.tap('#pause');p.tap('#back')
  p.set_viewport_size(dict(width=812,height=375))
- p.tap('#heavy')
- p.wait_for_timeout(650)
- p.screenshot(path=str(out/'ringue.png'))
+ check('horizontal')
+ p.tap('#go')
+ p.tap('#guard');p.tap('#heavy');p.tap('#hit')
+ check('ringue')
+ p.set_viewport_size(dict(width=1040,height=620))
+ check('lona')
  assert p.locator('#intro').is_hidden() and '—' in p.inner_text('#clock')
- assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ p.click('#pause');p.click('#classic');p.wait_for_selector('#go:enabled')
+ assert 'classico' in p.url
  assert not errors,errors
  b.close()

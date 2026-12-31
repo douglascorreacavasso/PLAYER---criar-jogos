@@ -28,15 +28,15 @@ function docks(canvas){
  const cloth=fabric(P.tecido),hide=fabric(P.couro),sole=mat({color:0x19171a,roughness:P.borracha});
  const ivory=mat({...cloth,color:0xffeed1}),coal=mat({...cloth,color:0x182032});
  const cube=new T.BoxGeometry(),steel=mat({...Forja.surface(keep,3),color:0x989499,metalness:.43});
- const ground=mat({...Forja.surface(keep,2,9,3),color:0x716660});
+ const ground=mat({...Forja.surface(keep,2,9,7),color:0x716660});
  const dock=new T.Group(),gym=new T.Group();scene.add(dock,gym);
- mesh(dock,cube,ground,5,-.1,0,24,.2,6);
+ mesh(dock,cube,ground,5,-.1,4.5,24,.2,15);
  for(let x=-6;x<17;x+=2){
   mesh(dock,cube,steel,x,.41,-2.2,.055,.82,.055);
   mesh(dock,cube,mat({color:0xd5983e}),x,.002,-1.52,1.3,.003,.044);
  }
  for(const y of [.4,.82])mesh(dock,cube,steel,5,y,-2.2,24,.037,.037);
- mesh(gym,cube,mat({...Forja.surface(keep,2,4,2),color:0x505260}),0,-.1,0,13,.2,5);
+ mesh(gym,cube,mat({...Forja.surface(keep,2,4,6),color:0x505260}),0,-.1,5,13,.2,15);
  for(const x of [-2.65,2.65])mesh(gym,cube,coal,x,.75,-1.68,.18,1.5,.18);
  for(let j=0;j<4;j++)mesh(gym,cube,j%2?ivory:mat({color:0x962829}),0,.32+j*.32,-1.65,5.4,.037,.036);
  const sun=new T.DirectionalLight(0xffdfbc,2.5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
@@ -111,7 +111,7 @@ function docks(canvas){
   return {...rig,chest,blend:0};
  }
  const pool=[0,1,2].map(fighter);
- return (s,dt,t)=>{
+ return (s,dt,t,paint)=>{
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(canvas._w!==w||canvas._h!==h){canvas._w=w;canvas._h=h;cam.aspect=w/h;cam.updateProjectionMatrix();renderer.setSize(w,h,false)}
   gym.visible=!!s.i;dock.visible=!s.i;
@@ -143,9 +143,13 @@ function docks(canvas){
    });
   }
   const xs=cast.map(a=>a.x),mid=(Math.max(...xs)+Math.min(...xs))/2;
-  const distance=Math.max(s.time?4.35:5.2,(Math.max(...xs)-Math.min(...xs)+1.5)*1.9/cam.aspect);
+  const distance=Math.max(s.time?(h<500?5.25:4.65):5.2,(Math.max(...xs)-Math.min(...xs)+(cam.aspect<.8?1.12:1.5))*1.84/cam.aspect);
   cam.position.set(mid,1.41+(s.i?0:.76),distance+Math.max(...cast.map(a=>a.z)));cam.lookAt(mid,s.time?.98:.77,0);
   sun.position.set(mid-3,5,3);sun.target.position.x=mid;
   renderer.render(scene,cam);
+  if(paint)paint(({x,y,z})=>{
+   const v=new T.Vector3(x,y,z).project(cam);
+   return [(v.x+1)*w/2,(1-v.y)*h/2];
+  });
  };
 }

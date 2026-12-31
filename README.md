@@ -8,6 +8,8 @@ Editor experimental de jogos, cenários e personagens.
 
 Abra [Cais](PROGRAMA_V1/web/cais.html) localmente. Maré de Aço tem três setores, deslocamento lateral e em profundidade, inimigos em pares e três variantes de travessia. Lona de Ouro usa uma faixa de combate com assaltos de 40 segundos e disputa até duas vitórias. O modo Pontos premia seis acertos limpos por assalto. Os dois protótipos compartilham animação, controles e simulação de golpes.
 
+O menu permite ampliar o texto, desligar os efeitos, escolher a modalidade ou abrir a interface clássica. [Menu](evidencias/cais/inicio.png) · [Impacto](evidencias/cais/impacto.png) · [Celular](evidencias/cais/luta_vertical.png)
+
 Use WASD para mover, J para o direto, Espaço para o cruzado, K para a guarda e Esc para pausar. No celular arraste Mover e toque nos golpes. Os lutadores e o piso são 3D e os panoramas são pinturas geradas para o projeto. [Cais](evidencias/cais/porto.png) · [Ginásio](evidencias/cais/lona.png)
 
 O [estudo prévio](PROGRAMA_V1/web/data/estudo_cais.js) orienta o desenho de materiais e a transição de guarda. Os parâmetros numéricos são experimentais. Fontes técnicas do Three.js incluem [materiais](https://threejs.org/docs/pages/MeshStandardMaterial.html), [texturas](https://threejs.org/docs/pages/Texture.html) e [interpolação](https://threejs.org/docs/pages/MathUtils.html).

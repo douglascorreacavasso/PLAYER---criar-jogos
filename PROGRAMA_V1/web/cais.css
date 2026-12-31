@@ -1,0 +1,61 @@
+*{box-sizing:border-box}body{margin:0;background:#1c2127;color:#fff7ed;font:16px "Segoe UI",sans-serif;user-select:none;--gold:#ffd59a;--aqua:#99ded8;--edge:clamp(18px,5vw,88px)}
+body.big{font-size:19px}body.gym{--gold:#ffca90}
+#view,#intro,#arena,#fx{position:absolute;inset:0;width:100%;height:100%}
+#view{background:url(materials/cais.png) center top/100% 200%;overflow:hidden;touch-action:none}
+.gym #view{background-position:center bottom}
+#fx{pointer-events:none}
+#intro{display:flex;flex-direction:column;justify-content:space-between;overflow:auto;touch-action:pan-y;padding:2.6vh var(--edge);background:linear-gradient(90deg,#101822f7,#15202be6 32%,#14212c42 75%),linear-gradient(0deg,#121b26da,transparent 34%,transparent 80%,#121b26aa)}
+.menu :is(#arena,#hud,#fx,#msg,footer,#restart,#back),body:not(.menu,.paused) #intro,.paused :is(#zone,#mode,#rule),.paused #hud,.paused footer,.paused #msg,.paused #fx{display:none}
+.paused #intro{background:#101924df}
+nav,header,aside,footer,button,a,b{display:flex;gap:10px;align-items:center}
+header,aside{justify-content:space-between}
+button,a{min-height:46px;min-width:46px;justify-content:center;font:600 .94em "Segoe UI",sans-serif;cursor:pointer;color:inherit;border-radius:10px;background:#202c39f5;border:1px solid #ffffff40;padding:0 17px;touch-action:none;text-decoration:none;transition:background .15s,transform .12s}
+button:hover,a:hover{background:#364455}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+button:active,button.down{transform:translateY(3px) scale(.96);background:#52687e;box-shadow:inset 0 2px 5px #1116}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+header b{letter-spacing:.23em;font-size:1.15em}header svg{width:34px;height:34px;color:var(--gold)}
+#motion[aria-pressed=true],#big[aria-pressed=true]{color:var(--aqua);border-color:#94d7cf99}
+#sheet{padding:3vh 0;max-width:640px}
+#zone{margin-bottom:5vh;width:max-content;background:#18232fe6;border-radius:12px;gap:0;padding:4px}
+#zone button{background:none;border:none;color:#d4d9df}
+#zone [aria-pressed=true]{background:#415065;color:white}
+#chapter{font-size:.82em;letter-spacing:.18em;color:var(--gold);font-weight:700}
+h1{font:italic 900 clamp(52px,6.7vw,112px)/1 "Arial Black","Segoe UI",sans-serif;letter-spacing:-.065em;margin:.08em 0 .2em;text-transform:uppercase}
+p{line-height:1.5;margin:0 0 1.3em;max-width:445px;text-shadow:0 1px 4px #111}
+#story{font-size:1.1em}#rule{margin:10px 0 24px;color:#f6e4cf}
+#mode [aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#403834}
+#go,#hit{color:#1d252e;background:var(--gold);border:none;box-shadow:0 4px 0 #ab784e}
+#go{min-height:56px;font-size:1.1em;padding:0 28px;gap:36px}
+#go:hover,#hit:hover{background:#ffe4bb}#go:active,#hit.down{box-shadow:none;background:#ebb775}
+aside{font-size:.87em;color:#edeef1}#hint{background:#16202bd9;padding:10px;border-radius:8px}
+#hud,footer{position:absolute;width:100%;padding:18px 3vw;background:linear-gradient(#101720f5,transparent);font-weight:700}
+#hud{top:0;display:grid;grid-template-columns:1fr auto 1fr auto;gap:2vw;padding-bottom:50px;text-shadow:0 1px 4px #111}
+#hud>div:last-of-type{text-align:right}#vigor{float:right;color:var(--gold)}.bar{background:#111b25;border:2px solid #18212b;border-radius:6px;overflow:hidden;height:16px;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--aqua);transition:width .16s}.thin{height:9px;width:70%}#st{background:var(--gold)}#hp2{background:#f49c89;float:right}
+#clock,#msg{padding:10px 16px;border-radius:9px;background:#172432ea;align-self:start;font-variant-numeric:tabular-nums;text-align:center}
+#msg{position:absolute;left:50%;transform:translateX(-50%);top:16%;font-weight:bold;color:var(--gold);white-space:nowrap}#msg:empty{display:none}
+footer{bottom:0;background:linear-gradient(transparent,#101820e6);padding-top:35px}
+footer nav{margin-left:auto}footer button{height:62px;box-shadow:0 4px 0 #111b25;border-radius:15px;font-size:1em}
+#guard.down{background:var(--aqua);color:#182330}#heavy.down{background:#685043}
+kbd{font:600 .8em "Segoe UI";background:#8883;padding:3px 7px;border-radius:5px}
+#pad{border-radius:50%;width:76px;height:76px;padding:0;background:#152331ce}
+#pad span{border-radius:50%;width:50px;height:50px;background:#435567;line-height:50px;font-size:26px}footer small{line-height:2}
+@media(max-width:900px),(max-height:560px){
+ body{font-size:14px}body.big{font-size:16px}button,a{padding:0 11px;min-height:44px;min-width:44px}
+ #hud,footer{padding:8px 12px}footer button{height:50px}#pad{width:60px;height:60px}#pad span{width:40px;height:40px;line-height:40px}kbd,footer small,#hint{display:none}
+ #msg{top:19%;padding:5px 10px}#sheet{padding:10px 0}#zone{margin-bottom:12px}h1{font-size:44px}#go{min-height:46px}
+}
+@media(max-height:520px) and (min-width:620px){
+ #intro{padding:6px 3vw}#zone{position:absolute;top:6px;left:22%;padding:0}#sheet{margin:auto 0}#story,#rule{margin:4px 0 8px}#story{max-width:600px}#classic{position:absolute;right:3vw;bottom:12px}h1{font-size:36px}#chapter{display:none}#hud{font-size:.9em}.bar{height:11px}.thin{height:7px}
+}
+@media(max-width:619px){
+ #view{background-size:auto 200%}#intro{background:linear-gradient(#101923ba,#121c27a6 22%,#151f2af5 70%)}header b{font-size:0;gap:0}header nav,nav{gap:5px}
+ #mode button{flex:1;padding:5px;font-size:.9em}#go{gap:10px;padding:0 13px}#actions{flex-wrap:wrap}#sheet{margin:auto 0 0}#story{font-size:1em}
+ footer button{flex-direction:column;gap:3px;padding:5px 8px;height:66px;font-size:.85em}#hud{padding:12px 6px;font-size:.84em;gap:5px}#clock{padding:6px;max-width:94px}#vigor{display:none}#msg{top:14%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:619px){#go{flex:1}#classic{margin:auto;background:transparent;border:none;color:#e0e4ec}}
+@media(max-width:740px) and (max-height:520px){header b{font-size:0}#zone{left:12%}#classic{font-size:12px}}
+@media(max-width:370px){header nav button,header nav a{padding:0 6px}footer button{padding:4px}#actions{gap:4px}}
+#hud,#msg{pointer-events:none}#pause{pointer-events:auto}

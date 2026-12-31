@@ -27,7 +27,7 @@ const Cais=(()=>{
  }
  function step(s,k){
   if(s.end)return;
-  s.time++;s.round++;
+  s.contacts=[];s.time++;s.round++;
   if(s.time>=s.until)s.flash='';
   const note=msg=>{s.flash=msg;s.until=s.time+40};
   const p=s.p,all=[p,...s.foes],pos=s.i?0:s.stage*5;
@@ -80,6 +80,8 @@ const Cais=(()=>{
    if(!motion(act).impact)continue;
    for(const b of a===p?s.foes:[p]){
     if((b.x-a.x)*a.dir<-.02||dist(a,b)>(act.strong?1.08:.98))continue;
+    const blocked=b.guard&&(!act.strong||b===p&&s.energy>=20);
+    s.contacts.push({x:b.x-a.dir*.21,z:b.z,y:blocked?1.42:1.52,dir:a.dir,blocked,strong:act.strong});
     if(b.guard&&!act.strong){if(b===p)s.energy=Math.max(0,s.energy-12);note('Bloqueio');continue}
     if(b.guard&&b===p&&s.energy>=20){s.energy-=20;note('Defesa');continue}
     b.hp=Math.max(0,b.hp-(act.strong?21:11));b.stun=7;b.guard=false;
