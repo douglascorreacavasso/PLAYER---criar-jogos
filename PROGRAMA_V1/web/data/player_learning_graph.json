@@ -59,7 +59,8 @@
     "player_pilares",
     "player_ondas",
     "player_vigia",
-    "player_cronicas"
+    "player_cronicas",
+    "player_resgate"
   ],
   "nodes": [
     {
@@ -1094,6 +1095,21 @@
         "parity_cases": 360,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_resgate",
+      "type": "experiment",
+      "label": "Linha de Retorno · Horizonte e Ancoradouro",
+      "status": "partial",
+      "detail": "Dar prioridade ao objetivo ao coletar sobre um descarte. Limitar a projeção de feixes antes da câmera. Uma saída interrompida reinicia o contador. As 57 soluções conhecem o mapa e a posição dos drones. Restam 174 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "zones": 19,
+        "contracts": 57,
+        "parity_cases": 720,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2015,6 +2031,11 @@
     {
       "source": "player_vigia",
       "target": "player_cronicas",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_cronicas",
+      "target": "player_resgate",
       "relation": "playtest"
     }
   ]

@@ -341,115 +341,191 @@
   "06.01": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Escada das águas · Coleta",
+      "Escada das águas · Reconexão",
+      "Escada das águas · Recuperação"
+    ],
     "aprovados": []
   },
   "06.02": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Porto de cinza · Coleta",
+      "Porto de cinza · Reconexão",
+      "Porto de cinza · Recuperação"
+    ],
     "aprovados": []
   },
   "06.03": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Linha da geada · Coleta",
+      "Linha da geada · Reconexão",
+      "Linha da geada · Recuperação"
+    ],
     "aprovados": []
   },
   "06.04": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Bairro do cobre · Coleta",
+      "Bairro do cobre · Reconexão",
+      "Bairro do cobre · Recuperação"
+    ],
     "aprovados": []
   },
   "06.05": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Vale das brasas · Coleta",
+      "Vale das brasas · Reconexão",
+      "Vale das brasas · Recuperação"
+    ],
     "aprovados": []
   },
   "06.06": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Pomar elétrico · Coleta",
+      "Pomar elétrico · Reconexão",
+      "Pomar elétrico · Recuperação"
+    ],
     "aprovados": []
   },
   "06.07": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Refúgio nove · Coleta",
+      "Refúgio nove · Reconexão",
+      "Refúgio nove · Recuperação"
+    ],
     "aprovados": []
   },
   "06.08": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Oficina da maré · Coleta",
+      "Oficina da maré · Reconexão",
+      "Oficina da maré · Recuperação"
+    ],
     "aprovados": []
   },
   "06.09": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Sol do oeste · Coleta",
+      "Sol do oeste · Reconexão",
+      "Sol do oeste · Recuperação"
+    ],
     "aprovados": []
   },
   "06.10": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Bosque dos ecos · Coleta",
+      "Bosque dos ecos · Reconexão",
+      "Bosque dos ecos · Recuperação"
+    ],
     "aprovados": []
   },
   "06.11": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Bacia de vidro · Coleta",
+      "Bacia de vidro · Reconexão",
+      "Bacia de vidro · Recuperação"
+    ],
     "aprovados": []
   },
   "06.12": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Ferro e sal · Coleta",
+      "Ferro e sal · Reconexão",
+      "Ferro e sal · Recuperação"
+    ],
     "aprovados": []
   },
   "06.13": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Farpa dourada · Coleta",
+      "Farpa dourada · Reconexão",
+      "Farpa dourada · Recuperação"
+    ],
     "aprovados": []
   },
   "06.14": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Galpão do norte · Coleta",
+      "Galpão do norte · Reconexão",
+      "Galpão do norte · Recuperação"
+    ],
     "aprovados": []
   },
   "06.15": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Jardim suspenso · Coleta",
+      "Jardim suspenso · Reconexão",
+      "Jardim suspenso · Recuperação"
+    ],
     "aprovados": []
   },
   "06.16": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Antena polar · Coleta",
+      "Antena polar · Reconexão",
+      "Antena polar · Recuperação"
+    ],
     "aprovados": []
   },
   "06.17": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Margem rubra · Coleta",
+      "Margem rubra · Reconexão",
+      "Margem rubra · Recuperação"
+    ],
     "aprovados": []
   },
   "06.18": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Pátio do último trem · Coleta",
+      "Pátio do último trem · Reconexão",
+      "Pátio do último trem · Recuperação"
+    ],
     "aprovados": []
   },
   "06.19": {
     "titulo": "Jogo não confirmado",
     "genero": "Extraction Shooter",
-    "prototipos": [],
+    "prototipos": [
+      "Armazém zero · Coleta",
+      "Armazém zero · Reconexão",
+      "Armazém zero · Recuperação"
+    ],
     "aprovados": []
   },
   "07.01": {

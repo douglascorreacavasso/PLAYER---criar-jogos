@@ -4,6 +4,20 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Linha de Retorno · fichas 06.01 a 06.19
+
+Abra [retorno.html](PROGRAMA_V1/web/retorno.html) em um navegador com WebGL. Um jogo original de extração em primeira pessoa reúne 19 áreas procedurais e três contratos por área. Recolha duas caixas, conecte três relés em sequência ou derrube drones e recupere dois núcleos. Depois volte à saída verde e permaneça dois segundos sem dano. A mochila suporta oito quilos. A carga reduz a velocidade e os créditos de uma extração concluída ficam salvos no navegador.
+
+![Escada das águas](evidencias/retorno/bosque.png)
+
+Use WASD para andar, arraste a cena ou use as setas laterais para girar, Espaço para disparar, R para recarregar, E para coletar e P para pausar. O botão Descartar deixa um item opcional no chão. A mira atua no plano horizontal. Veja também [o galpão](evidencias/retorno/galpao.png) e [a tela para toque](evidencias/retorno/oeste.png).
+
+A mata encurta o alcance dos drones, o calor prolonga a recarga, o metal limita o radar e a neve reduz a velocidade. Os cenários combinam quatro ambientes com estruturas e materiais reutilizados. Os [supermotores Horizonte e Ancoradouro](https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/tree/69247f4dbddd80b3333acfb703d7577d6b853690) controlam a linha de tiro e a liberação dos créditos.
+
+* `node PROGRAMA_V1/tests/salvage.test.js --report` reproduz [57 extrações](experiencias/resgate.json) e cobre interrupção, carga excessiva, perda, descarte e colisão. O robô conhece o mapa e as posições internas. A simulação não mede dificuldade humana.
+* `node PROGRAMA_V1/tests/resgate_paridade.mjs` compara 720 casos com o MOTRIZ em MOTRIZ_SRC ou na pasta vizinha MOTRIZ-R7.
+* `python PROGRAMA_V1/tests/retorno_browser.py` usa Playwright e Edge para testar controles, troca de área, teclado e toque simulado. Os grafos registram regras e resultados, sem alteração de pesos neurais.
+
 ## Cartas de Véspera · fichas 05.01 a 05.08
 
 Abra [cronicas.html](PROGRAMA_V1/web/cronicas.html) no navegador após baixar a branch. São oito mistérios ilustrados, cada um com três modos e dois epílogos. Em Inquérito, marque duas provas e uma hipótese. Em Cronologia, ordene os quatro registros. Em Depoimento, mostre quais registros contradizem a testemunha. Resolvido o caso, decida se vai publicar a história ou devolvê-la em particular.
@@ -58,7 +72,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 95 entradas de protótipo em 32 fichas, incluindo 24 modos de Oito marés, 24 missões de Véu da cidade e 24 investigações de Cartas de Véspera. As outras 193 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 152 entradas de protótipo em 51 fichas, incluindo os 57 contratos de Linha de Retorno. As outras 174 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
