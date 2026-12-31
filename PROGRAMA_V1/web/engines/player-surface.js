@@ -16,32 +16,32 @@ const PlayerSurface=(()=>{
    if(kind==='metal'){
     const brush=noise(u,v,128,11),streak=.5+.5*Math.sin(2*Math.PI*(v*64+.18*noise(u,v,4,77)));
     const scuff=clamp((noise(u,v,16,80)-.68)*3);
-    height=.5+.10*(streak-.5)+.035*(brush-.5)+.015*grain;
-    albedo=.64+.15*(n-.5)+.08*(streak-.5)+.10*scuff;r=.34+.22*scuff+.12*(brush-.5);tint=[.97,1,1.04];
+    height=.5+.026*(streak-.5)+.035*(brush-.5)+.015*grain;
+    albedo=.72+.09*(n-.5)+.02*(streak-.5)+.03*scuff;r=.39+.12*scuff+.07*(brush-.5);tint=[.97,1,1.04];
    }else if(kind==='plate'){
     const seam=Math.min(edge(u*2),edge(v*2)),inset=smooth(clamp(seam/.04)),chipped=clamp((noise(u,v,32,93)-.66)*5)*(1-smooth(clamp(seam/.13)));
     const rust=clamp((noise(u,v,16,109)-.68)*4+chipped*.5);
-    height=.22+.42*inset+.12*(q-.5)-.12*chipped+.015*grain;
-    albedo=(.42+.31*inset+.20*(n-.5)+.07*grain)*(1-.25*rust);
-    r=.53+.32*rust+.12*(q-.5);occlusion=.48+.52*inset;tint=[1+.20*rust,1-.15*rust,1-.30*rust];
+    height=.43+.09*inset+.09*(q-.5)-.025*chipped+.015*grain;
+    albedo=(.67+.10*inset+.09*(n-.5)+.035*grain)*(1-.07*rust);
+    r=.55+.16*rust+.10*(q-.5);occlusion=.86+.14*inset;tint=[1+.20*rust,1-.15*rust,1-.30*rust];
    }else if(kind==='stone'){
     const pore=clamp((q-.65)*3),vein=Math.exp(-Math.abs(Math.sin(2*Math.PI*(u*3+v*2+.45*n)))*9);
     height=.43+.24*(n-.5)+.22*(q-.5)-.15*pore+.025*grain;
     albedo=.64+.25*(n-.5)+.15*(q-.5)+.08*vein-.07*pore;
     r=.82+.12*pore+.10*(q-.5);occlusion=1-.45*pore;tint=[1.03,1,.96];
    }else if(kind==='floor'){
-    const crack=Math.min(edge(u*4+.08*n),edge(v*4+.08*q)),joint=1-smooth(clamp(crack/.045)),aggregate=clamp((q-.46)*2);
-    height=.55+.18*(n-.5)+.13*(aggregate-.5)-.18*joint+.022*grain;
-    albedo=.69+.18*(n-.5)+.12*(q-.5)-.21*joint+.04*grain;
-    r=.76+.18*aggregate;occlusion=1-.48*joint;tint=[1.04,1,.94];
+    const aggregate=clamp((q-.46)*2),pit=clamp((noise(u,v,64,103)-.78)*4);
+    height=.55+.12*(n-.5)+.09*(aggregate-.5)-.06*pit+.026*grain;
+    albedo=.70+.10*(n-.5)+.09*(q-.5)-.04*pit+.04*grain;
+    r=.78+.12*aggregate;occlusion=1-.16*pit;tint=[1.04,1,.94];
    }else{
-    height=.56+.22*(n-.5)+.18*(q-.5)+.036*grain;
+    height=.56+.11*(n-.5)+.12*(q-.5)+.036*grain;
     albedo=.86+.10*(n-.5)+.07*(q-.5)+.04*grain;r=.68+.2*q;occlusion=.88+.12*n;tint=[.96,1,1.03];
    }
    h[i]=height;
    for(let c=0;c<3;c++){color[j+c]=Math.round(clamp(albedo*tint[c])*255);rough[j+c]=Math.round(clamp(r,.2,.98)*255);ao[j+c]=Math.round(clamp(occlusion,.35,1)*255)}color[j+3]=rough[j+3]=ao[j+3]=255;
   }
-  const at=(x,y)=>h[((y+size)%size)*size+(x+size)%size],strength=kind==='metal'?2:kind==='plate'?3:2.5;
+  const at=(x,y)=>h[((y+size)%size)*size+(x+size)%size],strength=kind==='metal'?1.3:kind==='plate'?1.7:1.8;
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
    const dx=(at(x+1,y)-at(x-1,y))*strength,dy=(at(x,y+1)-at(x,y-1))*strength,z=1/Math.hypot(dx,dy,1),i=4*(y*size+x);
    normal[i]=Math.round(127.5*(1-dx*z));normal[i+1]=Math.round(127.5*(1-dy*z));normal[i+2]=Math.round(127.5*(1+z));normal[i+3]=255;
@@ -55,21 +55,38 @@ const PlayerSurface=(()=>{
   if(color){if(T.SRGBColorSpace!==undefined)t.colorSpace=T.SRGBColorSpace;else if(T.sRGBEncoding!==undefined)t.encoding=T.sRGBEncoding}
   t.needsUpdate=true;return t;
  }
- function maps(T,kind,repeats,seed,own){
-  const size=256,f=fields(kind,size,seed);
-  return {map:own(texture(T,f.color,size,repeats,true)),normalMap:own(texture(T,f.normal,size,repeats,false)),roughnessMap:own(texture(T,f.rough,size,repeats,false)),aoMap:own(texture(T,f.ao,size,repeats,false))};
+ function maps(T,kind,repeats,seed,own,baseline){
+  const size=256,f=fields(kind,size,seed),image=baseline?.image;
+  // Keep the previous authored albedo as primary signal, preserve its 512px microdetail.
+  // The procedural layer is a bounded modulation, not a replacement of the texture.
+  let color=f.color,normal=f.normal,side=size,linear=false;
+  if(image&&typeof image.getContext==='function'&&image.width===512&&image.height===512){
+   const base=image.getContext('2d').getImageData(0,0,image.width,image.height).data;
+   side=512;linear=true;color=new Uint8Array(side*side*4);normal=new Uint8Array(side*side*4);
+   const sample=(x,y)=>base[4*(((y+side)%side)*side+(x+side)%side)]/255;
+   for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+    const i=4*(y*side+x),j=4*((y>>1)*size+(x>>1));
+    for(let c=0;c<3;c++){const mod=1+clamp((f.color[j+c]/255-.70)*.26,-.10,.10);color[i+c]=Math.round(clamp((base[i+c]/255)*mod)*255)}color[i+3]=255;
+    const dx=sample(x+1,y)-sample(x-1,y),dy=sample(x,y+1)-sample(x,y-1);
+    const nx=(f.normal[j]/127.5-1)*.52-dx*.24,ny=(f.normal[j+1]/127.5-1)*.52-dy*.24,nz=1/Math.hypot(nx,ny,1);
+    normal[i]=Math.round(127.5*(1+nx*nz));normal[i+1]=Math.round(127.5*(1+ny*nz));normal[i+2]=Math.round(127.5*(1+nz));normal[i+3]=255;
+   }
+  }
+  const channels={map:own(texture(T,color,side,repeats,!linear)),normalMap:own(texture(T,normal,side,repeats,false)),roughnessMap:own(texture(T,f.rough,size,repeats,false)),aoMap:own(texture(T,f.ao,size,repeats,false))};
+  if(linear)for(const t of Object.values(channels)){t.flipY=baseline.flipY;t.needsUpdate=true}
+  return channels;
  }
- function bind(T,m,kind,repeats,seed,own){m.userData.playerSurface={maps:maps(T,kind,repeats,seed,own),baseline:{map:m.map,bumpMap:m.bumpMap,normalMap:m.normalMap,aoMap:m.aoMap,aoMapIntensity:m.aoMapIntensity,normalScale:m.normalScale.clone()}}}
+ function bind(T,m,kind,repeats,seed,own){m.userData.playerSurface={maps:maps(T,kind,repeats,seed,own,m.map),baseline:{map:m.map,bumpMap:m.bumpMap,normalMap:m.normalMap,aoMap:m.aoMap,aoMapIntensity:m.aoMapIntensity,normalScale:m.normalScale.clone()}}}
  function apply(m,enhanced){
   const s=m.userData.playerSurface;if(!s)return;
   if(enhanced){
-   m.map=s.maps.map;m.normalMap=s.maps.normalMap;m.roughnessMap=s.maps.roughnessMap;m.roughness=1;m.aoMap=s.maps.aoMap;m.aoMapIntensity=.65;m.bumpMap=null;m.normalScale.set(.8,.8);
+   m.map=s.maps.map;m.normalMap=s.maps.normalMap;m.roughnessMap=s.maps.roughnessMap;m.roughness=1;m.aoMap=s.maps.aoMap;m.aoMapIntensity=.36;m.bumpMap=null;m.normalScale.set(.72,.72);
   }else{Object.assign(m,{map:s.baseline.map,bumpMap:s.baseline.bumpMap,normalMap:s.baseline.normalMap,aoMap:s.baseline.aoMap,aoMapIntensity:s.baseline.aoMapIntensity});m.normalScale.copy(s.baseline.normalScale)}
  }
  function contactField(size=64){
   const src=new Uint8Array(size*size*4);for(let y=0;y<size;y++)for(let x=0;x<size;x++){
    const u=(x+.5)/size,v=(y+.5)/size,a=clamp(1-Math.abs(2*v-1)),end=clamp(Math.min(u,1-u)*12),i=4*(y*size+x);
-   src[i]=src[i+1]=src[i+2]=20;src[i+3]=Math.round(100*a*a*end);
+   src[i]=src[i+1]=src[i+2]=20;src[i+3]=Math.round(72*a*a*end);
   }return src;
  }
  function addDetail(T,scene,architecture,theme,own){

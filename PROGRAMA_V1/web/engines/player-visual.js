@@ -102,7 +102,7 @@ const PlayerVisual=(()=>{
      color.copy(floor).lerp(base,clamp(direction.y*.5+.5,0,1)).multiplyScalar(.65);
      const lobe=Math.pow(Math.max(0,direction.dot(sunDir)),22),fill=Math.pow(Math.max(0,direction.x),12);
      color.r+=lobe*.5+fill*.11;color.g+=lobe*.39+fill*.16;color.b+=lobe*.24+fill*.24;
-     if(interior){const ceiling=Math.pow(Math.max(0,direction.y),.65),strip=Math.pow(Math.max(0,1-Math.abs(direction.x)*8),3)*ceiling;const bounce=.18*Math.max(0,-direction.y);color.multiplyScalar(.46);color.r+=.65*strip+bounce; color.g+=.70*strip+bounce*.85; color.b+=.76*strip+bounce*.68;}
+     if(interior){const ceiling=Math.pow(Math.max(0,direction.y),.65),strip=Math.pow(Math.max(0,1-Math.abs(direction.x)*8),3)*ceiling;const bounce=.035*Math.max(0,-direction.y);color.multiplyScalar(.96);color.r+=.18*strip+bounce; color.g+=.20*strip+bounce*.85; color.b+=.22*strip+bounce*.68;}
      const i=(y*w+x)*4;pixels[i]=255*clamp(color.r,0,1);pixels[i+1]=255*clamp(color.g,0,1);pixels[i+2]=255*clamp(color.b,0,1);pixels[i+3]=255;
     }
     texture=new T.DataTexture(pixels,w,h,T.RGBAFormat,T.UnsignedByteType);

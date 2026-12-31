@@ -48,7 +48,7 @@ function Outpost(canvas){
   const plate=mat([0x607363,0x9a5330,0x506174,0x8196a4][theme],{map:plateMap,bumpMap:plateMap,bumpScale:.055});
   const rough=(m,kind,n)=>{m.userData.playerRoughness={map:own(PlayerVisual.roughnessTexture(T,kind,n,profile.seed)),original:m.roughness}};
   rough(floor,snow?'snow':mill?'metal':'floor',15);rough(metal,'metal',1);rough(plate,'plate',1);
-  PlayerSurface.bind(T,floor,snow?'snow':mill?'metal':'floor',15,profile.seed,own);
+  PlayerSurface.bind(T,floor,snow?'snow':'floor',15,profile.seed,own);
   PlayerSurface.bind(T,metal,'metal',1,profile.seed+3,own);PlayerSurface.bind(T,plate,'plate',1,profile.seed+7,own);
   const iron=mat(0x19232e,{metalness:.36}),rust=mat(0xd07d36),silver=mat(0xb9cacc,{metalness:.53}),dark=mat(0x101820);
   const mint=neon(0x66ffe3),yellow=neon(0xffcf49),orange=neon(0xff4a26),white=neon(0xfff5ca);

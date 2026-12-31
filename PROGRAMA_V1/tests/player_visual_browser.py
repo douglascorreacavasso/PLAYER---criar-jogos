@@ -1,7 +1,7 @@
 """Native Linha de Retorno canvas: same scene and camera, no action input required."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageStat, ImageFilter
 import json
 import os
 root=Path(__file__).resolve().parents[2]
@@ -42,7 +42,15 @@ with sync_playwright() as pw:
     p=Image.open(out/'galpao-cinema-anterior.png').convert('RGB');q=Image.open(out/'galpao-cinema.png').convert('RGB')
     assert p.size==q.size
     difference=ImageChops.difference(p,q);enhanced_fraction=sum(1 for px in difference.getdata() if max(px)>12)/(p.width*p.height)
-    assert enhanced_fraction>.025,enhanced_fraction
+    assert enhanced_fraction>.01,enhanced_fraction
+    def preservation(before,after):
+        before=before.convert('L');after=after.convert('L')
+        ratio=ImageStat.Stat(after).mean[0]/max(1,ImageStat.Stat(before).mean[0])
+        edge_ratio=ImageStat.Stat(after.filter(ImageFilter.FIND_EDGES)).mean[0]/max(1,ImageStat.Stat(before.filter(ImageFilter.FIND_EDGES)).mean[0])
+        return {'luminance_ratio':ratio,'edge_ratio':edge_ratio}
+    material_preservation=preservation(p,q)
+    assert .85<material_preservation['luminance_ratio']<1.15,material_preservation
+    assert material_preservation['edge_ratio']>.75,material_preservation
     for label,img in [('anterior',p),('novo',q)]:
         w,hpx=img.size
         # Pixel-exact crops from same camera, showing left wall and the concrete/metal floor.
@@ -97,9 +105,12 @@ with sync_playwright() as pw:
     a_snow=Image.open(out/'neve-anterior.png').convert('RGB');b_snow=Image.open(out/'neve-cinema.png').convert('RGB')
     assert a_snow.size==b_snow.size
     snow_fraction=sum(1 for px in ImageChops.difference(a_snow,b_snow).getdata() if max(px)>12)/(a_snow.width*a_snow.height)
-    assert snow_fraction>.02,snow_fraction
+    assert snow_fraction>.008,snow_fraction
+    snow_preservation=preservation(a_snow,b_snow)
+    assert .85<snow_preservation['luminance_ratio']<1.15,snow_preservation
+    assert snow_preservation['edge_ratio']>.75,snow_preservation
     assert not errors,errors
-    report={'default':default,'original':original,'cinema':cinema,'economy':economy,'turned_camera':turned,'mobile':sun,'mobile_cinema':mobile_cinema,'mobile_economy':mobile_economy,'changed_pixel_fraction':changed,'previous_cinema':previous,'enhanced_vs_previous_fraction':enhanced_fraction,'snow_previous':snow_previous,'snow':snow,'snow_fraction':snow_fraction,'snow_size':a_snow.size,'same_hud_after_quality_change':True,'renderer':'Chromium SwiftShader; no physical GPU benchmark'}
+    report={'default':default,'original':original,'cinema':cinema,'economy':economy,'turned_camera':turned,'mobile':sun,'mobile_cinema':mobile_cinema,'mobile_economy':mobile_economy,'changed_pixel_fraction':changed,'previous_cinema':previous,'enhanced_vs_previous_fraction':enhanced_fraction,'snow_previous':snow_previous,'snow':snow,'snow_fraction':snow_fraction,'snow_size':a_snow.size,'material_preservation':material_preservation,'snow_preservation':snow_preservation,'same_hud_after_quality_change':True,'renderer':'Chromium SwiftShader; no physical GPU benchmark'}
     (out/'report.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report),flush=True)
     browser.close()
