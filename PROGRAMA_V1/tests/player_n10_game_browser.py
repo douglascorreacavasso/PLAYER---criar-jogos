@@ -48,7 +48,7 @@ try:
     browser=pw.chromium.launch(headless=True,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
     page=open_page(browser);init(page)
     original=select(page,'cinema');screenshot(page,'galpao-cinema')
-    beforePerf=idle_benchmark(page)
+    beforePerf=idle_benchmark(page);print('PERF_CINEMA',json.dumps(beforePerf),flush=True)
     original=select(page,'cinema')
     baseHud=page.locator('#hud').inner_text()
     n10select=select(page,'n10','active')
@@ -57,7 +57,7 @@ try:
     assert page.locator('#hud').inner_text()==baseHud
     screenshot(page,'galpao-n10')
     change=delta('galpao-cinema','galpao-n10');assert change>3,change
-    afterPerf=idle_benchmark(page)
+    afterPerf=idle_benchmark(page);print('PERF_N10',json.dumps(afterPerf),flush=True)
     # Mode restoration and actual camera movement. No map modifies the collision model.
     select(page,'cinema');screenshot(page,'galpao-cinema-restaurado')
     restore=delta('galpao-cinema','galpao-cinema-restaurado');assert restore<.2,restore
@@ -78,7 +78,14 @@ try:
     move(page,'w','v.camera[2]<=-15.5');move(page,'a','v.camera[0]<=-7.1');page.keyboard.press('e')
     page.wait_for_function("document.querySelector('#hud').textContent.includes('2/2')",timeout=15000)
     move(page,'d','v.camera[0]>=-.25');move(page,'s','v.camera[2]>=15')
-    page.wait_for_function("document.querySelector('#end').textContent.includes('Extração concluída')&&!document.querySelector('#end').hidden",timeout=20000)
+    returned=stats(page);print('RETURNED',json.dumps({'camera':returned['camera'],'hud':page.locator('#hud').inner_text(),'target':page.locator('#target').inner_text(),'playing':returned['playing']}),flush=True)
+    from math import hypot
+    assert hypot(returned['camera'][0],returned['camera'][2]-16)<2.1,(returned['camera'],page.locator('#hud').inner_text())
+    screenshot(page,'galpao-retorno-n10')
+    # On software WebGL each frame can take longer than a second; 2s simulation hold requires ~14 frames at the native dt cap. The actual extraction criterion is unchanged.
+    try:page.wait_for_function("document.querySelector('#end').textContent.includes('Extração concluída')&&!document.querySelector('#end').hidden",timeout=120000)
+    except Exception:
+        print('EXTRACTION_DIAGNOSTIC',json.dumps({'stats':stats(page),'hud':page.locator('#hud').inner_text(),'target':page.locator('#target').inner_text(),'end':page.locator('#end').inner_text()}),flush=True);screenshot(page,'galpao-extracao-bloqueada');raise
     screenshot(page,'galpao-extracao-n10')
     routeHud=page.locator('#hud').inner_text();routeCredits=page.evaluate("Number(localStorage.getItem('r7.resgate.06.14-0'))")
     assert routeCredits==200,(routeCredits,routeHud)
