@@ -1,7 +1,7 @@
 name: PLAYER visual focus
 on:
   push:
-    branches: ['cloud/player-visual-focus-20261231']
+    branches: ['cloud/player-visual-focus-20261231','cloud/player-surface-relief-20261231']
     paths:
       - 'PROGRAMA_V1/web/**'
       - 'PROGRAMA_V1/tests/player_visual*'

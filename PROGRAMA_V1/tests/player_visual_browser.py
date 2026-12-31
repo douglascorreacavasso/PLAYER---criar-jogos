@@ -31,9 +31,23 @@ with sync_playwright() as pw:
     original=select('original')
     assert not original['environment'] and original['detailFloor']==1 and original['roughnessMaps']==0,original
     screenshot('galpao-original')
+    previous=select('cinema-previous')
+    assert previous['independentNormalMaps']==0 and previous['contactStrips']==0 and not previous['interiorProbe'],previous
+    screenshot('galpao-cinema-anterior')
     cinema=select('cinema')
     assert cinema['environment'] and cinema['detailFloor']<1 and cinema['shaderActive'] and 3<=cinema['roughnessMaps']<=4,cinema
+    assert cinema['independentNormalMaps']>=3 and cinema['contactStrips']>0 and cinema['hardware']>0 and cinema['interiorProbe'],cinema
+    assert cinema['pixelRatio']==previous['pixelRatio']==1
     screenshot('galpao-cinema')
+    p=Image.open(out/'galpao-cinema-anterior.png').convert('RGB');q=Image.open(out/'galpao-cinema.png').convert('RGB')
+    assert p.size==q.size
+    difference=ImageChops.difference(p,q);enhanced_fraction=sum(1 for px in difference.getdata() if max(px)>12)/(p.width*p.height)
+    assert enhanced_fraction>.025,enhanced_fraction
+    for label,img in [('anterior',p),('novo',q)]:
+        w,hpx=img.size
+        # Pixel-exact crops from same camera, showing left wall and the concrete/metal floor.
+        img.crop((int(.18*w),int(.32*hpx),int(.40*w),int(.75*hpx))).save(out/f'placa-{label}.png')
+        img.crop((int(.39*w),int(.63*hpx),int(.53*w),int(.95*hpx))).save(out/f'piso-{label}.png')
     economy=select('economy')
     assert economy['pixelRatio']==1 and economy['anisotropy']<=2,economy
     assert economy['pixelRatio']==cinema['pixelRatio']==1,(economy,cinema)
@@ -70,8 +84,22 @@ with sync_playwright() as pw:
     mobile_cinema=select('cinema')
     mobile_economy=select('economy')
     assert mobile_cinema['pixelRatio']>mobile_economy['pixelRatio']==1,(mobile_cinema,mobile_economy)
+    page.close()
+    page=browser.new_page(viewport={'width':1920,'height':1080},device_scale_factor=1.5)
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('console',lambda e:errors.append(e.text[:800]) if e.type=='error' else None)
+    page.set_default_timeout(45000)
+    page.goto((root/'PROGRAMA_V1/web/retorno.html').as_uri()+'#06.03/0')
+    snow_previous=select('cinema-previous');screenshot('neve-anterior')
+    snow=select('cinema');screenshot('neve-cinema')
+    assert snow['independentNormalMaps']>=3 and not snow['interiorProbe'] and snow_previous['independentNormalMaps']==0
+    assert snow['pixelRatio']==snow_previous['pixelRatio']==1.5
+    a_snow=Image.open(out/'neve-anterior.png').convert('RGB');b_snow=Image.open(out/'neve-cinema.png').convert('RGB')
+    assert a_snow.size==b_snow.size
+    snow_fraction=sum(1 for px in ImageChops.difference(a_snow,b_snow).getdata() if max(px)>12)/(a_snow.width*a_snow.height)
+    assert snow_fraction>.02,snow_fraction
     assert not errors,errors
-    report={'default':default,'original':original,'cinema':cinema,'economy':economy,'turned_camera':turned,'mobile':sun,'mobile_cinema':mobile_cinema,'mobile_economy':mobile_economy,'changed_pixel_fraction':changed,'same_hud_after_quality_change':True,'renderer':'Chromium SwiftShader; no physical GPU benchmark'}
+    report={'default':default,'original':original,'cinema':cinema,'economy':economy,'turned_camera':turned,'mobile':sun,'mobile_cinema':mobile_cinema,'mobile_economy':mobile_economy,'changed_pixel_fraction':changed,'previous_cinema':previous,'enhanced_vs_previous_fraction':enhanced_fraction,'snow_previous':snow_previous,'snow':snow,'snow_fraction':snow_fraction,'snow_size':a_snow.size,'same_hud_after_quality_change':True,'renderer':'Chromium SwiftShader; no physical GPU benchmark'}
     (out/'report.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report),flush=True)
     browser.close()

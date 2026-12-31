@@ -17,6 +17,7 @@ function Outpost(canvas){
   const pi=Math.PI,sky=[0xb2d5df,0xffbf88,0xc8d0d3,0xc9e2fa][theme];
   scene=new T.Scene();scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,mill?.022:.019);
   const cube=own(new T.BoxGeometry()),rock=own(new T.DodecahedronGeometry(1)),tube=own(new T.CylinderGeometry(.5,.5,1,16)),leaf=own(new T.ConeGeometry(1,1,9));
+  for(const geo of [cube,rock,tube,leaf])if(geo.attributes.uv&&!geo.attributes.uv2)geo.setAttribute('uv2',geo.attributes.uv.clone());
   const mat=(color,extra={})=>own(new T.MeshStandardMaterial({color,...extra}));
   const neon=(color,extra={})=>own(new T.MeshBasicMaterial({color,...extra}));
   function group(parent,x=0,y=0,z=0){const o=new T.Group();parent.add(o);o.position.set(x,y,z);return o}
@@ -47,6 +48,8 @@ function Outpost(canvas){
   const plate=mat([0x607363,0x9a5330,0x506174,0x8196a4][theme],{map:plateMap,bumpMap:plateMap,bumpScale:.055});
   const rough=(m,kind,n)=>{m.userData.playerRoughness={map:own(PlayerVisual.roughnessTexture(T,kind,n,profile.seed)),original:m.roughness}};
   rough(floor,snow?'snow':mill?'metal':'floor',15);rough(metal,'metal',1);rough(plate,'plate',1);
+  PlayerSurface.bind(T,floor,snow?'snow':mill?'metal':'floor',15,profile.seed,own);
+  PlayerSurface.bind(T,metal,'metal',1,profile.seed+3,own);PlayerSurface.bind(T,plate,'plate',1,profile.seed+7,own);
   const iron=mat(0x19232e,{metalness:.36}),rust=mat(0xd07d36),silver=mat(0xb9cacc,{metalness:.53}),dark=mat(0x101820);
   const mint=neon(0x66ffe3),yellow=neon(0xffcf49),orange=neon(0xff4a26),white=neon(0xfff5ca);
   box(scene,floor,0,-.18,0,150,.36,150);
@@ -117,7 +120,7 @@ function Outpost(canvas){
    }
   }
   const stone=mat(snow?0xc4d6d9:theme===1?0x935038:0x707772,{map:plateMap,bumpMap:plateMap,bumpScale:.11,roughness:.89});
-  rough(stone,'stone',1);
+  rough(stone,'stone',1);PlayerSurface.bind(T,stone,'stone',1,profile.seed+13,own);
   const girders=mat(0xb76c37,{metalness:.4});
   const architecture=[];
   for(const [x,z,w,h] of s.walls){
@@ -239,7 +242,8 @@ function Outpost(canvas){
   make(gun,tube,metal,0,.03,-.53,.15,.52,.15).rotation.x=pi/2;
   flash=make(gun,rock,white,0,.03,-.88,.12,.12,.28);
   light=new T.PointLight(0xb0ebff,2,3);tools.add(light);tools.add(new T.HemisphereLight(0xf8fbff,0x807568,2));
-  visual.reset(scene,sky,theme,architecture,owned);renderer.shadowMap.needsUpdate=true;resize();
+  const detail=PlayerSurface.addDetail(T,scene,architecture,theme,own);
+  visual.reset(scene,sky,theme,architecture,owned,detail);renderer.shadowMap.needsUpdate=true;resize();
  }
  const fixed=new T.PerspectiveCamera(65,1,.025,5);
  function paint(s,moving){
