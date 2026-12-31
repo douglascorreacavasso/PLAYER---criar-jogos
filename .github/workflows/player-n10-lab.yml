@@ -1,0 +1,49 @@
+name: PLAYER N10 material lab
+on:
+  push:
+    branches: ['cloud/player-n10-materials-20261231']
+  pull_request:
+    paths:
+      - 'PROGRAMA_V1/web/n10/**'
+      - 'PROGRAMA_V1/web/oficina.html'
+      - 'PROGRAMA_V1/web/texturas_mesa.js'
+      - 'PROGRAMA_V1/tests/player_n10_browser.py'
+      - '.github/workflows/player-n10-lab.yml'
+permissions:
+  contents: read
+jobs:
+  n10-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision pinned photographic maps and verify offline
+        run: |
+          python PROGRAMA_V1/web/n10/n10_prepare.py
+          python PROGRAMA_V1/web/n10/n10_prepare.py --verify-only
+      - name: Install real browser
+        run: |
+          pip install playwright==1.51.0 Pillow==11.1.0
+          python -m playwright install --with-deps chromium
+      - name: Real PLAYER server and WebGL N1/N10 proof
+        run: python PROGRAMA_V1/tests/player_n10_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-n10-webgl-proof
+          path: evidencias/player-n10/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: player-n10-offline-lab
+          path: |
+            PROGRAMA_V1/web/n10/
+            PROGRAMA_V1/web/vendor/three.min.js
+            PROGRAMA_V1/web/vendor/THREE-LICENSE.txt
+          if-no-files-found: error
