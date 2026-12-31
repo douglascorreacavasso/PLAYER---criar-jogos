@@ -2,12 +2,12 @@
 function Outpost(canvas){
  const T=THREE,renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
- const cam=new T.PerspectiveCamera(68,1,.035,180);
+ const cam=new T.PerspectiveCamera(68,1,.035,180),visual=PlayerVisual.create(T,renderer);
  let scene,tools,gun,flash,owned=new Set(),drones,boxes,marker,light,spin;
  const own=o=>(owned.add(o),o);
  function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
-  renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  renderer.setPixelRatio(visual.pixelRatio(devicePixelRatio));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  }
  function build(s){
   for(const item of owned)item.dispose();owned.clear();
@@ -45,6 +45,8 @@ function Outpost(canvas){
   const floor=mat([0x8c865b,0xb57748,0x72787e,0xd1e4eb][theme],{map:floorMap,bumpMap:floorMap,bumpScale:.11});
   const metal=mat(0x465664,{metalness:.48,roughness:.39,map:plateMap,bumpMap:plateMap,bumpScale:.04});
   const plate=mat([0x607363,0x9a5330,0x506174,0x8196a4][theme],{map:plateMap,bumpMap:plateMap,bumpScale:.055});
+  const rough=(m,kind,n)=>{m.userData.playerRoughness={map:own(PlayerVisual.roughnessTexture(T,kind,n,profile.seed)),original:m.roughness}};
+  rough(floor,snow?'snow':mill?'metal':'floor',15);rough(metal,'metal',1);rough(plate,'plate',1);
   const iron=mat(0x19232e,{metalness:.36}),rust=mat(0xd07d36),silver=mat(0xb9cacc,{metalness:.53}),dark=mat(0x101820);
   const mint=neon(0x66ffe3),yellow=neon(0xffcf49),orange=neon(0xff4a26),white=neon(0xfff5ca);
   box(scene,floor,0,-.18,0,150,.36,150);
@@ -115,9 +117,11 @@ function Outpost(canvas){
    }
   }
   const stone=mat(snow?0xc4d6d9:theme===1?0x935038:0x707772,{map:plateMap,bumpMap:plateMap,bumpScale:.11,roughness:.89});
+  rough(stone,'stone',1);
   const girders=mat(0xb76c37,{metalness:.4});
+  const architecture=[];
   for(const [x,z,w,h] of s.walls){
-   const height=2.35+rand()*1.2;
+   const height=2.35+rand()*1.2;architecture.push([x-w,0,z-h,x+w,height,z+h]);
    const variant=(k+Math.abs(x+z)/8+(x>0?1:0))%3;
    if(!mill&&variant!==0){
     const rows=snow?4:3;
@@ -235,7 +239,7 @@ function Outpost(canvas){
   make(gun,tube,metal,0,.03,-.53,.15,.52,.15).rotation.x=pi/2;
   flash=make(gun,rock,white,0,.03,-.88,.12,.12,.28);
   light=new T.PointLight(0xb0ebff,2,3);tools.add(light);tools.add(new T.HemisphereLight(0xf8fbff,0x807568,2));
-  renderer.shadowMap.needsUpdate=true;resize();
+  visual.reset(scene,sky,theme,architecture,owned);renderer.shadowMap.needsUpdate=true;resize();
  }
  const fixed=new T.PerspectiveCamera(65,1,.025,5);
  function paint(s,moving){
@@ -256,7 +260,7 @@ function Outpost(canvas){
    flag.visible=gem.visible=b===view;
   }
   marker.position.set(view.x,5,view.z);marker.visible=Salvage.distance(s,view)>2;
-  renderer.autoClear=true;renderer.render(scene,cam);
+  visual.update(cam,performance.now());renderer.autoClear=true;renderer.render(scene,cam);
   fixed.aspect=cam.aspect;fixed.updateProjectionMatrix();
   gun.position.x=Math.min(.34,.23*cam.aspect);gun.position.y=-.38+(moving?.012*Math.cos(10*t):0);
   gun.position.z=-.75+s.flash*.021;gun.rotation.x=s.reload?-.65*Math.sin(pi*s.reload/(Salvage.zones[s.k][1]===1?48:35)):0;
@@ -264,5 +268,5 @@ function Outpost(canvas){
   renderer.autoClear=false;renderer.clearDepth();renderer.render(tools,fixed);
  }
  function SView(s){return Salvage.objective(s)||s.exit}
- return {resize,build,paint};
+ return {resize,build,paint,setQuality(mode){visual.setMode(mode);resize()},visualStats:visual.snapshot};
 }
