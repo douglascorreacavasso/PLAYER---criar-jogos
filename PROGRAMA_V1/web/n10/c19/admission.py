@@ -34,7 +34,20 @@ def paint():
     return {'kind':'paint','source':'https://polyhaven.com/a/rusty_metal_02','license':'CC0','license_url':'https://polyhaven.com/license','files':rows}
 def brush():
     source='Metal012';res=2048;url=f'https://ambientcg.com/get?file={source}_2K-JPG.zip'
-    b=fetch(url,35_000_000,['ambientcg.com']);rows=[]
+    metadata_url='https://ambientcg.com/api/v2/full_json?id=Metal012&include=downloadData'
+    meta=json.loads(fetch(metadata_url,4_000_000,['ambientcg.com']))
+    def walk(value):
+        if isinstance(value,dict):
+            yield value
+            for x in value.values():yield from walk(x)
+        elif isinstance(value,list):
+            for x in value:yield from walk(x)
+    matches=[r for r in walk(meta) if r.get('fileName')=='Metal012_2K-JPG.zip' and isinstance(r.get('rawLink'),str)]
+    if len(matches)!=1:raise RuntimeError('official metadata exact download not unique')
+    raw=matches[0]['rawLink'];location=urllib.parse.urlsplit(raw)
+    if location.scheme!='https' or location.username or location.password or not location.path.endswith('Metal012_2K-JPG.zip'):raise RuntimeError('invalid official source metadata')
+    print('C19_OFFICIAL_CDN',location.hostname)
+    b=fetch(raw,35_000_000,[location.hostname]);rows=[]
     with zipfile.ZipFile(io.BytesIO(b)) as z:
         for channel,suffix in [('diff','Color'),('normal','NormalGL'),('rough','Roughness'),('metal','Metalness')]:
             expected=f'{source}_2K-JPG_{suffix}.jpg'
@@ -43,7 +56,7 @@ def brush():
             entry=entries[0]
             if not 0<entry.file_size<=14_000_000:raise RuntimeError('member cap')
             raw=z.read(entry);row=mapinfo(raw,f'brush_{channel}_2k.jpg',res,'brush');row['member']=expected;rows.append(row)
-    return {'kind':'brush','source':'https://ambientcg.com/view?id=Metal012','license':'CC0','license_url':'https://ambientcg.com/index.php?page=licenses','method':'source-authored procedural PBR; not a scan','archive':{'url':url,**hashes(b)},'files':rows}
+    return {'kind':'brush','source':'https://ambientcg.com/view?id=Metal012','license':'CC0','license_url':'https://ambientcg.com/index.php?page=licenses','method':'source-authored procedural PBR; not a scan','archive':{'url':raw,'origin_download_url':url,'metadata_url':metadata_url,**hashes(b)},'files':rows}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--kind',choices=('paint','brush'),required=True);a=p.parse_args()
     proof=paint() if a.kind=='paint' else brush()
