@@ -1,0 +1,41 @@
+name: Atlas R7 — ledger de campanhas
+on:
+  pull_request:
+    paths:
+      - 'PROGRAMA_V1/web/campanhas.*'
+      - 'PROGRAMA_V1/web/engines/campaign_progress.js'
+      - 'PROGRAMA_V1/tests/campaign_progress*'
+      - '.github/workflows/atlas-campaign-progress.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1/web/campanhas.html
+            PROGRAMA_V1/web/campanhas.js
+            PROGRAMA_V1/web/engines/expedition.js
+            PROGRAMA_V1/web/engines/campaign_progress.js
+            PROGRAMA_V1/web/data/atlas_index.js
+            PROGRAMA_V1/web/data/pilares.js
+            PROGRAMA_V1/web/materials
+            PROGRAMA_V1/tests/expedition.test.js
+            PROGRAMA_V1/tests/campaign_progress.test.js
+            PROGRAMA_V1/tests/campaign_progress_browser.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node PROGRAMA_V1/tests/campaign_progress.test.js
+      - run: node PROGRAMA_V1/tests/expedition.test.js
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/campaign_progress_browser.py
