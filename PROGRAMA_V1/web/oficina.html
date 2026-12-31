@@ -62,7 +62,7 @@ function show(){
    el('small','JOGOS PRÓPRIOS');
    v.prototipos.forEach((name,i)=>{
     const link=el('a',name);
-    link.href=/^(01\.0[2-8]|02\.0[1-8])$/.test(id)?'ferro.html#'+id+'/'+i:id.startsWith('07.')?'casas.html#'+id+'/'+i:id.startsWith('06.')?'retorno.html#'+id+'/'+i:id.startsWith('05.')?'cronicas.html#'+id+'/'+i:id.startsWith('04.')?'veu.html#'+id+'/'+i:id.startsWith('03.')?'mares.html#'+id+'/'+i:id==='01.01'?'inspirados.html#'+(i?'vigilia':'rosacea'):id==='NEW-001'||id==='CARD-012'?'atlas_r7.html#'+(i+(id==='NEW-001'?3:0)):'enigmas.html#'+id+'/'+i;
+    link.href=/^WEB-00[12]$/.test(id)?"cais.html#"+id+"/"+i:/^(01\.0[2-8]|02\.0[1-8])$/.test(id)?'ferro.html#'+id+'/'+i:id.startsWith('07.')?'casas.html#'+id+'/'+i:id.startsWith('06.')?'retorno.html#'+id+'/'+i:id.startsWith('05.')?'cronicas.html#'+id+'/'+i:id.startsWith('04.')?'veu.html#'+id+'/'+i:id.startsWith('03.')?'mares.html#'+id+'/'+i:id==='01.01'?'inspirados.html#'+(i?'vigilia':'rosacea'):id==='NEW-001'||id==='CARD-012'?'atlas_r7.html#'+(i+(id==='NEW-001'?3:0)):'enigmas.html#'+id+'/'+i;
    });
   }else el('p','Jogo próprio pendente');
   el('a','Jogar campanha →').href='campanhas.html#'+id+'/0';

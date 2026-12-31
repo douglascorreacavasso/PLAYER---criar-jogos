@@ -4,6 +4,16 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Maré de Aço e Lona de Ouro · WEB-001 e WEB-002
+
+Abra [Cais](PROGRAMA_V1/web/cais.html) localmente. Maré de Aço tem três setores, deslocamento lateral e em profundidade, inimigos em pares e três variantes de travessia. Lona de Ouro usa uma faixa de combate com assaltos de 40 segundos e disputa até duas vitórias. O modo Pontos premia seis acertos limpos por assalto. Os dois protótipos compartilham animação, controles e simulação de golpes.
+
+Use WASD para mover, J para o direto, Espaço para o cruzado, K para a guarda e Esc para pausar. No celular arraste Mover e toque nos golpes. Os lutadores e o piso são 3D e os panoramas são pinturas geradas para o projeto. [Cais](evidencias/cais/porto.png) · [Ginásio](evidencias/cais/lona.png)
+
+O [estudo prévio](PROGRAMA_V1/web/data/estudo_cais.js) orienta o desenho de materiais e a transição de guarda. Os parâmetros numéricos são experimentais. Fontes técnicas do Three.js incluem [materiais](https://threejs.org/docs/pages/MeshStandardMaterial.html), [texturas](https://threejs.org/docs/pages/Texture.html) e [interpolação](https://threejs.org/docs/pages/MathUtils.html).
+
+Em PROGRAMA_V1, rode `node tests/quay.test.js --save`, `node tests/cais_paridade.mjs` e `python tests/cais_browser.py`. A paridade requer MOTRIZ_SRC ou o repositório vizinho MOTRIZ-R7.
+
 ## Ferro e Bruma · 01.02 a 01.08 e 02.01 a 02.08
 
 Abra [ferro.html](PROGRAMA_V1/web/ferro.html) localmente em um navegador com WebGL. Um jogo original reúne sete duelos na abadia e oito encontros com escoltas na cidade. Cada encontro oferece Juramento, Ampulheta e Contraguarda. Os 45 modos compartilham regras, quatro classes e dois cenários. Os fundos são pinturas e a arena e os combatentes são 3D.
@@ -100,7 +110,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 224 entradas de protótipo em 75 fichas, incluindo os 27 modos de Nove Casas. As outras 150 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 230 entradas de protótipo em 77 fichas, incluindo os 27 modos de Nove Casas. As outras 148 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

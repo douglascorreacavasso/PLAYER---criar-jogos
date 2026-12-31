@@ -36,6 +36,9 @@ for i,names in enumerate(order,1):
 blades=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.zones.map((r,i)=>[v.id(i),v.modes.map(m=>r[0]+" · "+m)])))',str(logic.with_name('blades.js'))]))
 for ref,names in blades:
     games[ref]=names
+cais=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.zones.map((r,i)=>[v.id(i),v.modes[i].map(m=>r[0]+" · "+m)])))',str(logic.with_name('quay.js'))]))
+for ref,names in cais:
+    games[ref]=names
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

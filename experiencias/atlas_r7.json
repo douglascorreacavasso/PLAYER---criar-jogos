@@ -681,13 +681,21 @@
   "WEB-001": {
     "titulo": "Streets of Rage 4",
     "genero": "Beat ’em up",
-    "prototipos": [],
+    "prototipos": [
+      "Maré de Aço · Travessia",
+      "Maré de Aço · Carga urgente",
+      "Maré de Aço · Sem descanso"
+    ],
     "aprovados": []
   },
   "WEB-002": {
     "titulo": "Street Fighter 6",
     "genero": "Luta 1 × 1",
-    "prototipos": [],
+    "prototipos": [
+      "Lona de Ouro · Disputa",
+      "Lona de Ouro · Pontos",
+      "Lona de Ouro · Peso pesado"
+    ],
     "aprovados": []
   },
   "WEB-003": {

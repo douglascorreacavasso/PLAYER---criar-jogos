@@ -63,7 +63,8 @@
     "player_resgate",
     "player_estandarte",
     "player_ferro",
-    "player_estudo_cais"
+    "player_estudo_cais",
+    "player_cais"
   ],
   "nodes": [
     {
@@ -1180,6 +1181,23 @@
           "guarda": 19
         }
       }
+    },
+    {
+      "id": "player_cais",
+      "type": "experiment",
+      "label": "Cais · Tecelagem e Manopla",
+      "status": "partial",
+      "detail": "Aplicar dados do estudo ao material. Corrigir perfil da sola, largura do pescoço e rotação do tronco. A extensão máxima coincide com o impacto na simulação. As seis variantes tiveram vitória por comandos e derrota sem comandos. Restam 148 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "games": 2,
+        "scenarios": 6,
+        "simulations": 12,
+        "parity_cases": 720,
+        "texels_tested": 1024,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2121,6 +2139,11 @@
     {
       "source": "player_ferro",
       "target": "player_estudo_cais",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_estudo_cais",
+      "target": "player_cais",
       "relation": "playtest"
     }
   ]

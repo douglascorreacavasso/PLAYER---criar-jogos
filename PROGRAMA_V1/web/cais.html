@@ -1,0 +1,23 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cais · PLAYER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d131a;color:#f4e6cb;font:15px system-ui;display:grid;grid-template-rows:auto 1fr auto;height:100dvh;user-select:none}
+header,footer,nav{display:flex;align-items:center;gap:12px}header,footer{padding:14px 3vw;justify-content:space-between}
+strong{font:23px Georgia;letter-spacing:3px}a,small{color:#eac386;text-decoration:none}button,select{font:inherit;background:#19232e;color:inherit;border:1px solid #605747;padding:11px 16px;border-radius:4px;touch-action:none}button:hover,.down{background:#485761}
+#view{position:relative;background:linear-gradient(#080f1bd9,transparent 24%,transparent 78%,#080f1be0),url(materials/cais.png) center top/100% 200%;min-height:0;overflow:hidden;touch-action:none}
+canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;inset:4% 4% auto;display:flex;justify-content:space-between;text-shadow:0 2px 4px black}
+#hud div{width:26%;font:bold 16px Georgia}#hud div:last-child{text-align:right}
+progress{display:block;width:100%;height:12px;accent-color:#5ad9d0}#hp2{accent-color:#ef8464}#st{accent-color:#dfb565;height:8px}
+#intro{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);width:min(94%,820px);text-align:center;padding:7px;background:#0b141df2;border:1px solid #af9462}
+h1{font:24px Georgia;margin:3px}#intro small{float:left;padding:6px}#intro p{margin:5px auto}p{margin:5px auto 12px}#go,#hit{background:#dbb477;color:#14171a;font-weight:bold}
+#msg{position:absolute;top:16%;width:100%;text-align:center;font:bold 21px Georgia;text-shadow:0 2px 5px black}
+#pad{width:110px;text-align:center;border:1px solid #746148;padding:12px;border-radius:24px;touch-action:none}
+@media(max-height:560px),(max-width:840px){body{font-size:12px}header,footer,nav{gap:5px}header,footer{padding:4px 8px}button,select{padding:9px}strong{font-size:15px}h1{font-size:19px}#intro{padding:5px;bottom:1%}p{margin:2px}#hud div{font-size:13px}#keys{display:none}}
+@media(max-width:620px){header,footer{flex-wrap:wrap}#view{background-size:auto,auto 200%}#hud div{font-size:11px}#pad{width:70px}select{max-width:46vw}}
+</style>
+<header><strong>CAIS • 07</strong><nav><select id="zone" aria-label="Encontro"></select><select id="mode" aria-label="Modo"></select></nav><a id="campaign">Campanha ↗</a></header>
+<main id="view"><canvas></canvas><section id="hud"><div>Azul<progress id="hp" max="100"></progress><progress id="st" max="100"></progress></div><small id="clock"></small><div><span id="enemy"></span><progress id="hp2"></progress></div></section>
+<div id="msg"></div><section id="intro"><small id="chapter"></small><h1>Preparando a arena…</h1><p></p><button id="go" disabled>Entrar</button></section></main>
+<footer><div id="pad">✥ Mover</div><small id="keys">WASD · J atacar · K defender · Espaço cruzado</small><nav><button id="heavy">Cruzado</button><button id="guard">Guarda</button><button id="hit">Direto</button><button id="pause" aria-label="Pausar">Ⅱ</button></nav></footer>
+<script src="vendor/three.min.js"></script><script src="data/forja.js"></script><script src="engines/estandarte.js"></script><script src="engines/forja.js"></script><script src="engines/player_rig.js"></script><script src="engines/atelier.js"></script><script src="engines/ferro.js"></script><script src="data/estudo_cais.js"></script><script src="engines/cais.js"></script><script src="engines/quay.js"></script><script src="engines/docks.js"></script><script src="cais.js"></script></html>

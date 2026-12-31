@@ -1,0 +1,44 @@
+[
+  {
+    "id": "WEB-001",
+    "modo": "Travessia",
+    "ticks": 691,
+    "hp": 155,
+    "inativo": "Derrota"
+  },
+  {
+    "id": "WEB-001",
+    "modo": "Carga urgente",
+    "ticks": 947,
+    "hp": 103,
+    "inativo": "Derrota"
+  },
+  {
+    "id": "WEB-001",
+    "modo": "Sem descanso",
+    "ticks": 691,
+    "hp": 155,
+    "inativo": "Derrota"
+  },
+  {
+    "id": "WEB-002",
+    "modo": "Disputa",
+    "ticks": 594,
+    "hp": 99,
+    "inativo": "Derrota"
+  },
+  {
+    "id": "WEB-002",
+    "modo": "Pontos",
+    "ticks": 294,
+    "hp": 78,
+    "inativo": "Derrota"
+  },
+  {
+    "id": "WEB-002",
+    "modo": "Peso pesado",
+    "ticks": 801,
+    "hp": 78,
+    "inativo": "Derrota"
+  }
+]
