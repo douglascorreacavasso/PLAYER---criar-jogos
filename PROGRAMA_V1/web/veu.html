@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Véu da cidade · PLAYER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#1a343d,#080f16 70%);min-height:100vh;color:#f5f2e7;font:16px/1.5 system-ui}
+main{max-width:1380px;margin:auto;padding:24px 3%;display:grid;grid-template-columns:minmax(0,2.35fr) minmax(310px,1fr);gap:3%}
+header,nav,.controls,.hud,.legend{display:flex;justify-content:space-between;align-items:center;gap:8px}header{grid-column:1/-1;border-bottom:1px solid #ffffff20;padding-bottom:18px}small,a{font-weight:650;color:#87e6ce;text-decoration:none}small{letter-spacing:.16em;font-size:12px}button,select{background:#142630;color:inherit;border:1px solid #38525b;font:inherit;padding:10px 12px;border-radius:6px;cursor:pointer}button{flex:1}button:hover,button.on{color:#081820;background:#93efd7}button:disabled{opacity:.45;cursor:auto}h1{font:normal clamp(30px,3vw,48px)/1.05 Georgia;margin:12px 0 20px}p{color:#c9d2d7}.hud{font-weight:650;font-size:15px;margin-bottom:12px}.hud span:nth-child(2){color:#ffb788}canvas{width:100%;display:block;aspect-ratio:1.4;border-radius:10px;box-shadow:0 0 0 1px #4b6973,0 14px 40px #0005;touch-action:manipulation;cursor:pointer}.legend{flex-wrap:wrap;font-size:14px;margin:14px 0;color:#b5c7cd}.legend b{color:#73f6df}.legend b:nth-child(2){color:#ffbc67}.legend b:nth-child(3){color:#ff8779}.legend b:nth-child(4){color:#acb4ff}
+#story{font:21px/1.4 Georgia;color:#efeee7}#note{padding:12px 14px;background:#162e34;border-left:3px solid #77edd1;color:#a3efda}#rule{color:#efc183}#guide{font-size:14px;border-top:1px solid #32404a;padding-top:16px}#task{font-weight:bold}#map{position:relative}#end{position:absolute;top:40%;left:0;width:100%;text-align:center;background:#08141aec;padding:14px;font:26px Georgia;color:#ffe5ac}
+@media(max-width:920px){main{display:block;padding:12px}header{flex-wrap:wrap;margin-bottom:15px}aside{margin:20px 0}select{max-width:100%}button,select{font-size:14px;padding:9px 5px}.legend,.hud{font-size:12px}header small{display:none}h1{margin-bottom:10px}#story{font-size:18px}}
+</style>
+<main>
+<header><a href="oficina.html">← Oficina</a><small>PLAYER　 /　 VÉU DA CIDADE</small><select aria-label="Distrito"></select></header>
+<section>
+<div class="hud"><span id="turn"></span><span id="alert"></span><span id="count"></span></div>
+<div id="map"><canvas width="1260" height="900" aria-label="Mapa tático. Toque em uma casa vizinha ou use as setas."></canvas><div hidden id="end"></div></div>
+<div class="legend"><b>◉ Você</b><b>◆ Objetivo</b><b>▲ Vigia</b><b>▧ Sombra</b><span>≡ Metal ruidoso</span></div>
+<div class="controls"><button id="wait">Esperar</button><button id="lure">Isca</button><button id="undo">Recuar</button><button id="reset">Reiniciar</button></div>
+<p role="status" id="note"></p>
+</section>
+<aside><small id="chapter"></small><h1></h1><nav><button>Arquivo</button><button>Escolta</button><button>Apagão</button></nav>
+<p id="story"></p><p id="task"></p><p id="rule"></p>
+<p id="guide">Toque na casa ao lado ou use setas e WASD. Espaço espera um turno. A faixa vermelha mostra o campo de visão atual. Na sombra, o guarda só vê você se houver contato. A isca atrai pelo som. Para lançar, escolha Isca e toque em um dos círculos.</p>
+<a id="campaign">Abrir campanha da ficha →</a></aside>
+</main>
+<script src="vendor/three.min.js"></script><script src="engines/player_rig.js"></script>
+<script src="data/pilares.js"></script><script src="data/relief.js"></script>
+<script src="engines/vigia.js"></script><script src="engines/veil.js"></script><script src="veu.js"></script></html>

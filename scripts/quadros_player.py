@@ -12,7 +12,8 @@ with sync_playwright() as p:
     page.set_default_timeout(8000)
     for ref,item in json.loads((root/'experiencias/atlas_r7.json').read_bytes()).items():
         for i,game in enumerate(item['prototipos']):
-            if ref.startswith('03.'):url='mares.html#'+ref+'/'+str(i);selector='canvas'
+            if ref.startswith('04.'):url='veu.html#'+ref+'/'+str(i);selector='canvas'
+            elif ref.startswith('03.'):url='mares.html#'+ref+'/'+str(i);selector='canvas'
             elif ref=='01.01':url='inspirados.html#'+['rosacea','vigilia'][i];selector='canvas'
             elif ref in ('CARD-012','NEW-001'):url='atlas_r7.html#'+str(i+(3 if ref=='NEW-001' else 0));selector='#field'
             else:url='enigmas.html#'+ref+'/'+str(i);selector='#board'

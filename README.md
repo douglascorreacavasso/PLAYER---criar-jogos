@@ -4,6 +4,20 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Véu da cidade · fichas 04.01 a 04.08
+
+Abra [veu.html](PROGRAMA_V1/web/veu.html) no navegador com WebGL. O jogo de furtividade tática reúne oito mapas 3D originais. Em Arquivo, recupere a prova. Em Escolta, proteja também a casa ocupada pela testemunha até chegar ao abrigo. Em Apagão, desative três relés. Todos os trajetos terminam no portão verde.
+
+![Pátio das figueiras](evidencias/veu/patio.png)
+
+Use o toque, as setas ou WASD. Espaço espera. O círculo indica onde a isca pode cair. O guarda investiga ruído pelo corredor e reconhece o jogador exposto à luz. Parede e sombra interrompem a visão. A sombra permite ouvir metal. Contato ou 100 pontos de alerta encerram a missão. [Ver a tela móvel](evidencias/veu/neve.png).
+
+A implementação inclui os motores do [MOTRIZ](https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/tree/c2f208b8d89573f9187d52089d3b8e28f73c8144) e reaproveita o esqueleto articulado e os mapas de materiais do PLAYER. As regras são discretas, com ações por turno e câmera ortográfica.
+
+* `node PROGRAMA_V1/tests/veil.test.js --report` verifica cantos, ruído, isca, captura, prazo e [24 rotas de vitória](experiencias/vigia.json). A busca conhece o estado interno dos guardas e usa movimento e espera. Os deslocamentos são índices em uma grade com 11 colunas.
+* `node PROGRAMA_V1/tests/vigia_paridade.mjs` compara 360 casos com a versão do MOTRIZ em MOTRIZ_SRC ou na pasta vizinha MOTRIZ-R7.
+* `python PROGRAMA_V1/tests/veu_browser.py` usa Playwright e Edge para jogar uma missão pelo teclado, testar toque e registrar duas telas.
+
 ## Oito marés · fichas 03.01 a 03.08
 
 Baixe esta branch e abra [mares.html](PROGRAMA_V1/web/mares.html) no navegador. Cada capítulo apresenta uma formação de projéteis e três objetivos. No duelo, alinhe o tiro automático com o núcleo. No resgate, intercepte seis cápsulas. Em rasantes, sobreviva por 30 segundos e passe perto de 30 tiros. Arraste na arena ou use WASD, setas, Shift para precisão e Espaço para descarregar o pulso. P pausa o voo.
@@ -24,7 +38,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 47 entradas de protótipo em 16 fichas, incluindo os 24 modos de Oito marés. As outras 209 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 71 entradas de protótipo em 24 fichas, incluindo 24 modos de Oito marés e 24 missões de Véu da cidade. As outras 201 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

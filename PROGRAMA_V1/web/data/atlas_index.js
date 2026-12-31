@@ -181,49 +181,81 @@ window.ATLAS_INDEX={
   "04.01": {
     "titulo": "Jogo não confirmado",
     "genero": "Stealth (Furtividade)",
-    "prototipos": [],
+    "prototipos": [
+      "Pátio das figueiras · Arquivo",
+      "Pátio das figueiras · Escolta",
+      "Pátio das figueiras · Apagão"
+    ],
     "aprovados": []
   },
   "04.02": {
     "titulo": "Jogo não confirmado",
     "genero": "Stealth (Furtividade)",
-    "prototipos": [],
+    "prototipos": [
+      "Estação violeta · Arquivo",
+      "Estação violeta · Escolta",
+      "Estação violeta · Apagão"
+    ],
     "aprovados": []
   },
   "04.03": {
     "titulo": "Jogo não confirmado",
     "genero": "Stealth (Furtividade)",
-    "prototipos": [],
+    "prototipos": [
+      "Casa das bombas · Arquivo",
+      "Casa das bombas · Escolta",
+      "Casa das bombas · Apagão"
+    ],
     "aprovados": []
   },
   "04.04": {
     "titulo": "Jogo não confirmado",
     "genero": "Stealth (Furtividade)",
-    "prototipos": [],
+    "prototipos": [
+      "Arquivo noturno · Arquivo",
+      "Arquivo noturno · Escolta",
+      "Arquivo noturno · Apagão"
+    ],
     "aprovados": []
   },
   "04.05": {
     "titulo": "Jogo não confirmado",
     "genero": "Stealth (Furtividade)",
-    "prototipos": [],
+    "prototipos": [
+      "Telhados de anil · Arquivo",
+      "Telhados de anil · Escolta",
+      "Telhados de anil · Apagão"
+    ],
     "aprovados": []
   },
   "04.06": {
     "titulo": "Jogo não confirmado",
     "genero": "Stealth (Furtividade)",
-    "prototipos": [],
+    "prototipos": [
+      "Teatro das máscaras · Arquivo",
+      "Teatro das máscaras · Escolta",
+      "Teatro das máscaras · Apagão"
+    ],
     "aprovados": []
   },
   "04.07": {
     "titulo": "Jogo não confirmado",
     "genero": "Stealth (Furtividade)",
-    "prototipos": [],
+    "prototipos": [
+      "Mosteiro de vidro · Arquivo",
+      "Mosteiro de vidro · Escolta",
+      "Mosteiro de vidro · Apagão"
+    ],
     "aprovados": []
   },
   "04.08": {
     "titulo": "Jogo não confirmado",
     "genero": "Stealth (Furtividade)",
-    "prototipos": [],
+    "prototipos": [
+      "O último corredor · Arquivo",
+      "O último corredor · Escolta",
+      "O último corredor · Apagão"
+    ],
     "aprovados": []
   },
   "05.01": {

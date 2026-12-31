@@ -57,7 +57,8 @@
     "brasa_01",
     "atlas_r7_lote",
     "player_pilares",
-    "player_ondas"
+    "player_ondas",
+    "player_vigia"
   ],
   "nodes": [
     {
@@ -1061,6 +1062,21 @@
         "parity_cases": 360,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_vigia",
+      "type": "experiment",
+      "label": "Véu da cidade · Sentinela e Rastro",
+      "status": "partial",
+      "detail": "Visão bloqueada nas quinas. O som segue corredores e a isca não equivale a contato físico. O planejador encontrou rotas sem iscas para as 24 missões, com acesso ao estado das patrulhas. 201 fichas pendentes.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "districts": 8,
+        "bot_wins": 24,
+        "parity_cases": 360,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -1972,6 +1988,11 @@
     {
       "source": "player_pilares",
       "target": "player_ondas",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_ondas",
+      "target": "player_vigia",
       "relation": "playtest"
     }
   ]
