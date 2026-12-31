@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "license": "CC0",
+  "licenseSource": "https://polyhaven.com/license",
+  "sources": {
+    "blue_metal_plate": {
+      "dimensionsMm": [
+        2500,
+        2500
+      ],
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "name": "Blue Metal Plate"
+    },
+    "rubber_tiles": {
+      "dimensionsMm": [
+        1999.9996423721313,
+        1999.9996423721313
+      ],
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "name": "Rubber Tiles"
+    },
+    "hangar_concrete_floor": {
+      "dimensionsMm": [
+        2000,
+        2000
+      ],
+      "authors": {
+        "Dimitrios Savva": "All"
+      },
+      "name": "Hangar Concrete Floor"
+    }
+  },
+  "files": [
+    {
+      "name": "blue_diff_2k.jpg",
+      "source": "blue_metal_plate",
+      "resolution": 2048,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_diff_2k.jpg",
+      "size": 1518621,
+      "md5": "6189f7c443f0b7767d3e046f021b5495",
+      "sha256": "82855f6297ad07ea7ea4d1c501e6b56ed4c9c758653ca126bda9fd0ebba63c59"
+    },
+    {
+      "name": "blue_nor_2k.jpg",
+      "source": "blue_metal_plate",
+      "resolution": 2048,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_nor_gl_2k.jpg",
+      "size": 948237,
+      "md5": "c460b1b25b5d418218982d8b100822b8",
+      "sha256": "4cd3069a918cf891295b369b26f47c0a0631c634d0fd1006b6b7412a8f2b3550"
+    },
+    {
+      "name": "blue_arm_2k.jpg",
+      "source": "blue_metal_plate",
+      "resolution": 2048,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_arm_2k.jpg",
+      "size": 1640935,
+      "md5": "d0f422ae772522cc3978f2bf2bbb5902",
+      "sha256": "64991aa1059eb36d74fb5973dcc55de9153cf277e8f587a5b7939966737a04e4"
+    },
+    {
+      "name": "blue_diff_4k.jpg",
+      "source": "blue_metal_plate",
+      "resolution": 4096,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/blue_metal_plate/blue_metal_plate_diff_4k.jpg",
+      "size": 5753951,
+      "md5": "50d428a4c90d0c1a158e7b9d6521d624",
+      "sha256": "297bf7902e3b808bfa75629066cd7010a54e0c5c8f8389e1c2cf3b61444d8e76"
+    },
+    {
+      "name": "blue_nor_4k.jpg",
+      "source": "blue_metal_plate",
+      "resolution": 4096,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/blue_metal_plate/blue_metal_plate_nor_gl_4k.jpg",
+      "size": 4223201,
+      "md5": "c4c373600e42e664267c6abcef15a90a",
+      "sha256": "8fc214ed6506e46ed797bd1bd9ec4a3640697a0f0aa91de25185085f2b899777"
+    },
+    {
+      "name": "blue_arm_4k.jpg",
+      "source": "blue_metal_plate",
+      "resolution": 4096,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/blue_metal_plate/blue_metal_plate_arm_4k.jpg",
+      "size": 6396167,
+      "md5": "51df65757204aaee818508e7eda6ef48",
+      "sha256": "558570872361d2ac1605e46a4c1e604153a25fbb11d4b72d8a0ddce27f0b8502"
+    },
+    {
+      "name": "rubber_diff_2k.jpg",
+      "source": "rubber_tiles",
+      "resolution": 2048,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_diff_2k.jpg",
+      "size": 1685204,
+      "md5": "5bfab6657e8b95310d22cb40b81fe42e",
+      "sha256": "a14ed9c9b8235a71ce2d7d0d5d0d949a07b8e895d2b78cb3589a6c755bd95215"
+    },
+    {
+      "name": "rubber_nor_2k.jpg",
+      "source": "rubber_tiles",
+      "resolution": 2048,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_nor_gl_2k.jpg",
+      "size": 2359393,
+      "md5": "260d48a0422429cedb1eba6ee44b6c48",
+      "sha256": "27b1e34b797cf4f8ccbfa8fba1736b0ec6d9e0e14522c095b68fe16d483f2aa5"
+    },
+    {
+      "name": "rubber_arm_2k.jpg",
+      "source": "rubber_tiles",
+      "resolution": 2048,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rubber_tiles/rubber_tiles_arm_2k.jpg",
+      "size": 3011030,
+      "md5": "850148bf24361a97c2d73ae17017c76a",
+      "sha256": "45e82627303e16525b1c52266608ceb8db1468339fe214d715219468affaa6ef"
+    },
+    {
+      "name": "concrete_diff_4k.jpg",
+      "source": "hangar_concrete_floor",
+      "resolution": 4096,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/hangar_concrete_floor/hangar_concrete_floor_diff_4k.jpg",
+      "size": 9845645,
+      "md5": "7cf5dc40cfe4912a8ef2cf26bbbe62b6",
+      "sha256": "4795e896de9488d24542b2330ea5758ed6a0821ecf17ddf33d2642b09a1cbadf"
+    },
+    {
+      "name": "concrete_nor_4k.jpg",
+      "source": "hangar_concrete_floor",
+      "resolution": 4096,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/hangar_concrete_floor/hangar_concrete_floor_nor_gl_4k.jpg",
+      "size": 12557020,
+      "md5": "ea305ccf9653f7abb08608065ab77811",
+      "sha256": "cc9daa38acc38e9e257aaa25a04861b3d03a52b840540a179d90f156e3885a9f"
+    }
+  ]
+}

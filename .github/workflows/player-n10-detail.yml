@@ -1,0 +1,53 @@
+name: PLAYER N10 detail visual proof
+on:
+  push:
+    branches: ['cloud/player-n10-detail-20261231']
+  pull_request:
+    paths:
+      - 'PROGRAMA_V1/web/n10/detail/**'
+      - 'PROGRAMA_V1/web/engines/player-n10-detail.js'
+      - 'PROGRAMA_V1/tests/player_n10_detail_*'
+      - '.github/workflows/player-n10-detail.yml'
+permissions:
+  contents: read
+jobs:
+  detail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify dimensions, provenance and 57 route regressions
+        run: |
+          node --test PROGRAMA_V1/tests/player_n10_game_unit.test.js PROGRAMA_V1/tests/player_n10_detail_unit.test.js
+          node PROGRAMA_V1/tests/salvage.test.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare photographic maps with hashes
+        run: |
+          python PROGRAMA_V1/web/n10/n10_prepare.py
+          python PROGRAMA_V1/web/n10/detail/prepare.py
+          python PROGRAMA_V1/web/n10/detail/prepare.py --verify-only
+      - name: Browser dependencies
+        run: |
+          pip install playwright==1.51.0 Pillow==11.1.0
+          python -m playwright install --with-deps chromium
+      - name: Matched real game render, movement, detail and mobile
+        run: python PROGRAMA_V1/tests/player_n10_detail_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-n10-detail-proof
+          path: evidencias/player-n10-detail/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: player-n10-detail-offline-maps
+          path: PROGRAMA_V1/web/n10/detail/
+          if-no-files-found: error

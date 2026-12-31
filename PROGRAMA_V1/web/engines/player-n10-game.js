@@ -45,12 +45,12 @@ function decodeRGBE(a){
  return {w,h,out};
 }
 
-function physicalScale(size,normal,kind='box'){
- const [x,y,z]=size;if(![x,y,z,...normal].every(Number.isFinite)||Math.min(x,y,z)<=0)throw Error('Dimensions');
- if(kind==='tube'&&Math.abs(normal[1])<.7)return [Math.PI*Math.max(x,z)/2,y/2];
- if(Math.abs(normal[0])>.5)return [z/2,y/2];
- if(Math.abs(normal[1])>.5)return [x/2,z/2];
- return [x/2,y/2];
+function physicalScale(size,normal,kind='box',meters=2){
+ const [x,y,z]=size;if(![x,y,z,...normal,meters].every(Number.isFinite)||Math.min(x,y,z,meters)<=0)throw Error('Dimensions');
+ if(kind==='tube'&&Math.abs(normal[1])<.7)return [Math.PI*Math.max(x,z)/meters,y/meters];
+ if(Math.abs(normal[0])>.5)return [z/meters,y/meters];
+ if(Math.abs(normal[1])>.5)return [x/meters,z/meters];
+ return [x/meters,y/meters];
 }
 function validate(m){
  if(m?.schema!==1||m.license!=='CC0'||!Array.isArray(m.files)||m.files.length!==Object.keys(PIN).length)throw Error('Manifesto N10 não verificado');
@@ -86,7 +86,7 @@ async function load(T,renderer){
  }catch(e){target?.dispose();for(const t of allocated)t.dispose();throw e}finally{pm?.dispose();hdr?.dispose()}
 }
 function material(T,pack,kind,shape){
- const p=pack.maps[kind],m=new T.MeshStandardMaterial({map:p.map,normalMap:p.normal,normalScale:new T.Vector2(kind==='concrete'?.68:.7,kind==='concrete'?.68:.7),roughnessMap:p.arm,metalnessMap:p.arm,aoMap:p.arm,aoMapIntensity:.42,roughness:1,metalness:1,envMapIntensity:kind==='concrete'?.55:.72});
+ const p=pack.maps[kind],meters=p.scaleMeters||2,m=new T.MeshStandardMaterial({color:kind==='blueDark'?0x98a6b2:0xffffff,map:p.map,normalMap:p.normal,normalScale:new T.Vector2(kind==='concrete'?.68:.7,kind==='concrete'?.68:.7),roughnessMap:p.arm,metalnessMap:p.arm,aoMap:p.arm,aoMapIntensity:.42,roughness:1,metalness:1,envMapIntensity:kind==='concrete'?.55:.72});
  m.userData.n10Kind=kind;m.userData.n10Compiled=false;
  // Native cube/cylinder UVs scaled by the actual world-space instance dimensions.
  // Both regular floor meshes and instanced, nonuniformly scaled architecture use the same metric rule.
@@ -97,12 +97,13 @@ function material(T,pack,kind,shape){
    playerN10World=modelMatrix*instanceMatrix;
   #endif
   vec3 playerN10Size=vec3(length(playerN10World[0].xyz),length(playerN10World[1].xyz),length(playerN10World[2].xyz));
-  vec3 playerN10N=abs(normal);
+  vec3 playerN10N=abs(`+(shape==='bevel'?'n10FaceNormal':'normal')+`);
   vec2 playerN10Repeat;vec2 playerN10Origin;
   if(playerN10N.x>.5){playerN10Repeat=playerN10Size.zy*.5;playerN10Origin=playerN10World[3].zy*.5;}
   else if(playerN10N.y>.5){playerN10Repeat=playerN10Size.xz*.5;playerN10Origin=playerN10World[3].xz*.5;}
   else{playerN10Repeat=playerN10Size.xy*.5;playerN10Origin=playerN10World[3].xy*.5;}
   `+(shape==='tube'?`if(playerN10N.y<.7){playerN10Repeat=vec2(3.14159265*max(playerN10Size.x,playerN10Size.z),playerN10Size.y)*.5;playerN10Origin=playerN10World[3].xy*.5;}`:'')+`
+  playerN10Repeat *= `+(2/meters).toFixed(8)+`; playerN10Origin *= `+(2/meters).toFixed(8)+`;
   #ifdef USE_MAP
    vMapUv=vMapUv*playerN10Repeat+playerN10Origin;
   #endif
@@ -120,9 +121,9 @@ function material(T,pack,kind,shape){
   #endif
   `;
   if(!shader.vertexShader.includes('#include <uv_vertex>'))throw Error('N10 UV unavailable');
-  shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n'+injection);m.userData.n10Compiled=true;
+  shader.vertexShader=(shape==='bevel'?'attribute vec3 n10FaceNormal;\n':'')+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n'+injection);m.userData.n10Compiled=true;
  };
- m.customProgramCacheKey=()=> 'player-n10-metric-'+shape;
+ m.customProgramCacheKey=()=> 'player-n10-metric-'+shape+'-'+meters;
  return m;
 }
 return {PIN,validate,decodeRGBE,physicalScale,load,material};
