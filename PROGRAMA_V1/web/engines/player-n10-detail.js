@@ -83,8 +83,8 @@ async function load(T,renderer,base,high){
   for(const name of files)await tex(name,name.includes('_diff_'));
   const resolution=high?'4k':'2k',maps={...base.maps,blue:{map:data['blue_diff_'+resolution+'.jpg'],normal:data['blue_nor_'+resolution+'.jpg'],arm:data['blue_arm_'+resolution+'.jpg'],scaleMeters:2.5},rubber:{map:data['rubber_diff_2k.jpg'],normal:data['rubber_nor_2k.jpg'],arm:data['rubber_arm_2k.jpg'],scaleMeters:2}};
   if(high)maps.concrete={...base.maps.concrete,map:data['concrete_diff_4k.jpg'],normal:data['concrete_nor_4k.jpg'],scaleMeters:2};
-  const dims=high?4096:2048;
-  return {maps,high,assetNames:files,texelsPerMeter:{piso:dims/2,pisoARM:1024,placas:dims/2.5,vigas:dims/2.5,colunas:dims/2.5,cilindrosOxidados:1024},propTexelsPerRenderUnit:{casco:dims/2.5,borracha:1024},dispose(){for(const t of allocated)t.dispose()}};
+  const dims=high?4096:2048;let weatherMask=null;
+  return {maps,high,weatherMask(){if(!weatherMask){weatherMask=makeWeatherMask(T);allocated.push(weatherMask)}return weatherMask},assetNames:files,texelsPerMeter:{piso:dims/2,pisoARM:1024,placas:dims/2.5,vigas:dims/2.5,colunas:dims/2.5,cilindrosOxidados:1024},propTexelsPerRenderUnit:{casco:dims/2.5,borracha:1024},dispose(){for(const t of allocated)t.dispose()}};
  }catch(e){for(const t of allocated)t.dispose();throw e}
 }
 function rounded(T,size,radius,meters){
@@ -125,12 +125,85 @@ const MARKED=Object.freeze({
  'ladder-rail':Object.freeze({paint:false,meters:.7,normal:.36,roughness:.42}),
  'fastener':Object.freeze({paint:false,meters:.22,normal:.24,roughness:.38})
 });
-function coating(T,m,paint,roughness,key){
+// C18: photo-supported, procedural physical-inspired weathering; not a new scan.
+// Bake procedural fields once in a 512-square repeatable linear mask. Mipmaps filter them
+// at distance; the pinned photographs remain separate and provide fine texture.
+// One texture sample replaces 14 hash evaluations per fragment.
+function makeWeatherMask(T){
+ const n=512,data=new Uint8Array(n*n*4),mix=(a,b,t)=>a+(b-a)*t,mod=(a,b)=>((a%b)+b)%b;
+ const hash=(x,y)=>{let h=(Math.imul(x+173,1597334677)^Math.imul(y+907,3812015801))>>>0;h=Math.imul(h^(h>>>16),2246822519)>>>0;return ((h^(h>>>13))>>>0)/4294967295};
+ function noise(u,v,sx,sy,seed){
+  const x=u*sx,y=v*sy,ix=Math.floor(x),iy=Math.floor(y),a=x-ix,b=y-iy,fx=a*a*(3-2*a),fy=b*b*(3-2*b);
+  const h=(j,k)=>hash(mod(j,sx)+seed,mod(k,sy)+seed*3);
+  return mix(mix(h(ix,iy),h(ix+1,iy),fx),mix(h(ix,iy+1),h(ix+1,iy+1),fx),fy);
+ }
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const u=(x+.5)/n,v=(y+.5)/n,i=4*(y*n+x);
+  data[i]=Math.round(255*noise(u,v,10,10,17));
+  data[i+1]=Math.round(255*noise(u,v,18,48,37));
+  data[i+2]=Math.round(255*noise(u,v,84,84,67));
+  const ix=Math.floor(u*16),sy=v*104,offset=.38*hash(ix,3),d=Math.abs((sy+offset)%1-.5);
+  data[i+3]=Math.round(255*Math.max(0,1-d/.13)*(hash(ix,Math.floor(sy))>.64?1:0));
+ }
+ const t=new T.DataTexture(data,n,n,T.RGBAFormat,T.UnsignedByteType);
+ t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;
+ t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;
+}
+function weathering(shader,paint,roughness,meters,shape,mask){
+ shader.uniforms.c18Mask={value:mask};
+ const diffuse='#include <map_fragment>',metal='#include <metalnessmap_fragment>',rough='#include <roughnessmap_fragment>';
+ const prop=shape==='prop';
+ if(!prop){
+  shader.vertexShader='varying vec2 c18LocalUv; varying vec2 c18FaceSize;\n'+shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+   mat4 c18Matrix=modelMatrix;
+   #ifdef USE_INSTANCING
+    c18Matrix=modelMatrix*instanceMatrix;
+   #endif
+   vec3 c18Size=vec3(length(c18Matrix[0].xyz),length(c18Matrix[1].xyz),length(c18Matrix[2].xyz));
+   vec3 c18N=abs(`+(shape==='bevel'?'n10FaceNormal':'normal')+`);
+   c18FaceSize=c18N.x>.5?c18Size.zy:c18N.y>.5?c18Size.xz:c18Size.xy;
+   `+(shape==='tube'?`if(c18N.y<.7)c18FaceSize=vec2(3.14159265*max(c18Size.x,c18Size.z),c18Size.y);`:'')+`
+   c18LocalUv=uv;
+  `);
+ }
+ shader.fragmentShader=(prop?'':'varying vec2 c18LocalUv; varying vec2 c18FaceSize;\n')+ 'uniform sampler2D c18Mask;\n'+shader.fragmentShader;
+ const edge=prop?'0.0':shape==='tube'?'(1.0-smoothstep(0.002,0.022,min(c18LocalUv.y,1.0-c18LocalUv.y)*c18FaceSize.y))':'(1.0-smoothstep(0.002,0.022,min(min(c18LocalUv.x,1.0-c18LocalUv.x)*c18FaceSize.x,min(c18LocalUv.y,1.0-c18LocalUv.y)*c18FaceSize.y)))';
+ const mood=paint?`
+   vec3 c18Pigment=vec3(0.62,0.195,0.025)*c18Variation;
+   vec3 c18Stain=mix(vec3(0.075,0.036,0.017),vec3(0.22,0.073,0.019),c18Photo);
+   c18Pigment=mix(c18Pigment,c18Stain,0.52*c18Corrode);
+   vec3 c18Bare=mix(vec3(0.075,0.080,0.084),vec3(0.42,0.43,0.44),c18Photo);
+   diffuseColor.rgb=mix(c18Pigment,c18Bare,clamp(c18Wear*0.94+c18Line*0.45,0.,0.92));
+ `:`
+   vec3 c18Steel=mix(vec3(0.055,0.072,0.088),vec3(0.43,0.48,0.52),clamp(0.12+0.46*c18Macro+0.30*c18Photo,0.,1.));
+   vec3 c18Oxide=vec3(0.095,0.073,0.052)*(0.65+0.65*c18Cloud);
+   diffuseColor.rgb=mix(c18Steel,c18Oxide,0.40*c18Corrode+0.16*c18Edge);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.46,0.50,0.53),clamp(c18Line*0.55+c18Wear*0.26,0.,0.56));
+ `;
+ shader.fragmentShader=shader.fragmentShader.replace(diffuse,diffuse+`
+   vec2 c18Meters=vMapUv*`+meters.toFixed(5)+`;
+   float c18Photo=smoothstep(0.025,0.37,dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722)));
+   vec4 c18Fields=texture2D(c18Mask,c18Meters*.5);
+   float c18Macro=c18Fields.r, c18Cloud=c18Fields.g, c18Fine=c18Fields.b;
+   float c18Footprint=max(fwidth(c18Meters.x),fwidth(c18Meters.y));
+   float c18Micro=1.0-smoothstep(0.012,0.045,c18Footprint);
+   float c18Edge=`+edge+`;
+   float c18Corrode=smoothstep(0.38,0.73,c18Cloud)*smoothstep(0.22,0.75,c18Macro);
+   float c18Chips=smoothstep(0.56,0.82,c18Fine)*c18Micro*(0.30+0.70*c18Cloud);
+   float c18Wear=max(c18Edge*(0.24+0.76*smoothstep(0.28,0.72,c18Cloud)),c18Chips);
+   float c18Line=c18Fields.a*c18Micro;
+   float c18Variation=0.64+0.46*c18Macro+0.18*c18Cloud+0.32*c18Photo;
+   `+mood);
+ shader.fragmentShader=shader.fragmentShader.replace(metal,metal+'\n'+(paint?'metalnessFactor=mix(0.05,0.85,clamp(c18Wear+c18Line*0.4,0.,1.));':'metalnessFactor=clamp(0.82-0.36*c18Corrode,0.42,0.94);'))
+  .replace(rough,rough+'\nroughnessFactor=clamp('+roughness.toFixed(3)+'+0.30*(roughnessFactor-0.5)+0.23*(c18Macro-0.5)+0.24*c18Corrode-0.18*c18Wear-0.12*c18Line,0.20,0.89);');
+}
+function coating(T,m,paint,roughness,key,weathered=false,meters=1,shape='prop',mask=null){
  const before=m.onBeforeCompile,baseKey=m.customProgramCacheKey();
  m.onBeforeCompile=function(shader,renderer){
   before.call(this,shader,renderer);
   const diffuse='#include <map_fragment>',metal='#include <metalnessmap_fragment>',rough='#include <roughnessmap_fragment>';
   if(![diffuse,metal,rough].every(x=>shader.fragmentShader.includes(x)))throw Error('C17 shader contract unavailable');
+  if(weathered){weathering(shader,paint,roughness,meters,shape,mask);m.userData.markedCompiled=true;m.userData.weatheredCompiled=true;return;}
   const pigment=paint?`
     // Reproject the actual photographic luminance variation into an industrial safety-orange coating.
     float c17Wear=smoothstep(0.30,0.67,c17Luma)*0.53;
@@ -145,17 +218,17 @@ function coating(T,m,paint,roughness,key){
    .replace(rough,rough+'\nroughnessFactor=clamp('+roughness.toFixed(3)+'+0.32*(roughnessFactor-0.5)+0.10*c17Wear,0.20,0.86);');
   m.userData.markedCompiled=true;
  };
- m.customProgramCacheKey=()=>baseKey+'-C17-'+key;
+ m.customProgramCacheKey=()=>baseKey+(weathered?'-C18-':'-C17-')+key;
  m.userData.markedCompiled=false;
  return m;
 }
-function markedMaterial(T,extra,role,shape){
+function markedMaterial(T,extra,role,shape,weathered=false){
  const recipe=MARKED[role];if(!recipe)throw Error('C17 material not whitelisted');
  const scan=extra.maps.blue;
  const m=PlayerN10Game.material(T,{maps:{coating:{...scan,scaleMeters:recipe.meters}}},'coating',shape);
- m.normalScale.set(recipe.normal,recipe.normal);m.envMapIntensity=recipe.paint?.84:.95;m.aoMapIntensity=.24;
+ m.normalScale.set(recipe.normal*(weathered?1.32:1),recipe.normal*(weathered?1.32:1));m.envMapIntensity=recipe.paint?.84:.95;m.aoMapIntensity=.24;
  m.userData.markedRole=role;
- return coating(T,m,recipe.paint,recipe.roughness,role+'-'+shape);
+ return coating(T,m,recipe.paint,recipe.roughness,role+'-'+shape,weathered,recipe.meters,shape,weathered?extra.weatherMask():null);
 }
 // C17 low-cost geometric bevel: 6 face quads, 12 edge quads, 8 corner triangles.
  // Tangent UV selection stays metric; the old 108-triangle C16 grid remains unchanged.
@@ -188,12 +261,13 @@ function markedBevel(T){
  geometry.setAttribute('normal',new T.Float32BufferAttribute(norm,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
  geometry.setAttribute('n10FaceNormal',new T.Float32BufferAttribute(face,3));geometry.computeBoundingSphere();return geometry;
 }
-function prop(T,extra,own,refined=false){
+function prop(T,extra,own,refined=false,weathered=false){
  const group=new T.Group(),photo=(kind,tint=0xffffff)=>{
   const a=extra.maps[kind];return own(new T.MeshStandardMaterial({color:tint,map:a.map,normalMap:a.normal,normalScale:new T.Vector2(.7,.7),roughnessMap:a.arm,metalnessMap:a.arm,aoMap:a.arm,aoMapIntensity:.32,roughness:1,metalness:1,envMapIntensity:.8}));
  };
- const shell=photo('blue',refined?0xf2f6f8:0xe0e9ee),soft=photo('rubber',0xd4dfdf),steel=refined?coating(T,photo('blue'),false,.34,'cosmetic-shell-inlay'):own(new T.MeshPhysicalMaterial({color:0xb0bec7,metalness:1,roughness:.25,clearcoat:.22,envMapIntensity:1.0})),dark=own(new T.MeshStandardMaterial({color:0x1a2027,metalness:.08,roughness:.38})),glow=own(new T.MeshStandardMaterial({color:0x43d9d1,emissive:0x44eee0,emissiveIntensity:1.4,metalness:.15,roughness:.24})),cover=own(new T.MeshPhysicalMaterial({color:0xa6e5ee,clearcoat:1,clearcoatRoughness:.07,roughness:.21,metalness:.12,transparent:true,opacity:.26,depthWrite:false,envMapIntensity:.9}));
+ const shell=photo('blue',refined?0xf2f6f8:0xe0e9ee),soft=photo('rubber',0xd4dfdf),steel=refined?coating(T,photo('blue'),false,weathered?.42:.34,'cosmetic-shell-inlay',weathered,.48,'prop',weathered?extra.weatherMask():null):own(new T.MeshPhysicalMaterial({color:0xb0bec7,metalness:1,roughness:.25,clearcoat:.22,envMapIntensity:1.0})),dark=own(new T.MeshStandardMaterial({color:0x1a2027,metalness:.08,roughness:.38})),glow=own(new T.MeshStandardMaterial({color:0x43d9d1,emissive:0x44eee0,emissiveIntensity:1.4,metalness:.15,roughness:.24})),cover=own(new T.MeshPhysicalMaterial({color:0xa6e5ee,clearcoat:1,clearcoatRoughness:.07,roughness:.21,metalness:.12,transparent:true,opacity:.26,depthWrite:false,envMapIntensity:.9}));
  if(refined){shell.normalScale.set(.48,.48);shell.envMapIntensity=1.02;soft.normalScale.set(.38,.38);steel.normalScale.set(.32,.32);steel.envMapIntensity=1.08;}
+ if(weathered){coating(T,shell,false,.46,'cosmetic-external-shell',true,.48,'prop',extra.weatherMask());shell.normalScale.set(.78,.78);shell.envMapIntensity=.82;steel.normalScale.set(.66,.66);steel.envMapIntensity=.88;}
  function add(mat,size,r,pos,meters=2.5){const scale=refined?(mat===soft?.42:.48):meters;const o=new T.Mesh(own(rounded(T,size,r,scale)),mat);o.position.set(...pos);group.add(o);return o}
  // Abstract rounded sci-fi shell: decorative contours, a colored inlay and a status graphic.
  // It deliberately contains no functioning mechanism, real-world weapon design, or altered gameplay.
@@ -214,6 +288,6 @@ function prop(T,extra,own,refined=false){
  }
  return group;
 }
-return {PIN,MARKED,validate,selection,load,rounded,bevelUnit,markedBevel,prop,markedMaterial};
+return {PIN,MARKED,makeWeatherMask,validate,selection,load,rounded,bevelUnit,markedBevel,prop,markedMaterial};
 })();
 if(typeof module==='object')module.exports=PlayerN10Detail;
