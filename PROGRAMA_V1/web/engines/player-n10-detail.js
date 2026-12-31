@@ -261,14 +261,14 @@ function markedBevel(T){
  geometry.setAttribute('normal',new T.Float32BufferAttribute(norm,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
  geometry.setAttribute('n10FaceNormal',new T.Float32BufferAttribute(face,3));geometry.computeBoundingSphere();return geometry;
 }
-function prop(T,extra,own,refined=false,weathered=false){
+function prop(T,extra,own,refined=false,weathered=false,scan=null){
  const group=new T.Group(),photo=(kind,tint=0xffffff)=>{
   const a=extra.maps[kind];return own(new T.MeshStandardMaterial({color:tint,map:a.map,normalMap:a.normal,normalScale:new T.Vector2(.7,.7),roughnessMap:a.arm,metalnessMap:a.arm,aoMap:a.arm,aoMapIntensity:.32,roughness:1,metalness:1,envMapIntensity:.8}));
  };
- const shell=photo('blue',refined?0xf2f6f8:0xe0e9ee),soft=photo('rubber',0xd4dfdf),steel=refined?coating(T,photo('blue'),false,weathered?.42:.34,'cosmetic-shell-inlay',weathered,.48,'prop',weathered?extra.weatherMask():null):own(new T.MeshPhysicalMaterial({color:0xb0bec7,metalness:1,roughness:.25,clearcoat:.22,envMapIntensity:1.0})),dark=own(new T.MeshStandardMaterial({color:0x1a2027,metalness:.08,roughness:.38})),glow=own(new T.MeshStandardMaterial({color:0x43d9d1,emissive:0x44eee0,emissiveIntensity:1.4,metalness:.15,roughness:.24})),cover=own(new T.MeshPhysicalMaterial({color:0xa6e5ee,clearcoat:1,clearcoatRoughness:.07,roughness:.21,metalness:.12,transparent:true,opacity:.26,depthWrite:false,envMapIntensity:.9}));
- if(refined){shell.normalScale.set(.48,.48);shell.envMapIntensity=1.02;soft.normalScale.set(.38,.38);steel.normalScale.set(.32,.32);steel.envMapIntensity=1.08;}
- if(weathered){coating(T,shell,false,.46,'cosmetic-external-shell',true,.48,'prop',extra.weatherMask());shell.normalScale.set(.78,.78);shell.envMapIntensity=.82;steel.normalScale.set(.66,.66);steel.envMapIntensity=.88;}
- function add(mat,size,r,pos,meters=2.5){const scale=refined?(mat===soft?.42:.48):meters;const o=new T.Mesh(own(rounded(T,size,r,scale)),mat);o.position.set(...pos);group.add(o);return o}
+ const shell=scan?own(PlayerN10C19.propMaterial(T,scan,false)):photo('blue',refined?0xf2f6f8:0xe0e9ee),soft=photo('rubber',0xd4dfdf),steel=scan?own(PlayerN10C19.propMaterial(T,scan,true)):refined?coating(T,photo('blue'),false,weathered?.42:.34,'cosmetic-shell-inlay',weathered,.48,'prop',weathered?extra.weatherMask():null):own(new T.MeshPhysicalMaterial({color:0xb0bec7,metalness:1,roughness:.25,clearcoat:.22,envMapIntensity:1.0})),dark=own(new T.MeshStandardMaterial({color:0x1a2027,metalness:.08,roughness:.38})),glow=own(new T.MeshStandardMaterial({color:0x43d9d1,emissive:0x44eee0,emissiveIntensity:1.4,metalness:.15,roughness:.24})),cover=own(new T.MeshPhysicalMaterial({color:0xa6e5ee,clearcoat:1,clearcoatRoughness:.07,roughness:.21,metalness:.12,transparent:true,opacity:.26,depthWrite:false,envMapIntensity:.9}));
+ if(refined&&!scan){shell.normalScale.set(.48,.48);shell.envMapIntensity=1.02;soft.normalScale.set(.38,.38);steel.normalScale.set(.32,.32);steel.envMapIntensity=1.08;}
+ if(weathered&&!scan){coating(T,shell,false,.46,'cosmetic-external-shell',true,.48,'prop',extra.weatherMask());shell.normalScale.set(.78,.78);shell.envMapIntensity=.82;steel.normalScale.set(.66,.66);steel.envMapIntensity=.88;}
+ function add(mat,size,r,pos,meters=2.5){const scale=scan?(mat===soft?.79:.72):refined?(mat===soft?.42:.48):meters;const o=new T.Mesh(own(rounded(T,size,r,scale)),mat);o.position.set(...pos);group.add(o);return o}
  // Abstract rounded sci-fi shell: decorative contours, a colored inlay and a status graphic.
  // It deliberately contains no functioning mechanism, real-world weapon design, or altered gameplay.
  add(soft,[.254,.205,.64],.04,[0,-.007,0],2);

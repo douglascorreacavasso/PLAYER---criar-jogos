@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "license": "CC0",
+  "sourceAdmissionRun": 53052012924,
+  "paint": {
+    "asset": "https://polyhaven.com/a/rusty_metal_02",
+    "license_url": "https://polyhaven.com/license",
+    "author": "Rob Tuytel",
+    "widthMeters": 1,
+    "method": "provider photographic material"
+  },
+  "brush": {
+    "asset": "https://ambientcg.com/view?id=Metal012",
+    "license_url": "https://docs.ambientcg.com/license/",
+    "method": "source-authored procedural PBR; not a scan",
+    "archive": {
+      "md5": "a7dcee0962b3883e0afeb78e4d38bd33",
+      "redirect_host": "acg-download.struffelproductions.com",
+      "sha256": "68eba86af3ab65a1394cacc84bb35b92cd1006e9459ec5a6a4c9467d51a73d59",
+      "size": 12867425,
+      "url": "https://ambientcg.com/get?file=Metal012_2K-JPG.zip"
+    }
+  },
+  "files": [
+    {
+      "kind": "paint",
+      "md5": "385195f8de0117418d99dc1d06b7ff38",
+      "mode": "RGB",
+      "name": "paint_diff_2k.jpg",
+      "resolution": 2048,
+      "sha256": "4c887dd400ed8a5964377c65e20654262307d6888443eae85feb80cc6e72287a",
+      "size": 1952454,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_diff_2k.jpg"
+    },
+    {
+      "kind": "paint",
+      "md5": "9d55427ccd90c8f54293232c87e36933",
+      "mode": "RGB",
+      "name": "paint_nor_gl_2k.jpg",
+      "resolution": 2048,
+      "sha256": "a7aa9c3e4b6859c723c8e9dc5b96d7ed6eed863271358a91641c727555da75ce",
+      "size": 1307478,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_nor_gl_2k.jpg"
+    },
+    {
+      "kind": "paint",
+      "md5": "d28c9c1446e2373ff48d0d9c3e7f2ebb",
+      "mode": "RGB",
+      "name": "paint_arm_2k.jpg",
+      "resolution": 2048,
+      "sha256": "500189e41e84d017937608171370b18e862d2c6d808c2b98963b8e23642b1cd4",
+      "size": 705888,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_02/rusty_metal_02_arm_2k.jpg"
+    },
+    {
+      "kind": "paint",
+      "md5": "6a91641fad92a869d9c262837169f84a",
+      "mode": "RGB",
+      "name": "paint_diff_4k.jpg",
+      "resolution": 4096,
+      "sha256": "0110d6bf4a7a233968047cccf7bb366927278f625de6299821f6b4a9cb441d75",
+      "size": 6794718,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rusty_metal_02/rusty_metal_02_diff_4k.jpg"
+    },
+    {
+      "kind": "paint",
+      "md5": "e7fb5ed66d0901cc2ed0eaf6fd11991b",
+      "mode": "RGB",
+      "name": "paint_nor_gl_4k.jpg",
+      "resolution": 4096,
+      "sha256": "21951f8de5466806be97d746fcaeac0cd988ef6a8f734f6c1cd7333d535f187c",
+      "size": 3569260,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rusty_metal_02/rusty_metal_02_nor_gl_4k.jpg"
+    },
+    {
+      "kind": "paint",
+      "md5": "f6dd623552e2ca66bd1618b86644b1a5",
+      "mode": "RGB",
+      "name": "paint_arm_4k.jpg",
+      "resolution": 4096,
+      "sha256": "83da72a40a8a3c148f24b0e5e198c3b2e4687406e03993db3f4034290841b227",
+      "size": 3648302,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/rusty_metal_02/rusty_metal_02_arm_4k.jpg"
+    },
+    {
+      "kind": "brush",
+      "md5": "5df6c56cc408fbd2fd9d0eea1d9b35d4",
+      "member": "Metal012_2K-JPG_Color.jpg",
+      "mode": "RGB",
+      "name": "brush_diff_2k.jpg",
+      "resolution": 2048,
+      "sha256": "9d429c973ff686ea31d64ac6ca804d1d3130a0e06d364a1438934f1d584b9d92",
+      "size": 1599399
+    },
+    {
+      "kind": "brush",
+      "md5": "5ae14319518936e2ccbf1cae67486ab2",
+      "member": "Metal012_2K-JPG_NormalGL.jpg",
+      "mode": "RGB",
+      "name": "brush_normal_2k.jpg",
+      "resolution": 2048,
+      "sha256": "326b329f83f7466f0a3c29a055e38b6dd00e68994891adb76ede59db8501f8d7",
+      "size": 2954818
+    },
+    {
+      "kind": "brush",
+      "md5": "b8435542099d457588dfbb6f4afbc60d",
+      "member": "Metal012_2K-JPG_Roughness.jpg",
+      "mode": "L",
+      "name": "brush_rough_2k.jpg",
+      "resolution": 2048,
+      "sha256": "4baa2e0d195f056abd3f3aa2c78ee0266e62a3e4856096450a93875d17c5a746",
+      "size": 1753801
+    },
+    {
+      "kind": "brush",
+      "md5": "b0f8e9a770bed625da2283cc3bf14634",
+      "member": "Metal012_2K-JPG_Metalness.jpg",
+      "mode": "L",
+      "name": "brush_metal_2k.jpg",
+      "resolution": 2048,
+      "sha256": "b65d6b9091747bd81ee58adedcb6209d8ee21b2bde9298d7216989ada85ef622",
+      "size": 16545
+    }
+  ]
+}
