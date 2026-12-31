@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "license": "CC0",
+  "licenseSource": "https://polyhaven.com/license",
+  "authors": {
+    "hangar_concrete_floor": "Dimitrios Savva",
+    "metal_plate_02": "Rob Tuytel",
+    "blocky_photo_studio": "Sergej Majboroda"
+  },
+  "dimensionsMm": {
+    "hangar_concrete_floor": [
+      2000,
+      2000
+    ],
+    "metal_plate_02": [
+      2000,
+      2000
+    ]
+  },
+  "files": [
+    {
+      "name": "concrete_diff.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_diff_2k.jpg",
+      "size": 2559056,
+      "md5": "35e620ca791e0105e680ef775ecf719d",
+      "sha256": "8662d6f8f1c40277a507fa259cd79392346e598de68add790b4102170092e34d"
+    },
+    {
+      "name": "concrete_nor.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_nor_gl_2k.jpg",
+      "size": 3100672,
+      "md5": "c255711a514478d91cd6e0424def0471",
+      "sha256": "7fef61132d948d0e6476824289a21f8aa76a7930e2647ece0a0279d6972550f3"
+    },
+    {
+      "name": "concrete_arm.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_arm_2k.jpg",
+      "size": 2994585,
+      "md5": "d99c4dc230d549d6cb6cd8927920f95c",
+      "sha256": "a4912ae65c15d2f3a873e66b161bd5b5235cb3429eede8d3f4a4724513188bd1"
+    },
+    {
+      "name": "metal_diff.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg",
+      "size": 2604239,
+      "md5": "519b43cf88b4b6ea74bd259e976f2170",
+      "sha256": "2bf77bbcf18c862bf1e1501d1953ce9d511e80df6305b46e2f38b788bd37b581"
+    },
+    {
+      "name": "metal_nor.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_nor_gl_2k.jpg",
+      "size": 565185,
+      "md5": "59a2c571e7dd601276f0efbd9c75bb3a",
+      "sha256": "1da6ddb0f455d53636754b3b629942e6aec2f77fafaf6a53cee102ec107854c1"
+    },
+    {
+      "name": "metal_arm.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_arm_2k.jpg",
+      "size": 4445975,
+      "md5": "4034385b453f33877eb7619bb834a8ea",
+      "sha256": "7224eb8f7563ba0822fc882dff8d287049929a5cb17299f08004b1a3c3fe9e55"
+    },
+    {
+      "name": "studio.hdr",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/blocky_photo_studio_1k.hdr",
+      "size": 1589468,
+      "md5": "ec4045848f5b355b79cb72a6349e9828",
+      "sha256": "45ecf08f0d6e3f11ccfa70c5b34f478833940a4784d6ccb5842938e90e6e66ac"
+    }
+  ]
+}
