@@ -1,0 +1,30 @@
+name: PLAYER C19 public source admission
+on:
+  push:
+    branches: ['cloud/player-n10-photographic-c19-20261231']
+    paths:
+      - '.github/workflows/player-n10-c19-admission.yml'
+      - 'PROGRAMA_V1/web/n10/c19/admission.py'
+permissions:
+  contents: read
+jobs:
+  admit:
+    strategy:
+      fail-fast: false
+      matrix:
+        material: [paint, brush]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1/web/n10/c19
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.1.0
+      - run: python PROGRAMA_V1/web/n10/c19/admission.py --kind "${{ matrix.material }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c19-source-${{ matrix.material }}
+          path: evidencias/player-c19-source/
