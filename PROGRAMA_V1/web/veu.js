@@ -1,5 +1,6 @@
 'use strict';
-(()=>{
+(async()=>{
+await Forja.ready;
 const $=q=>document.querySelector(q),T=THREE,V=Veil,canvas=$('canvas'),select=$('select'),modes=[...document.querySelectorAll('nav button')];
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -36,7 +37,7 @@ function materialMap(profile){
 function build(){
  for(const item of alive)item.dispose();alive.clear();
  scene=new T.Scene();scene.background=new T.Color(0x081521);
- const p=PILARES['04.0'+(s.k+1)+'-'+s.m],tex=materialMap(p);
+ const p=PILARES['04.0'+(s.k+1)+'-'+s.m],tex=materialMap(p),wardrobe=Atelier.kit(keep),paving=Forja.surface(keep,2);
  const key=new T.DirectionalLight(0xffe3b7,2.15);key.position.set(-7,16,-8);key.castShadow=true;
  key.shadow.mapSize.set(1536,1536);Object.assign(key.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:45});
  key.shadow.normalBias=.024;key.shadow.bias=-.00025;scene.add(key);keep(key);
@@ -48,7 +49,7 @@ function build(){
  const dark=mat(0x101d29),alloy=mat(0x536675,{metalness:.52,roughness:.42});
  const accent=mat(V.scenes[s.k][3],{map:tex,bumpMap:tex,bumpScale:.055});
  const base=new T.Color(V.scenes[s.k][3]);
- const tile=[.7,.83,.97].map(f=>mat(base.clone().lerp(new T.Color(0x567588),.44).multiplyScalar(f),{map:tex,bumpMap:tex,bumpScale:p.bump,roughness:p.rough}));
+ const tile=[.7,.83,.97].map(f=>mat(base.clone().lerp(new T.Color(0x567588),.44).multiplyScalar(f),{...paving,roughness:p.rough}));
  const aqua=neon(0x63ffe0),gold=neon(0xffc35d),red=neon(0xff5746),blue=neon(0xa99bff),amber=neon(0xfeb756);
  const danger=neon(0xf93825,.37),shadow=mat(0x252343,{map:tex}),line=neon(0xa6fff7,.65);
  const ring=keep(new T.RingGeometry(.67,.73,40)),pip=keep(new T.RingGeometry(.27,.33,24));
@@ -173,10 +174,10 @@ function build(){
  scene.add(...lights);lights[1].position.set(X(s.exit),1.7,Z(s.exit));
  const arrow=keep(new T.ConeGeometry(.22,.52,3));
  actors=['runner','guardian','guardian','knight'].map((role,i)=>{
-  const rig=PlayerRig.create(scene,keep,role,tex);
+  const rig=Atelier.create(scene,keep,wardrobe,[3,0,1,2][i],i===1||i===2,i+s.k);
   const lamp=new T.PointLight(i===0?0x46ffe4:i===3?0xffcd62:0xff6547,2.4,2.7);
   lamp.position.set(.15,1.53,.52);rig.root.add(lamp);
-  rig.root.scale.setScalar(i===3?.94:1.07);
+  rig.root.scale.multiplyScalar(i===3?.94:1.07);
   rig.root.traverse(o=>{if(o.isMesh)o.castShadow=true});
   const mark=flat(ring,i===0?aqua:i===3?gold:red,0,.09,0);
   const tip=mesh(arrow,i===0?aqua:i===3?gold:red,0,0,0);
@@ -229,7 +230,7 @@ function draw(t){
   const len=Math.hypot(b.x-a.x,b.z-a.z),step=Math.min(1,dt*9/(len||1));
   a.x+=(b.x-a.x)*step;a.z+=(b.z-a.z)*step;
   if(t>=until)a.set(b.x,0,b.z);
-  rig.animate(dt,clock,len>.05?3.7:0);tip.position.set(a.x,2.38,a.z);
+  rig.pose(dt,clock,len>.05?3.7:0);tip.position.set(a.x,2.38,a.z);
  }
  objective.rotation.y=clock*2;renderer.render(scene,cam);
  if(t<until)frame=requestAnimationFrame(draw);

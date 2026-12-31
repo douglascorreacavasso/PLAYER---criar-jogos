@@ -4,6 +4,24 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Nove Casas · fichas 07.01 a 07.09
+
+Abra [casas.html](PROGRAMA_V1/web/casas.html) em um navegador com WebGL. As nove arenas compartilham quatro classes e três modalidades. Cada partida tem três ondas. Recrute nas duas fileiras azuis, repita a compra na mesma casa para subir de nível e clique em Combater. A opção Sugestão repõe a formação inteira com uma das soluções verificadas pelo simulador.
+
+![Arena](evidencias/casas/arena.png)
+
+Em **Inspecionar**, arraste para girar a câmera. Selecione uma classe, alterne as cores das casas e pause a caminhada, o ataque ou a defesa. Os modelos articulados usam proporções, equipamentos e trajes por classe. A animação é procedural. Os personagens permanecem estilizados e com capacetes.
+
+| Guarda | Lanceira | Oráculo | Batedor |
+| --- | --- | --- | --- |
+| ![Guarda](evidencias/casas/guarda.png) | ![Lanceira](evidencias/casas/lanceira.png) | ![Oráculo](evidencias/casas/oraculo.png) | ![Batedor](evidencias/casas/batedor.png) |
+
+A folha de materiais foi gerada com IA e incorporada em data/forja.js para uso offline. O [MOTRIZ](https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/tree/abece5dc287bbf56fc2b01cbeb7e7278103fee1d) calcula normais e rugosidade no supermotor Pátina, a partir de recortes de 512 × 512. Os [indicadores de relevo](experiencias/patina.json) descrevem variação do mapa de normais. Não medem realismo. Veja a aplicação em [Linha de Retorno](evidencias/retorno/bosque.png) e [Véu da Cidade](evidencias/veu/patio.png).
+
+* `node PROGRAMA_V1/tests/order.test.js --report` grava [8.100 simulações](experiencias/estandarte.json) e as sugestões. As formações de cinco peças são amostras com semente fixa. Nas quatro ondas antes vencidas por todas as equipes testadas, a primeira linha adversária foi reforçada. Os resultados finais variam de 6 a 94 vitórias por 100 formações em cada cenário.
+* `node PROGRAMA_V1/tests/estandarte_paridade.mjs` compara 720 casos de Pátina e Estandarte com as versões do MOTRIZ em MOTRIZ_SRC ou na pasta vizinha MOTRIZ-R7.
+* `python PROGRAMA_V1/tests/casas_browser.py` usa Playwright e Edge para conferir a câmera, as classes, três ondas e [toque simulado](evidencias/casas/toque.png). Os grafos registram regras e experiência dos testes, sem alteração de pesos neurais.
+
 ## Linha de Retorno · fichas 06.01 a 06.19
 
 Abra [retorno.html](PROGRAMA_V1/web/retorno.html) em um navegador com WebGL. Um jogo original de extração em primeira pessoa reúne 19 áreas procedurais e três contratos por área. Recolha duas caixas, conecte três relés em sequência ou derrube drones e recupere dois núcleos. Depois volte à saída verde e permaneça dois segundos sem dano. A mochila suporta oito quilos. A carga reduz a velocidade e os créditos de uma extração concluída ficam salvos no navegador.
@@ -72,7 +90,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 152 entradas de protótipo em 51 fichas, incluindo os 57 contratos de Linha de Retorno. As outras 174 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 179 entradas de protótipo em 60 fichas, incluindo os 27 modos de Nove Casas. As outras 165 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

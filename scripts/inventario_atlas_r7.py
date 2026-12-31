@@ -30,6 +30,9 @@ for i,names in enumerate(archive,1):
 salvage=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.zones.map(r=>v.modes.map(m=>r[0]+" · "+m))))',str(logic.with_name('salvage.js'))]))
 for i,names in enumerate(salvage,1):
     games[f'06.{i:02}']=names
+order=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.places.map(r=>v.modes.map(m=>r[0]+" · "+m))))',str(logic.with_name('order.js'))]))
+for i,names in enumerate(order,1):
+    games[f'07.{i:02}']=names
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

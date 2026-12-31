@@ -60,7 +60,8 @@
     "player_ondas",
     "player_vigia",
     "player_cronicas",
-    "player_resgate"
+    "player_resgate",
+    "player_estandarte"
   ],
   "nodes": [
     {
@@ -1110,6 +1111,22 @@
         "parity_cases": 720,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_estandarte",
+      "type": "experiment",
+      "label": "Nove Casas · Pátina e Estandarte",
+      "status": "partial",
+      "detail": "Quatro ondas iniciais tiveram 100 vitórias em 100. Com quatro defensores, cada amostra teve vitórias e derrotas. Separar a orientação do escudo da rotação do cotovelo. Usar mapas de relevo e rugosidade distintos e variar as coordenadas do chão. Restam 165 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "arenas": 9,
+        "scenarios": 81,
+        "simulations": 8100,
+        "parity_cases": 720,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2036,6 +2053,11 @@
     {
       "source": "player_cronicas",
       "target": "player_resgate",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_resgate",
+      "target": "player_estandarte",
       "relation": "playtest"
     }
   ]

@@ -1,5 +1,6 @@
 'use strict';
-(()=>{
+(async()=>{
+await Forja.ready;
 const $=q=>document.querySelector(q),S=Salvage,select=$('select'),stage=$('#stage'),keys=new Set();
 const renderer=Outpost($('#view')),radar=$('#radar').getContext('2d');
 const texts=['Recolha duas caixas e volte ao ponto verde.','Conecte três relés na ordem indicada pelo sinal.','Derrube drones e colete dois núcleos dos destroços.'];

@@ -531,55 +531,91 @@ window.ATLAS_INDEX={
   "07.01": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Pátio da Coroa · Cerco",
+      "Pátio da Coroa · Regência",
+      "Pátio da Coroa · Tempestade"
+    ],
     "aprovados": []
   },
   "07.02": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Campina de Sal · Cerco",
+      "Campina de Sal · Regência",
+      "Campina de Sal · Tempestade"
+    ],
     "aprovados": []
   },
   "07.03": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Forja da Serra · Cerco",
+      "Forja da Serra · Regência",
+      "Forja da Serra · Tempestade"
+    ],
     "aprovados": []
   },
   "07.04": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Torre da Névoa · Cerco",
+      "Torre da Névoa · Regência",
+      "Torre da Névoa · Tempestade"
+    ],
     "aprovados": []
   },
   "07.05": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Bosque das Sete Fontes · Cerco",
+      "Bosque das Sete Fontes · Regência",
+      "Bosque das Sete Fontes · Tempestade"
+    ],
     "aprovados": []
   },
   "07.06": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Porto do Eclipse · Cerco",
+      "Porto do Eclipse · Regência",
+      "Porto do Eclipse · Tempestade"
+    ],
     "aprovados": []
   },
   "07.07": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Mesa dos Gigantes · Cerco",
+      "Mesa dos Gigantes · Regência",
+      "Mesa dos Gigantes · Tempestade"
+    ],
     "aprovados": []
   },
   "07.08": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Jardim do Exílio · Cerco",
+      "Jardim do Exílio · Regência",
+      "Jardim do Exílio · Tempestade"
+    ],
     "aprovados": []
   },
   "07.09": {
     "titulo": "Jogo não confirmado",
     "genero": "Auto Battler (Auto Chess)",
-    "prototipos": [],
+    "prototipos": [
+      "Vale Âmbar · Cerco",
+      "Vale Âmbar · Regência",
+      "Vale Âmbar · Tempestade"
+    ],
     "aprovados": []
   },
   "WEB-001": {

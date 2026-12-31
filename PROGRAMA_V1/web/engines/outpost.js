@@ -25,29 +25,20 @@ function Outpost(canvas){
   }
   const box=(p,m,...args)=>make(p,cube,m,...args);
   const cyl=(p,m,x,y,z,w,h)=>make(p,tube,m,x,y,z,w,h,w);
-  function texture(id,n,panels){
-   const raw=atob(RELIEF[id]),c=document.createElement('canvas');c.width=c.height=512;
-   const g=c.getContext('2d'),im=g.createImageData(512,512);
-   for(let i=0;i<512*512;i++){
-    const x=i%512,y=i>>9;
-    const v=raw.charCodeAt((x>>2)+128*(y>>2))*.7+raw.charCodeAt((x&127)+128*(y&127))*.46+rand()*26;
-    im.data.set([v,v,v,255],4*i);
-   }
-   g.putImageData(im,0,0);
-   if(panels){
-    g.lineWidth=6;g.strokeStyle='#131e29bb';g.strokeRect(0,0,512,512);g.lineWidth=2;g.strokeStyle='#effaff77';g.strokeRect(6,6,500,500);
-    for(const x of [17,495])for(const y of [17,495]){g.fillStyle='#182432';g.beginPath();g.arc(x,y,6,0,2*pi);g.fill()}
-    for(let i=0;i<24;i++){g.fillStyle='#f6f5ed50';g.fillRect(rand()*512,rand()*512,rand()*72,1)}
-   }else for(let i=0;i<3500;i++){g.fillStyle=rand()<.5?'#f6f5ed50':'#12171845';g.fillRect(rand()*512,rand()*512,rand()*7,rand()*3)}
-   const t=own(new T.CanvasTexture(c));t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(n,n);t.anisotropy=8;return t;
-  }
-  const floorMap=texture(profile.material,15,mill),plateMap=texture((profile.material+3)%10,1,true);
-  const floor=mat([0x8c865b,0xb57748,0x72787e,0xd1e4eb][theme],{map:floorMap,bumpMap:floorMap,bumpScale:.11});
-  const metal=mat(0x465664,{metalness:.48,roughness:.39,map:plateMap,bumpMap:plateMap,bumpScale:.04});
-  const plate=mat([0x607363,0x9a5330,0x506174,0x8196a4][theme],{map:plateMap,bumpMap:plateMap,bumpScale:.055});
+  const surface=Forja.surface(own,mill||snow?2:1,mill?28:34);
+  const steel=Forja.surface(own,3,1.6,1);
+  const floor=mat([0xcad5a4,0xe6a064,0x808991,0xe9f4ff][theme],surface);
+  const metal=mat(0x8193a0,{metalness:.34,...steel});
+  const plate=mat([0x97ab8b,0xd27b4e,0x819cb3,0xaec4d6][theme],{...steel,metalness:.15});
   const iron=mat(0x19232e,{metalness:.36}),rust=mat(0xd07d36),silver=mat(0xb9cacc,{metalness:.53}),dark=mat(0x101820);
   const mint=neon(0x66ffe3),yellow=neon(0xffcf49),orange=neon(0xff4a26),white=neon(0xfff5ca);
-  box(scene,floor,0,-.18,0,150,.36,150);
+  // Displace UVs only. The movement plane and the corners of cover remain aligned.
+  const land=own(new T.PlaneGeometry(150,150,240,240)),uv=land.attributes.uv;
+  for(let i=0;i<uv.count;i++){
+   const a=uv.getX(i),b=uv.getY(i);
+   uv.setXY(i,a+.012*Math.sin(65*b+32*a)+.002*Math.sin(213*b),b+.008*Math.cos(54*a-18*b)+.003*Math.sin(139*a));
+  }
+  const ground=make(scene,land,floor,0,0,0,1,1,1);ground.rotation.x=-pi/2;ground.castShadow=false;
   scene.add(new T.HemisphereLight(sky,0xb8a590,mill?1.22:1.65));
   const sun=own(new T.DirectionalLight(theme===1?0xffb875:0xffefd4,theme===1?3.2:2.55));
   sun.position.set(-19,theme===1?13:28,-22);sun.castShadow=true;
@@ -78,6 +69,7 @@ function Outpost(canvas){
    const a=i*pi/25,r=55+rand()*18;
    batch(rock,hills,Math.cos(a)*r,-1,Math.sin(a)*r,10+rand()*9,6+rand()*20,13,a,rand()*.5);
   }
+  const sprig=own(new T.OctahedronGeometry(1));
   const bark=mat(0x564336),foliage=[0,1,2].map(i=>mat([[0x214737,0x507338,0x88a846],[0x8f3820,0xca5b26,0xf59b38],[0x445565,0x607589,0x758795],[0x234b55,0x426475,0xe9f8ff]][theme][i],{flatShading:true}));
   if(!mill){
    for(let i=0;i<240;i++){
@@ -114,7 +106,7 @@ function Outpost(canvas){
     for(const y of [.38,1])batch(cube,iron,x,y,z,axis?.08:3,.09,axis?3:.08);
    }
   }
-  const stone=mat(snow?0xc4d6d9:theme===1?0x935038:0x707772,{map:plateMap,bumpMap:plateMap,bumpScale:.11,roughness:.89});
+  const stone=mat(snow?0xc4d6d9:theme===1?0x935038:0x707772,Forja.surface(own,2,1.35,.52));
   const girders=mat(0xb76c37,{metalness:.4});
   for(const [x,z,w,h] of s.walls){
    const height=2.35+rand()*1.2;
@@ -134,6 +126,12 @@ function Outpost(canvas){
     }
     for(let n=0;n<105;n++){
      const sign=n%2?1:-1,v=height-rand()**2*1.85;
+     const wallZ=z+Math.sin(n*77)*h,wallX=x+Math.cos(n*97)*w;
+     if(!snow)for(let j=0;j<6;j++){
+      const a=j*2.4+n;
+      batch(sprig,foliage[(n+j)%3],x+sign*(w+.155),v+.11*Math.cos(a),wallZ+.13*Math.sin(a),.04,.138,.069,a,a);
+      batch(sprig,foliage[(n+j)%3],wallX+.13*Math.sin(a),v+.11*Math.cos(a),z+sign*(h+.155),.076,.145,.047,a,a);
+     }
      batch(rock,foliage[n%3],x+sign*(w+.04),v,z+(rand()*2-1)*h,.15,.16,.19,rand(),rand());
      batch(rock,foliage[n%3],x+(rand()*2-1)*w,v,z+sign*(h+.04),.21,.16,.13,rand(),rand());
     }

@@ -1,0 +1,2513 @@
+{
+  "07.01-0-0": {
+    "wins": 52,
+    "losses": 48,
+    "example": [
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.01-0-1": {
+    "wins": 48,
+    "losses": 52,
+    "example": [
+      {
+        "pos": 35,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 2,
+        "level": 2
+      }
+    ]
+  },
+  "07.01-0-2": {
+    "wins": 47,
+    "losses": 53,
+    "example": [
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.01-1-0": {
+    "wins": 23,
+    "losses": 77,
+    "example": [
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.01-1-1": {
+    "wins": 44,
+    "losses": 56,
+    "example": [
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 0,
+        "level": 2
+      }
+    ]
+  },
+  "07.01-1-2": {
+    "wins": 23,
+    "losses": 77,
+    "example": [
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 3,
+        "level": 2
+      }
+    ]
+  },
+  "07.01-2-0": {
+    "wins": 66,
+    "losses": 34,
+    "example": [
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.01-2-1": {
+    "wins": 33,
+    "losses": 67,
+    "example": [
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 3,
+        "level": 2
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.01-2-2": {
+    "wins": 57,
+    "losses": 43,
+    "example": [
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 3
+      },
+      {
+        "pos": 27,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-0-0": {
+    "wins": 57,
+    "losses": 43,
+    "example": [
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-0-1": {
+    "wins": 88,
+    "losses": 12,
+    "example": [
+      {
+        "pos": 35,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 25,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-0-2": {
+    "wins": 63,
+    "losses": 37,
+    "example": [
+      {
+        "pos": 30,
+        "role": 3,
+        "level": 2
+      },
+      {
+        "pos": 27,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-1-0": {
+    "wins": 18,
+    "losses": 82,
+    "example": [
+      {
+        "pos": 31,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-1-1": {
+    "wins": 16,
+    "losses": 84,
+    "example": [
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-1-2": {
+    "wins": 24,
+    "losses": 76,
+    "example": [
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 26,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 29,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-2-0": {
+    "wins": 85,
+    "losses": 15,
+    "example": [
+      {
+        "pos": 28,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-2-1": {
+    "wins": 68,
+    "losses": 32,
+    "example": [
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 30,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.02-2-2": {
+    "wins": 41,
+    "losses": 59,
+    "example": [
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 2
+      },
+      {
+        "pos": 32,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-0-0": {
+    "wins": 51,
+    "losses": 49,
+    "example": [
+      {
+        "pos": 35,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-0-1": {
+    "wins": 43,
+    "losses": 57,
+    "example": [
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 33,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-0-2": {
+    "wins": 65,
+    "losses": 35,
+    "example": [
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 3
+      },
+      {
+        "pos": 26,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-1-0": {
+    "wins": 52,
+    "losses": 48,
+    "example": [
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-1-1": {
+    "wins": 26,
+    "losses": 74,
+    "example": [
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-1-2": {
+    "wins": 17,
+    "losses": 83,
+    "example": [
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 25,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-2-0": {
+    "wins": 33,
+    "losses": 67,
+    "example": [
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-2-1": {
+    "wins": 81,
+    "losses": 19,
+    "example": [
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 28,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.03-2-2": {
+    "wins": 43,
+    "losses": 57,
+    "example": [
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 29,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.04-0-0": {
+    "wins": 94,
+    "losses": 6,
+    "example": [
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.04-0-1": {
+    "wins": 76,
+    "losses": 24,
+    "example": [
+      {
+        "pos": 28,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 32,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.04-0-2": {
+    "wins": 43,
+    "losses": 57,
+    "example": [
+      {
+        "pos": 28,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 3,
+        "level": 2
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 30,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.04-1-0": {
+    "wins": 12,
+    "losses": 88,
+    "example": [
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.04-1-1": {
+    "wins": 29,
+    "losses": 71,
+    "example": [
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.04-1-2": {
+    "wins": 20,
+    "losses": 80,
+    "example": [
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 2
+      }
+    ]
+  },
+  "07.04-2-0": {
+    "wins": 80,
+    "losses": 20,
+    "example": [
+      {
+        "pos": 34,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.04-2-1": {
+    "wins": 74,
+    "losses": 26,
+    "example": [
+      {
+        "pos": 29,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 35,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.04-2-2": {
+    "wins": 31,
+    "losses": 69,
+    "example": [
+      {
+        "pos": 27,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 2,
+        "level": 3
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.05-0-0": {
+    "wins": 46,
+    "losses": 54,
+    "example": [
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.05-0-1": {
+    "wins": 76,
+    "losses": 24,
+    "example": [
+      {
+        "pos": 35,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.05-0-2": {
+    "wins": 55,
+    "losses": 45,
+    "example": [
+      {
+        "pos": 35,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 34,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 3,
+        "level": 2
+      }
+    ]
+  },
+  "07.05-1-0": {
+    "wins": 49,
+    "losses": 51,
+    "example": [
+      {
+        "pos": 35,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.05-1-1": {
+    "wins": 32,
+    "losses": 68,
+    "example": [
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.05-1-2": {
+    "wins": 6,
+    "losses": 94,
+    "example": [
+      {
+        "pos": 32,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 30,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 34,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.05-2-0": {
+    "wins": 72,
+    "losses": 28,
+    "example": [
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.05-2-1": {
+    "wins": 75,
+    "losses": 25,
+    "example": [
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 32,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.05-2-2": {
+    "wins": 58,
+    "losses": 42,
+    "example": [
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 30,
+        "role": 2,
+        "level": 2
+      }
+    ]
+  },
+  "07.06-0-0": {
+    "wins": 83,
+    "losses": 17,
+    "example": [
+      {
+        "pos": 28,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.06-0-1": {
+    "wins": 79,
+    "losses": 21,
+    "example": [
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.06-0-2": {
+    "wins": 31,
+    "losses": 69,
+    "example": [
+      {
+        "pos": 29,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.06-1-0": {
+    "wins": 30,
+    "losses": 70,
+    "example": [
+      {
+        "pos": 32,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.06-1-1": {
+    "wins": 42,
+    "losses": 58,
+    "example": [
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 34,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.06-1-2": {
+    "wins": 16,
+    "losses": 84,
+    "example": [
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.06-2-0": {
+    "wins": 76,
+    "losses": 24,
+    "example": [
+      {
+        "pos": 34,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.06-2-1": {
+    "wins": 64,
+    "losses": 36,
+    "example": [
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 26,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.06-2-2": {
+    "wins": 52,
+    "losses": 48,
+    "example": [
+      {
+        "pos": 35,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 2
+      }
+    ]
+  },
+  "07.07-0-0": {
+    "wins": 83,
+    "losses": 17,
+    "example": [
+      {
+        "pos": 26,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.07-0-1": {
+    "wins": 82,
+    "losses": 18,
+    "example": [
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 2
+      },
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.07-0-2": {
+    "wins": 43,
+    "losses": 57,
+    "example": [
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.07-1-0": {
+    "wins": 38,
+    "losses": 62,
+    "example": [
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.07-1-1": {
+    "wins": 11,
+    "losses": 89,
+    "example": [
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.07-1-2": {
+    "wins": 10,
+    "losses": 90,
+    "example": [
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 30,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 0,
+        "level": 2
+      }
+    ]
+  },
+  "07.07-2-0": {
+    "wins": 80,
+    "losses": 20,
+    "example": [
+      {
+        "pos": 26,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.07-2-1": {
+    "wins": 75,
+    "losses": 25,
+    "example": [
+      {
+        "pos": 25,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.07-2-2": {
+    "wins": 64,
+    "losses": 36,
+    "example": [
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-0-0": {
+    "wins": 78,
+    "losses": 22,
+    "example": [
+      {
+        "pos": 26,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-0-1": {
+    "wins": 48,
+    "losses": 52,
+    "example": [
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-0-2": {
+    "wins": 37,
+    "losses": 63,
+    "example": [
+      {
+        "pos": 35,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 32,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-1-0": {
+    "wins": 48,
+    "losses": 52,
+    "example": [
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-1-1": {
+    "wins": 26,
+    "losses": 74,
+    "example": [
+      {
+        "pos": 35,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 28,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-1-2": {
+    "wins": 29,
+    "losses": 71,
+    "example": [
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 1,
+        "level": 3
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-2-0": {
+    "wins": 69,
+    "losses": 31,
+    "example": [
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-2-1": {
+    "wins": 62,
+    "losses": 38,
+    "example": [
+      {
+        "pos": 24,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 2
+      },
+      {
+        "pos": 25,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 35,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.08-2-2": {
+    "wins": 29,
+    "losses": 71,
+    "example": [
+      {
+        "pos": 26,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 27,
+        "role": 3,
+        "level": 2
+      },
+      {
+        "pos": 31,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  },
+  "07.09-0-0": {
+    "wins": 92,
+    "losses": 8,
+    "example": [
+      {
+        "pos": 31,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.09-0-1": {
+    "wins": 58,
+    "losses": 42,
+    "example": [
+      {
+        "pos": 30,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 1,
+        "level": 2
+      },
+      {
+        "pos": 31,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 3,
+        "level": 1
+      }
+    ]
+  },
+  "07.09-0-2": {
+    "wins": 71,
+    "losses": 29,
+    "example": [
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 26,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 30,
+        "role": 3,
+        "level": 2
+      }
+    ]
+  },
+  "07.09-1-0": {
+    "wins": 14,
+    "losses": 86,
+    "example": [
+      {
+        "pos": 32,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.09-1-1": {
+    "wins": 22,
+    "losses": 78,
+    "example": [
+      {
+        "pos": 30,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 31,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.09-1-2": {
+    "wins": 12,
+    "losses": 88,
+    "example": [
+      {
+        "pos": 24,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 34,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 33,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 2
+      },
+      {
+        "pos": 35,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.09-2-0": {
+    "wins": 72,
+    "losses": 28,
+    "example": [
+      {
+        "pos": 30,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 24,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 1,
+        "level": 1
+      },
+      {
+        "pos": 26,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 29,
+        "role": 1,
+        "level": 1
+      }
+    ]
+  },
+  "07.09-2-1": {
+    "wins": 86,
+    "losses": 14,
+    "example": [
+      {
+        "pos": 32,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 28,
+        "role": 2,
+        "level": 2
+      },
+      {
+        "pos": 29,
+        "role": 0,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 2,
+        "level": 1
+      }
+    ]
+  },
+  "07.09-2-2": {
+    "wins": 58,
+    "losses": 42,
+    "example": [
+      {
+        "pos": 34,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 25,
+        "role": 3,
+        "level": 1
+      },
+      {
+        "pos": 31,
+        "role": 0,
+        "level": 3
+      },
+      {
+        "pos": 27,
+        "role": 2,
+        "level": 1
+      },
+      {
+        "pos": 33,
+        "role": 0,
+        "level": 1
+      }
+    ]
+  }
+}
