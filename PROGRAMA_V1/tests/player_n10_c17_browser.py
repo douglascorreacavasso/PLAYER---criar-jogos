@@ -68,6 +68,7 @@ try:
         assert after['markedActive'] and after['detailResolution']==4096 and after['detailAssetCount']==8 and after['markedCompiled']>=6,after
         assert all(after['markedRoleCounts'].get(k,0)>0 for k in ('orange-band','orange-ladder','orange-ring','orange-crate','roof-beam','roof-brace','ladder-rail','fastener')),after
         assert after['markedWasherCount']==after['markedRoleCounts']['fastener'],after
+        assert after['worldTriangles'] < 145000,after
         assert after['camera']==before['camera'] and after['yaw']==before['yaw'] and after['pixelRatio']==before['pixelRatio']==1
         regions={'teto':(.27,.035,.68,.31),'faixas':(.025,.24,.40,.40),'escada':(.655,.11,.88,.66),'distancia':(.405,.30,.65,.58),'fixadores':(.10,.70,.25,.96),'adereco':(.57,.55,.995,.995)}
         differences={k:compare('galpao-c16','galpao-c17',box,k) for k,box in regions.items()}

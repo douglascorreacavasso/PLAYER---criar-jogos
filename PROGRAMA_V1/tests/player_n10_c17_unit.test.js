@@ -22,3 +22,15 @@ test('C17 material shader augments base metric UVs and preserves source map chan
  assert.throws(()=>D.markedMaterial(T,source,'unapproved','box'));
  assert.equal(scan.scaleMeters,2.5);
 });
+
+test('C17 bevel has 44 triangles with metric face attributes and outward winding',()=>{
+ const T=require('../web/vendor/three.min.js'),g=D.markedBevel(T),p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,f=g.attributes.n10FaceNormal;
+ assert.equal(p.count,132);assert.equal(n.count,p.count);assert.equal(uv.count,p.count);assert.equal(f.count,p.count);
+ for(let i=0;i<p.count;i+=3){
+  const a=new T.Vector3().fromBufferAttribute(p,i),b=new T.Vector3().fromBufferAttribute(p,i+1),c=new T.Vector3().fromBufferAttribute(p,i+2);
+  const cross=b.sub(a).cross(c.sub(a)),normal=new T.Vector3().fromBufferAttribute(n,i);
+  assert(cross.dot(normal)>0);
+  for(let k=i;k<i+3;k++){assert(Math.abs(p.getX(k))<=.50001&&Math.abs(p.getY(k))<=.50001&&Math.abs(p.getZ(k))<=.50001);assert(Math.abs(new T.Vector3().fromBufferAttribute(n,k).length()-1)<1e-6);}
+ }
+ g.dispose();
+});

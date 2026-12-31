@@ -6,7 +6,7 @@ function Outpost(canvas,onChange=()=>{}){
  let scene,tools,gun,flash,owned=new Set(),drones,boxes,marker,light,spin;
  let requested='balanced',pack=null,packPromise=null,photoState='idle',photoError='',photoEligible=false,photoBindings=[],photoMaterials=new Map(),photoLights=null,photoGlass=null,photoActive=false,paintCount=0,measure={};
  let detailState='idle',detailError='',detailActive=false,detailProp=null,detailPropKey='',detailPropRefined=false,oldProp=[],detailBevel=null,detailPacks=new Map(),detailPromises=new Map();
- let markedBindings=[],markedMaterials=new Map(),markedActive=false,markedHardware=null,markedWasher=null,markedFastenerGeometry=null;
+ let markedBindings=[],markedMaterials=new Map(),markedActive=false,markedHardware=null,markedWasher=null,markedFastenerGeometry=null,markedBevelGeometry=null;
  const isDetail=()=>requested==='n10-detail'||requested==='n10-refined',isRefined=()=>requested==='n10-refined';
  const isPhoto=()=>requested==='n10'||isDetail();
  const profileKey=()=>renderer.capabilities.maxTextureSize>=4096&&canvas.clientWidth>=700?'4k':'2k';
@@ -41,9 +41,9 @@ function Outpost(canvas,onChange=()=>{}){
   if(refined){
    for(const b of markedBindings){
     const beveled=b.shape==='box',shape=beveled?'bevel':b.shape,key=variant+'-'+b.role+'-'+shape;
-    if(beveled&&!detailBevel)detailBevel=own(PlayerN10Detail.bevelUnit(T));
+    if(beveled&&!markedBevelGeometry)markedBevelGeometry=own(PlayerN10Detail.markedBevel(T));
     if(b.role==='fastener'&&!markedFastenerGeometry)markedFastenerGeometry=own(new T.CylinderGeometry(.43,.5,1,6));
-    b.obj.geometry=beveled?detailBevel:b.role==='fastener'?markedFastenerGeometry:b.geometry;
+    b.obj.geometry=beveled?markedBevelGeometry:b.role==='fastener'?markedFastenerGeometry:b.geometry;
     if(!markedMaterials.has(key)){const material=own(PlayerN10Detail.markedMaterial(T,extra,b.role,shape));if(b.role==='fastener')material.flatShading=true;markedMaterials.set(key,material)}
     b.obj.material=markedMaterials.get(key);
    }
@@ -51,7 +51,7 @@ function Outpost(canvas,onChange=()=>{}){
    if(markedHardware){
     const key=variant+'-fastener-tube';
     if(!markedWasher){
-     const washerGeo=own(new T.CylinderGeometry(.60,.60,.18,16)),matrix=new T.Matrix4(),offset=new T.Matrix4().makeTranslation(0,-.53,0);
+     const washerGeo=own(new T.CylinderGeometry(.60,.60,.18,8)),matrix=new T.Matrix4(),offset=new T.Matrix4().makeTranslation(0,-.53,0);
      markedWasher=own(new T.InstancedMesh(washerGeo,markedMaterials.get(key),markedHardware.count));
      for(let i=0;i<markedHardware.count;i++){markedHardware.getMatrixAt(i,matrix);matrix.multiply(offset);markedWasher.setMatrixAt(i,matrix)}
      markedWasher.receiveShadow=true;scene.add(markedWasher);
@@ -85,7 +85,7 @@ function Outpost(canvas,onChange=()=>{}){
   renderer.setPixelRatio(visual.pixelRatio(devicePixelRatio));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  }
  function build(s){
-  restorePhoto();for(const item of owned)item.dispose();owned.clear();photoBindings=[];photoMaterials=new Map();photoGlass=null;photoLights=null;photoState='idle';photoError='';detailState='idle';detailError='';detailActive=false;detailProp=null;detailPropKey='';detailBevel=null;oldProp=[];detailPropRefined=false;markedBindings=[];markedMaterials=new Map();markedActive=false;markedHardware=null;markedWasher=null;markedFastenerGeometry=null;
+  restorePhoto();for(const item of owned)item.dispose();owned.clear();photoBindings=[];photoMaterials=new Map();photoGlass=null;photoLights=null;photoState='idle';photoError='';detailState='idle';detailError='';detailActive=false;detailProp=null;detailPropKey='';detailBevel=null;oldProp=[];detailPropRefined=false;markedBindings=[];markedMaterials=new Map();markedActive=false;markedHardware=null;markedWasher=null;markedFastenerGeometry=null;markedBevelGeometry=null;
   const S=Salvage,k=s.k,theme=S.zones[k][1],mill=theme===2,snow=theme===3;photoEligible=k===13&&mill;
   const profile=PILARES[S.id(k)+'-'+s.m];
   let seed=profile.seed;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);

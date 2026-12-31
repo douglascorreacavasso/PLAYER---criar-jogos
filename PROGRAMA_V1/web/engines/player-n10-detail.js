@@ -157,6 +157,37 @@ function markedMaterial(T,extra,role,shape){
  m.userData.markedRole=role;
  return coating(T,m,recipe.paint,recipe.roughness,role+'-'+shape);
 }
+// C17 low-cost geometric bevel: 6 face quads, 12 edge quads, 8 corner triangles.
+ // Tangent UV selection stays metric; the old 108-triangle C16 grid remains unchanged.
+function markedBevel(T){
+ const r=.012,h=.5,q=h-r,pos=[],norm=[],uv=[],face=[];
+ const axis=(i,s)=>[0,1,2].map(j=>i===j?s:0);
+ const add=(vs,ns,f)=>{
+  const cross=new T.Vector3(...vs[1]).sub(new T.Vector3(...vs[0])).cross(new T.Vector3(...vs[2]).sub(new T.Vector3(...vs[0])));
+  const avg=new T.Vector3(...ns[0]).add(new T.Vector3(...ns[1])).add(new T.Vector3(...ns[2]));
+  const order=cross.dot(avg)>0?[0,1,2]:[0,2,1],ax=f.findIndex(x=>Math.abs(x)>.5),axes=[0,1,2].filter(j=>j!==ax);
+  for(const k of order){pos.push(...vs[k]);norm.push(...ns[k]);uv.push(vs[k][axes[0]]+.5,vs[k][axes[1]]+.5);face.push(...f)}
+ };
+ const quad=(vs,ns,f)=>{add([vs[0],vs[1],vs[2]],[ns[0],ns[1],ns[2]],f);add([vs[0],vs[2],vs[3]],[ns[0],ns[2],ns[3]],f)};
+ for(let a=0;a<3;a++)for(const sign of [-1,1]){
+  const f=axis(a,sign),others=[0,1,2].filter(i=>i!==a),vs=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t])=>{
+   const v=[0,0,0];v[a]=sign*h;v[others[0]]=s*q;v[others[1]]=t*q;return v;
+  });quad(vs,[f,f,f,f],f);
+ }
+ for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)for(const s of [-1,1])for(const t of [-1,1]){
+  const c=3-a-b,f=axis(a,s),g=axis(b,t),v=(side,end)=>{
+   const k=[0,0,0];k[a]=s*(side===0?h:q);k[b]=t*(side===1?h:q);k[c]=end*q;return k;
+  };
+  quad([v(0,-1),v(0,1),v(1,1),v(1,-1)],[f,f,g,g],f);
+ }
+ for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+  const f=axis(0,x),g=axis(1,y),j=axis(2,z);
+  add([[x*h,y*q,z*q],[x*q,y*h,z*q],[x*q,y*q,z*h]],[f,g,j],f);
+ }
+ const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ geometry.setAttribute('normal',new T.Float32BufferAttribute(norm,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ geometry.setAttribute('n10FaceNormal',new T.Float32BufferAttribute(face,3));geometry.computeBoundingSphere();return geometry;
+}
 function prop(T,extra,own,refined=false){
  const group=new T.Group(),photo=(kind,tint=0xffffff)=>{
   const a=extra.maps[kind];return own(new T.MeshStandardMaterial({color:tint,map:a.map,normalMap:a.normal,normalScale:new T.Vector2(.7,.7),roughnessMap:a.arm,metalnessMap:a.arm,aoMap:a.arm,aoMapIntensity:.32,roughness:1,metalness:1,envMapIntensity:.8}));
@@ -183,6 +214,6 @@ function prop(T,extra,own,refined=false){
  }
  return group;
 }
-return {PIN,MARKED,validate,selection,load,rounded,bevelUnit,prop,markedMaterial};
+return {PIN,MARKED,validate,selection,load,rounded,bevelUnit,markedBevel,prop,markedMaterial};
 })();
 if(typeof module==='object')module.exports=PlayerN10Detail;
