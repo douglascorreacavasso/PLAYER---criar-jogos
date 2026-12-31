@@ -5,12 +5,16 @@ function Outpost(canvas,onChange=()=>{}){
  const cam=new T.PerspectiveCamera(68,1,.035,180),visual=PlayerVisual.create(T,renderer);
  let scene,tools,gun,flash,owned=new Set(),drones,boxes,marker,light,spin;
  let requested='balanced',pack=null,packPromise=null,photoState='idle',photoError='',photoEligible=false,photoBindings=[],photoMaterials=new Map(),photoLights=null,photoGlass=null,photoActive=false,paintCount=0,measure={};
- let detailState='idle',detailError='',detailActive=false,detailProp=null,detailPropKey='',oldProp=[],detailBevel=null,detailPacks=new Map(),detailPromises=new Map();
- const isPhoto=()=>requested==='n10'||requested==='n10-detail';
+ let detailState='idle',detailError='',detailActive=false,detailProp=null,detailPropKey='',detailPropRefined=false,oldProp=[],detailBevel=null,detailPacks=new Map(),detailPromises=new Map();
+ let markedBindings=[],markedMaterials=new Map(),markedActive=false,markedHardware=null,markedWasher=null,markedFastenerGeometry=null,markedBevelGeometry=null;
+ const isDetail=()=>requested==='n10-detail'||requested==='n10-refined',isRefined=()=>requested==='n10-refined';
+ const isPhoto=()=>requested==='n10'||isDetail();
  const profileKey=()=>renderer.capabilities.maxTextureSize>=4096&&canvas.clientWidth>=700?'4k':'2k';
  const own=o=>(owned.add(o),o);
  function restorePhoto(){
   if(!photoActive)return;
+  for(const b of markedBindings){b.obj.material=b.original;b.obj.geometry=b.geometry;}
+  if(markedWasher)markedWasher.visible=false;markedActive=false;
   for(const b of photoBindings){b.obj.material=b.original;b.obj.geometry=b.geometry;}
   if(detailProp)detailProp.visible=false;for(const o of oldProp)o.visible=true;if(tools)tools.environment=null;detailActive=false;
   if(photoGlass)photoGlass.visible=false;
@@ -19,7 +23,7 @@ function Outpost(canvas,onChange=()=>{}){
  }
  function activatePhoto(){
   if(!pack||!photoEligible||!isPhoto()||!scene)return;
-  const variant=profileKey(),extra=requested==='n10-detail'?detailPacks.get(variant):null;
+  const variant=profileKey(),extra=isDetail()?detailPacks.get(variant):null,refined=!!extra&&isRefined();
   detailActive=!!extra;
   for(const b of photoBindings){
    if(b.detailOnly&&!extra)continue;
@@ -30,20 +34,43 @@ function Outpost(canvas,onChange=()=>{}){
    b.obj.material=photoMaterials.get(key);
   }
   if(extra){
-   if(!detailProp||detailPropKey!==variant){if(detailProp){gun.remove(detailProp);detailProp.visible=false;}detailProp=PlayerN10Detail.prop(T,extra,own);detailPropKey=variant;gun.add(detailProp);}
+   if(!detailProp||detailPropKey!==variant||detailPropRefined!==refined){if(detailProp){gun.remove(detailProp);detailProp.visible=false;detailProp.traverse(o=>{for(const value of [o.geometry,o.material,o.material?.map?.isCanvasTexture?o.material.map:null])if(value&&owned.has(value)){value.dispose();owned.delete(value)}});}
+    detailProp=PlayerN10Detail.prop(T,extra,own,refined);detailPropKey=variant;detailPropRefined=refined;gun.add(detailProp);}
    for(const o of oldProp)o.visible=false;detailProp.visible=true;tools.environment=pack.target.texture;detailState='active';
   }else{if(detailProp)detailProp.visible=false;for(const o of oldProp)o.visible=true;if(tools)tools.environment=null;}
+  if(refined){
+   for(const b of markedBindings){
+    const beveled=b.shape==='box',shape=beveled?'bevel':b.shape,key=variant+'-'+b.role+'-'+shape;
+    if(beveled&&!markedBevelGeometry)markedBevelGeometry=own(PlayerN10Detail.markedBevel(T));
+    if(b.role==='fastener'&&!markedFastenerGeometry)markedFastenerGeometry=own(new T.CylinderGeometry(.43,.5,1,6));
+    b.obj.geometry=beveled?markedBevelGeometry:b.role==='fastener'?markedFastenerGeometry:b.geometry;
+    if(!markedMaterials.has(key)){const material=own(PlayerN10Detail.markedMaterial(T,extra,b.role,shape));if(b.role==='fastener')material.flatShading=true;markedMaterials.set(key,material)}
+    b.obj.material=markedMaterials.get(key);
+   }
+   // Washer faces follow the existing fixture instance transforms. Decoration only.
+   if(markedHardware){
+    const key=variant+'-fastener-tube';
+    if(!markedWasher){
+     const washerGeo=own(new T.CylinderGeometry(.60,.60,.18,8)),matrix=new T.Matrix4(),offset=new T.Matrix4().makeTranslation(0,-.53,0);
+     markedWasher=own(new T.InstancedMesh(washerGeo,markedMaterials.get(key),markedHardware.count));
+     for(let i=0;i<markedHardware.count;i++){markedHardware.getMatrixAt(i,matrix);matrix.multiply(offset);markedWasher.setMatrixAt(i,matrix)}
+     markedWasher.receiveShadow=true;scene.add(markedWasher);
+    }
+    markedWasher.material=markedMaterials.get(key);markedWasher.visible=true;
+   }
+   markedActive=true;
+  }
   if(photoGlass){photoGlass.visible=true;photoGlass.traverse(o=>{if(o.material?.isMeshPhysicalMaterial)o.material.envMapIntensity=.72;});}
   scene.environment=pack.target.texture;
   photoLights.hemi.intensity=.78;photoLights.sun.intensity=2.0;
   renderer.shadowMap.type=T.PCFShadowMap;photoLights.sun.shadow.radius=4;renderer.shadowMap.needsUpdate=true;
-  photoActive=true;photoState='active';if(requested==='n10-detail'&&!extra)requestDetail();onChange();
+  photoActive=true;photoState='active';if(isDetail()&&!extra)requestDetail();onChange();
  }
  function requestDetail(){
-  if(requested!=='n10-detail'||!pack||!photoEligible)return;
+  if(!isDetail()||!pack||!photoEligible)return;
   const key=profileKey();if(detailPacks.has(key)){detailState='active';return;}
   detailState='loading';detailError='';
-  if(!detailPromises.has(key))detailPromises.set(key,PlayerN10Detail.load(T,renderer,pack,key==='4k').then(value=>{value.maps.blueDark=value.maps.blue;detailPacks.set(key,value);detailPromises.delete(key);if(requested==='n10-detail'&&photoEligible)activatePhoto();return value;}).catch(error=>{detailPromises.delete(key);detailError=error.message;if(requested==='n10-detail'&&photoEligible){detailState='fallback';onChange();}}));
+  if(!detailPromises.has(key))detailPromises.set(key,PlayerN10Detail.load(T,renderer,pack,key==='4k').then(value=>{value.maps.blueDark=value.maps.blue;detailPacks.set(key,value);detailPromises.delete(key);if(isDetail()&&photoEligible)activatePhoto();return value;}).catch(error=>{detailPromises.delete(key);detailError=error.message;if(isDetail()&&photoEligible){detailState='fallback';onChange();}}));
  }
  function requestPhoto(){
   if(!isPhoto())return;
@@ -58,7 +85,7 @@ function Outpost(canvas,onChange=()=>{}){
   renderer.setPixelRatio(visual.pixelRatio(devicePixelRatio));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  }
  function build(s){
-  restorePhoto();for(const item of owned)item.dispose();owned.clear();photoBindings=[];photoMaterials=new Map();photoGlass=null;photoLights=null;photoState='idle';photoError='';detailState='idle';detailError='';detailActive=false;detailProp=null;detailPropKey='';detailBevel=null;oldProp=[];
+  restorePhoto();for(const item of owned)item.dispose();owned.clear();photoBindings=[];photoMaterials=new Map();photoGlass=null;photoLights=null;photoState='idle';photoError='';detailState='idle';detailError='';detailActive=false;detailProp=null;detailPropKey='';detailBevel=null;oldProp=[];detailPropRefined=false;markedBindings=[];markedMaterials=new Map();markedActive=false;markedHardware=null;markedWasher=null;markedFastenerGeometry=null;markedBevelGeometry=null;
   const S=Salvage,k=s.k,theme=S.zones[k][1],mill=theme===2,snow=theme===3;photoEligible=k===13&&mill;
   const profile=PILARES[S.id(k)+'-'+s.m];
   let seed=profile.seed;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -114,9 +141,9 @@ function Outpost(canvas,onChange=()=>{}){
   if(!T.ShaderChunk.colorspace_fragment)skybox.fragmentShader=skybox.fragmentShader.replace('colorspace_fragment','encodings_fragment');
   const dome=make(scene,own(new T.SphereGeometry(130,36,20)),skybox,0,0,0,1,1,1);dome.castShadow=false;
   const parts=new Map();
-  function batch(g,m,x,y,z,w,h,d,ry=0,rz=0){
-   const key=g.uuid+m.uuid;
-   if(!parts.has(key))parts.set(key,{g,m,list:[]});
+  function batch(g,m,x,y,z,w,h,d,ry=0,rz=0,role=''){
+   const key=g.uuid+m.uuid+role;
+   if(!parts.has(key))parts.set(key,{g,m,role,list:[]});
    const o=new T.Object3D();o.position.set(x,y,z);o.rotation.set(0,ry,rz);o.scale.set(w,h,d);o.updateMatrix();parts.get(key).list.push(o.matrix);
   }
   const badge=document.createElement('canvas');badge.width=512;badge.height=192;
@@ -152,11 +179,11 @@ function Outpost(canvas,onChange=()=>{}){
     for(const sign of [-1,1]){
      batch(cube,metal,i,5,sign*20,.5,10,.5);batch(cube,metal,sign*20,5,i,.5,10,.5);
      batch(cube,plate,i,5,sign*21,5.9,10,.25);batch(cube,plate,sign*21,5,i,.25,10,5.9);
-     batch(cube,metal,i,9,sign*10,.45,.5,21);
+     batch(cube,metal,i,9,sign*10,.45,.5,21,0,0,'roof-beam');
      batch(cube,white,i,8.7,sign*9,.17,.14,4);
     }
-    batch(cube,metal,0,8.6,i,41,.45,.4);
-    for(let j=-19;j<=19;j+=2)batch(cube,iron,j,9.45,i,.18,2.6,.17,0,j%4===1?.77:-.77);
+    batch(cube,metal,0,8.6,i,41,.45,.4,0,0,'roof-beam');
+    for(let j=-19;j<=19;j+=2)batch(cube,iron,j,9.45,i,.18,2.6,.17,0,j%4===1?.77:-.77,'roof-brace');
     if(i%12===0)batch(cube,plate,0,10.5,i,42,.22,5);
    }
   }
@@ -243,9 +270,13 @@ function Outpost(canvas,onChange=()=>{}){
    }
    if(rand()<.5){batch(tube,silver,x,height+.9,z,.05,2,.05);batch(cube,orange,x,height+1.9,z,.1,.16,.1)}
   }
-  for(const {g,m,list} of parts.values()){
+  for(const {g,m,role,list} of parts.values()){
    const o=own(new T.InstancedMesh(g,m,list.length));list.forEach((matrix,i)=>o.setMatrixAt(i,matrix));
    o.castShadow=g!==leaf&&m!==hills&&!m.isMeshBasicMaterial;o.receiveShadow=true;scene.add(o);
+   if(photoEligible){
+    const markedRole=role||(m===rust?'orange-band':m===girders?(g===tube?'orange-ring':'orange-ladder'):m===silver?'ladder-rail':'');
+    if(markedRole)markedBindings.push({obj:o,original:m,geometry:g,role:markedRole,shape:g===tube?'tube':'box'});
+   }
   }
   if(photoEligible){
    // Inspection covers mounted on the existing wall footprint, purely decorative; no new obstacle.
@@ -286,7 +317,8 @@ function Outpost(canvas,onChange=()=>{}){
   boxes=new Map();
   for(let j=0;j<18;j++){
    const o=group(scene);o.visible=false;
-   box(o,iron,0,.32,0,1.04,.64,.78);box(o,rust,0,.64,0,1.08,.18,.81);
+   box(o,iron,0,.32,0,1.04,.64,.78);const lid=box(o,rust,0,.64,0,1.08,.18,.81);
+   if(photoEligible)markedBindings.push({obj:lid,original:rust,geometry:cube,role:'orange-crate',shape:'box'});
    for(const sign of [-1,1])box(o,metal,sign*.34,.4,0,.11,.76,.85);
    const flag=cyl(o,yellow,0,1.5,0,.055,1.55);
    const gem=make(o,own(new T.OctahedronGeometry(.22)),yellow,0,2.31,0,1,1,1);
@@ -314,6 +346,7 @@ function Outpost(canvas,onChange=()=>{}){
   flash=make(gun,rock,white,0,.03,-.88,.12,.12,.28);
   light=new T.PointLight(0xb0ebff,2,3);tools.add(light);tools.add(new T.HemisphereLight(0xf8fbff,0x807568,2));
   const detail=PlayerSurface.addDetail(T,scene,architecture,theme,own);
+  if(photoEligible&&detail.hardware){markedHardware=detail.hardware;markedBindings.push({obj:markedHardware,original:markedHardware.material,geometry:markedHardware.geometry,role:'fastener',shape:'tube'});}
   visual.reset(scene,sky,theme,architecture,owned,detail);renderer.shadowMap.needsUpdate=true;resize();if(isPhoto())requestPhoto();
  }
  const fixed=new T.PerspectiveCamera(65,1,.025,5);
@@ -347,5 +380,5 @@ function Outpost(canvas,onChange=()=>{}){
  function SView(s){return Salvage.objective(s)||s.exit}
  return {resize,build,paint,setQuality(mode){
   restorePhoto();requested=mode;photoState='idle';photoError='';detailState='idle';detailError='';visual.setMode(isPhoto()?'cinema':mode);if(isPhoto())requestPhoto();resize();onChange();
- },visualStats(){const q=visual.snapshot();return {...q,...measure,mode:requested,n10Status:isPhoto()?photoState:'idle',n10Error:photoError,n10Bindings:photoActive?photoBindings.filter(b=>detailActive||!b.detailOnly).length:0,n10Instances:photoActive?photoBindings.filter(b=>detailActive||!b.detailOnly).reduce((n,b)=>n+(b.obj.isInstancedMesh?b.obj.count:1),0):0,n10Compiled:photoActive?[...photoMaterials.values()].filter(m=>m.userData.n10Compiled).length:0,n10TextureSize:photoActive?2048:0,detailState,detailError,detailResolution:detailActive?(detailPropKey==='4k'?4096:2048):0,detailTexelsPerMeter:detailActive?detailPacks.get(detailPropKey)?.texelsPerMeter:null,detailPropTexelsPerRenderUnit:detailActive?detailPacks.get(detailPropKey)?.propTexelsPerRenderUnit:null,detailParts:detailActive?detailProp.children.length:0,detailAssetCount:detailActive?detailPacks.get(detailPropKey)?.assetNames.length:0,detailBeveled:detailActive&&detailBevel?photoBindings.filter(b=>b.bevelEligible).reduce((n,b)=>n+(b.obj.isInstancedMesh?b.obj.count:1),0):0,n10AssetCount:photoActive?pack.assets.length:0,n10Glass:photoActive&&!!photoGlass?.visible,probe:photoActive?'photographic-hdr':q.probe,environment:photoActive||q.environment};}};
+ },visualStats(){const q=visual.snapshot();return {...q,...measure,mode:requested,n10Status:isPhoto()?photoState:'idle',n10Error:photoError,n10Bindings:photoActive?photoBindings.filter(b=>detailActive||!b.detailOnly).length:0,n10Instances:photoActive?photoBindings.filter(b=>detailActive||!b.detailOnly).reduce((n,b)=>n+(b.obj.isInstancedMesh?b.obj.count:1),0):0,n10Compiled:photoActive?[...photoMaterials.values()].filter(m=>m.userData.n10Compiled).length:0,n10TextureSize:photoActive?2048:0,detailState,detailError,detailResolution:detailActive?(detailPropKey==='4k'?4096:2048):0,detailTexelsPerMeter:detailActive?detailPacks.get(detailPropKey)?.texelsPerMeter:null,detailPropTexelsPerRenderUnit:detailActive?detailPacks.get(detailPropKey)?.propTexelsPerRenderUnit:null,detailParts:detailActive?detailProp.children.length:0,detailAssetCount:detailActive?detailPacks.get(detailPropKey)?.assetNames.length:0,markedActive,markedRoleCounts:markedActive?markedBindings.reduce((counts,b)=>(counts[b.role]=(counts[b.role]||0)+(b.obj.isInstancedMesh?b.obj.count:1),counts),{}):{},markedCompiled:markedActive?[...markedMaterials.values()].filter(m=>m.userData.markedCompiled).length:0,markedWasherCount:markedActive?markedWasher?.count||0:0,markedPropTexelsPerUnit:markedActive?{shell:(detailPropKey==='4k'?4096:2048)/.48,rubber:2048/.42}:null,detailBeveled:detailActive&&detailBevel?photoBindings.filter(b=>b.bevelEligible).reduce((n,b)=>n+(b.obj.isInstancedMesh?b.obj.count:1),0):0,n10AssetCount:photoActive?pack.assets.length:0,n10Glass:photoActive&&!!photoGlass?.visible,probe:photoActive?'photographic-hdr':q.probe,environment:photoActive||q.environment};}};
 }

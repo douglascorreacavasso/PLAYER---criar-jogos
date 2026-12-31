@@ -113,7 +113,7 @@ const PlayerSurface=(()=>{
   const hardware=own(new T.InstancedMesh(geo,metal,bolts.length));
   for(let i=0;i<bolts.length;i++){const [x,y,z,rx,rz]=bolts[i];obj.position.set(x,y,z);obj.rotation.set(rx,0,rz);obj.scale.set(.095,.045,.095);obj.updateMatrix();hardware.setMatrixAt(i,obj.matrix)}
   hardware.castShadow=false;hardware.receiveShadow=true;hardware.frustumCulled=false;scene.add(hardware);
-  return {set(active,quality){shadows.visible=active;hardware.visible=active&&quality!=='economy'},contactStrips:strips.length,bolts:bolts.length};
+  return {hardware,set(active,quality){shadows.visible=active;hardware.visible=active&&quality!=='economy'},contactStrips:strips.length,bolts:bolts.length};
  }
  return {fields,contactField,maps,bind,apply,addDetail};
 })();
