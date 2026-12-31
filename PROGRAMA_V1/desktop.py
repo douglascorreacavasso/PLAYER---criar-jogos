@@ -8,6 +8,7 @@ import sys
 import threading
 import time
 import urllib.request
+import urllib.error
 from pathlib import Path
 from player_version import TAG
 
@@ -72,12 +73,29 @@ def self_test(report):
         def recipe(route,obj):
             request=urllib.request.Request(url+"/api/player/recipe-graph/"+route,json.dumps(obj).encode(),{"Content-Type":"application/json","Origin":url})
             with urllib.request.urlopen(request,timeout=20) as response:return json.load(response)
-        recipe_status=recipe("status",{})
-        contract=recipe("template",{"family":"hay-world","variant":0})["contract"]
-        micro=recipe("run",{"contract":contract,"label":"player-installer-isolated","cold":True,"learn":False})["report"]
-        if not recipe_status["ok"] or micro["outcome"]!="PASSED_MICROTEST" or micro["nativeValidated"]:
-            raise RuntimeError("Bancada de receitas invalida")
-        result={"recipeGraph":{"status":recipe_status,"microtest":micro},"status":"PASS","version":TAG,"updateStatus":update_status,"frozen":bool(getattr(sys,"frozen",False)),"dataDir":os.environ["PLAYER_DATA_DIR"],"assets":files,"existingProject":existed,"projectRevision":saved["_rev"]}
+        # The source quality gate intentionally does not enable a platform-
+        # specific, opt-in recipe worker. Check its actual refusal rather
+        # than treating the absent Windows runtime as core HTTP failure.
+        # Frozen builds and explicitly enabled source QA remain strict.
+        if not getattr(sys,"frozen",False) and os.environ.get("PLAYER_RECIPE_GRAPH")!="1":
+            try:
+                recipe("status",{})
+            except urllib.error.HTTPError as e:
+                error=json.loads(e.read())
+                if e.code != 503 or error.get("erro") != "Candidato isolado desativado":
+                    raise
+                recipe_graph={"status":"ABSTAINED_DISABLED_SOURCE","httpStatus":503,
+                    "nativeValidated":False,"microtest":None}
+            else:
+                raise RuntimeError("Worker de receitas habilitado sem opt-in")
+        else:
+            recipe_status=recipe("status",{})
+            contract=recipe("template",{"family":"hay-world","variant":0})["contract"]
+            micro=recipe("run",{"contract":contract,"label":"player-installer-isolated","cold":True,"learn":False})["report"]
+            if not recipe_status["ok"] or micro["outcome"]!="PASSED_MICROTEST" or micro["nativeValidated"]:
+                raise RuntimeError("Bancada de receitas invalida")
+            recipe_graph={"status":recipe_status,"microtest":micro}
+        result={"recipeGraph":recipe_graph,"status":"PASS","version":TAG,"updateStatus":update_status,"frozen":bool(getattr(sys,"frozen",False)),"dataDir":os.environ["PLAYER_DATA_DIR"],"assets":files,"existingProject":existed,"projectRevision":saved["_rev"]}
         Path(report).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     finally:stop_server(http,thread)
 
