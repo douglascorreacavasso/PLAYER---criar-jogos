@@ -36,3 +36,18 @@ test('quality presets are bounded and exposure is restrained',()=>{
  for(let k=0;k<4;k++)for(let i=0;i<360;i++){const a=i*Math.PI/180,x=Math.sin(a),z=Math.cos(a),e=V.exposure(k,x,0,z);assert.ok(e>=.72&&e<=1.15)}
  assert.ok(V.exposure(1,-.6,0,-.8)<V.exposure(1,.6,0,.8));
 });
+test('independent roughness fields are deterministic, bounded, opaque and material-specific',()=>{
+ const kinds=['metal','plate','stone','floor','snow'],mean={};
+ for(const kind of kinds){
+  const a=V.roughnessField(kind,64,37),b=V.roughnessField(kind,64,37),c=V.roughnessField(kind,64,38);
+  assert.deepEqual(a,b);assert.notDeepEqual(a,c);
+  assert.equal(a.length,64*64*4);
+  let sum=0,min=255,max=0;
+  for(let i=0;i<a.length;i+=4){const value=a[i];assert.equal(value,a[i+1]);assert.equal(value,a[i+2]);assert.equal(a[i+3],255);min=Math.min(min,value);max=Math.max(max,value);sum+=value}
+  assert.ok(min>=.22*255-1&&max<=.98*255+1);assert.ok(max-min>10);
+  mean[kind]=sum/(64*64);
+ }
+ assert.ok(mean.metal<mean.plate&&mean.plate<mean.stone);
+ assert.throws(()=>V.roughnessField('metal',2048,0),RangeError);
+ assert.throws(()=>V.roughnessField('unknown',64,0),RangeError);
+});

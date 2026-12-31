@@ -45,6 +45,8 @@ function Outpost(canvas){
   const floor=mat([0x8c865b,0xb57748,0x72787e,0xd1e4eb][theme],{map:floorMap,bumpMap:floorMap,bumpScale:.11});
   const metal=mat(0x465664,{metalness:.48,roughness:.39,map:plateMap,bumpMap:plateMap,bumpScale:.04});
   const plate=mat([0x607363,0x9a5330,0x506174,0x8196a4][theme],{map:plateMap,bumpMap:plateMap,bumpScale:.055});
+  const rough=(m,kind,n)=>{m.userData.playerRoughness={map:own(PlayerVisual.roughnessTexture(T,kind,n,profile.seed)),original:m.roughness}};
+  rough(floor,snow?'snow':mill?'metal':'floor',15);rough(metal,'metal',1);rough(plate,'plate',1);
   const iron=mat(0x19232e,{metalness:.36}),rust=mat(0xd07d36),silver=mat(0xb9cacc,{metalness:.53}),dark=mat(0x101820);
   const mint=neon(0x66ffe3),yellow=neon(0xffcf49),orange=neon(0xff4a26),white=neon(0xfff5ca);
   box(scene,floor,0,-.18,0,150,.36,150);
@@ -115,6 +117,7 @@ function Outpost(canvas){
    }
   }
   const stone=mat(snow?0xc4d6d9:theme===1?0x935038:0x707772,{map:plateMap,bumpMap:plateMap,bumpScale:.11,roughness:.89});
+  rough(stone,'stone',1);
   const girders=mat(0xb76c37,{metalness:.4});
   const architecture=[];
   for(const [x,z,w,h] of s.walls){

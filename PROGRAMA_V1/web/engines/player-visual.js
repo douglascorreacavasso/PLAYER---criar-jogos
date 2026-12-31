@@ -44,6 +44,32 @@ const PlayerVisual=(()=>{
   const facing=clamp((sx*forwardX+sy*forwardY+sz*forwardZ)/len,0,1);
   return clamp((theme===1?.88:theme===2?1.06:1.02)-.16*facing,.72,1.15);
  }
+ // Independent synthetic PBR roughness channels: no inference from albedo.
+ function roughnessField(kind,size=64,seed=0){
+  if(!['metal','plate','stone','floor','snow'].includes(kind)||!Number.isInteger(size)||size<16||size>256||(size&(size-1))!==0)throw new RangeError('Invalid roughness field');
+  const w=size,src=new Uint8Array(w*w*4),hash=(x,y)=>{
+   let n=Math.imul(x+101,374761393)^Math.imul(y+13,668265263)^Math.imul(seed|0,1274126177);
+   n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;
+  };
+  for(let y=0;y<w;y++)for(let x=0;x<w;x++){
+   const n=hash(x,y)-.5,grain=hash(x>>2,y>>2)-.5,edge=Math.min(x,y,w-1-x,w-1-y),u=x/w,v=y/w;
+   let r;
+   if(kind==='metal')r=.40+.11*Math.sin(2*Math.PI*16*v)+.11*(hash(0,y)-.5)+.08*n;
+   else if(kind==='plate')r=.60+.15*grain+.12*n+(edge<3?-.16:0);
+   else if(kind==='stone')r=.83+.16*grain+.12*n;
+   else if(kind==='snow')r=.74+.14*n+.08*Math.sin(2*Math.PI*(4*u+2*v));
+   else r=.84+.12*grain+.08*n;
+   const value=Math.round(255*clamp(r,.22,.98)),i=4*(y*w+x);
+   src[i]=src[i+1]=src[i+2]=value;src[i+3]=255;
+  }
+  return src;
+ }
+ function roughnessTexture(T,kind,repeat,seed){
+  const t=new T.DataTexture(roughnessField(kind,64,seed),64,64,T.RGBAFormat,T.UnsignedByteType);
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(repeat,repeat);
+  t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;
+  return t;
+ }
  function create(T,renderer){
   let mode='balanced',theme=0,scene=null,probe=null,probeState='not-created',surfaces=[],textures=[],boxes=[];
   let focus=18,exposureValue=1,last=null,originalTone=renderer.toneMapping,originalExposure=renderer.toneMappingExposure,stats={},shaderActive=false;
@@ -88,7 +114,16 @@ const PlayerVisual=(()=>{
    renderer.toneMapping=p.adaptive&&T.ACESFilmicToneMapping!==undefined?T.ACESFilmicToneMapping:originalTone;
    renderer.toneMappingExposure=p.adaptive?exposureValue:originalExposure;
    if(scene)scene.environment=p.environment&&probe?probe.texture:null;
-   if(scene)scene.traverse(o=>{const m=o.material;if(m?.isMeshStandardMaterial){m.envMapIntensity=p.environment||1;m.needsUpdate=true}});
+   if(scene){
+    const updated=new Set();
+    scene.traverse(o=>{
+     const m=o.material;if(!m?.isMeshStandardMaterial||updated.has(m))return;updated.add(m);
+     m.envMapIntensity=p.environment||1;
+     const r=m.userData.playerRoughness;
+     if(r){m.roughnessMap=p.adaptive?r.map:null;m.roughness=p.adaptive?1:r.original}
+     m.needsUpdate=true;
+    });
+   }
    for(const [tex,original] of textures){tex.anisotropy=mode==='original'?original:Math.max(1,Math.min(max||1,p.anisotropy));tex.needsUpdate=true}
   }
   function reset(next,sky,nextTheme,architecture,owned){
@@ -107,12 +142,12 @@ const PlayerVisual=(()=>{
    const distance=target?.distance??32;focus=initial?distance:smooth(focus,distance,dt,.18);uniformDistance.value=focus;
    const targetExposure=exposure(theme,...dir.toArray());exposureValue=initial?targetExposure:smooth(exposureValue,targetExposure,dt,.45);
    renderer.toneMappingExposure=p.adaptive?exposureValue:originalExposure;
-   stats={mode,focusDistance:focus,targetDistance:distance,architectureHit:!!target?.hit,exposure:renderer.toneMappingExposure,anisotropy:textures[0]?.[0].anisotropy??1,probe:probeState,environment:!!scene?.environment,detailFloor:uniformFloor.value,pixelRatio:renderer.getPixelRatio()};
+   stats={mode,focusDistance:focus,targetDistance:distance,architectureHit:!!target?.hit,exposure:renderer.toneMappingExposure,anisotropy:textures[0]?.[0].anisotropy??1,probe:probeState,environment:!!scene?.environment,detailFloor:uniformFloor.value,roughnessMaps:surfaces.filter(m=>!!m.roughnessMap).length,pixelRatio:renderer.getPixelRatio()};
    return stats;
   }
   function snapshot(){return {...stats,shaderActive}}
   return {reset,setMode,pixelRatio,update,snapshot};
  }
- return {profiles,getProfile,focusDistance,smooth,detailWeight,exposure,create};
+ return {profiles,getProfile,focusDistance,smooth,detailWeight,exposure,roughnessField,roughnessTexture,create};
 })();
 if(typeof module==='object')module.exports=PlayerVisual;
