@@ -7,4 +7,6 @@ Base: `biblioteca/atlas-r7` ca83371a; preserva os jogos, 225 fichas, 675 campanh
 - Estados legados de perdas e medalhas não são interpretados como conclusões. Não há migração inventada, aprovação gráfica ou pesos neurais novos.
 - Registros por rota têm chave separada para evitar sobrescrever rotas concluídas em outras abas; registros inválidos são ignorados.
 
-**Provas cloud:** contrato em 675 campanhas e 1.350 etapas do solver Expedition, zero falhas; sintaxe JS ok. Teste Playwright de desktop/toque incluído na CI, mas a execução local está pendente: Chromium do ambiente cloud sem binário e CDN de instalação retornou 403.
+**Provas cloud:** contrato em 675 campanhas e 1.350 etapas do solver Expedition, zero falhas; sintaxe JS ok. Teste Playwright de desktop/toque aprovado na CI 53010020318. Chromium do ambiente cloud sem binário e CDN de instalação retornou 403.
+
+O gate amplo 53010020181 encontrou dois problemas anteriores: checkout sem experiencias/atlas_r7.json e tentativa de iniciar motor de receitas opcional sem opt-in (HTTP 503). Esta revisão acrescenta a pasta ao checkout e exige verificar a recusa real do worker desativado em QA de fonte, sem alegar microteste. Teste instalado/congelado ou opt-in explícito permanece estrito. CI ampla deve ser revalidada antes de homologação.
