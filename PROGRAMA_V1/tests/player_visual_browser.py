@@ -105,6 +105,8 @@ with sync_playwright() as pw:
     a_snow=Image.open(out/'neve-anterior.png').convert('RGB');b_snow=Image.open(out/'neve-cinema.png').convert('RGB')
     assert a_snow.size==b_snow.size
     snow_fraction=sum(1 for px in ImageChops.difference(a_snow,b_snow).getdata() if max(px)>12)/(a_snow.width*a_snow.height)
+    for label,img in [('anterior',a_snow),('novo',b_snow)]:
+        w,hpx=img.size;img.crop((int(.29*w),int(.64*hpx),int(.54*w),int(.95*hpx))).save(out/f'neve-detalhe-{label}.png')
     assert snow_fraction>.008,snow_fraction
     snow_preservation=preservation(a_snow,b_snow)
     assert .85<snow_preservation['luminance_ratio']<1.15,snow_preservation

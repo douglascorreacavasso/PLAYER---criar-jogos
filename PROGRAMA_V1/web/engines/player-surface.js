@@ -35,8 +35,10 @@ const PlayerSurface=(()=>{
     albedo=.70+.10*(n-.5)+.09*(q-.5)-.04*pit+.04*grain;
     r=.78+.12*aggregate;occlusion=1-.16*pit;tint=[1.04,1,.94];
    }else{
-    height=.56+.11*(n-.5)+.12*(q-.5)+.036*grain;
-    albedo=.86+.10*(n-.5)+.07*(q-.5)+.04*grain;r=.68+.2*q;occlusion=.88+.12*n;tint=[.96,1,1.03];
+    const crystal=clamp((noise(u,v,64,137)-.62)*3.5);const crust=clamp((n-.52)*3);
+    height=.56+.10*(n-.5)+.16*(q-.5)+.21*crystal+.05*grain;
+    albedo=.73+.13*(n-.5)+.10*(q-.5)+.08*grain+.14*crystal-.06*crust;
+    r=.75+.15*q-.31*crystal;occlusion=.90+.10*n;tint=[.96,1,1.03];
    }
    h[i]=height;
    for(let c=0;c<3;c++){color[j+c]=Math.round(clamp(albedo*tint[c])*255);rough[j+c]=Math.round(clamp(r,.2,.98)*255);ao[j+c]=Math.round(clamp(occlusion,.35,1)*255)}color[j+3]=rough[j+3]=ao[j+3]=255;
@@ -66,9 +68,9 @@ const PlayerSurface=(()=>{
    const sample=(x,y)=>base[4*(((y+side)%side)*side+(x+side)%side)]/255;
    for(let y=0;y<side;y++)for(let x=0;x<side;x++){
     const i=4*(y*side+x),j=4*((y>>1)*size+(x>>1));
-    for(let c=0;c<3;c++){const mod=1+clamp((f.color[j+c]/255-.70)*.26,-.10,.10);color[i+c]=Math.round(clamp((base[i+c]/255)*mod)*255)}color[i+3]=255;
+    for(let c=0;c<3;c++){const mod=kind==='snow'?1+clamp((f.color[j+c]/255-.75)*1.2,-.16,.16):1+clamp((f.color[j+c]/255-.70)*.26,-.10,.10);color[i+c]=Math.round(clamp((base[i+c]/255)*mod)*255)}color[i+3]=255;
     const dx=sample(x+1,y)-sample(x-1,y),dy=sample(x,y+1)-sample(x,y-1);
-    const nx=(f.normal[j]/127.5-1)*.52-dx*.24,ny=(f.normal[j+1]/127.5-1)*.52-dy*.24,nz=1/Math.hypot(nx,ny,1);
+    const blend=kind==='snow'?.90:.52,nx=(f.normal[j]/127.5-1)*blend-dx*.24,ny=(f.normal[j+1]/127.5-1)*blend-dy*.24,nz=1/Math.hypot(nx,ny,1);
     normal[i]=Math.round(127.5*(1+nx*nz));normal[i+1]=Math.round(127.5*(1+ny*nz));normal[i+2]=Math.round(127.5*(1+nz));normal[i+3]=255;
    }
   }
