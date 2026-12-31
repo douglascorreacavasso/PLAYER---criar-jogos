@@ -1,0 +1,8 @@
+'use strict';
+const assert=require('node:assert/strict'),D=require('../web/engines/pixel_doc.js');let n=0,negative=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++},ok=x=>{assert.ok(x);n++},bad=f=>{assert.throws(f);n++;negative++};
+let a=D.create(16);D.active(a)[0]='#112233';let b=D.layerAdd(a);D.active(b)[0]='#ff0000';D.active(b)[1]='#00ff00';eq(D.compose(b).slice(0,3),['#ff0000','#00ff00',null]);eq(D.compose(a).slice(0,3),['#112233',null,null]);b.layers[1].visible=false;eq(D.compose(b).slice(0,3),['#112233',null,null]);b.layers[1].visible=true;
+let c=D.frameAdd(b);D.active(c)[0]='#0000ff';eq(D.compose(c,0)[0],'#ff0000');eq(D.compose(c,1)[0],'#0000ff');let moved=D.frameMove(c,-1);eq(D.compose(moved,0)[0],'#0000ff');eq(D.compose(moved,1)[0],'#ff0000');eq(D.frameRemove(moved).frames.length,1);
+const s=D.sheet(c);eq([s.width,s.height,s.frames],[32,16,2]);eq([...s.rgba.slice(0,12)],[255,0,0,255,0,255,0,255,0,0,0,0]);eq([...s.rgba.slice(16*4,16*4+4)],[0,0,255,255]);eq(D.clone(JSON.parse(JSON.stringify(c))),c);
+const r=D.layerRemove(c);eq(r.layers.length,1);eq(D.compose(r)[0],'#112233');eq(D.create(16).frames[0][0][0],null);
+bad(()=>D.create(20));bad(()=>D.clone({...a,zoom:99}));bad(()=>D.clone({...a,schema:'wrong'}));bad(()=>D.clone({...a,frames:[[Array(256).fill('url(x)')]]}));bad(()=>D.clone({...a,layer:5}));bad(()=>D.layerRemove(a));bad(()=>D.frameRemove(a));bad(()=>D.frameMove(a,-1));bad(()=>D.clone({...a,extra:true}));let max=D.create(16);for(let i=1;i<8;i++)max=D.layerAdd(max);bad(()=>D.layerAdd(max));for(let i=1;i<16;i++)max=D.frameAdd(max);bad(()=>D.frameAdd(max));
+console.log(JSON.stringify({checks:n,negative,alphaExact:true,layerComposition:true,sheetWidth:s.width,sheetHeight:s.height,frameOrder:true,projectJSONExact:true}));

@@ -8,6 +8,7 @@ import sys
 import threading
 import time
 import urllib.request
+import urllib.error
 from pathlib import Path
 from player_version import TAG
 
@@ -72,12 +73,29 @@ def self_test(report):
         def recipe(route,obj):
             request=urllib.request.Request(url+"/api/player/recipe-graph/"+route,json.dumps(obj).encode(),{"Content-Type":"application/json","Origin":url})
             with urllib.request.urlopen(request,timeout=20) as response:return json.load(response)
-        recipe_status=recipe("status",{})
-        contract=recipe("template",{"family":"hay-world","variant":0})["contract"]
-        micro=recipe("run",{"contract":contract,"label":"player-installer-isolated","cold":True,"learn":False})["report"]
-        if not recipe_status["ok"] or micro["outcome"]!="PASSED_MICROTEST" or micro["nativeValidated"]:
-            raise RuntimeError("Bancada de receitas invalida")
-        result={"recipeGraph":{"status":recipe_status,"microtest":micro},"status":"PASS","version":TAG,"updateStatus":update_status,"frozen":bool(getattr(sys,"frozen",False)),"dataDir":os.environ["PLAYER_DATA_DIR"],"assets":files,"existingProject":existed,"projectRevision":saved["_rev"]}
+        # The source quality gate intentionally does not enable a platform-
+        # specific, opt-in recipe worker. Check its actual refusal rather
+        # than treating the absent Windows runtime as core HTTP failure.
+        # Frozen builds and explicitly enabled source QA remain strict.
+        if not getattr(sys,"frozen",False) and os.environ.get("PLAYER_RECIPE_GRAPH")!="1":
+            try:
+                recipe("status",{})
+            except urllib.error.HTTPError as e:
+                error=json.loads(e.read())
+                if e.code != 503 or error.get("erro") != "Candidato isolado desativado":
+                    raise
+                recipe_graph={"status":"ABSTAINED_DISABLED_SOURCE","httpStatus":503,
+                    "nativeValidated":False,"microtest":None}
+            else:
+                raise RuntimeError("Worker de receitas habilitado sem opt-in")
+        else:
+            recipe_status=recipe("status",{})
+            contract=recipe("template",{"family":"hay-world","variant":0})["contract"]
+            micro=recipe("run",{"contract":contract,"label":"player-installer-isolated","cold":True,"learn":False})["report"]
+            if not recipe_status["ok"] or micro["outcome"]!="PASSED_MICROTEST" or micro["nativeValidated"]:
+                raise RuntimeError("Bancada de receitas invalida")
+            recipe_graph={"status":recipe_status,"microtest":micro}
+        result={"recipeGraph":recipe_graph,"status":"PASS","version":TAG,"updateStatus":update_status,"frozen":bool(getattr(sys,"frozen",False)),"dataDir":os.environ["PLAYER_DATA_DIR"],"assets":files,"existingProject":existed,"projectRevision":saved["_rev"]}
         Path(report).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     finally:stop_server(http,thread)
 
@@ -99,8 +117,30 @@ def serve_test(report):
 
 def principal():
     if len(sys.argv)==3 and sys.argv[1]=="--serve-test":return serve_test(sys.argv[2])
-    if len(sys.argv)==3 and sys.argv[1]=="--self-test":
-        self_test(sys.argv[2]);return 0
+    if len(sys.argv)>=2 and sys.argv[1]=="--self-test":
+        # Invalid QA invocations must not fall through to a GUI. Frozen
+        # windowed builds must return an error, not an invisible dialog.
+        if len(sys.argv)!=3 or not os.environ.get("PLAYER_DATA_DIR"):
+            return 2
+        try:
+            self_test(sys.argv[2])
+            return 0
+        except Exception as exc:
+            failure={"status":"FAIL","version":TAG,"frozen":bool(getattr(sys,"frozen",False)),
+                     "errorType":type(exc).__name__,"error":str(exc)[:1000]}
+            if isinstance(exc,urllib.error.HTTPError):
+                try:
+                    failure["httpStatus"]=exc.code
+                    failure["httpError"]=exc.read(2048).decode("utf-8","replace")
+                except Exception:
+                    pass
+            try:
+                Path(sys.argv[2]).write_text(json.dumps(failure,ensure_ascii=False,indent=2),encoding="utf-8")
+            except Exception:
+                pass
+            if sys.stderr is not None:
+                print(json.dumps(failure,ensure_ascii=True),file=sys.stderr)
+            return 1
     http,thread,url=start_server()
     try:
         try:

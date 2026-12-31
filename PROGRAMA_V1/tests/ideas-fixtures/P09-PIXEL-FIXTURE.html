@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>PLAYER Pixel fixture</title><style>body{margin:16px;font:14px system-ui;background:#101823;color:#dce9f6}button,input,select{margin:3px;padding:6px;background:#172b39;color:#e4f3fb;border:1px solid #527688;border-radius:5px}.tres{display:grid;grid-template-columns:220px 1fr 220px;gap:10px}.cartao{padding:10px;background:#182231;border:1px solid #315565;border-radius:8px}.linha{display:flex;flex-wrap:wrap;gap:4px}.ferr.on,.on{border-color:#8effdf}.pcor{width:26px;height:26px}.paleta{display:flex;flex-wrap:wrap}.xadrez{background:repeating-conic-gradient(#27323e 0% 25%,#364656 0% 50%) 0 0/20px 20px;image-rendering:pixelated}.quadro{max-width:512px;width:100%;height:auto}.mini-q{width:48px;height:48px}#proof{white-space:pre-wrap;background:#203b35;padding:8px}.ferramentas label{display:block}.cab h2{color:#82e8e0}</style></head><body><h1>PLAYER · Pixel art fixture próprio</h1><pre id="proof">running</pre><main id="mesa-pixel"></main>
+<script src="engines/pixel_doc.js"></script><script src="gif.js"></script><script src="imagem.js"></script><script>
+function h(tag,attrs,...kids){const el=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null)continue;if(k==='style')Object.assign(el.style,v);else if(k.startsWith('on'))el[k]=v;else if(k==='checked')el.checked=!!v;else if(k==='value')el.value=v;else el.setAttribute(k,v)}for(const n of kids.flat(Infinity))if(n!=null)el.append(n);return el}
+let mesa,changes=0,confirmAnswer=true;const outputs={};const A={id:'a',dimensao:'pixel'},B={id:'b',dimensao:'pixel'};window.confirm=()=>confirmAnswer;
+window.App={p:A,h,$:s=>document.querySelector(s),$$:s=>[...document.querySelectorAll(s)],toast:()=>{},mesa:(id,def)=>{if(id==='pixel')mesa=def},config:{pixelTamanho:16,pixelCasca:false,pixelGrade:true,gifEscala:1,desfazerMax:8},mudou:()=>changes++,garantirProjeto:()=>App.p,Bau:{adicionar:()=>{}},salvarArquivo:async(n,c)=>{outputs[n]=c},Historico(max){let a=[],b=[];return{guardar(v){a.push(JSON.stringify(v));if(a.length>(max||8))a.shift();b=[]},desfazer(v){if(!a.length)return null;b.push(JSON.stringify(v));return JSON.parse(a.pop())},refazer(v){if(!b.length)return null;a.push(JSON.stringify(v));return JSON.parse(b.pop())}}}};
+</script><script src="mesas_editar.js"></script><script>
+(async()=>{let checks=0;const ok=(v,m)=>{if(!v)throw Error(m);checks++},$=s=>document.querySelector(s),button=txt=>[...document.querySelectorAll('button')].find(b=>b.textContent===txt);
+try{
+ mesa.montar($('#mesa-pixel'));mesa.abrir(A);const cv=$('#px-canvas');cv.setPointerCapture=()=>{};
+ function paint(x,y,c){$('#px-cor').value=c;const r=cv.getBoundingClientRect(),n=Number($('#px-tam').value),o={clientX:r.left+(x+.5)*r.width/n,clientY:r.top+(y+.5)*r.height/n,pointerId:1,bubbles:true};cv.dispatchEvent(new PointerEvent('pointerdown',o));cv.dispatchEvent(new PointerEvent('pointerup',o))}
+ // Original synthetic robot, base shape independent of external assets.
+ for(let y=4;y<=11;y++)for(let x=3;x<=12;x++)paint(x,y,'#368b9c');
+ for(let y=6;y<=14;y++)for(let x=5;x<=10;x++)paint(x,y,'#368b9c');
+ paint(7,3,'#368b9c');paint(8,3,'#368b9c');paint(7,2,'#368b9c');paint(8,2,'#368b9c');
+ const baseline=JSON.stringify(A.pixelEditor);ok(A.pixelEditor.layers.length===1,'base layer');
+ button('+ camada').click();ok(A.pixelEditor.layers.length===2,'new layer');
+ paint(5,6,'#ffffe0');paint(6,6,'#ffffe0');paint(9,6,'#ffffe0');paint(10,6,'#ffffe0');paint(7,9,'#d1b1ee');paint(8,9,'#d1b1ee');
+ const composed=PlayerPixelDoc.compose(A.pixelEditor);ok(composed[6*16+5]==='#ffffe0','overlay');
+ const layerState=JSON.stringify(A.pixelEditor);const hide=[...$('#px-camadas').querySelectorAll('button')].filter(b=>b.textContent==='Ocultar').at(-1);hide.click();ok(PlayerPixelDoc.compose(A.pixelEditor)[6*16+5]==='#368b9c','hide');
+ $('#px-desfazer').click();ok(JSON.stringify(A.pixelEditor)===layerState,'undo visibility exact');$('#px-refazer').click();ok(!A.pixelEditor.layers[1].visible,'redo');$('#px-desfazer').click();
+ $('#px-novo-q').click();paint(5,6,'#d1b1ee');ok(A.pixelEditor.frames.length===2&&PlayerPixelDoc.compose(A.pixelEditor,0)[6*16+5]==='#ffffe0'&&PlayerPixelDoc.compose(A.pixelEditor,1)[6*16+5]==='#d1b1ee','frames independent');
+ button('Mover ←').click();ok(PlayerPixelDoc.compose(A.pixelEditor,0)[6*16+5]==='#d1b1ee','frame ordering');button('Mover →').click();
+ $('#px-zoom').value=12;$('#px-zoom').dispatchEvent(new Event('change'));ok(cv.width===192,'integer zoom');
+ await $('#px-doc').onclick();const json=Object.entries(outputs).find(([n])=>n.endsWith('.json'))[1];ok(JSON.stringify(JSON.parse(json))===JSON.stringify(A.pixelEditor),'editable export exact');
+ await $('#px-sheet').onclick();const bytes=Object.entries(outputs).find(([n])=>n.endsWith('.png'))[1];ok(bytes instanceof Uint8Array,'PNG bytes');const im=await createImageBitmap(new Blob([bytes],{type:'image/png'})),out=Img.novo(im.width,im.height);out.getContext('2d').drawImage(im,0,0);const pixel=out.getContext('2d').getImageData(0,0,im.width,im.height).data;
+ ok(im.width===32&&im.height===16,'sheet dimensions');ok(pixel[3]===0&&pixel[((6*32+5)*4)+3]===255,'transparency');
+ $('#px-usar').click();ok(A.sprites.jogador.quadros.parado.length===2&&A.sprites.jogador.quadros.parado[0].startsWith('data:image/png;base64,'),'native game link');const old=JSON.stringify(A.sprites);confirmAnswer=false;$('#px-usar').click();ok(JSON.stringify(A.sprites)===old,'replacement declined');confirmAnswer=true;
+ const save=JSON.stringify(A.pixelEditor);mesa.fechar();App.p=B;mesa.aoTrocarProjeto(B);mesa.abrir(B);ok(!B.pixelEditor,'new project no implicit write');paint(0,0,'#123456');ok(B.pixelEditor.layers.length===1&&B.pixelEditor.frames.length===1,'project isolated');ok(JSON.stringify(A.pixelEditor)===save,'A unchanged');mesa.fechar();App.p=A;mesa.aoTrocarProjeto(A);mesa.abrir(A);ok(JSON.stringify(A.pixelEditor)===save,'reopen A exact');mesa.fechar();
+ document.getElementById('proof').textContent=JSON.stringify({ok:true,checks,realCanvas:true,actualMesaHandlers:true,layers:A.pixelEditor.layers.length,frames:A.pixelEditor.frames.length,alphaTransparent:true,sheet:[im.width,im.height],editPersistence:true,gameLink:true,zoom:cv.width,fixtureOnly:true});
+ document.title='PASS P09 fixture';
+}catch(e){document.getElementById('proof').textContent=JSON.stringify({ok:false,checks,error:e.message});document.title='FAIL P09 fixture';}
+})();
+</script></body></html>

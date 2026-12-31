@@ -48,7 +48,8 @@
   App.provarFase = provarFase; App.roboPara = roboPara;
 
   // ================================================================== MESA PIXEL
-  let px = null;
+  let px = null, pxTimer = null, pxEpoch=0;
+  const D=window.PlayerPixelDoc;
   App.mesa('pixel', {
     nome: 'Mesa Pixel', icone: '🟪', grupo: 'Construir', dica: 'Desenhe bonecos, inimigos, itens e blocos em pixel, quadro a quadro, com prévia animada.', precisaProjeto: true,
     montar(box) {
@@ -63,32 +64,41 @@
             h('label', { class: 'chk' }, h('input', { type: 'checkbox', id: 'px-casca', checked: App.config.pixelCasca ? true : null, onchange: desenharPx, dica: 'Casca|Mostra o quadro anterior clarinho por baixo.' }), ' casca do quadro anterior'),
             h('label', { class: 'chk' }, h('input', { type: 'checkbox', id: 'px-grade', checked: App.config.pixelGrade ? true : null, onchange: desenharPx, dica: 'Grade|Linhas entre os pixels.' }), ' grade'),
             h('div', { class: 'linha' }, h('button', { class: 'bt', id: 'px-desfazer', dica: 'Desfazer|Ctrl+Z', onclick: () => desfazerPx() }, '↶'), h('button', { class: 'bt', id: 'px-refazer', dica: 'Refazer|Ctrl+Y', onclick: () => refazerPx() }, '↷'),
-              h('button', { class: 'bt', id: 'px-espelhar', dica: 'Virar|Espelha o quadro na horizontal.', onclick: () => { guardarPx(); const q = qAtual(); for (let y = 0; y < px.n; y++) q.splice(y * px.n, px.n, ...q.slice(y * px.n, (y + 1) * px.n).reverse()); desenharPx(); } }, '⇋'),
-              h('button', { class: 'bt', id: 'px-limpar', dica: 'Limpar quadro|Apaga o quadro atual.', onclick: () => { guardarPx(); px.quadros[px.q] = Array(px.n * px.n).fill(null); desenharPx(); } }, '🗑'))),
+              h('button', { class: 'bt', id: 'px-espelhar', dica: 'Virar|Espelha o quadro na horizontal.', onclick: () => { guardarPx(); const q = qAtual(); for (let y = 0; y < px.n; y++) q.splice(y * px.n, px.n, ...q.slice(y * px.n, (y + 1) * px.n).reverse()); persistPx(); desenharPx(); } }, '⇋'),
+              h('button', { class: 'bt', id: 'px-limpar', dica: 'Limpar quadro|Apaga o quadro atual.', onclick: () => { guardarPx(); px.doc.frames[px.q][px.doc.layer] = Array(px.n * px.n).fill(null); persistPx(); desenharPx(); } }, '🗑'))),
           h('div', { class: 'cartao centro' }, h('canvas', { id: 'px-canvas', width: 512, height: 512, class: 'quadro xadrez', dica: 'Prancheta de pixels|Clique e arraste para desenhar.' }),
-            h('div', { class: 'linha', id: 'px-quadros' })),
+            h('div', { class: 'linha', id: 'px-quadros' }),h('div',{class:'linha',id:'px-camadas'}),h('label',{},'Zoom pixel ',h('input',{id:'px-zoom',type:'range',min:4,max:16,value:8,onchange:e=>{guardarPx();px.doc.zoom=+e.target.value;persistPx();desenharPx();}}))),
           h('div', { class: 'cartao' }, h('h4', {}, 'Prévia'), h('canvas', { id: 'px-previa', width: 128, height: 128, class: 'xadrez', dica: 'Prévia|O desenho animado no tamanho de verdade (ampliado).' }),
-            h('label', {}, 'Quadros por segundo ', h('input', { type: 'range', min: 1, max: 16, value: 6, id: 'px-fps' })),
+            h('label', {}, 'Quadros por segundo ', h('input', { type: 'range', min: 1, max: 16, value: 6, id: 'px-fps', onchange:e=>{guardarPx();px.doc.fps=+e.target.value;persistPx();} })),
             h('label', {}, 'Usar como ', h('select', { id: 'px-uso', dica: 'Destino|Qual peça do jogo este desenho substitui.' }, ...[['jogador:parado', 'Herói parado'], ['jogador:andar', 'Herói andando'], ['jogador:pulo', 'Herói pulando'], ['jogador:agachar', 'Herói agachado'], ['inimigo:andar', 'Inimigo'], ['tile:#', 'Bloco do chão (só cor)'], ['tile:o', 'Moeda (só cor)']].map(([v, r]) => h('option', { value: v }, r)))),
             h('button', { class: 'bt forte', id: 'px-usar', dica: 'Usar no jogo|Coloca este desenho no jogo aberto.', onclick: usarPx }, 'Usar no jogo'),
             h('button', { class: 'bt', id: 'px-gif', dica: 'Salvar GIF|Grava a animação como GIF na pasta SAIDA.', onclick: gifPx }, '💾 GIF'),
-            h('button', { class: 'bt', id: 'px-bau', dica: 'Guardar no baú|Guarda o desenho como item “Visual” no baú.', onclick: () => App.Bau.adicionar({ tipo: 'Visual', nome: 'Desenho pixel ' + px.n + 'px', descricao: px.quadros.length + ' quadros', dados: { pixel: px.quadros.map(q => quadroUrl(q)) } }) }, '🧰 Baú'),
-            h('label', { class: 'bt', dica: 'Importar imagem|Abre uma imagem e já pixeliza neste tamanho.' }, '📂 Importar imagem', h('input', { type: 'file', accept: 'image/*', hidden: true, id: 'px-importar', onchange: importarPx })))));
+            h('button', { class: 'bt', id: 'px-bau', dica: 'Guardar no baú|Guarda o desenho como item “Visual” no baú.', onclick: () => App.Bau.adicionar({ tipo: 'Visual', nome: 'Desenho pixel ' + px.n + 'px', descricao: px.doc.frames.length + ' quadros', dados: { pixel: px.doc.frames.map((_,i) => quadroUrl(D.compose(px.doc,i))),editavel:D.clone(px.doc) } }) }, '🧰 Baú'),
+            h('button',{class:'bt',id:'px-sheet',onclick:exportSheetPx},'Spritesheet PNG'),h('label',{class:'bt'},'Abrir spritesheet plano PNG',h('input',{type:'file',accept:'image/png',hidden:true,id:'px-sheet-import',onchange:importSheetPx})),h('button',{class:'bt',id:'px-doc',onclick:exportDocPx},'Projeto editável JSON'),h('label',{class:'bt'},'Abrir projeto pixel',h('input',{type:'file',accept:'.json',hidden:true,id:'px-doc-import',onchange:importDocPx})),h('label', { class: 'bt', dica: 'Importar imagem|Abre uma imagem e já pixeliza neste tamanho.' }, '📂 Importar imagem', h('input', { type: 'file', accept: 'image/*', hidden: true, id: 'px-importar', onchange: importarPx })))));
       const cv = $('#px-canvas'); let des = false, ini = null;
       const cel = e => { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * px.n), Math.floor((e.clientY - r.top) / r.height * px.n)]; };
-      cv.addEventListener('pointerdown', e => { des = true; guardarPx(); ini = cel(e); aplicar(ini, ini, true); cv.setPointerCapture(e.pointerId); });
-      cv.addEventListener('pointermove', e => { if (des && ['lapis', 'borracha', 'espelho'].includes(px.ferr)) { const c = cel(e); aplicar(c, c, false); } });
-      cv.addEventListener('pointerup', e => { if (des && ['linha', 'ret'].includes(px.ferr)) aplicar(ini, cel(e), true); des = false; });
+      cv.addEventListener('pointerdown', e => { if(!px||px.owner!==App.p||!px.doc.layers[px.doc.layer].visible)return;des = true; guardarPx(); ini = cel(e); aplicar(ini, ini, true); cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener('pointermove', e => { if (des && px&&px.owner===App.p && ['lapis', 'borracha', 'espelho'].includes(px.ferr)) { const c = cel(e); aplicar(c, c, false); } });
+      cv.addEventListener('pointerup', e => { if (des && px&&px.owner===App.p && ['linha', 'ret'].includes(px.ferr)) aplicar(ini, cel(e), true); if(des&&px&&px.owner===App.p)persistPx();des = false; });
+      cv.addEventListener('pointercancel',()=>{if(des&&px&&px.owner===App.p)persistPx();des=false;});
       box.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'z') desfazerPx(); if (e.ctrlKey && e.key === 'y') refazerPx(); });
-      novoDesenho(App.config.pixelTamanho || 32);
-      setInterval(animarPrevia, 60);
+      abrirPx(App.p);
     },
+    abrir(p){pxEpoch++;abrirPx(p);if(!pxTimer)pxTimer=setInterval(animarPrevia,60);},
+    fechar(){pxEpoch++;if(pxTimer){clearInterval(pxTimer);pxTimer=null;}},
+    aoTrocarProjeto(){pxEpoch++;px=null;},
   });
-  function novoDesenho(n) { px = Object.assign(px || {}, { n, quadros: [Array(n * n).fill(null)], q: 0, ferr: (px && px.ferr) || 'lapis', hist: App.Historico(), t0: performance.now() }); desenharQuadros(); desenharPx(); }
-  const qAtual = () => px.quadros[px.q];
-  function guardarPx() { px.hist.guardar({ quadros: px.quadros, q: px.q }); }
-  function desfazerPx() { const v = px.hist.desfazer({ quadros: px.quadros, q: px.q }); if (v) { px.quadros = v.quadros; px.q = Math.min(v.q, v.quadros.length - 1); desenharQuadros(); desenharPx(); } }
-  function refazerPx() { const v = px.hist.refazer({ quadros: px.quadros, q: px.q }); if (v) { px.quadros = v.quadros; px.q = v.q; desenharQuadros(); desenharPx(); } }
+  function statePx(doc,owner,hist=App.Historico(8)){return {doc,owner,hist,ferr:'lapis',t0:performance.now(),get n(){return this.doc.n},get q(){return this.doc.frame},set q(v){this.doc.frame=v}};}
+  function abrirPx(p){if(!p)return;if(!px||px.owner!==p){const d=p.pixelEditor?D.clone(p.pixelEditor):D.create(D.SIZES.includes(App.config.pixelTamanho)?App.config.pixelTamanho:32);px=statePx(d,p);}syncPx();}
+  function syncPx(){if(!px||!$('#px-canvas'))return;$('#px-tam').value=px.n;$('#px-fps').value=px.doc.fps;$('#px-zoom').value=px.doc.zoom;desenharCamadas();desenharQuadros();desenharPx();}
+  function persistPx(){if(!px||px.owner!==App.p)throw Error('Projeto mudou; nenhuma escrita');px.owner.pixelEditor=D.clone(px.doc);App.mudou();}
+  function novoDesenho(n){if(!px)return;if(n===px.n)return;if(px.doc.frames.some(f=>f.some(l=>l.some(Boolean)))&&!confirm('Criar quadro vazio em outro tamanho? É possível desfazer.')){$('#px-tam').value=px.n;return;}guardarPx();px.doc=D.create(n);persistPx();syncPx();}
+  const qAtual=()=>D.active(px.doc);
+  function guardarPx(){px.hist.guardar(px.doc);}
+  function desfazerPx(){const v=px?.hist.desfazer(px.doc);if(v){px.doc=D.clone(v);persistPx();syncPx();}}
+  function refazerPx(){const v=px?.hist.refazer(px.doc);if(v){px.doc=D.clone(v);persistPx();syncPx();}}
+  function changeDoc(fn){try{const next=fn(px.doc);guardarPx();px.doc=next;persistPx();syncPx();}catch(e){toast(e.message,'erro');}}
+  function desenharCamadas(){const box=$('#px-camadas');if(!box||!px)return;box.replaceChildren(h('span',{},'Camadas: '),...px.doc.layers.map((l,i)=>h('span',{},h('button',{class:'bt'+(i===px.doc.layer?' on':''),onclick:()=>{px.doc.layer=i;persistPx();desenharCamadas();}},l.name),h('button',{class:'bt',onclick:()=>changeDoc(d=>{const x=D.clone(d);x.layers[i].visible=!x.layers[i].visible;return x;})},l.visible?'Ocultar':'Mostrar'))),h('button',{class:'bt',onclick:()=>changeDoc(D.layerAdd)},'+ camada'),h('button',{class:'bt',onclick:()=>changeDoc(D.layerRemove)},'- camada'));}
   function aplicar(a, b, primeiro) {
     const n = px.n, q = qAtual(), cor = $('#px-cor').value, ok = (x, y) => x >= 0 && y >= 0 && x < n && y < n;
     const por = (x, y, c) => { if (ok(x, y)) q[y * n + x] = c; };
@@ -103,10 +113,10 @@
     desenharPx();
   }
   function desenharPx() {
-    const cv = $('#px-canvas'); if (!cv || !px) return; const cx = cv.getContext('2d'), n = px.n, c = cv.width / n;
+    const cv = $('#px-canvas'); if (!cv || !px) return; const n=px.n, size=n*px.doc.zoom;if(cv.width!==size||cv.height!==size){cv.width=size;cv.height=size;}cv.style.imageRendering='pixelated';const cx=cv.getContext('2d'),c=px.doc.zoom;
     cx.clearRect(0, 0, cv.width, cv.height);
-    if ($('#px-casca').checked && px.q > 0) { cx.globalAlpha = 0.25; desenharQ(cx, px.quadros[px.q - 1], c); cx.globalAlpha = 1; }
-    desenharQ(cx, qAtual(), c);
+    if ($('#px-casca').checked && px.q > 0) { cx.globalAlpha = 0.25; desenharQ(cx,D.compose(px.doc,px.q-1),c); cx.globalAlpha = 1; }
+    desenharQ(cx,D.compose(px.doc),c);
     if ($('#px-grade').checked) { cx.strokeStyle = 'rgba(120,170,230,.18)'; cx.lineWidth = 1; for (let i = 0; i <= n; i++) { cx.beginPath(); cx.moveTo(i * c + .5, 0); cx.lineTo(i * c + .5, cv.height); cx.moveTo(0, i * c + .5); cx.lineTo(cv.width, i * c + .5); cx.stroke(); } }
     desenharQuadros(true);
   }
@@ -115,28 +125,45 @@
   const quadroUrl = q => quadroCanvas(q).toDataURL();
   function desenharQuadros(soMini) {
     const box = $('#px-quadros'); if (!box) return;
-    if (soMini) { $$('#px-quadros canvas').forEach((c, i) => { const cx = c.getContext('2d'); cx.clearRect(0, 0, c.width, c.height); cx.imageSmoothingEnabled = false; if (px.quadros[i]) cx.drawImage(quadroCanvas(px.quadros[i]), 0, 0, c.width, c.height); }); return; }
+    if (soMini) { $$('#px-quadros canvas').forEach((c, i) => { const cx = c.getContext('2d'); cx.clearRect(0, 0, c.width, c.height); cx.imageSmoothingEnabled = false; if (px.doc.frames[i]) cx.drawImage(quadroCanvas(D.compose(px.doc,i)), 0, 0, c.width, c.height); }); return; }
     box.innerHTML = '';
-    px.quadros.forEach((q, i) => box.append(h('canvas', { width: 48, height: 48, class: 'mini-q xadrez' + (i === px.q ? ' on' : ''), dica: 'Quadro ' + (i + 1) + '|Clique para editar este quadro.', onclick: () => { px.q = i; desenharQuadros(); desenharPx(); } })));
-    box.append(h('button', { class: 'bt', id: 'px-novo-q', dica: 'Novo quadro|Cria um quadro copiando o atual.', onclick: () => { guardarPx(); px.quadros.splice(px.q + 1, 0, qAtual().slice()); px.q++; desenharQuadros(); desenharPx(); } }, '＋ quadro'),
-      h('button', { class: 'bt', id: 'px-apaga-q', dica: 'Apagar quadro|Tira o quadro atual da animação.', onclick: () => { if (px.quadros.length < 2) return; guardarPx(); px.quadros.splice(px.q, 1); px.q = Math.max(0, px.q - 1); desenharQuadros(); desenharPx(); } }, '－ quadro'));
+    px.doc.frames.forEach((q, i) => box.append(h('canvas', { width: 48, height: 48, class: 'mini-q xadrez' + (i === px.q ? ' on' : ''), dica: 'Quadro ' + (i + 1) + '|Clique para editar este quadro.', onclick: () => { px.q = i; persistPx();desenharQuadros(); desenharPx(); } })));
+    box.append(h('button',{class:'bt',id:'px-novo-q',onclick:()=>changeDoc(D.frameAdd)},'+ quadro'),h('button',{class:'bt',id:'px-apaga-q',onclick:()=>changeDoc(D.frameRemove)},'- quadro'),h('button',{class:'bt',onclick:()=>changeDoc(d=>D.frameMove(d,-1))},'Mover ←'),h('button',{class:'bt',onclick:()=>changeDoc(d=>D.frameMove(d,1))},'Mover →'));
     desenharQuadros(true);
   }
-  function animarPrevia() { const cv = $('#px-previa'); if (!cv || !px || $('#mesa-pixel').hidden) return; const i = Math.floor((performance.now() - px.t0) / 1000 * +$('#px-fps').value) % px.quadros.length; const cx = cv.getContext('2d'); cx.clearRect(0, 0, cv.width, cv.height); cx.imageSmoothingEnabled = false; cx.drawImage(quadroCanvas(px.quadros[i]), 0, 0, cv.width, cv.height); }
+  function animarPrevia() { const cv = $('#px-previa'); if (!cv || !px || $('#mesa-pixel').hidden) return; const i = Math.floor((performance.now() - px.t0) / 1000 * +$('#px-fps').value) % px.doc.frames.length; const cx = cv.getContext('2d'); cx.clearRect(0, 0, cv.width, cv.height); cx.imageSmoothingEnabled = false; cx.drawImage(quadroCanvas(D.compose(px.doc,i)), 0, 0, cv.width, cv.height); }
   async function importarPx(e) {
-    const f = e.target.files[0]; if (!f) return;
-    try { const c = await Img.carregar(f); const sem = Img.tirarFundo(Img.reduzir(c, 900), App.config.fundoTolerancia).canvas; const p = Img.pixelizar(sem, px.n, 12, false); guardarPx(); const q = Array(px.n * px.n).fill(null); const d = p.getContext('2d').getImageData(0, 0, p.width, p.height).data; const ox = Math.floor((px.n - p.width) / 2);
+    const f = e.target.files[0]; if (!f) return;const check=importGuardPx();
+    try { const c = await Img.carregar(f);check(); const sem = Img.tirarFundo(Img.reduzir(c, 900), App.config.fundoTolerancia).canvas; const p = Img.pixelizar(sem, px.n, 12, false); guardarPx(); const q = Array(px.n * px.n).fill(null); const d = p.getContext('2d').getImageData(0, 0, p.width, p.height).data; const ox = Math.floor((px.n - p.width) / 2);
       for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) { const i = (y * p.width + x) * 4; if (d[i + 3] > 0 && x + ox >= 0 && x + ox < px.n) q[y * px.n + x + ox] = '#' + [d[i], d[i + 1], d[i + 2]].map(v => v.toString(16).padStart(2, '0')).join(''); }
-      px.quadros[px.q] = q; desenharPx(); toast('Imagem pixelizada no quadro ' + (px.q + 1) + '.'); } catch (er) { toast(er.message, 'erro'); }
+      px.doc.frames[px.q][px.doc.layer]=q;persistPx();desenharPx(); toast('Imagem pixelizada no quadro ' + (px.q + 1) + '.'); } catch (er) { toast(er.message, 'erro'); }
     e.target.value = '';
   }
   function usarPx() {
-    const p = App.garantirProjeto(); const [quem, pose] = $('#px-uso').value.split(':');
-    if (quem === 'tile') { const cont = {}; for (const c of qAtual()) if (c) cont[c] = (cont[c] || 0) + 1; const cor = Object.entries(cont).sort((a, b) => b[1] - a[1])[0]; if (!cor) return toast('O quadro está vazio.', 'aviso'); p.cores = p.cores || {}; p.cores[pose] = cor[0]; }
-    else { p.sprites = p.sprites || {}; p.sprites[quem] = p.sprites[quem] || { quadros: {} }; p.sprites[quem].quadros[pose] = px.quadros.map(quadroUrl); if (quem === 'jogador' && !p.sprites.jogador.quadros.parado) p.sprites.jogador.quadros.parado = [quadroUrl(px.quadros[0])]; }
+    const p=App.garantirProjeto();if(!px||px.owner!==p||p.dimensao==='3d'||p.genero==='3d')return toast('Selecione projeto 2D atual.','aviso');const [quem, pose] = $('#px-uso').value.split(':');
+    if (quem === 'tile') { const cont = {}; for (const c of D.compose(px.doc)) if (c) cont[c] = (cont[c] || 0) + 1; const cor = Object.entries(cont).sort((a, b) => b[1] - a[1])[0]; if (!cor) return toast('O quadro está vazio.', 'aviso'); p.cores = p.cores || {}; p.cores[pose] = cor[0]; }
+    else { p.sprites = p.sprites || {}; p.sprites[quem] = p.sprites[quem] || { quadros: {} }; if(p.sprites[quem].quadros[pose]?.length&&!confirm('Substituir a pose existente por esta sequência?'))return;p.sprites[quem].quadros[pose]=px.doc.frames.map((_,i)=>quadroUrl(D.compose(px.doc,i))); if (quem === 'jogador' && !p.sprites.jogador.quadros.parado) p.sprites.jogador.quadros.parado = [quadroUrl(D.compose(px.doc,0))]; }
     p.dimensao = p.dimensao === '3d' ? '3d' : 'pixel'; App.mudou(); toast('Desenho colocado no jogo. Aperte F5 para ver.');
   }
-  async function gifPx() { const bytes = Img.paraGif(px.quadros.map(quadroCanvas), 1000 / +$('#px-fps').value, App.config.gifEscala); await App.salvarArquivo('gifs/pixel_' + Date.now() + '.gif', bytes); }
+  async function exportDocPx(){try{await App.salvarArquivo('pixel/pixel_'+Date.now()+'.json',JSON.stringify(D.clone(px.doc),null,2));}catch(e){toast(e.message,'erro');}}
+  async function exportSheetPx(){try{const f=D.sheet(px.doc),cv=Img.novo(f.width,f.height),cx=cv.getContext('2d');cx.putImageData(new ImageData(f.rgba,f.width,f.height),0,0);const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/png'));if(!blob)throw Error('Falha PNG');await App.salvarArquivo('pixel/spritesheet_'+Date.now()+'.png',new Uint8Array(await blob.arrayBuffer()));}catch(e){toast(e.message,'erro');}}
+  function importGuardPx(){const owner=px?.owner,state=px,epoch=pxEpoch,snapshot=JSON.stringify(px?.doc);return ()=>{if(!px||px!==state||px.owner!==owner||App.p!==owner||pxEpoch!==epoch||JSON.stringify(px.doc)!==snapshot)throw Error('Projeto ou desenho mudou durante importação');};}
+  async function importSheetPx(e){const f=e.target.files[0];if(!f)return;try{
+    const check=importGuardPx(),n=px.n,fps=px.doc.fps;
+    if(f.type!=='image/png'||f.size<33||f.size>2*1024*1024)throw Error('PNG limitado a 2 MB');
+    const head=new Uint8Array(await f.arrayBuffer()),dv=new DataView(head.buffer);
+    if([137,80,78,71,13,10,26,10].some((v,i)=>head[i]!==v)||dv.getUint32(8)!==13||String.fromCharCode(...head.slice(12,16))!=='IHDR')throw Error('Cabeçalho PNG inválido');
+    const w=dv.getUint32(16),h=dv.getUint32(20);if(h!==n||w<n||w%n||w/n>D.MAX_FRAMES)throw Error('Spritesheet: largura múltipla do tamanho atual, altura igual ao tamanho atual');
+    let offset=8,ended=false,idat=false,chunks=0;
+    while(offset+12<=head.length&&chunks++<4096){const size=dv.getUint32(offset),type=String.fromCharCode(...head.slice(offset+4,offset+8)),next=offset+12+size;if(next>head.length)throw Error('PNG truncado');if(['acTL','fcTL','fdAT'].includes(type))throw Error('PNG animado não é spritesheet estático');if(type==='IDAT')idat=true;if(type==='IEND'){if(size!==0||next!==head.length)throw Error('final PNG inválido');ended=true;break;}offset=next;}
+    if(!ended||!idat)throw Error('PNG incompleto');
+    const im=await createImageBitmap(f);
+    let next;try{if(im.width!==w||im.height!==h)throw Error('PNG divergente do cabeçalho');const cv=Img.novo(w,h),ctx=cv.getContext('2d');ctx.drawImage(im,0,0);next=D.fromSheet(w,h,ctx.getImageData(0,0,w,h).data,n,fps);}finally{im.close();}
+    check();if(!confirm('Abrir spritesheet em '+(w/n)+' quadros planos, mantendo FPS atual? As camadas originais não podem ser reconstruídas. Desfazer disponível.'))return;
+    check();guardarPx();px.doc=next;persistPx();syncPx();toast('Spritesheet plano importado; camadas não reconstruídas.');
+  }catch(er){toast(er.message,'erro');}finally{e.target.value='';}}
+  async function importDocPx(e){const f=e.target.files[0],owner=px?.owner;if(!f)return;try{if(f.size>6*1024*1024)throw Error('Documento acima do limite');const check=importGuardPx(),doc=D.clone(JSON.parse(await f.text()));check();if(!confirm('Substituir desenho editável atual? Desfazer disponível.'))return;check();guardarPx();px.doc=doc;persistPx();syncPx();}catch(er){toast(er.message,'erro');}finally{e.target.value='';}}
+  async function gifPx() {try{const d=D.clone(px.doc),scale=App.config.gifEscala||1;if(!Number.isInteger(scale)||scale<1||scale>8)throw Error('Escala GIF fora de 1–8');const frames=d.frames.map((_,i)=>{const cv=quadroCanvas(D.compose(d,i)),out=scale===1?cv:Img.ampliar(cv,scale);return out.getContext('2d').getImageData(0,0,out.width,out.height)});const bytes=Gif.criar(frames,{atrasoMs:1000/d.fps,exactPalette:true});await App.salvarArquivo('gifs/pixel_'+Date.now()+'.gif',bytes);toast('GIF: paleta exata, transparência binária, atraso em centésimos de segundo.');}catch(e){toast(e.message,'erro');}}
 
   // ================================================================== MESA 2D (editor de fases)
   const PECAS = [['#', 'Chão'], ['B', 'Tijolo'], ['=', 'Plataforma fina'], ['^', 'Espinho'], ['W', 'Água'], ['o', 'Moeda'], ['H', 'Coração'], ['C', 'Chave'], ['D', 'Porta'], ['E', 'Inimigo'], ['V', 'Voador'], ['P', 'Início'], ['F', 'Chegada'], ['.', 'Borracha']];
