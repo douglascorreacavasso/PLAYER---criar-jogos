@@ -117,8 +117,30 @@ def serve_test(report):
 
 def principal():
     if len(sys.argv)==3 and sys.argv[1]=="--serve-test":return serve_test(sys.argv[2])
-    if len(sys.argv)==3 and sys.argv[1]=="--self-test":
-        self_test(sys.argv[2]);return 0
+    if len(sys.argv)>=2 and sys.argv[1]=="--self-test":
+        # Invalid QA invocations must not fall through to a GUI. Frozen
+        # windowed builds must return an error, not an invisible dialog.
+        if len(sys.argv)!=3 or not os.environ.get("PLAYER_DATA_DIR"):
+            return 2
+        try:
+            self_test(sys.argv[2])
+            return 0
+        except Exception as exc:
+            failure={"status":"FAIL","version":TAG,"frozen":bool(getattr(sys,"frozen",False)),
+                     "errorType":type(exc).__name__,"error":str(exc)[:1000]}
+            if isinstance(exc,urllib.error.HTTPError):
+                try:
+                    failure["httpStatus"]=exc.code
+                    failure["httpError"]=exc.read(2048).decode("utf-8","replace")
+                except Exception:
+                    pass
+            try:
+                Path(sys.argv[2]).write_text(json.dumps(failure,ensure_ascii=False,indent=2),encoding="utf-8")
+            except Exception:
+                pass
+            if sys.stderr is not None:
+                print(json.dumps(failure,ensure_ascii=True),file=sys.stderr)
+            return 1
     http,thread,url=start_server()
     try:
         try:

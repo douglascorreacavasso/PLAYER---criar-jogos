@@ -1,5 +1,5 @@
 """Real local HTTP process and data retention regression; frozen build tested in CI."""
-import json, os, subprocess, sys, tempfile, unittest
+import hashlib, json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,4 +27,26 @@ class DesktopTest(unittest.TestCase):
             result=subprocess.run([sys.executable,str(ROOT/"desktop.py"),"--self-test",str(Path(tmp)/"report.json")],env=env,capture_output=True,timeout=10)
             self.assertNotEqual(result.returncode,0)
             self.assertFalse((Path(tmp)/"report.json").exists())
+    def test_selftest_fail_closed_without_gui(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); invalid=root/"invalid-data";invalid.write_text("not directory",encoding="utf-8")
+            env={**os.environ,"PLAYER_DATA_DIR":str(invalid),"PLAYER_RECIPE_GRAPH":"0"}
+            report=root/"failure.json"
+            proc=subprocess.run([sys.executable,str(ROOT/"desktop.py"),"--self-test",str(report)],env=env,capture_output=True,timeout=10)
+            self.assertEqual(proc.returncode,1)
+            proof=json.loads(report.read_text(encoding="utf-8"))
+            self.assertEqual(proof["status"],"FAIL")
+            self.assertIn(proof["errorType"],("FileExistsError","NotADirectoryError"))
+            invalid_report=root/"malformed.json"
+            proc=subprocess.run([sys.executable,str(ROOT/"desktop.py"),"--self-test",str(invalid_report),"unexpected"],env=env,capture_output=True,timeout=10)
+            self.assertEqual(proc.returncode,2)
+            self.assertFalse(invalid_report.exists())
+    def test_recipe_source_pins_exact(self):
+        root=ROOT/"recipe_engine"
+        pins=json.loads((root/"source-pins.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(pins),12)
+        for name,digest in pins.items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256((root/name).read_bytes()).hexdigest(),digest)
+
 if __name__=="__main__":unittest.main()
