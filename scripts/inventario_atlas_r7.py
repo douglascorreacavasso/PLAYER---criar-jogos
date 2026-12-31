@@ -33,6 +33,9 @@ for i,names in enumerate(salvage,1):
 order=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.places.map(r=>v.modes.map(m=>r[0]+" · "+m))))',str(logic.with_name('order.js'))]))
 for i,names in enumerate(order,1):
     games[f'07.{i:02}']=names
+blades=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.zones.map((r,i)=>[v.id(i),v.modes.map(m=>r[0]+" · "+m)])))',str(logic.with_name('blades.js'))]))
+for ref,names in blades:
+    games[ref]=names
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

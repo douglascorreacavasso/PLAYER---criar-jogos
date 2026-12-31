@@ -4,6 +4,16 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Ferro e Bruma · 01.02 a 01.08 e 02.01 a 02.08
+
+Abra [ferro.html](PROGRAMA_V1/web/ferro.html) localmente em um navegador com WebGL. Um jogo original reúne sete duelos na abadia e oito encontros com escoltas na cidade. Cada encontro oferece Juramento, Ampulheta e Contraguarda. Os 45 modos compartilham regras, quatro classes e dois cenários. Os fundos são pinturas e a arena e os combatentes são 3D.
+
+Use WASD para andar, J para atacar, Espaço para esquivar e K para defender. Comece a guarda quando o anel do oponente ficar dourado. O aparo abre uma janela de 56 passos para iniciar um contra-ataque. Em Contraguarda só esse golpe causa dano. Na tela de toque, arraste Mover e use os botões. Esc pausa.
+
+[Duelo](evidencias/ferro/duelo.png) · [Cidade em tela horizontal](evidencias/ferro/cidade.png) · [Simulações](experiencias/ferro.json)
+
+Em PROGRAMA_V1, execute `node tests/blades.test.js --save`, `node tests/ferro_paridade.mjs` e `python tests/ferro_browser.py`. A paridade usa MOTRIZ_SRC ou o repositório vizinho MOTRIZ-R7. As simulações usam comandos com acesso ao instante do ataque. A dificuldade para jogadores humanos ainda precisa de avaliação.
+
 ## Nove Casas · fichas 07.01 a 07.09
 
 Abra [casas.html](PROGRAMA_V1/web/casas.html) em um navegador com WebGL. As nove arenas compartilham quatro classes e três modalidades. Cada partida tem três ondas. Recrute nas duas fileiras azuis, repita a compra na mesma casa para subir de nível e clique em Combater. A opção Sugestão repõe a formação inteira com uma das soluções verificadas pelo simulador.
@@ -90,7 +100,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 179 entradas de protótipo em 60 fichas, incluindo os 27 modos de Nove Casas. As outras 165 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 224 entradas de protótipo em 75 fichas, incluindo os 27 modos de Nove Casas. As outras 150 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

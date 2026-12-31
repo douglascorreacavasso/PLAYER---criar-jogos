@@ -61,7 +61,8 @@
     "player_vigia",
     "player_cronicas",
     "player_resgate",
-    "player_estandarte"
+    "player_estandarte",
+    "player_ferro"
   ],
   "nodes": [
     {
@@ -1127,6 +1128,22 @@
         "parity_cases": 720,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_ferro",
+      "type": "experiment",
+      "label": "Ferro e Bruma · Passada e Riposta",
+      "status": "partial",
+      "detail": "Usar distância para a passada e compensar a inclinação da bota. Testar o setor antes da defesa. Mostrar o corpo inteiro na captura em combate, com o painel de abertura recolhido. Após ampliar resistência, evitar novos ataques nos últimos 30 passos de preparação inimiga permitiu vencer 01.08. As 45 combinações tiveram vitória por comandos e perda por inatividade. Restam 150 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "encounters": 15,
+        "scenarios": 45,
+        "simulations": 90,
+        "parity_cases": 720,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2058,6 +2075,11 @@
     {
       "source": "player_resgate",
       "target": "player_estandarte",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_estandarte",
+      "target": "player_ferro",
       "relation": "playtest"
     }
   ]

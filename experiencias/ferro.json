@@ -1,0 +1,362 @@
+[
+  {
+    "ref": "01.02",
+    "modo": "Juramento",
+    "ticks": 266,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.02",
+    "modo": "Ampulheta",
+    "ticks": 266,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.02",
+    "modo": "Contraguarda",
+    "ticks": 512,
+    "vida": 100,
+    "aparos": 5,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.03",
+    "modo": "Juramento",
+    "ticks": 288,
+    "vida": 100,
+    "aparos": 3,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.03",
+    "modo": "Ampulheta",
+    "ticks": 288,
+    "vida": 100,
+    "aparos": 3,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.03",
+    "modo": "Contraguarda",
+    "ticks": 492,
+    "vida": 100,
+    "aparos": 5,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.04",
+    "modo": "Juramento",
+    "ticks": 289,
+    "vida": 100,
+    "aparos": 3,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.04",
+    "modo": "Ampulheta",
+    "ticks": 289,
+    "vida": 100,
+    "aparos": 3,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.04",
+    "modo": "Contraguarda",
+    "ticks": 482,
+    "vida": 100,
+    "aparos": 5,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.05",
+    "modo": "Juramento",
+    "ticks": 450,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.05",
+    "modo": "Ampulheta",
+    "ticks": 450,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.05",
+    "modo": "Contraguarda",
+    "ticks": 923,
+    "vida": 100,
+    "aparos": 8,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.06",
+    "modo": "Juramento",
+    "ticks": 402,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.06",
+    "modo": "Ampulheta",
+    "ticks": 402,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.06",
+    "modo": "Contraguarda",
+    "ticks": 771,
+    "vida": 100,
+    "aparos": 8,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.07",
+    "modo": "Juramento",
+    "ticks": 398,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.07",
+    "modo": "Ampulheta",
+    "ticks": 398,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.07",
+    "modo": "Contraguarda",
+    "ticks": 763,
+    "vida": 100,
+    "aparos": 8,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.08",
+    "modo": "Juramento",
+    "ticks": 462,
+    "vida": 100,
+    "aparos": 5,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.08",
+    "modo": "Ampulheta",
+    "ticks": 462,
+    "vida": 100,
+    "aparos": 5,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "01.08",
+    "modo": "Contraguarda",
+    "ticks": 851,
+    "vida": 100,
+    "aparos": 9,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.01",
+    "modo": "Juramento",
+    "ticks": 87,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.01",
+    "modo": "Ampulheta",
+    "ticks": 87,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.01",
+    "modo": "Contraguarda",
+    "ticks": 87,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.02",
+    "modo": "Juramento",
+    "ticks": 120,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.02",
+    "modo": "Ampulheta",
+    "ticks": 120,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.02",
+    "modo": "Contraguarda",
+    "ticks": 120,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.03",
+    "modo": "Juramento",
+    "ticks": 127,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.03",
+    "modo": "Ampulheta",
+    "ticks": 127,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.03",
+    "modo": "Contraguarda",
+    "ticks": 172,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.04",
+    "modo": "Juramento",
+    "ticks": 127,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.04",
+    "modo": "Ampulheta",
+    "ticks": 127,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.04",
+    "modo": "Contraguarda",
+    "ticks": 202,
+    "vida": 100,
+    "aparos": 3,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.05",
+    "modo": "Juramento",
+    "ticks": 120,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.05",
+    "modo": "Ampulheta",
+    "ticks": 120,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.05",
+    "modo": "Contraguarda",
+    "ticks": 158,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.06",
+    "modo": "Juramento",
+    "ticks": 196,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.06",
+    "modo": "Ampulheta",
+    "ticks": 196,
+    "vida": 100,
+    "aparos": 2,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.06",
+    "modo": "Contraguarda",
+    "ticks": 266,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.07",
+    "modo": "Juramento",
+    "ticks": 161,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.07",
+    "modo": "Ampulheta",
+    "ticks": 161,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.07",
+    "modo": "Contraguarda",
+    "ticks": 267,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.08",
+    "modo": "Juramento",
+    "ticks": 203,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.08",
+    "modo": "Ampulheta",
+    "ticks": 203,
+    "vida": 100,
+    "aparos": 1,
+    "inativo": "Derrota"
+  },
+  {
+    "ref": "02.08",
+    "modo": "Contraguarda",
+    "ticks": 304,
+    "vida": 100,
+    "aparos": 4,
+    "inativo": "Derrota"
+  }
+]

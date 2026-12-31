@@ -11,91 +11,151 @@
   "01.02": {
     "titulo": "Jogo não confirmado",
     "genero": "Soulslike",
-    "prototipos": [],
+    "prototipos": [
+      "O sino mudo · Juramento",
+      "O sino mudo · Ampulheta",
+      "O sino mudo · Contraguarda"
+    ],
     "aprovados": []
   },
   "01.03": {
     "titulo": "Jogo não confirmado",
     "genero": "Soulslike",
-    "prototipos": [],
+    "prototipos": [
+      "Dente de geada · Juramento",
+      "Dente de geada · Ampulheta",
+      "Dente de geada · Contraguarda"
+    ],
     "aprovados": []
   },
   "01.04": {
     "titulo": "Jogo não confirmado",
     "genero": "Soulslike",
-    "prototipos": [],
+    "prototipos": [
+      "Voto partido · Juramento",
+      "Voto partido · Ampulheta",
+      "Voto partido · Contraguarda"
+    ],
     "aprovados": []
   },
   "01.05": {
     "titulo": "Jogo não confirmado",
     "genero": "Soulslike",
-    "prototipos": [],
+    "prototipos": [
+      "O escrivão · Juramento",
+      "O escrivão · Ampulheta",
+      "O escrivão · Contraguarda"
+    ],
     "aprovados": []
   },
   "01.06": {
     "titulo": "Jogo não confirmado",
     "genero": "Soulslike",
-    "prototipos": [],
+    "prototipos": [
+      "Sepulcro de sal · Juramento",
+      "Sepulcro de sal · Ampulheta",
+      "Sepulcro de sal · Contraguarda"
+    ],
     "aprovados": []
   },
   "01.07": {
     "titulo": "Jogo não confirmado",
     "genero": "Soulslike",
-    "prototipos": [],
+    "prototipos": [
+      "Última vigília · Juramento",
+      "Última vigília · Ampulheta",
+      "Última vigília · Contraguarda"
+    ],
     "aprovados": []
   },
   "01.08": {
     "titulo": "Jogo não confirmado",
     "genero": "Soulslike",
-    "prototipos": [],
+    "prototipos": [
+      "A voz da abadia · Juramento",
+      "A voz da abadia · Ampulheta",
+      "A voz da abadia · Contraguarda"
+    ],
     "aprovados": []
   },
   "02.01": {
     "titulo": "Jogo não confirmado",
     "genero": "Hack and Slash",
-    "prototipos": [],
+    "prototipos": [
+      "Porta do sul · Juramento",
+      "Porta do sul · Ampulheta",
+      "Porta do sul · Contraguarda"
+    ],
     "aprovados": []
   },
   "02.02": {
     "titulo": "Jogo não confirmado",
     "genero": "Hack and Slash",
-    "prototipos": [],
+    "prototipos": [
+      "Rua das tintas · Juramento",
+      "Rua das tintas · Ampulheta",
+      "Rua das tintas · Contraguarda"
+    ],
     "aprovados": []
   },
   "02.03": {
     "titulo": "Jogo não confirmado",
     "genero": "Hack and Slash",
-    "prototipos": [],
+    "prototipos": [
+      "Pátio de cobre · Juramento",
+      "Pátio de cobre · Ampulheta",
+      "Pátio de cobre · Contraguarda"
+    ],
     "aprovados": []
   },
   "02.04": {
     "titulo": "Jogo não confirmado",
     "genero": "Hack and Slash",
-    "prototipos": [],
+    "prototipos": [
+      "Cais das lãs · Juramento",
+      "Cais das lãs · Ampulheta",
+      "Cais das lãs · Contraguarda"
+    ],
     "aprovados": []
   },
   "02.05": {
     "titulo": "Jogo não confirmado",
     "genero": "Hack and Slash",
-    "prototipos": [],
+    "prototipos": [
+      "Fornalha · Juramento",
+      "Fornalha · Ampulheta",
+      "Fornalha · Contraguarda"
+    ],
     "aprovados": []
   },
   "02.06": {
     "titulo": "Jogo não confirmado",
     "genero": "Hack and Slash",
-    "prototipos": [],
+    "prototipos": [
+      "O estandarte · Juramento",
+      "O estandarte · Ampulheta",
+      "O estandarte · Contraguarda"
+    ],
     "aprovados": []
   },
   "02.07": {
     "titulo": "Jogo não confirmado",
     "genero": "Hack and Slash",
-    "prototipos": [],
+    "prototipos": [
+      "Escada dos reis · Juramento",
+      "Escada dos reis · Ampulheta",
+      "Escada dos reis · Contraguarda"
+    ],
     "aprovados": []
   },
   "02.08": {
     "titulo": "Jogo não confirmado",
     "genero": "Hack and Slash",
-    "prototipos": [],
+    "prototipos": [
+      "Praça livre · Juramento",
+      "Praça livre · Ampulheta",
+      "Praça livre · Contraguarda"
+    ],
     "aprovados": []
   },
   "03.01": {
