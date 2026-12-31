@@ -36,11 +36,19 @@ test('C17 bevel has 44 triangles with metric face attributes and outward winding
 });
 
 test('C18 weather shader is opt-in and combines photo luminance, physical face edges, mip-safe wear and varying roughness',()=>{
- const T=require('../web/vendor/three.min.js'),scan={map:{},normal:{},arm:{},scaleMeters:2.5},source={maps:{blue:scan}};
- const s=()=>({vertexShader:'#include <uv_vertex>',fragmentShader:'#include <map_fragment>\n#include <metalnessmap_fragment>\n#include <roughnessmap_fragment>'});
+ const T=require('../web/vendor/three.min.js'),scan={map:{},normal:{},arm:{},scaleMeters:2.5},source={maps:{blue:scan},weatherMask:()=>({id:'test-mask'})};
+ const s=()=>({uniforms:{},vertexShader:'#include <uv_vertex>',fragmentShader:'#include <map_fragment>\n#include <metalnessmap_fragment>\n#include <roughnessmap_fragment>'});
  for(const role of Object.keys(D.MARKED)){
   const m=D.markedMaterial(T,source,role,'bevel',true),shader=s();m.onBeforeCompile(shader);
-  assert(m.userData.weatheredCompiled);assert(shader.vertexShader.includes('c18FaceSize'));assert(shader.fragmentShader.includes('c18Photo'));assert(shader.fragmentShader.includes('fwidth'));assert(shader.fragmentShader.includes('c18Wear'));
+  assert(m.userData.weatheredCompiled);assert(shader.vertexShader.includes('c18FaceSize'));assert(shader.fragmentShader.includes('c18Photo'));assert(shader.fragmentShader.includes('fwidth'));assert(shader.fragmentShader.includes('c18Wear'));assert(shader.fragmentShader.includes('texture2D(c18Mask'));assert(!shader.fragmentShader.includes('c18Hash'));assert.equal(shader.uniforms.c18Mask.value.id,'test-mask');
   const old=D.markedMaterial(T,source,role,'bevel'),before=s();old.onBeforeCompile(before);assert(!old.userData.weatheredCompiled&&!before.fragmentShader.includes('c18Wear'));assert.notEqual(old.customProgramCacheKey(),m.customProgramCacheKey());
  }
+});
+
+test('C18 baked weather fields are deterministic, distinct, mipmapped, and use no source assets',()=>{
+ const T=require('../web/vendor/three.min.js'),a=D.makeWeatherMask(T),b=D.makeWeatherMask(T);
+ assert.equal(a.image.width,512);assert.equal(a.image.height,512);assert.deepEqual(a.image.data,b.image.data);
+ assert.equal(a.minFilter,T.LinearMipmapLinearFilter);assert(a.generateMipmaps);assert.equal(a.colorSpace,T.NoColorSpace);
+ for(let c=0;c<4;c++){const s=new Set();for(let i=c;i<a.image.data.length;i+=4)s.add(a.image.data[i]);assert(s.size>16)}
+ a.dispose();b.dispose();
 });
