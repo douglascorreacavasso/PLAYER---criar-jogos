@@ -1,0 +1,56 @@
+name: PLAYER C18 marked surfaces
+on:
+  push:
+    branches: ['cloud/player-n10-weathered-c18-20261231']
+  pull_request:
+    paths:
+      - 'PROGRAMA_V1/web/engines/player-n10-detail.js'
+      - 'PROGRAMA_V1/web/engines/outpost.js'
+      - 'PROGRAMA_V1/tests/player_n10_c18_*'
+      - '.github/workflows/player-n10-c18.yml'
+permissions:
+  contents: read
+jobs:
+  real-c18:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [visual, route]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Whitelist, metric UV, exact provenance, 57 route regression
+        run: |
+          node --check PROGRAMA_V1/web/engines/outpost.js
+          node --check PROGRAMA_V1/web/retorno.js
+          node --test PROGRAMA_V1/tests/player_n10_game_unit.test.js PROGRAMA_V1/tests/player_n10_detail_unit.test.js PROGRAMA_V1/tests/player_n10_c18_unit.test.js
+          node PROGRAMA_V1/tests/salvage.test.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify existing CC0 packs
+        run: |
+          python PROGRAMA_V1/web/n10/n10_prepare.py
+          python PROGRAMA_V1/web/n10/detail/prepare.py
+          python PROGRAMA_V1/web/n10/detail/prepare.py --verify-only
+      - name: Chromium and image dependencies
+        run: |
+          pip install playwright==1.51.0 Pillow==11.1.0
+          python -m playwright install --with-deps chromium
+      - name: C18 actual WebGL
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          if [ "$SUITE" = route ]; then python PROGRAMA_V1/tests/player_n10_c18_browser.py --route; else python PROGRAMA_V1/tests/player_n10_c18_browser.py; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-c18-${{ matrix.suite }}-native-proof
+          path: evidencias/player-n10-c18*/
+          if-no-files-found: warn
