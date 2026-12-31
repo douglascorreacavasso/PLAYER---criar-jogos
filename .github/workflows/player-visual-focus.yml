@@ -1,0 +1,47 @@
+name: PLAYER visual focus
+on:
+  push:
+    branches: ['cloud/player-visual-focus-20261231']
+    paths:
+      - 'PROGRAMA_V1/web/**'
+      - 'PROGRAMA_V1/tests/player_visual*'
+      - '.github/workflows/player-visual-focus.yml'
+  pull_request:
+    paths:
+      - 'PROGRAMA_V1/web/**'
+      - 'PROGRAMA_V1/tests/player_visual*'
+      - '.github/workflows/player-visual-focus.yml'
+permissions:
+  contents: read
+jobs:
+  native-visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1/web
+            PROGRAMA_V1/tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test camera policy
+        run: node --test PROGRAMA_V1/tests/player_visual.test.js
+      - name: Regression of existing game's simulation
+        run: node PROGRAMA_V1/tests/salvage.test.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser testing dependencies
+        run: |
+          pip install playwright==1.51.0 Pillow==11.1.0
+          python -m playwright install --with-deps chromium
+      - name: Capture real WebGL before and after
+        run: python PROGRAMA_V1/tests/player_visual_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-visual-ab
+          path: evidencias/player-visual/
+          if-no-files-found: warn

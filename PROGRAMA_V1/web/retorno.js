@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const $=q=>document.querySelector(q),S=Salvage,select=$('select'),stage=$('#stage'),keys=new Set();
-const renderer=Outpost($('#view')),radar=$('#radar').getContext('2d');
+const renderer=Outpost($('#view')),radar=$('#radar').getContext('2d'),quality=$('#visual-quality');
 const texts=['Recolha duas caixas e volte ao ponto verde.','Conecte três relés na ordem indicada pelo sinal.','Derrube drones e colete dois núcleos dos destroços.'];
 let s,playing,ref,last=0,bank=0,pending={},drag=null,bagTotal=0,dirty=true;
 function text(q,t){const el=$(q);if(el.textContent!==t)el.textContent=t}
@@ -73,11 +73,12 @@ function frame(now){
    if(s.end){finish();break}
   }
  }
- if(dirty){renderer.paint(s,playing&&(forward||side));hud();dirty=false}
+ if(dirty){renderer.paint(s,playing&&(forward||side));const v=renderer.visualStats();$('#view').dataset.visual=JSON.stringify(v);text('#visual-info',v.mode==='original'?'Comparação original · sem adaptação.':'Foco pela câmera: '+v.focusDistance.toFixed(1)+' m · '+(v.environment?'reflexo ambiental':'luz direta')+' · sem rastreamento ocular.');hud();dirty=false}
  requestAnimationFrame(frame);
 }
 S.zones.forEach(([name],k)=>select.add(new Option(S.id(k)+' · '+name,k)));
 S.modes.forEach((label,m)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>location.hash=ref+'/'+m;$('nav').append(b)});
+quality.onchange=()=>{renderer.setQuality(quality.value);dirty=true;quality.blur()};
 select.onchange=()=>{location.hash=S.id(+select.value)+'/'+s.m;select.blur()};
 $('#start').onclick=toggle;$('#reset').onclick=load;
 for(const key of ['take','reload','drop'])$('#'+key).onclick=()=>pending[key]=true;
@@ -90,7 +91,7 @@ stage.onpointerdown=e=>{if(!playing)return;stage.setPointerCapture(e.pointerId);
 stage.onpointermove=e=>{if(drag===null||!stage.hasPointerCapture(e.pointerId))return;pending.turn=(pending.turn||0)+(e.clientX-drag)*3.5/stage.clientWidth;drag=e.clientX};
 stage.onlostpointercapture=()=>drag=null;
 window.onkeydown=e=>{
- if(e.target===select||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.target===select||e.target===quality||e.ctrlKey||e.metaKey||e.altKey)return;
  if(['Space','ArrowRight','ArrowLeft'].includes(e.code))e.preventDefault();
  if(e.code==='KeyP'&&!e.repeat){toggle();return}
  if(!playing)return;
