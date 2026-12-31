@@ -69,22 +69,39 @@ function validate(m){
  if(m?.schema!==1||m.license!=='CC0'||!Array.isArray(m.files)||m.files.length!==Object.keys(PIN).length)throw Error('C19 manifesto inválido');
  const seen=new Set();for(const f of m.files){const p=Object.prototype.hasOwnProperty.call(PIN,f.name)?PIN[f.name]:null;if(!p||seen.has(f.name)||p.size!==f.size||p.sha256!==f.sha256||p.resolution!==f.resolution)throw Error('C19 manifesto divergente');seen.add(f.name)}return m;
 }
-function selection(high){return Object.keys(PIN).filter(n=>n.startsWith('brush_')||n.endsWith(high?'4k.jpg':'2k.jpg'))}
-async function load(T,renderer,high){
+function selection(high,fast=false){const color=high?'4k':'2k',data=high&&!fast?'4k':'2k';return Object.keys(PIN).filter(n=>n.startsWith('brush_')||n===('paint_diff_'+color+'.jpg')||n===('paint_nor_gl_'+data+'.jpg')||n===('paint_arm_'+data+'.jpg'))}
+function uniformWhiteMetal(image){
+ // Verify every decoded pixel, never assume a source metal map is constant.
+ const c=document.createElement('canvas');c.width=image.width;c.height=image.height;
+ const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0);
+ const d=g.getImageData(0,0,c.width,c.height).data;
+ let white=true;for(let i=0;i<d.length;i+=4)if(d[i]!==255||d[i+1]!==255||d[i+2]!==255){white=false;break;}
+ c.width=c.height=1;return white;
+}
+function textureBytes(width){return Math.round(width*width*4*4/3);}
+async function load(T,renderer,high,fast=false,cache=new Map()){
  const response=await fetch('n10/c19/manifest.json',{cache:'no-store'});if(!response.ok)throw Error('C19 pacote CC0 separado não instalado');validate(await response.json());
- const files=selection(high),allocated=[],textures={};
+ const files=selection(high,fast),acquired=[],textures={};let released=false;
+ async function read(name){
+    const p=PIN[name],r=await fetch('n10/c19/assets/'+name,{cache:'no-store'});if(!r.ok)throw Error('C19 mapa ausente '+name);
+    const d=await r.arrayBuffer();if(d.byteLength!==p.size)throw Error('C19 tamanho divergente '+name);
+    const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',d)),v=>v.toString(16).padStart(2,'0')).join('');if(sha!==p.sha256)throw Error('C19 SHA divergente '+name);
+    const url=URL.createObjectURL(new Blob([d],{type:'image/jpeg'}));
+    try{const img=new Image();img.src=url;await img.decode();if(img.width!==p.resolution||img.height!==p.resolution)throw Error('C19 resolução divergente '+name);
+     const t=new T.Texture(img);t.colorSpace=name.includes('_diff_')?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.channel=0;t.needsUpdate=true;return t;
+    }finally{URL.revokeObjectURL(url)}
+ }
+ function dispose(){if(released)return;released=true;for(const [name,item] of acquired){item.refs--;if(item.refs===0){if(cache.get(name)===item)cache.delete(name);item.promise.then(t=>t.dispose()).catch(()=>{});}}}
  try{
  for(const name of files){
-  const p=PIN[name],r=await fetch('n10/c19/assets/'+name,{cache:'no-store'});if(!r.ok)throw Error('C19 mapa ausente '+name);
-  const d=await r.arrayBuffer();if(d.byteLength!==p.size)throw Error('C19 tamanho divergente '+name);
-  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',d)),v=>v.toString(16).padStart(2,'0')).join('');if(sha!==p.sha256)throw Error('C19 SHA divergente '+name);
-  const url=URL.createObjectURL(new Blob([d],{type:'image/jpeg'}));
-  try{const img=new Image();img.src=url;await img.decode();if(img.width!==p.resolution||img.height!==p.resolution)throw Error('C19 resolução divergente '+name);
-   const t=new T.Texture(img);t.colorSpace=name.includes('_diff_')?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.channel=0;t.needsUpdate=true;allocated.push(t);textures[name]=t;
-  }finally{URL.revokeObjectURL(url)}
+  let e=cache.get(name);if(!e){e={refs:0,promise:read(name)};cache.set(name,e);}
+  e.refs++;acquired.push([name,e]);textures[name]=await e.promise;
  }
- const s=high?'4k':'2k';return {paint:{map:textures['paint_diff_'+s+'.jpg'],normal:textures['paint_nor_gl_'+s+'.jpg'],arm:textures['paint_arm_'+s+'.jpg'],scaleMeters:1},brush:{map:textures['brush_diff_2k.jpg'],normal:textures['brush_normal_2k.jpg'],rough:textures['brush_rough_2k.jpg'],metal:textures['brush_metal_2k.jpg']},assetNames:files,dispose(){for(const t of allocated)t.dispose()}};
- }catch(e){for(const t of allocated)t.dispose();throw e}
+ const color=high?'4k':'2k',data=high&&!fast?'4k':'2k',metalWhite=fast?uniformWhiteMetal(textures['brush_metal_2k.jpg'].image):false;
+ const widths={paintColor:high?4096:2048,paintNormal:high&&!fast?4096:2048,paintARM:high&&!fast?4096:2048,brush:2048};
+ const gpuEstimate=files.filter(n=>!(fast&&metalWhite&&n==='brush_metal_2k.jpg')).reduce((total,n)=>total+textureBytes(PIN[n].resolution),0);
+ return {paint:{map:textures['paint_diff_'+color+'.jpg'],normal:textures['paint_nor_gl_'+data+'.jpg'],arm:textures['paint_arm_'+data+'.jpg'],scaleMeters:1},brush:{map:textures['brush_diff_2k.jpg'],normal:textures['brush_normal_2k.jpg'],rough:textures['brush_rough_2k.jpg'],metal:textures['brush_metal_2k.jpg'],metalWhite},assetNames:files,fast,widths,gpuEstimate,dispose};
+ }catch(e){dispose();throw e}
 }
 function roleMaterial(T,base,scan,role,shape){
  const recipe=ROLES[role];if(!recipe)throw Error('C19 role not admitted');
@@ -107,7 +124,7 @@ function roleMaterial(T,base,scan,role,shape){
 }
 function propMaterial(T,scan,trim){
  const b=scan.brush;
- const m=new T.MeshStandardMaterial({color:trim?0xcdd9e0:0xa8b6c2,map:b.map,normalMap:b.normal,normalScale:new T.Vector2(.20,.20),roughnessMap:b.rough,metalnessMap:b.metal,roughness:1,metalness:1,envMapIntensity:trim?.96:.79});
+ const m=new T.MeshStandardMaterial({color:trim?0xcdd9e0:0xa8b6c2,map:b.map,normalMap:b.normal,normalScale:new T.Vector2(.20,.20),roughnessMap:b.rough,metalnessMap:scan.fast&&b.metalWhite?null:b.metal,roughness:1,metalness:1,envMapIntensity:trim?.96:.79});
  // The admitted source is nearly mirror-smooth. Artist surface treatment widens its roughness
  // while preserving actual roughness differences (not a measurement of any real equipment).
  m.onBeforeCompile=shader=>{
@@ -115,9 +132,9 @@ function propMaterial(T,scan,trim){
   shader.fragmentShader=shader.fragmentShader.replace(tag,tag+'\nroughnessFactor=clamp('+(trim?'.18':'.25')+'+roughnessFactor*.82,.20,.62);');
   m.userData.c19Compiled=true;
  };
- m.customProgramCacheKey=()=>trim?'player-c19-brush-inlay':'player-c19-brush-shell';m.userData.c19Role=trim?'prop-inlay':'prop-shell';
+ m.customProgramCacheKey=()=>(trim?'player-c19-brush-inlay':'player-c19-brush-shell')+(scan.fast&&b.metalWhite?'-constant-metal':'');m.userData.c19Role=trim?'prop-inlay':'prop-shell';
  return m;
 }
-return {PIN,SOURCES,ROLES,selection,validate,load,roleMaterial,propMaterial};
+return {PIN,SOURCES,ROLES,selection,validate,load,roleMaterial,propMaterial,uniformWhiteMetal,textureBytes};
 })();
 if(typeof module==='object')module.exports=PlayerN10C19;
