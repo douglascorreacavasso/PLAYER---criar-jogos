@@ -5,40 +5,60 @@ function Outpost(canvas,onChange=()=>{}){
  const cam=new T.PerspectiveCamera(68,1,.035,180),visual=PlayerVisual.create(T,renderer);
  let scene,tools,gun,flash,owned=new Set(),drones,boxes,marker,light,spin;
  let requested='balanced',pack=null,packPromise=null,photoState='idle',photoError='',photoEligible=false,photoBindings=[],photoMaterials=new Map(),photoLights=null,photoGlass=null,photoActive=false,paintCount=0,measure={};
+ let detailState='idle',detailError='',detailActive=false,detailProp=null,detailPropKey='',oldProp=[],detailBevel=null,detailPacks=new Map(),detailPromises=new Map();
+ const isPhoto=()=>requested==='n10'||requested==='n10-detail';
+ const profileKey=()=>renderer.capabilities.maxTextureSize>=4096&&canvas.clientWidth>=700?'4k':'2k';
  const own=o=>(owned.add(o),o);
  function restorePhoto(){
   if(!photoActive)return;
-  for(const b of photoBindings)b.obj.material=b.original;
+  for(const b of photoBindings){b.obj.material=b.original;b.obj.geometry=b.geometry;}
+  if(detailProp)detailProp.visible=false;for(const o of oldProp)o.visible=true;if(tools)tools.environment=null;detailActive=false;
   if(photoGlass)photoGlass.visible=false;
   if(photoLights){photoLights.hemi.intensity=photoLights.hemiBase;photoLights.sun.intensity=photoLights.sunBase;photoLights.sun.shadow.radius=photoLights.radius;}
   renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.needsUpdate=true;photoActive=false;
  }
  function activatePhoto(){
-  if(!pack||!photoEligible||requested!=='n10'||!scene)return;
-  for(const b of photoBindings){const key=b.kind+'-'+b.shape;
-   if(!photoMaterials.has(key))photoMaterials.set(key,own(PlayerN10Game.material(T,pack,b.kind,b.shape)));
+  if(!pack||!photoEligible||!isPhoto()||!scene)return;
+  const variant=profileKey(),extra=requested==='n10-detail'?detailPacks.get(variant):null;
+  detailActive=!!extra;
+  for(const b of photoBindings){
+   if(b.detailOnly&&!extra)continue;
+   const k=extra?b.detailKind:b.kind,bevel=!!(extra?.high&&b.bevelEligible),shape=bevel?'bevel':b.shape,key=(extra?variant:'base')+'-'+k+'-'+shape;
+   if(bevel&&!detailBevel)detailBevel=own(PlayerN10Detail.bevelUnit(T));
+   b.obj.geometry=bevel?detailBevel:b.geometry;
+   if(!photoMaterials.has(key))photoMaterials.set(key,own(PlayerN10Game.material(T,extra||pack,k,shape)));
    b.obj.material=photoMaterials.get(key);
   }
+  if(extra){
+   if(!detailProp||detailPropKey!==variant){if(detailProp){gun.remove(detailProp);detailProp.visible=false;}detailProp=PlayerN10Detail.prop(T,extra,own);detailPropKey=variant;gun.add(detailProp);}
+   for(const o of oldProp)o.visible=false;detailProp.visible=true;tools.environment=pack.target.texture;detailState='active';
+  }else{if(detailProp)detailProp.visible=false;for(const o of oldProp)o.visible=true;if(tools)tools.environment=null;}
   if(photoGlass){photoGlass.visible=true;photoGlass.traverse(o=>{if(o.material?.isMeshPhysicalMaterial)o.material.envMapIntensity=.72;});}
   scene.environment=pack.target.texture;
   photoLights.hemi.intensity=.78;photoLights.sun.intensity=2.0;
   renderer.shadowMap.type=T.PCFShadowMap;photoLights.sun.shadow.radius=4;renderer.shadowMap.needsUpdate=true;
-  photoActive=true;photoState='active';onChange();
+  photoActive=true;photoState='active';if(requested==='n10-detail'&&!extra)requestDetail();onChange();
+ }
+ function requestDetail(){
+  if(requested!=='n10-detail'||!pack||!photoEligible)return;
+  const key=profileKey();if(detailPacks.has(key)){detailState='active';return;}
+  detailState='loading';detailError='';
+  if(!detailPromises.has(key))detailPromises.set(key,PlayerN10Detail.load(T,renderer,pack,key==='4k').then(value=>{value.maps.blueDark=value.maps.blue;detailPacks.set(key,value);detailPromises.delete(key);if(requested==='n10-detail'&&photoEligible)activatePhoto();return value;}).catch(error=>{detailPromises.delete(key);detailError=error.message;if(requested==='n10-detail'&&photoEligible){detailState='fallback';onChange();}}));
  }
  function requestPhoto(){
-  if(requested!=='n10')return;
+  if(!isPhoto())return;
   if(!photoEligible){photoState='unsupported';return;}
   if(pack){activatePhoto();return;}
   photoState='loading';photoError='';
-  if(!packPromise)packPromise=PlayerN10Game.load(T,renderer).then(value=>{pack=value;packPromise=null;if(requested==='n10'&&photoEligible)activatePhoto();return value;}).catch(error=>{packPromise=null;photoError=error.message;if(requested==='n10'&&photoEligible){photoState='fallback';onChange();}});
+  if(!packPromise)packPromise=PlayerN10Game.load(T,renderer).then(value=>{pack=value;packPromise=null;if(isPhoto()&&photoEligible)activatePhoto();return value;}).catch(error=>{packPromise=null;photoError=error.message;if(isPhoto()&&photoEligible){photoState='fallback';onChange();}});
  }
- window.addEventListener('pagehide',event=>{if(!event.persisted&&pack)pack.dispose();});
+ window.addEventListener('pagehide',event=>{if(!event.persisted){for(const p of detailPacks.values())p.dispose();if(pack)pack.dispose();}});
  function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   renderer.setPixelRatio(visual.pixelRatio(devicePixelRatio));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
  }
  function build(s){
-  restorePhoto();for(const item of owned)item.dispose();owned.clear();photoBindings=[];photoMaterials=new Map();photoGlass=null;photoLights=null;photoState='idle';photoError='';
+  restorePhoto();for(const item of owned)item.dispose();owned.clear();photoBindings=[];photoMaterials=new Map();photoGlass=null;photoLights=null;photoState='idle';photoError='';detailState='idle';detailError='';detailActive=false;detailProp=null;detailPropKey='';detailBevel=null;oldProp=[];
   const S=Salvage,k=s.k,theme=S.zones[k][1],mill=theme===2,snow=theme===3;photoEligible=k===13&&mill;
   const profile=PILARES[S.id(k)+'-'+s.m];
   let seed=profile.seed;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -242,9 +262,10 @@ function Outpost(canvas,onChange=()=>{}){
     const pane=box(photoGlass,glass,side+sign*.095,1.41,panelZ,.034,1.08,.7);pane.castShadow=false;
    }
    // Capture only architecture and the decorative cover. Actor/weapon/gameplay meshes are created below and untouched.
-   scene.traverse(o=>{const m=o.material;if(m!==floor&&m!==metal&&m!==plate&&m!==stone)return;
+   scene.traverse(o=>{const m=o.material;if(m!==floor&&m!==metal&&m!==plate&&m!==stone&&m!==iron)return;
     if(o.geometry!==cube&&o.geometry!==tube)return;
-    photoBindings.push({obj:o,original:m,kind:m===floor||m===stone?'concrete':'metal',shape:o.geometry===tube?'tube':'box'});
+    const kind=m===floor||m===stone?'concrete':'metal',detailKind=kind==='concrete'?'concrete':m===iron?'blueDark':o.geometry===tube?'metal':'blue';
+    photoBindings.push({obj:o,original:m,geometry:o.geometry,kind,detailKind,detailOnly:m===iron,bevelEligible:m===plate&&o.geometry===cube,shape:o.geometry===tube?'tube':'box'});
    });
   }
   const ring=own(new T.RingGeometry(1.96,2.1,64));make(scene,ring,mint,0,.035,16,1,1,1).rotation.x=-pi/2;
@@ -289,10 +310,11 @@ function Outpost(canvas,onChange=()=>{}){
    box(gun,silver,a*.102,.122,.025,.014,.018,.31);
   }
   make(gun,tube,metal,0,.03,-.53,.15,.52,.15).rotation.x=pi/2;
+  oldProp=gun.children.slice();
   flash=make(gun,rock,white,0,.03,-.88,.12,.12,.28);
   light=new T.PointLight(0xb0ebff,2,3);tools.add(light);tools.add(new T.HemisphereLight(0xf8fbff,0x807568,2));
   const detail=PlayerSurface.addDetail(T,scene,architecture,theme,own);
-  visual.reset(scene,sky,theme,architecture,owned,detail);renderer.shadowMap.needsUpdate=true;resize();if(requested==='n10')requestPhoto();
+  visual.reset(scene,sky,theme,architecture,owned,detail);renderer.shadowMap.needsUpdate=true;resize();if(isPhoto())requestPhoto();
  }
  const fixed=new T.PerspectiveCamera(65,1,.025,5);
  function paint(s,moving){
@@ -324,6 +346,6 @@ function Outpost(canvas,onChange=()=>{}){
  }
  function SView(s){return Salvage.objective(s)||s.exit}
  return {resize,build,paint,setQuality(mode){
-  restorePhoto();requested=mode;photoState='idle';photoError='';visual.setMode(mode==='n10'?'cinema':mode);if(mode==='n10')requestPhoto();resize();onChange();
- },visualStats(){const q=visual.snapshot();return {...q,...measure,mode:requested,n10Status:requested==='n10'?photoState:'idle',n10Error:photoError,n10Bindings:photoActive?photoBindings.length:0,n10Instances:photoActive?photoBindings.reduce((n,b)=>n+(b.obj.isInstancedMesh?b.obj.count:1),0):0,n10Compiled:photoActive?[...photoMaterials.values()].filter(m=>m.userData.n10Compiled).length:0,n10TextureSize:photoActive?2048:0,n10AssetCount:photoActive?pack.assets.length:0,n10Glass:photoActive&&!!photoGlass?.visible,probe:photoActive?'photographic-hdr':q.probe,environment:photoActive||q.environment};}};
+  restorePhoto();requested=mode;photoState='idle';photoError='';detailState='idle';detailError='';visual.setMode(isPhoto()?'cinema':mode);if(isPhoto())requestPhoto();resize();onChange();
+ },visualStats(){const q=visual.snapshot();return {...q,...measure,mode:requested,n10Status:isPhoto()?photoState:'idle',n10Error:photoError,n10Bindings:photoActive?photoBindings.filter(b=>detailActive||!b.detailOnly).length:0,n10Instances:photoActive?photoBindings.filter(b=>detailActive||!b.detailOnly).reduce((n,b)=>n+(b.obj.isInstancedMesh?b.obj.count:1),0):0,n10Compiled:photoActive?[...photoMaterials.values()].filter(m=>m.userData.n10Compiled).length:0,n10TextureSize:photoActive?2048:0,detailState,detailError,detailResolution:detailActive?(detailPropKey==='4k'?4096:2048):0,detailTexelsPerMeter:detailActive?detailPacks.get(detailPropKey)?.texelsPerMeter:null,detailPropTexelsPerRenderUnit:detailActive?detailPacks.get(detailPropKey)?.propTexelsPerRenderUnit:null,detailParts:detailActive?detailProp.children.length:0,detailAssetCount:detailActive?detailPacks.get(detailPropKey)?.assetNames.length:0,detailBeveled:detailActive&&detailBevel?photoBindings.filter(b=>b.bevelEligible).reduce((n,b)=>n+(b.obj.isInstancedMesh?b.obj.count:1),0):0,n10AssetCount:photoActive?pack.assets.length:0,n10Glass:photoActive&&!!photoGlass?.visible,probe:photoActive?'photographic-hdr':q.probe,environment:photoActive||q.environment};}};
 }
