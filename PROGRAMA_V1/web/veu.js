@@ -17,13 +17,20 @@ function materialMap(profile){
  const ctx=c.getContext('2d'),im=ctx.createImageData(256,256),data=atob(RELIEF[profile.material]);
  for(let i=0;i<65536;i++){
   const x=i%256,y=i>>8,l=data.charCodeAt((x%128)+128*(y%128));
-  const val=155+(l-128)*profile.detail;
+  const border=Math.min(x,255-x,y,255-y);
+  const bevel=border<6?-46:border<9?32:0;
+  const val=157+(l-128)*profile.detail+bevel+6*Math.sin(.7*y);
   im.data.set([val,val,val,255],i*4);
  }
  ctx.putImageData(im,0,0);
  ctx.strokeStyle='#101b2780';ctx.lineWidth=3;ctx.strokeRect(6,6,244,244);
  ctx.fillStyle='#17202b';for(const x of [15,241])for(const y of [15,241]){ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()}
  for(let i=0;i<8;i++)ctx.fillRect(25+5*i,234,3,6);
+ ctx.strokeStyle='#e5f1fd85';ctx.lineWidth=1;
+ for(let j=0;j<26;j++){
+  const x=(j*1531)%240,y=(j*j*311)%239;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+2+j%12,y-3);ctx.stroke();
+ }
  const t=keep(new T.CanvasTexture(c));t.anisotropy=4;return t;
 }
 function build(){
@@ -58,6 +65,7 @@ function build(){
  const leaves=[mat(0x255648),mat(0x588956),mat(0x8faa59)],wood=mat(0x965531),frost=mat(0xd1e7f3);
  const leaf=keep(new T.IcosahedronGeometry(1,1)),pipe=keep(new T.CylinderGeometry(.135,.135,1.97,12));
  const dial=keep(new T.TorusGeometry(.49,.08,8,24)),roof=keep(new T.ConeGeometry(1.26,.58,4));
+ const foliage=[];
  function prop(i,x,z){
   const top=1.26;
   switch(s.k){
@@ -68,6 +76,15 @@ function build(){
      const a=i+j*2.39,r=.58*Math.sqrt(j/11);
      const bush=mesh(leaf,leaves[(i+j)%3],x+Math.cos(a)*r,top+.24+(1-r)*.38,z+Math.sin(a)*r);
      bush.scale.set(.39,.32,.36);bush.rotation.y=a;
+     for(let n=0;n<22;n++){
+      const phi=n*2.39996,h=n/22,l=Math.sqrt(1-h*h);
+      const leafPose=new T.Object3D();
+      leafPose.position.copy(bush.position);
+      leafPose.position.x+=.39*l*Math.cos(phi);leafPose.position.z+=.36*l*Math.sin(phi);leafPose.position.y+=.32*h;
+      leafPose.rotation.set(h*.85,phi+i,phi*.5);
+      leafPose.scale.set(.068,.12,.024);leafPose.updateMatrix();
+      foliage.push(leafPose.matrix);
+     }
     }
     break;
    }
@@ -99,13 +116,34 @@ function build(){
     box(x,top+.19,z,.72,.3,.68,dark);box(x,top+.36,z,.5,.08,.43,red);
   }
  }
+ const shadeCanvas=document.createElement('canvas');shadeCanvas.width=shadeCanvas.height=128;
+ const paint=shadeCanvas.getContext('2d');
+ const gradient=paint.createLinearGradient(0,0,0,128);
+ gradient.addColorStop(0,'rgba(0,7,18,.77)');gradient.addColorStop(.22,'rgba(0,7,18,.42)');gradient.addColorStop(1,'rgba(0,7,18,0)');
+ paint.fillStyle=gradient;paint.fillRect(0,0,128,128);
+ const shade=keep(new T.MeshBasicMaterial({map:keep(new T.CanvasTexture(shadeCanvas)),transparent:true,depthWrite:false}));
+ const edge=keep(new T.PlaneGeometry(1.99,.63));
+ const trim=neon(0xffce85);
  cones=[];hints=[];
  for(let i=0;i<99;i++){
   const x=X(i),z=Z(i),v=s.cells[i];
   box(x,-.12,z,1.98,.24,1.98,v==='s'?shadow:tile[(i*17+i%7)%3]);
+  if(v!=='#'){
+   for(let j=0;j<4;j++){
+    const d=[-11,1,11,-1][j];
+    if(s.cells[i+d]!=='#'||Math.abs(X(i+d)-x)>2)continue;
+    const a=j*Math.PI/2;
+    const o=flat(edge,shade,x+.68*Math.sin(a),.014,z-.68*Math.cos(a));
+    o.rotation.z=-a;
+   }
+  }
   if(v==='#'){
    box(x,.54,z,1.97,1.08,1.97,dark);box(x,1.09,z,1.94,.13,1.94,alloy);
    box(x,1.18,z,1.77,.12,1.78,accent);
+   for(const sign of [-1,1]){
+    box(x+.86*sign,1.26,z,.065,.052,1.78,dark);
+    box(x+.86*sign,1.3,z+.55,.065,.025,.4,trim);
+   }
    for(const a of [-1,1]){
     box(x+.75*a,.55,z+.99,.16,1.05,.08,alloy);
     box(x,.82,z+a*1,.9,.06,.03,i%3===0?amber:aqua);
@@ -116,6 +154,14 @@ function build(){
   if(v==='s')for(let j=-2;j<=2;j++)box(x,.022,z+j*.27,1.3,.022,.038,blue).rotation.y=-.35;
   if(v==='~')for(let j=-4;j<=4;j++)box(x,.025,z+j*.2,1.65,.045,.1,j===4||j===-4?gold:alloy);
   cones.push(flat(plane,danger,x,.057,z));hints.push(flat(pip,line,x,.073,z));
+ }
+ if(foliage.length){
+  const crown=keep(new T.InstancedMesh(keep(new T.OctahedronGeometry(1)),mat(0xffffff,{roughness:.9}),foliage.length));
+  foliage.forEach((matrix,i)=>{
+   crown.setMatrixAt(i,matrix);
+   crown.setColorAt(i,new T.Color([0x266048,0x569457,0x9ab656,0x498345][(i*7+i%3)%4]));
+  });
+  crown.receiveShadow=true;scene.add(crown);
  }
  exit=flat(ring,aqua,X(s.exit),.11,Z(s.exit));
  for(const sign of [-1,1]){
@@ -128,6 +174,8 @@ function build(){
  const arrow=keep(new T.ConeGeometry(.22,.52,3));
  actors=['runner','guardian','guardian','knight'].map((role,i)=>{
   const rig=PlayerRig.create(scene,keep,role,tex);
+  const lamp=new T.PointLight(i===0?0x46ffe4:i===3?0xffcd62:0xff6547,2.4,2.7);
+  lamp.position.set(.15,1.53,.52);rig.root.add(lamp);
   rig.root.scale.setScalar(i===3?.94:1.07);
   rig.root.traverse(o=>{if(o.isMesh)o.castShadow=true});
   const mark=flat(ring,i===0?aqua:i===3?gold:red,0,.09,0);

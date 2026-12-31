@@ -3,11 +3,13 @@ const assert=require('node:assert/strict');
 const {deck,city,fits}=require('../web/atlas_r7.js');
 const catalog=require('../../experiencias/atlas_r7.json');
 assert.equal(Object.keys(catalog).length,225);
-assert.equal(Object.entries(catalog).filter(([id])=>!/^0[34]\./.test(id)).flatMap(([,r])=>r.prototipos).length,23);
+assert.equal(Object.entries(catalog).filter(([id])=>!/^0[345]\./.test(id)).flatMap(([,r])=>r.prototipos).length,23);
 const {chapters}=require('../web/engines/tide.js');
 assert.equal(chapters.length,8);
 chapters.forEach((c,i)=>assert.deepEqual(catalog['03.0'+(i+1)].prototipos,c.slice(0,3)));
-assert.equal(Object.values(catalog).filter(r=>!r.prototipos.length).length,201);
+assert.equal(Object.values(catalog).filter(r=>!r.prototipos.length).length,193);
+const A=require('../web/engines/archive');
+A.cases.forEach((c,i)=>assert.deepEqual(catalog['05.0'+(i+1)].prototipos,A.modes.map(m=>c[0]+' · '+m)));
 const V=require('../web/engines/veil');
 V.scenes.forEach((c,i)=>assert.deepEqual(catalog['04.0'+(i+1)].prototipos,V.modes.map(m=>c[0]+' · '+m)));
 for(const size of [6,8,10])for(const mode of [0,1,2]){

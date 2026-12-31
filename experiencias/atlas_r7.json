@@ -261,49 +261,81 @@
   "05.01": {
     "titulo": "Jogo não confirmado",
     "genero": "Visual Novel",
-    "prototipos": [],
+    "prototipos": [
+      "O trem das onze · Inquérito",
+      "O trem das onze · Cronologia",
+      "O trem das onze · Depoimento"
+    ],
     "aprovados": []
   },
   "05.02": {
     "titulo": "Jogo não confirmado",
     "genero": "Visual Novel",
-    "prototipos": [],
+    "prototipos": [
+      "A voz no intervalo · Inquérito",
+      "A voz no intervalo · Cronologia",
+      "A voz no intervalo · Depoimento"
+    ],
     "aprovados": []
   },
   "05.03": {
     "titulo": "Jogo não confirmado",
     "genero": "Visual Novel",
-    "prototipos": [],
+    "prototipos": [
+      "A flor sem sol · Inquérito",
+      "A flor sem sol · Cronologia",
+      "A flor sem sol · Depoimento"
+    ],
     "aprovados": []
   },
   "05.04": {
     "titulo": "Jogo não confirmado",
     "genero": "Visual Novel",
-    "prototipos": [],
+    "prototipos": [
+      "Quatro clarões · Inquérito",
+      "Quatro clarões · Cronologia",
+      "Quatro clarões · Depoimento"
+    ],
     "aprovados": []
   },
   "05.05": {
     "titulo": "Jogo não confirmado",
     "genero": "Visual Novel",
-    "prototipos": [],
+    "prototipos": [
+      "Um livro em branco · Inquérito",
+      "Um livro em branco · Cronologia",
+      "Um livro em branco · Depoimento"
+    ],
     "aprovados": []
   },
   "05.06": {
     "titulo": "Jogo não confirmado",
     "genero": "Visual Novel",
-    "prototipos": [],
+    "prototipos": [
+      "A segunda máscara · Inquérito",
+      "A segunda máscara · Cronologia",
+      "A segunda máscara · Depoimento"
+    ],
     "aprovados": []
   },
   "05.07": {
     "titulo": "Jogo não confirmado",
     "genero": "Visual Novel",
-    "prototipos": [],
+    "prototipos": [
+      "A estrela imóvel · Inquérito",
+      "A estrela imóvel · Cronologia",
+      "A estrela imóvel · Depoimento"
+    ],
     "aprovados": []
   },
   "05.08": {
     "titulo": "Jogo não confirmado",
     "genero": "Visual Novel",
-    "prototipos": [],
+    "prototipos": [
+      "O barco de papel · Inquérito",
+      "O barco de papel · Cronologia",
+      "O barco de papel · Depoimento"
+    ],
     "aprovados": []
   },
   "06.01": {

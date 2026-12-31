@@ -4,6 +4,26 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Cartas de Véspera · fichas 05.01 a 05.08
+
+Abra [cronicas.html](PROGRAMA_V1/web/cronicas.html) no navegador após baixar a branch. São oito mistérios ilustrados, cada um com três modos e dois epílogos. Em Inquérito, marque duas provas e uma hipótese. Em Cronologia, ordene os quatro registros. Em Depoimento, mostre quais registros contradizem a testemunha. Resolvido o caso, decida se vai publicar a história ou devolvê-la em particular.
+
+![O trem das onze](evidencias/cronicas/estacao.png)
+
+As imagens originais desta rodada foram geradas com IA e organizadas em uma folha de oito cenas. O [MOTRIZ](https://github.com/douglascorreacavasso/MOTRIZ-Fabrica-de-Motores/tree/0302b12885ff6f72f2771272a1f14b7f4150654e) ajusta as cenas com Prisma e avalia as provas anotadas com Acareação. Os grafos dos dois programas registram o aprendizado em regras e resultados de teste. Não houve atualização de pesos neurais.
+
+* `python scripts/prisma.py` amostra os oito recortes em 64 × 64 e grava os parâmetros de ganho e contraste.
+* `node PROGRAMA_V1/tests/archive.test.js --report` percorre 576 combinações. Veja o [registro de soluções e rejeições](experiencias/cronicas.json).
+* `node PROGRAMA_V1/tests/cronicas_paridade.mjs` compara 360 resultados com o MOTRIZ em MOTRIZ_SRC ou na pasta vizinha MOTRIZ-R7.
+* `python PROGRAMA_V1/tests/cronicas_browser.py` usa Playwright e Edge para verificar 48 caminhos até os 16 epílogos e [toque simulado](evidencias/cronicas/serra.png).
+
+### Revisão gráfica
+
+| Jogo | Antes | Depois |
+| --- | --- | --- |
+| Oito marés | [Fundo original](evidencias/cronicas/mares-antes.png) | [Planeta, nebulosa e contorno dos projéteis](evidencias/cronicas/mares-depois.png) |
+| Véu da cidade | [Pátio original](evidencias/cronicas/veu-antes.png) | [Sombras de contato, folhagem e luz local](evidencias/cronicas/veu-depois.png) |
+
 ## Véu da cidade · fichas 04.01 a 04.08
 
 Abra [veu.html](PROGRAMA_V1/web/veu.html) no navegador com WebGL. O jogo de furtividade tática reúne oito mapas 3D originais. Em Arquivo, recupere a prova. Em Escolta, proteja também a casa ocupada pela testemunha até chegar ao abrigo. Em Apagão, desative três relés. Todos os trajetos terminam no portão verde.
@@ -38,7 +58,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 71 entradas de protótipo em 24 fichas, incluindo 24 modos de Oito marés e 24 missões de Véu da cidade. As outras 201 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 95 entradas de protótipo em 32 fichas, incluindo 24 modos de Oito marés, 24 missões de Véu da cidade e 24 investigações de Cartas de Véspera. As outras 193 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

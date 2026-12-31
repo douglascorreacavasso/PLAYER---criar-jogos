@@ -58,7 +58,8 @@
     "atlas_r7_lote",
     "player_pilares",
     "player_ondas",
-    "player_vigia"
+    "player_vigia",
+    "player_cronicas"
   ],
   "nodes": [
     {
@@ -1077,6 +1078,22 @@
         "parity_cases": 360,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_cronicas",
+      "type": "experiment",
+      "label": "Cartas de Véspera · Prisma e Acareação",
+      "status": "partial",
+      "detail": "A cronologia exige sequência completa. Um depoimento exige as duas provas citadas. Medir o recorte de cada cena separadamente antes de ajustar ganho e contraste. Em Oito Marés, guardar o fundo por capítulo evita recalcular o ruído a cada reinício. Restam 193 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "stories": 8,
+        "combinations": 576,
+        "ending_paths": 48,
+        "parity_cases": 360,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -1993,6 +2010,11 @@
     {
       "source": "player_ondas",
       "target": "player_vigia",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_vigia",
+      "target": "player_cronicas",
       "relation": "playtest"
     }
   ]

@@ -24,6 +24,9 @@ for i, chapter in enumerate(json.loads(chapters),1):
 veil=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.scenes.map(r=>v.modes.map(m=>r[0]+" · "+m))))',str(logic.with_name('veil.js'))]))
 for i,names in enumerate(veil,1):
     games[f'04.{i:02}']=names
+archive=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.cases.map(r=>v.modes.map(m=>r[0]+" · "+m))))',str(logic.with_name('archive.js'))]))
+for i,names in enumerate(archive,1):
+    games[f'05.{i:02}']=names
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):
