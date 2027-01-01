@@ -1,0 +1,39 @@
+'use strict';(function(){
+const $=x=>document.querySelector(x),api=PlayerInfluenciaR15,board=$("#board"),ctrl=$("#controls");let id=location.hash.slice(1)||"influencia";if(!api.ids.includes(id))id="influencia";
+const params=new URLSearchParams(location.search),qSeed=Number(params.get("seed")),qPlayers=Number(params.get("players")),fixed=Number.isInteger(qSeed)&&qSeed>0&&qSeed<=0xffffffff?qSeed:null,key="PLAYER.influencia.r15."+id;
+const fresh=()=>fixed||crypto.getRandomValues(new Uint32Array(1))[0]||1;let seed=fresh(),players=Number.isInteger(qPlayers)&&qPlayers>=2&&qPlayers<=6?qPlayers:2,game,pass=true,selected=[];
+try{let raw=localStorage.getItem(key),r=raw?JSON.parse(raw):null;if(r&&(!fixed||fixed===r.seed)&&(!qPlayers||qPlayers===r.players||id==="mercado")){seed=r.seed;players=r.players||players;game=api.create(id,seed,players,r);$("#storage").textContent="Partida restaurada."}else game=api.create(id,seed,players)}catch{game=api.create(id,seed,players);$("#storage").textContent="Histórico inválido; nova partida."}
+$("#title").textContent=api.meta[id].title;$("#desc").textContent=api.meta[id].desc;$("#players").value=players;$("#players-label").hidden=id==="mercado";
+window.addEventListener("hashchange",()=>{if(location.hash.slice(1)!==id)location.reload()});
+const names={regente:"Regente",mensageiro:"Mensageiro",tesoureiro:"Tesoureiro",viajante:"Viajante",guardiao:"Guardião"},symbols={regente:"♜",mensageiro:"✧",tesoureiro:"◆",viajante:"☼",guardiao:"⬡"};
+function el(tag,text,cls,parent=board){let n=document.createElement(tag);n.textContent=text;n.className=cls;parent.append(n);return n}
+function code(a){return a.type==="action"?"action:"+a.action+(a.target!==undefined?":"+a.target:""):a.type==="block"?"block:"+a.role:a.type==="reveal"?"reveal:"+a.index:a.type==="claim"?"claim:"+a.value:a.type}
+function button(a,t,enabled=true,parent=ctrl){let b=el("button",t,"",parent);b.type="button";b.dataset.action=code(a);b.disabled=!enabled;b.onclick=()=>act(a);if(typeof consoleFit==="function"){let f=consoleFit({width:innerWidth,height:innerHeight,large:0,rgb:0x31546d});b.style.minHeight=f.size+"px";b.style.color=f.ink}}
+function act(a){if(!pass&&game.act(a)){selected=[];pass=game.view().status==="playing";try{localStorage.setItem(key,JSON.stringify(game.save()));$("#storage").textContent="Progresso salvo."}catch{$("#storage").textContent="Progresso nesta sessão."}draw()}}
+function roleCard(role,parent,hidden=false){const e=el("div","","card"+(hidden?" back":""),parent);e.dataset.hidden=String(hidden);if(hidden){el("span","?","seal",e)}else{e.dataset.role=role;el("span",symbols[role],"seal",e);el("strong",names[role],"",e)}return e}
+function draw(){let s=game.view();board.replaceChildren();ctrl.replaceChildren();board.dataset.status=s.status;$("#status").textContent=s.log;
+ if(id==="influencia"){
+  $("#metrics").textContent="Guilda da vez "+(s.turn+1)+" · responde "+(s.viewer+1)+" · tesouro "+s.treasury+" · baralho "+s.deckCount;
+  $("#legend").textContent="Ações: renda +1; auxílio +2 (bloqueável); regente +3; mensageiro paga 3 por perda de influência; tesoureiro transfere até 2; viajante troca duas; conselho paga 7 por perda de influência, obrigatório a partir de 10. Contestações e bloqueios podem ser blefe; prove ou conceda, perca uma influência quando indicado."
+ }else{$("#metrics").textContent="Rodada "+Math.min(s.round+1,6)+"/6 · reputações "+s.score.join(" / ")+" · auditorias "+s.audits.join(" / ");$("#legend").textContent="Vendedor vê classe real; declare uma das três classes. Comprador aceita, audita ou recusa. Declaração falsa aceita favorece vendedor; auditoria correta favorece comprador. Reputações ao fim definem vencedor."}
+ if(s.status!=="playing"){let title=s.winner===null?"EMPATE":"VITÓRIA · Guilda "+(s.winner+1);el("h2",title,"");if(id==="influencia")for(const x of s.guilds)el("p","Guilda "+(x.id+1)+": "+x.influence+" influência(s), "+x.coins+" moedas; reveladas "+x.revealed.map(r=>names[r]).join(", "),"");else el("p",s.score.join(" × "),"");return}
+ if(pass){const p=el("div","","pass");el("h2","Passe ao participante "+(s.viewer+1),"",p);let b=el("button","Exibir minha vez","",p);b.dataset.confirm="true";b.onclick=()=>{pass=false;draw()};return}
+ if(id==="influencia"){
+  for(const x of s.guilds){let section=el("section","","guild");section.dataset.guild=x.id;el("small","Guilda "+(x.id+1)+" · moedas "+x.coins+" · influências "+x.influence,"",section);let cards=el("div","","cards",section);if(x.id===s.viewer&&s.phase!=="exchange")s.own.forEach(r=>roleCard(r,cards));else for(let i=0;i<x.influence;i++)roleCard(null,cards,true);for(const r of x.revealed){let c=roleCard(r,cards);el("small","Revelada","",c)}}
+  if(s.lastProof)el("p","Última contestação: guilda "+(s.lastProof.claimant+1)+" "+(s.lastProof.outcome==="proven"?"provou ":"concedeu ")+names[s.lastProof.role],"");
+  if(s.pending)el("p","Declaração: "+s.pending.action+(s.pending.target!==null?" → guilda "+(s.pending.target+1):"")+(s.pending.blockRole?" / bloqueio "+names[s.pending.blockRole]:""),"");
+  if(s.phase==="turn"){let c=s.guilds[s.turn].coins,mandatory=c>=10;for(const [a,t] of Object.entries({income:"Renda +1",aid:"Auxílio +2",tax:"Regente +3",exchange:"Viajante troca"}))button({type:"action",action:a},t,!mandatory);for(const x of s.guilds.filter(x=>x.id!==s.turn&&x.influence)){button({type:"action",action:"take",target:x.id},"Transferir da guilda "+(x.id+1),!mandatory);button({type:"action",action:"remove",target:x.id},"Mensageiro: guilda "+(x.id+1),!mandatory&&c>=3);button({type:"action",action:"council",target:x.id},"Conselho: guilda "+(x.id+1),c>=7)}}
+  else if(s.phase==="claim"||s.phase==="blockChallenge"){button({type:"pass"},"Passar");button({type:"challenge"},"Contestar")}
+  else if(s.phase==="block"){button({type:"pass"},"Não bloquear");for(const role of s.allowedBlocks)button({type:"block",role},"Bloquear: "+names[role])}
+  else if(s.phase==="prove"){button({type:"prove"},"Provar "+names[s.proof.required],s.own.includes(s.proof.required));button({type:"concede"},"Conceder")}
+  else if(s.phase==="loss")s.own.forEach((r,i)=>button({type:"reveal",index:i},"Revelar "+names[r]+" "+(i+1)))
+  else if(s.phase==="exchange"){el("h2","Troca privada: mantenha "+s.keepCount,"");let row=el("div","","cards");for(const [i,r] of s.exchange.entries()){let c=roleCard(r,row);c.classList.add("exchange");if(selected.includes(i))c.classList.add("choice");c.dataset.select=i;c.tabIndex=0;let toggle=()=>{if(selected.includes(i))selected=selected.filter(x=>x!==i);else if(selected.length<s.keepCount)selected.push(i);draw()};c.onclick=toggle;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}}}button({type:"keep",indices:[...selected]},"Confirmar troca",selected.length===s.keepCount)}
+ }else{
+  let box=el("section","","guild");el("h2",s.phase==="claim"?"Artefato secreto":"Declaração do vendedor","",box);let c=el("div","","cards",box);const v=s.phase==="claim"?s.cargo:s.claim,n=el("div","","card",c);el("span",v==="ouro"?"✦":v==="prata"?"◈":"⬡","seal",n);el("strong",v,"",n);
+  if(s.phase==="claim")for(const v of ["bronze","prata","ouro"])button({type:"claim",value:v},"Declarar "+v);else{button({type:"accept"},"Aceitar");button({type:"audit"},"Auditar",s.audits[s.viewer]>0);button({type:"skip"},"Recusar")}
+ }
+}
+$("#reset").onclick=()=>{try{localStorage.removeItem(key)}catch{}players=Number($("#players").value);seed=fresh();game=api.create(id,seed,players);pass=true;selected=[];$("#storage").textContent="Nova partida.";draw()};
+document.addEventListener("keydown",e=>{if(e.repeat)return;if(pass&&e.key==="Enter"){e.preventDefault();board.querySelector("[data-confirm]")?.click()}else if(!pass&&/^[1-9]$/.test(e.key)){const b=[...ctrl.querySelectorAll("button:not(:disabled)")][Number(e.key)-1];if(b){e.preventDefault();b.click()}}});
+window.PlayerInfluenciaQA=Object.freeze({view:()=>game.view(),waiting:()=>pass});draw()
+})();

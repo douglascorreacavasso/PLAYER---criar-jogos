@@ -4,14 +4,15 @@
   "sourceMain": "3d461c371655726f2ec27193516fe82a21ddcd54",
   "referencePolicy": "Um título confirmado = três entregas distintas: reconstrução mecânica com expressão própria/licenciada, inspirado A, inspirado B. Fiel significa mecanismos alvo verificados, não marca, arte, música, níveis, narrativa ou código copiados. Cenários do mesmo motor não contam automaticamente como novas obras. Aprovação humana e pacote final separados.",
   "summary": {
-    "faithfulCoreTripletsVerified": 1,
+    "faithfulCoreTripletsVerified": 3,
     "faithfulCommercialParityVerified": 0,
     "priorCandidatesArePrototypes": true,
     "exactPrimaryMechanicalTargets": 19,
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 2
+    "partialCoreTripletsWithTwoInspired": 2,
+    "coreTripletsWithDeclaredGap": 1
   },
   "references": [
     {
@@ -4063,22 +4064,29 @@
         "ordem por cor/número, distribuição e falhas"
       ],
       "implemented": [
-        "Faróis de Sinal: coop local info parcial e alternância"
+        "2–5 hot-seat; 50 cartas, cinco cores e multiplicidades; mão própria oculta; pistas verdadeiras completas por cor/número; tokens, descarte, recuperação, ordem 1–5, três falhas e rodada final"
       ],
       "gaps": [
-        "baralho/multiplicidades e regras completas de pista/descarte/falhas/fim, 2–5 e scoring"
+        "sem multiplayer de rede, sem equivalência audiovisual/comercial; hot-seat depende da passagem privada voluntária"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Observatório dos Sinais",
+        "status": "core_mechanics_verified",
+        "evidence": "Node conservou cartas/tokens, pontuações 25/24/0; Chromium jogou 55/63 ações, alternância e privacidade visual, replay e mobile.",
+        "ci": 53174282009,
+        "commit": "462006cb0821dcb3732c4fcfea1158dfc4cbde7b"
       },
       "inspiredA": {
         "title": "Faróis de Sinal",
         "status": "native_ci_pass",
-        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
-        "lot": "PR28"
+        "distinct": "Cooperação por pistas em faróis",
+        "ci": 53170094321
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Eco das Constelações",
+        "status": "native_ci_pass",
+        "distinct": "Observador/piloto, coordenadas e energia, três beacons.",
+        "ci": 53174282009
       },
       "legacyPrototypeLabels": [],
       "legacyMainPresent": false,
@@ -4086,7 +4094,8 @@
         "lot": "PR28",
         "name": "Faróis de Sinal",
         "status": "native_ci_pass"
-      }
+      },
+      "commercialParity": "not_certified"
     },
     {
       "title": "Arkham Horror: The Card Game",
@@ -4200,22 +4209,29 @@
         "perda de influência e último participante"
       ],
       "implemented": [
-        "Conselho das Máscaras: investigar evidência, aceitar/contestar"
+        "2–6, 15 cartas e 50 moedas; papéis ocultos, blefe, contestação/prova, reposição, ação/bloqueio, custo/reembolso, troca, golpe obrigatório N>=10 e eliminação"
       ],
       "gaps": [
-        "jogadores rivais, papéis privados, economia e ações de blefe recíprocas"
+        "hot-seat local, sem rede, sem equivalência comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Círculo de Influências",
+        "status": "core_mechanics_verified",
+        "evidence": "Node invariantes e ramificações; Chromium partidas reais embaralhadas, vencedores opostos, teclado/mouse, replay/mobile.",
+        "ci": 53174742861,
+        "commit": "804a2acc618f5f4471dcbe136dcd9a8a9366945d"
       },
       "inspiredA": {
         "title": "Conselho das Máscaras",
         "status": "native_ci_pass",
-        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
-        "lot": "PR29"
+        "distinct": "Investigação de evidências e contestação",
+        "ci": 53170454492
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Mercado de Rumores",
+        "status": "native_ci_pass",
+        "distinct": "Mercado assimétrico, auditorias e reputação, sem eliminação.",
+        "ci": 53174742861
       },
       "legacyPrototypeLabels": [],
       "legacyMainPresent": false,
@@ -4223,7 +4239,8 @@
         "lot": "PR29",
         "name": "Conselho das Máscaras",
         "status": "native_ci_pass"
-      }
+      },
+      "commercialParity": "not_certified"
     },
     {
       "title": "Love Letter",
@@ -4242,22 +4259,30 @@
         "pontuar por rodadas"
       ],
       "implemented": [
-        "Correio das Ilhas: cartas de movimento, entregas ordenadas, limite turnos"
+        "clássico 16 cartas 2–4, mão oculta, compra e joga uma de duas, oito efeitos, dedução, proteção, troca, eliminação, maior carta final, desempate soma descartes e selos 7/5/4"
       ],
       "gaps": [
-        "mãos ocultas, compra/joga uma carta e efeito, eliminação de adversários, rodada por maior valor"
+        "empate exato em carta e soma: divisão de selos é convenção explícita não confirmada na fonte",
+        "não representa edição 2019 de 21 cartas/2–6, sem multiplayer de rede ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Mensagens de Âmbar",
+        "status": "core_mechanics_verified_with_declared_gap",
+        "evidence": "Node oito efeitos, 120 partidas seeded e conservação; Chromium vitória de ambos participantes com sete selos, privacidade visual.",
+        "ci": 53175488483,
+        "commit": "a6dc1cdc473c1bef509b9d2cabdcf63604b2bfcb"
       },
       "inspiredA": {
         "title": "Correio das Ilhas",
         "status": "native_ci_pass",
-        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
-        "lot": "PR32"
+        "distinct": "Planejamento de rotas e entregas",
+        "ci": 53170879386
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Mosaico de Selos",
+        "status": "native_ci_pass",
+        "distinct": "Tabuleiro espacial, vizinhos, duas peças ocultas, cinco pontos.",
+        "ci": 53175488483
       },
       "legacyPrototypeLabels": [],
       "legacyMainPresent": false,
@@ -4265,7 +4290,8 @@
         "lot": "PR32",
         "name": "Correio das Ilhas",
         "status": "native_ci_pass"
-      }
+      },
+      "commercialParity": "not_certified"
     },
     {
       "title": "Exploding Kittens",

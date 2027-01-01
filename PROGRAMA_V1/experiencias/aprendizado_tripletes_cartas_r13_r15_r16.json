@@ -1,0 +1,59 @@
+{
+  "schema": "player.learning.receipt/1",
+  "status": "candidate_not_ingested",
+  "sources": [
+    {
+      "reference": "CARD-018",
+      "sourceCommit": "462006cb0821dcb3732c4fcfea1158dfc4cbde7b",
+      "proofCI": 53174282009,
+      "target": [
+        "2–5 hot-seat; 50 cartas, cinco cores e multiplicidades; mão própria oculta; pistas verdadeiras completas por cor/número; tokens, descarte, recuperação, ordem 1–5, três falhas e rodada final"
+      ],
+      "observations": "Node conservou cartas/tokens, pontuações 25/24/0; Chromium jogou 55/63 ações, alternância e privacidade visual, replay e mobile.",
+      "gaps": [
+        "sem multiplayer de rede, sem equivalência audiovisual/comercial; hot-seat depende da passagem privada voluntária"
+      ],
+      "variants": [
+        "Observatório dos Sinais",
+        "Faróis de Sinal",
+        "Eco das Constelações"
+      ]
+    },
+    {
+      "reference": "CARD-022",
+      "sourceCommit": "804a2acc618f5f4471dcbe136dcd9a8a9366945d",
+      "proofCI": 53174742861,
+      "target": [
+        "2–6, 15 cartas e 50 moedas; papéis ocultos, blefe, contestação/prova, reposição, ação/bloqueio, custo/reembolso, troca, golpe obrigatório N>=10 e eliminação"
+      ],
+      "observations": "Node invariantes e ramificações; Chromium partidas reais embaralhadas, vencedores opostos, teclado/mouse, replay/mobile.",
+      "gaps": [
+        "hot-seat local, sem rede, sem equivalência comercial"
+      ],
+      "variants": [
+        "Círculo de Influências",
+        "Conselho das Máscaras",
+        "Mercado de Rumores"
+      ]
+    },
+    {
+      "reference": "CARD-023",
+      "sourceCommit": "a6dc1cdc473c1bef509b9d2cabdcf63604b2bfcb",
+      "proofCI": 53175488483,
+      "target": [
+        "clássico 16 cartas 2–4, mão oculta, compra e joga uma de duas, oito efeitos, dedução, proteção, troca, eliminação, maior carta final, desempate soma descartes e selos 7/5/4"
+      ],
+      "observations": "Node oito efeitos, 120 partidas seeded e conservação; Chromium vitória de ambos participantes com sete selos, privacidade visual.",
+      "gaps": [
+        "empate exato em carta e soma: divisão de selos é convenção explícita não confirmada na fonte",
+        "não representa edição 2019 de 21 cartas/2–6, sem multiplayer de rede ou paridade comercial"
+      ],
+      "variants": [
+        "Mensagens de Âmbar",
+        "Correio das Ilhas",
+        "Mosaico de Selos"
+      ]
+    }
+  ],
+  "noWeightsClaim": true
+}
