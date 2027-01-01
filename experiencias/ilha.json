@@ -1,0 +1,242 @@
+[
+  {
+    "mode": "Último farol",
+    "seed": 0,
+    "ticks": 862,
+    "outcome": "Vitória",
+    "kills": 6,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 1,
+    "ticks": 875,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 2,
+    "ticks": 901,
+    "outcome": "Vitória",
+    "kills": 8,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 3,
+    "ticks": 880,
+    "outcome": "Vitória",
+    "kills": 6,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 4,
+    "ticks": 907,
+    "outcome": "Vitória",
+    "kills": 5,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 5,
+    "ticks": 855,
+    "outcome": "Vitória",
+    "kills": 6,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 6,
+    "ticks": 848,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 7,
+    "ticks": 946,
+    "outcome": "Vitória",
+    "kills": 6,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 8,
+    "ticks": 854,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Último farol",
+    "seed": 9,
+    "ticks": 897,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 0,
+    "ticks": 854,
+    "outcome": "Vitória",
+    "kills": 5,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 1,
+    "ticks": 798,
+    "outcome": "Eliminado",
+    "kills": 5,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 2,
+    "ticks": 864,
+    "outcome": "Vitória",
+    "kills": 8,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 3,
+    "ticks": 821,
+    "outcome": "Vitória",
+    "kills": 6,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 4,
+    "ticks": 716,
+    "outcome": "Eliminado",
+    "kills": 5,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 5,
+    "ticks": 849,
+    "outcome": "Eliminado",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 6,
+    "ticks": 808,
+    "outcome": "Eliminado",
+    "kills": 5,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 7,
+    "ticks": 764,
+    "outcome": "Eliminado",
+    "kills": 4,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 8,
+    "ticks": 805,
+    "outcome": "Vitória",
+    "kills": 8,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Rajada",
+    "seed": 9,
+    "ticks": 900,
+    "outcome": "Vitória",
+    "kills": 8,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 0,
+    "ticks": 765,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 1,
+    "ticks": 854,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 2,
+    "ticks": 933,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 3,
+    "ticks": 861,
+    "outcome": "Vitória",
+    "kills": 6,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 4,
+    "ticks": 967,
+    "outcome": "Vitória",
+    "kills": 6,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 5,
+    "ticks": 1003,
+    "outcome": "Vitória",
+    "kills": 5,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 6,
+    "ticks": 811,
+    "outcome": "Vitória",
+    "kills": 5,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 7,
+    "ticks": 832,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 8,
+    "ticks": 881,
+    "outcome": "Vitória",
+    "kills": 7,
+    "idle": "Eliminado"
+  },
+  {
+    "mode": "Sem abrigo",
+    "seed": 9,
+    "ticks": 905,
+    "outcome": "Vitória",
+    "kills": 6,
+    "idle": "Eliminado"
+  }
+]

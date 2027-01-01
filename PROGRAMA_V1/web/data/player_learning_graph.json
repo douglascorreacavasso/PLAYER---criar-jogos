@@ -66,7 +66,8 @@
     "player_estudo_cais",
     "player_cais",
     "player_palco",
-    "player_asa"
+    "player_asa",
+    "player_ilha"
   ],
   "nodes": [
     {
@@ -1231,6 +1232,23 @@
         "parity_cases": 360,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_ilha",
+      "type": "experiment",
+      "label": "Ilha do Vento · Vendaval",
+      "status": "partial",
+      "detail": "Indexar estudos e experiências antes de definir parâmetros. Reaproveitar as medidas do corredor, o pente baseado nas expedições, o relevo de Pátina e a rugosidade do Cais. Com cerco antecipado em Rajada, a estratégia automática venceu 5 de 10 partidas. Recuar a câmera durante a descida no retrato. Restam 145 fichas.",
+      "metrics": {
+        "motors": 2,
+        "supermotors": 1,
+        "scenarios": 3,
+        "simulations": 60,
+        "parity_cases": 360,
+        "indexed": 134,
+        "sources": 9,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2187,6 +2205,11 @@
     {
       "source": "player_palco",
       "target": "player_asa",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_asa",
+      "target": "player_ilha",
       "relation": "playtest"
     }
   ]

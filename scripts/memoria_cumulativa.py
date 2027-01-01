@@ -6,15 +6,22 @@ def read(p):
  return json.loads((root/p).read_bytes())
 def normalize(s):
  return unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode()
-def build(study):
+def build(study,excerpts=False):
  topic=read(study)
  terms=list(map(normalize,topic['termos']))
  records=[]
+ previous=set()
  def index(path,obj):
   raw=json.dumps(obj,ensure_ascii=False,sort_keys=True)
+  if path!=study:
+   previous.update(re.findall(r'https?://[^"\s]+',raw))
   text=normalize(raw)
   tags=[t for t in terms if t in text]
-  records.append(dict(origem=path,tags=tags,sha256=hashlib.sha256(raw.encode()).hexdigest()))
+  record=dict(origem=path,tags=tags,sha256=hashlib.sha256(raw.encode()).hexdigest())
+  if excerpts and tags:
+   pos=min(text.index(tag) for tag in tags)
+   record['trecho']=raw[max(0,pos-90):pos+250]
+  records.append(record)
  paths=subprocess.check_output(['git','ls-files','experiencias/*.json','PROGRAMA_V1/web/data/estudo_*.js'],cwd=root,text=True).splitlines()
  for p in sorted(set(paths+[study])):
   if p.endswith('.json'):index(p,read(p))
@@ -22,7 +29,8 @@ def build(study):
  graph=read('PROGRAMA_V1/web/data/player_learning_graph.json')
  for n in graph['nodes']:index('grafo#'+n['id'],n)
  records.sort(key=lambda r:(-len(r['tags']),r['origem']))
- return dict(estudo=topic,indice=records)
+ new={x['url'] for x in topic['fontes']}-previous
+ return dict(estudo=topic,indice=records,fontes_novas=sorted(new),fontes_acumuladas=sorted(previous|new))
 def island():
  d=build('experiencias/estudo_ilha.json')
  # Parâmetros derivados de medições anteriores. As escolhas de projeto são experimentais.
@@ -41,5 +49,5 @@ def island():
  out.write_text('const MemoriaIlha='+json.dumps(d,ensure_ascii=False,indent=2)+';\nif(typeof module==="object")module.exports=MemoriaIlha;\n',encoding='utf8')
  print(len(d['indice']),d['aplicacao'])
 if __name__=='__main__':
- if len(sys.argv)>1:print(json.dumps(build(sys.argv[1]),ensure_ascii=False,indent=2))
+ if len(sys.argv)>1:print(json.dumps(build(sys.argv[1],True),ensure_ascii=False,indent=2))
  else:island()

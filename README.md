@@ -4,6 +4,16 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Ilha do Vento · WEB-005
+
+Abra [Ilha do Vento](PROGRAMA_V1/web/ilha.html) localmente com WebGL. A partida solo tem nove adversários simulados, descida com asa, zona segura móvel em raio, coberturas e mira assistida. WASD move, as setas giram, Espaço dispara e R recarrega. Em tela de toque arraste o disco, gire pela cena e segure Disparar. [Voo](evidencias/ilha/voo1100.png) · [Solo](evidencias/ilha/solo.png).
+
+O [estudo](experiencias/estudo_ilha.json) reúne nove fontes e orienta a [receita usada pelo jogo](PROGRAMA_V1/web/data/memoria_ilha.js). A receita preserva um retrato dos registros públicos disponíveis antes do desenvolvimento. O índice classifica por termos e guarda identificadores e hashes. As escolhas de parâmetros são experimentais e explícitas no compilador.
+
+Para uma próxima ficha, grave um JSON em experiencias/estudo_NOME.json com ficha, termos e fontes com url e uso. Execute `python -X utf8 scripts/memoria_cumulativa.py experiencias/estudo_NOME.json` para consultar trechos relevantes, fontes acumuladas e inéditas. Acrescente os resultados públicos ao Git para que a consulta seguinte os inclua. A execução sem argumento regenera o retrato de Ilha com o histórico atual.
+
+Em PROGRAMA_V1, execute `node tests/royale.test.js --save`, `node tests/ilha_paridade.mjs` e `python tests/ilha_browser.py`. A paridade usa o projeto vizinho MOTRIZ-R7 ou MOTRIZ_SRC. Os [resultados](experiencias/ilha.json) são de uma estratégia simulada com acesso às posições dos rivais.
+
 ## Asa de Cobre · WEB-004
 
 Abra [Asa de Cobre](PROGRAMA_V1/web/asa.html). Arraste sobre o rio ou use WASD e setas. A nave dispara automaticamente. Espaço ativa o pulso defensivo e Esc pausa. Em Travessia, rompa três ondas e derrote a fortaleza. Em Resgate, colete também três cápsulas. Sobrecarga troca resistência por tiro triplo e aumenta a frequência de ataque.
@@ -124,7 +134,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 236 entradas de protótipo em 79 fichas, incluindo os 27 modos de Nove Casas. As outras 146 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 239 entradas de protótipo em 80 fichas, incluindo os 27 modos de Nove Casas. As outras 145 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

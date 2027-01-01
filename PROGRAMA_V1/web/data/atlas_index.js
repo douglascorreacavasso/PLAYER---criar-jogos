@@ -721,7 +721,11 @@ window.ATLAS_INDEX={
   "WEB-005": {
     "titulo": "Fortnite",
     "genero": "Battle Royale",
-    "prototipos": [],
+    "prototipos": [
+      "Ilha do Vento · Último farol",
+      "Ilha do Vento · Rajada",
+      "Ilha do Vento · Sem abrigo"
+    ],
     "aprovados": []
   },
   "WEB-006": {
