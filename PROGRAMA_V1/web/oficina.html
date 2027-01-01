@@ -31,6 +31,8 @@ progress{width:100%;accent-color:#77d0b7;margin:.8em 0 1em}
 <p>As imagens mostram estudos 3D do motor de exploração. Cada ficha tem três percursos. A travessia testa o caminho até o fim. A qualidade visual e as regras do gênero exigem avaliação separada.</p>
 <main></main>
 <script src="data/atlas_index.js"></script>
+<script src="engines/atlas_genre_rules_r1.js"></script>
+<script>window.ATLAS_INDEX=PlayerGenreRules.overlayAtlas(window.ATLAS_INDEX);</script>
 <script src="atlas_local/lote/status.js"></script>
 <script>
 'use strict';
@@ -62,7 +64,7 @@ function show(){
    el('small','JOGOS PRÓPRIOS');
    v.prototipos.forEach((name,i)=>{
     const link=el('a',name);
-    link.href=id==="WEB-009"?"orla.html#"+id+"/"+i:id==="WEB-008"?"sal.html#"+id+"/"+i:id==="WEB-053"?"margens.html#"+id+"/"+i:id==="WEB-007"?"ramal.html#"+id+"/"+i:id==="WEB-006"?"mare.html#"+id+"/"+i:id==="WEB-005"?"ilha.html#"+id+"/"+i:id==="WEB-004"?"asa.html#"+id+"/"+i:id==="WEB-003"?"farol.html#"+id+"/"+i:/^WEB-00[12]$/.test(id)?"cais.html#"+id+"/"+i:/^(01\.0[2-8]|02\.0[1-8])$/.test(id)?'ferro.html#'+id+'/'+i:id.startsWith('07.')?'casas.html#'+id+'/'+i:id.startsWith('06.')?'retorno.html#'+id+'/'+i:id.startsWith('05.')?'cronicas.html#'+id+'/'+i:id.startsWith('04.')?'veu.html#'+id+'/'+i:id.startsWith('03.')?'mares.html#'+id+'/'+i:id==='01.01'?'inspirados.html#'+(i?'vigilia':'rosacea'):id==='NEW-001'||id==='CARD-012'?'atlas_r7.html#'+(i+(id==='NEW-001'?3:0)):'enigmas.html#'+id+'/'+i;
+    link.href=PlayerGenreRules.ownsAtlas(id,i,window.ATLAS_INDEX)?"atlas_genre_rules_r1.html#"+id+"/"+i:id==="WEB-009"?"orla.html#"+id+"/"+i:id==="WEB-008"?"sal.html#"+id+"/"+i:id==="WEB-053"?"margens.html#"+id+"/"+i:id==="WEB-007"?"ramal.html#"+id+"/"+i:id==="WEB-006"?"mare.html#"+id+"/"+i:id==="WEB-005"?"ilha.html#"+id+"/"+i:id==="WEB-004"?"asa.html#"+id+"/"+i:id==="WEB-003"?"farol.html#"+id+"/"+i:/^WEB-00[12]$/.test(id)?"cais.html#"+id+"/"+i:/^(01\.0[2-8]|02\.0[1-8])$/.test(id)?'ferro.html#'+id+'/'+i:id.startsWith('07.')?'casas.html#'+id+'/'+i:id.startsWith('06.')?'retorno.html#'+id+'/'+i:id.startsWith('05.')?'cronicas.html#'+id+'/'+i:id.startsWith('04.')?'veu.html#'+id+'/'+i:id.startsWith('03.')?'mares.html#'+id+'/'+i:id==='01.01'?'inspirados.html#'+(i?'vigilia':'rosacea'):id==='NEW-001'||id==='CARD-012'?'atlas_r7.html#'+(i+(id==='NEW-001'?3:0)):'enigmas.html#'+id+'/'+i;
    });
   }else el('p','Jogo próprio pendente');
   el('a','Jogar campanha →').href='campanhas.html#'+id+'/0';
