@@ -1,0 +1,109 @@
+{
+  "original": {
+    "source": {
+      "kind": "observed_original",
+      "version": "5.0.1",
+      "revision": "08eef34d844507c0da7366bb3d06edfd60bedc28",
+      "evidence_sha256": "46a17cd20135ce0cf86fbd358300078a6b05ee726ff6c3d3ae576021c5b84bbc",
+      "method": "TTY_trace_manifest"
+    },
+    "rows": [
+      {
+        "id": "cal.prompt",
+        "value": 1
+      },
+      {
+        "id": "cal.no-confirm-turn",
+        "value": 0
+      },
+      {
+        "id": "cal.rest-1",
+        "value": 1
+      },
+      {
+        "id": "cal.east",
+        "value": 1
+      },
+      {
+        "id": "cal.west",
+        "value": 1
+      },
+      {
+        "id": "cal.rest-2",
+        "value": 1
+      }
+    ]
+  },
+  "baseline": {
+    "source": {
+      "kind": "measured_player",
+      "version": "R20",
+      "revision": "de298fa4631275ee791a99cd081e1395c192fe10",
+      "evidence_sha256": "b510cfdfded9a9a597354573625fbdfb8611a2402d7cb92912f12eee756b7e48",
+      "method": "Chromium_CI53177665786"
+    },
+    "rows": [
+      {
+        "id": "cal.prompt",
+        "value": 0
+      },
+      {
+        "id": "cal.no-confirm-turn",
+        "value": 1
+      },
+      {
+        "id": "cal.rest-1",
+        "value": 1
+      },
+      {
+        "id": "cal.east",
+        "value": 1
+      },
+      {
+        "id": "cal.west",
+        "value": 1
+      },
+      {
+        "id": "cal.rest-2",
+        "value": 1
+      }
+    ]
+  },
+  "variants": {
+    "R20b": {
+      "source": {
+        "kind": "measured_player",
+        "version": "R20b",
+        "revision": "7e789e613ca50bc7226e5529247a0c3f0f905652",
+        "evidence_sha256": "93dfd7b9c0b1e3e78f9dfd2eda9a6eb5ffb46f4420efa8ce0350ac57cec67194",
+        "method": "Chromium_CI53177665786"
+      },
+      "rows": [
+        {
+          "id": "cal.prompt",
+          "value": 1
+        },
+        {
+          "id": "cal.no-confirm-turn",
+          "value": 0
+        },
+        {
+          "id": "cal.rest-1",
+          "value": 1
+        },
+        {
+          "id": "cal.east",
+          "value": 1
+        },
+        {
+          "id": "cal.west",
+          "value": 1
+        },
+        {
+          "id": "cal.rest-2",
+          "value": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "player.mechanics.selection/1",
+  "game": "WEB032",
+  "plan_sha256": "5be2e200cef1a51f2a0c4c625961d5d596702cb4db17bb06c395287cadc9b4cf",
+  "train_sha256": "fd4e2caa6313bfeb8e2ccdcbaf0b80cc535650775e954c1b9f4cf68609cce440",
+  "baseline_loss": 0.3333333333333333,
+  "ranking": [
+    {
+      "variant": "R20b",
+      "loss": 0
+    }
+  ],
+  "selected": "R20b"
+}

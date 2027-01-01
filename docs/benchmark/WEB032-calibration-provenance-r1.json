@@ -1,0 +1,167 @@
+{
+  "original": {
+    "trace_sha256": [
+      "882d0c8ff07c08e15f317769bd130da0b96ae70e6c1ea8d54af370964c41f3b4",
+      "90f6bdd00185342a590a9b2cc78f77c8f816d32d05391cc96cd94174f4d81576"
+    ],
+    "rows": [
+      {
+        "id": "cal.prompt",
+        "value": 1
+      },
+      {
+        "id": "cal.no-confirm-turn",
+        "value": 0
+      },
+      {
+        "id": "cal.rest-1",
+        "value": 1
+      },
+      {
+        "id": "cal.east",
+        "value": 1
+      },
+      {
+        "id": "cal.west",
+        "value": 1
+      },
+      {
+        "id": "cal.rest-2",
+        "value": 1
+      }
+    ],
+    "source_sha256": "4cf201bd1871ae3124d15ebe7d4189af03a0909a13a524f42e383e6fb610745e",
+    "binary_sha256": "9272fa379f1b36deee31c70d6c4f717d37598a2b5a3deb0a59c45f881e4633d5"
+  },
+  "candidate_captures": {
+    "schema": "player.mechanics.observation/1",
+    "reference": "WEB032",
+    "baseline_commit": "de298fa4631275ee791a99cd081e1395c192fe10",
+    "candidate_commit": "7e789e613ca50bc7226e5529247a0c3f0f905652",
+    "method": "Chromium keyboard/click, real native UI state, seed1, no original reexecution",
+    "baseline": [
+      {
+        "id": "inventory_toggle",
+        "opened": false,
+        "delta_turn": 0,
+        "delta_x": 0,
+        "delta_y": 0
+      },
+      {
+        "id": "rest1",
+        "delta_turn": 1,
+        "delta_x": 0,
+        "delta_y": 0,
+        "delta_hp": 0
+      },
+      {
+        "id": "rest2",
+        "delta_turn": 1,
+        "delta_x": 0,
+        "delta_y": 0,
+        "delta_hp": 0
+      },
+      {
+        "id": "east",
+        "delta_turn": 1,
+        "delta_x": 1,
+        "delta_y": 0,
+        "delta_hp": 0
+      },
+      {
+        "id": "west",
+        "delta_turn": 1,
+        "delta_x": -1,
+        "delta_y": 0,
+        "delta_hp": 0
+      },
+      {
+        "id": "adjacent_wait",
+        "prompt": false,
+        "delta_turn": 1,
+        "state_before": {
+          "turn": 16,
+          "depth": 0,
+          "status": "play",
+          "x": 8,
+          "y": 7,
+          "hp": 12,
+          "hunger": 49
+        },
+        "state_after": {
+          "turn": 17,
+          "depth": 0,
+          "status": "play",
+          "x": 8,
+          "y": 7,
+          "hp": 12,
+          "hunger": 48
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "id": "inventory_toggle",
+        "opened": true,
+        "delta_turn": 0,
+        "delta_x": 0,
+        "delta_y": 0
+      },
+      {
+        "id": "rest1",
+        "delta_turn": 1,
+        "delta_x": 0,
+        "delta_y": 0,
+        "delta_hp": 0
+      },
+      {
+        "id": "rest2",
+        "delta_turn": 1,
+        "delta_x": 0,
+        "delta_y": 0,
+        "delta_hp": 0
+      },
+      {
+        "id": "east",
+        "delta_turn": 1,
+        "delta_x": 1,
+        "delta_y": 0,
+        "delta_hp": 0
+      },
+      {
+        "id": "west",
+        "delta_turn": 1,
+        "delta_x": -1,
+        "delta_y": 0,
+        "delta_hp": 0
+      },
+      {
+        "id": "adjacent_wait",
+        "prompt": true,
+        "delta_turn": 0,
+        "state_before": {
+          "turn": 16,
+          "depth": 0,
+          "status": "play",
+          "x": 8,
+          "y": 7,
+          "hp": 12,
+          "hunger": 49
+        },
+        "state_after": {
+          "turn": 16,
+          "depth": 0,
+          "status": "play",
+          "x": 8,
+          "y": 7,
+          "hp": 12,
+          "hunger": 49
+        }
+      }
+    ],
+    "claim": "paired candidate observations, original benchmark independent; no heldout/gain claim"
+  },
+  "ci": 53177665786,
+  "job": 164673913594,
+  "scope": "Calibration only; screenshots/software source/levels and raw original trace absent. Candidate capture hashes are canonical JSON arrays from exact CI log."
+}
