@@ -1,0 +1,104 @@
+{
+  "campo": {
+    "win": [
+      "pass",
+      "east",
+      "pass",
+      "shoot",
+      "pass",
+      "east",
+      "pass",
+      "shoot",
+      "pass",
+      "east",
+      "pass",
+      "shoot"
+    ],
+    "lose": [
+      "north",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north",
+      "south",
+      "north"
+    ]
+  },
+  "corte": {
+    "win": [
+      "investigar",
+      "aceitar",
+      "investigar",
+      "contestar",
+      "investigar",
+      "aceitar",
+      "investigar",
+      "contestar",
+      "investigar",
+      "aceitar"
+    ],
+    "lose": [
+      "contestar",
+      "aceitar",
+      "contestar"
+    ]
+  },
+  "arquivo": {
+    "win": [
+      "limpar",
+      "traduzir",
+      "wait",
+      "restaurar",
+      "wait",
+      "limpar",
+      "traduzir",
+      "wait",
+      "restaurar",
+      "wait",
+      "limpar",
+      "traduzir",
+      "wait",
+      "restaurar",
+      "wait"
+    ],
+    "lose": [
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait",
+      "wait"
+    ]
+  }
+}

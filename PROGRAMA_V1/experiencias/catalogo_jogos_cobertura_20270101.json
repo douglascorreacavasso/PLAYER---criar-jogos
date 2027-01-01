@@ -1,0 +1,1918 @@
+{
+  "sourceMain": "3d461c371655726f2ec27193516fe82a21ddcd54",
+  "baseIndex": "PROGRAMA_V1/web/data/atlas_index.js",
+  "artesaoSource": "ARTESAO48 sha256:d7d12d78f074b98c8e9b3fe6738c879c70641ed4c6a99c93ff6834cf3ce8216c (metadata)",
+  "counts": {
+    "atlasCards": 225,
+    "knownTitles": 156,
+    "unconfirmed": 68,
+    "mainUniqueCovered": 21,
+    "candidateUniqueProven": 19,
+    "pendingR7": 0,
+    "unimplemented": 116,
+    "artesao": 48,
+    "artesaoCandidates": 1,
+    "totalUniqueCoveredCandidate": 40,
+    "effectiveAtlasCards": 109
+  },
+  "atlas": [
+    {
+      "reference": "2048",
+      "ids": [
+        "NEW-021"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR27",
+        "name": "Mosaico de Números",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Streets of Rage 4",
+      "ids": [
+        "WEB-001"
+      ],
+      "current_main": true,
+      "variants": [
+        "Maré de Aço · Travessia",
+        "Maré de Aço · Carga urgente",
+        "Maré de Aço · Sem descanso"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Street Fighter 6",
+      "ids": [
+        "WEB-002"
+      ],
+      "current_main": true,
+      "variants": [
+        "Lona de Ouro · Disputa",
+        "Lona de Ouro · Pontos",
+        "Lona de Ouro · Peso pesado"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Xonotic",
+      "ids": [
+        "WEB-003"
+      ],
+      "current_main": true,
+      "variants": [
+        "Farol de Sal · Vigília",
+        "Farol de Sal · Tempestade",
+        "Farol de Sal · Precisão"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Tyrian",
+      "ids": [
+        "WEB-004"
+      ],
+      "current_main": true,
+      "variants": [
+        "Asa de Cobre · Travessia",
+        "Asa de Cobre · Resgate",
+        "Asa de Cobre · Sobrecarga"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Fortnite",
+      "ids": [
+        "WEB-005"
+      ],
+      "current_main": true,
+      "variants": [
+        "Ilha do Vento · Último farol",
+        "Ilha do Vento · Rajada",
+        "Ilha do Vento · Sem abrigo"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "The Secret of Monkey Island",
+      "ids": [
+        "WEB-006"
+      ],
+      "current_main": true,
+      "variants": [
+        "A Casa das Marés · A carta de amanhã",
+        "A Casa das Marés · O minuto roubado",
+        "A Casa das Marés · A ilha apagada"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Disco Elysium",
+      "ids": [
+        "WEB-007"
+      ],
+      "current_main": true,
+      "variants": [
+        "O Último Ramal · O fio da serra",
+        "O Último Ramal · A passageira de papel",
+        "O Último Ramal · O vagão das sementes"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Detroit: Become Human",
+      "ids": [
+        "WEB-053"
+      ],
+      "current_main": true,
+      "variants": [
+        "Duas Margens · A sirene",
+        "Duas Margens · A fita azul",
+        "Duas Margens · Última onda"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Diablo II: Resurrected",
+      "ids": [
+        "WEB-008"
+      ],
+      "current_main": true,
+      "variants": [
+        "Sal da Lua · Porto de sal",
+        "Sal da Lua · Jardim de vidro",
+        "Sal da Lua · Torre da lua"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Final Fantasy",
+      "ids": [
+        "WEB-009"
+      ],
+      "current_main": true,
+      "variants": [
+        "Orla de Âmbar · As salinas",
+        "Orla de Âmbar · O viveiro",
+        "Orla de Âmbar · O eclipse"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Final Fantasy XIV",
+      "ids": [
+        "WEB-010"
+      ],
+      "current_main": true,
+      "variants": [
+        "Vigília Boreal · O primeiro sino",
+        "Vigília Boreal · Geada viva",
+        "Vigília Boreal · Noite polar"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Fire Emblem: Three Houses",
+      "ids": [
+        "WEB-051"
+      ],
+      "current_main": true,
+      "variants": [
+        "A Guarda do Vale · A ponte",
+        "A Guarda do Vale · Os pinheiros",
+        "A Guarda do Vale · Último portão"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Freeciv",
+      "ids": [
+        "WEB-011"
+      ],
+      "current_main": true,
+      "variants": [
+        "Cartas do Estuário · Ilhas do Norte",
+        "Cartas do Estuário · Rota do cobre",
+        "Cartas do Estuário · Cerco da barra"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Kingdom Rush",
+      "ids": [
+        "WEB-012"
+      ],
+      "current_main": true,
+      "variants": [
+        "Farol de Âmbar · Maré baixa",
+        "Farol de Âmbar · Vento norte",
+        "Farol de Âmbar · Última luz"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Dota 2",
+      "ids": [
+        "WEB-013"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Battle for Wesnoth",
+      "ids": [
+        "WEB-047"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "0 A.D.",
+      "ids": [
+        "WEB-050"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Cities: Skylines",
+      "ids": [
+        "WEB-014"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Stardew Valley",
+      "ids": [
+        "WEB-015"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Factorio",
+      "ids": [
+        "WEB-016"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Microsoft Flight Simulator",
+      "ids": [
+        "WEB-017"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "OpenTTD",
+      "ids": [
+        "WEB-048"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Minecraft",
+      "ids": [
+        "WEB-018"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Terraria",
+      "ids": [
+        "WEB-019"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Baba Is You",
+      "ids": [
+        "WEB-020",
+        "NEW-044"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR27",
+        "name": "Forja de Verbos",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Candy Crush Saga",
+      "ids": [
+        "WEB-021"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "SuperTux",
+      "ids": [
+        "WEB-022"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Hollow Knight",
+      "ids": [
+        "WEB-023"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Portal 2",
+      "ids": [
+        "WEB-052"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR28",
+        "name": "Relé de Cristal",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Amnesia: The Dark Descent",
+      "ids": [
+        "WEB-024"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Silent Hill 2",
+      "ids": [
+        "WEB-025"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "FIFA 23",
+      "ids": [
+        "WEB-026"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR29",
+        "name": "Campo de Ventos",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Assetto Corsa",
+      "ids": [
+        "WEB-027"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "StepMania",
+      "ids": [
+        "WEB-028"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "SuperTuxKart",
+      "ids": [
+        "WEB-049"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "TrackMania Nations Forever",
+      "ids": [
+        "WEB-054"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Overcooked",
+      "ids": [
+        "WEB-029"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Slay the Spire",
+      "ids": [
+        "WEB-030"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Among Us",
+      "ids": [
+        "WEB-031"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "NetHack",
+      "ids": [
+        "WEB-032"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Hades",
+      "ids": [
+        "WEB-033"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Animal Crossing: New Horizons",
+      "ids": [
+        "WEB-034"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Cookie Clicker",
+      "ids": [
+        "WEB-035"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Dishonored",
+      "ids": [
+        "WEB-036"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "DUSK",
+      "ids": [
+        "WEB-037"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Firewatch",
+      "ids": [
+        "WEB-038"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Her Story",
+      "ids": [
+        "WEB-039"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Return of the Obra Dinn",
+      "ids": [
+        "WEB-040"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Dead by Daylight",
+      "ids": [
+        "WEB-041"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Genshin Impact",
+      "ids": [
+        "WEB-042"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Roblox Studio",
+      "ids": [
+        "WEB-043"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "The Universim",
+      "ids": [
+        "WEB-044"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Human Resource Machine",
+      "ids": [
+        "WEB-045"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "The Black Watchmen",
+      "ids": [
+        "WEB-046"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Hole.io",
+      "ids": [
+        "NEW-001"
+      ],
+      "current_main": true,
+      "variants": [
+        "Porto Circular",
+        "Reserva verde",
+        "Corrida das docas"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Agar.io",
+      "ids": [
+        "NEW-002"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Slither.io",
+      "ids": [
+        "NEW-003"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Paper.io 2",
+      "ids": [
+        "NEW-004"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Crowd City",
+      "ids": [
+        "NEW-005"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Aquapark.io",
+      "ids": [
+        "NEW-006"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Diep.io",
+      "ids": [
+        "NEW-007"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Snowball.io",
+      "ids": [
+        "NEW-008"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Yu-Gi-Oh! Master Duel",
+      "ids": [
+        "NEW-009"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Pokémon TCG Live",
+      "ids": [
+        "NEW-010"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Magic: The Gathering Arena",
+      "ids": [
+        "NEW-011"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Hearthstone",
+      "ids": [
+        "NEW-012"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Pokémon Scarlet / Violet",
+      "ids": [
+        "NEW-013"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Pokémon GO",
+      "ids": [
+        "NEW-014"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Monster Sanctuary",
+      "ids": [
+        "NEW-015"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Digimon World: Next Order",
+      "ids": [
+        "NEW-016"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Dragon City",
+      "ids": [
+        "NEW-017"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Spore",
+      "ids": [
+        "NEW-018"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Merge Dragons!",
+      "ids": [
+        "NEW-019"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Merge Mansion",
+      "ids": [
+        "NEW-020"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Suika Game",
+      "ids": [
+        "NEW-022"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Little Alchemy 2",
+      "ids": [
+        "NEW-023"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Evolution Merge",
+      "ids": [
+        "NEW-024"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Subway Surfers",
+      "ids": [
+        "NEW-025"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Going Balls",
+      "ids": [
+        "NEW-026"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Water Sort Puzzle",
+      "ids": [
+        "NEW-027"
+      ],
+      "current_main": true,
+      "variants": [
+        "Alquimia",
+        "Gota a gota",
+        "Vasos selados"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Tetris",
+      "ids": [
+        "NEW-028"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Sudoku",
+      "ids": [
+        "NEW-031"
+      ],
+      "current_main": true,
+      "variants": [
+        "Nove luas",
+        "Vizinhos",
+        "Eclipse"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Picross S6",
+      "ids": [
+        "NEW-032"
+      ],
+      "current_main": true,
+      "variants": [
+        "Tapeçaria",
+        "Espelho",
+        "Negativo"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Sokoban",
+      "ids": [
+        "NEW-033"
+      ],
+      "current_main": true,
+      "variants": [
+        "Cais de cobre",
+        "Ímã",
+        "Gelo à deriva"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "The Room",
+      "ids": [
+        "NEW-034"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Mystery Case Files: Huntsville",
+      "ids": [
+        "NEW-035"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Microsoft Jigsaw",
+      "ids": [
+        "NEW-036"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Shanghai Mahjong",
+      "ids": [
+        "NEW-037"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Bridge Constructor Portal",
+      "ids": [
+        "NEW-038"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR28",
+        "name": "Travessia das Cinco Vigas",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Chess.com",
+      "ids": [
+        "NEW-029"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Go",
+      "ids": [
+        "NEW-030"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Kingdom Two Crowns",
+      "ids": [
+        "NEW-039"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Bloons TD 6",
+      "ids": [
+        "NEW-040"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "AdVenture Capitalist",
+      "ids": [
+        "NEW-041"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Vampire Survivors",
+      "ids": [
+        "NEW-042"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Balatro",
+      "ids": [
+        "NEW-043"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Gears of War 3",
+      "ids": [
+        "GAP-001"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Baldur's Gate 3",
+      "ids": [
+        "GAP-002"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "The Witcher 3: Wild Hunt",
+      "ids": [
+        "GAP-003"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "The Sims 4",
+      "ids": [
+        "GAP-004"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "RollerCoaster Tycoon 2",
+      "ids": [
+        "GAP-005"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Subnautica",
+      "ids": [
+        "GAP-006"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Oxygen Not Included",
+      "ids": [
+        "GAP-007"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Klondike",
+      "ids": [
+        "CARD-001"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Spider Solitaire",
+      "ids": [
+        "CARD-002"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "FreeCell",
+      "ids": [
+        "CARD-003"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Pyramid Solitaire",
+      "ids": [
+        "CARD-004"
+      ],
+      "current_main": true,
+      "variants": [
+        "Treze sóis",
+        "Quatorze",
+        "Gêmeos"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Truco Brasil",
+      "ids": [
+        "CARD-005"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Buraco",
+      "ids": [
+        "CARD-006"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Gin Rummy",
+      "ids": [
+        "CARD-007"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "UNO",
+      "ids": [
+        "CARD-008"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Hearts",
+      "ids": [
+        "CARD-009"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Bridge Base Online",
+      "ids": [
+        "CARD-010"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Spades",
+      "ids": [
+        "CARD-011"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Memory Match",
+      "ids": [
+        "CARD-012"
+      ],
+      "current_main": true,
+      "variants": [
+        "Estuário",
+        "Maré móvel",
+        "Duelo de bordo"
+      ],
+      "candidate": null
+    },
+    {
+      "reference": "Card Crawl",
+      "ids": [
+        "CARD-027"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "SET",
+      "ids": [
+        "CARD-031"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Dominion",
+      "ids": [
+        "CARD-013"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "7 Wonders",
+      "ids": [
+        "CARD-014"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Race for the Galaxy",
+      "ids": [
+        "CARD-015"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Marvel Snap",
+      "ids": [
+        "CARD-016"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Sushi Go!",
+      "ids": [
+        "CARD-030"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Magic: The Gathering Arena Draft",
+      "ids": [
+        "CARD-032"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "The Crew: Mission Deep Sea",
+      "ids": [
+        "CARD-017"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Hanabi",
+      "ids": [
+        "CARD-018"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR28",
+        "name": "Faróis de Sinal",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Arkham Horror: The Card Game",
+      "ids": [
+        "CARD-019"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Marvel Champions",
+      "ids": [
+        "CARD-020"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Dixit World",
+      "ids": [
+        "CARD-021"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR28",
+        "name": "Galeria de Ecos",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Coup",
+      "ids": [
+        "CARD-022"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR29",
+        "name": "Conselho das Máscaras",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Love Letter",
+      "ids": [
+        "CARD-023"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Exploding Kittens",
+      "ids": [
+        "CARD-024"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "The Resistance",
+      "ids": [
+        "CARD-029"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Duelyst II",
+      "ids": [
+        "CARD-025"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Cultist Simulator",
+      "ids": [
+        "CARD-026"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": {
+        "lot": "PR29",
+        "name": "Arquivo do Crepúsculo",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "Dicey Dungeons",
+      "ids": [
+        "CARD-028"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Hand of Fate 2",
+      "ids": [
+        "HYB-001"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Fights in Tight Spaces",
+      "ids": [
+        "HYB-002"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "One Step From Eden",
+      "ids": [
+        "HYB-003"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Neon White",
+      "ids": [
+        "HYB-004"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "SteamWorld Quest",
+      "ids": [
+        "HYB-005"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Cardboard Town",
+      "ids": [
+        "HYB-006"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Stacklands",
+      "ids": [
+        "HYB-007"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Griftlands",
+      "ids": [
+        "HYB-008"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Inscryption",
+      "ids": [
+        "HYB-009"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Loop Hero",
+      "ids": [
+        "HYB-017"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Library of Ruina",
+      "ids": [
+        "HYB-018"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Card Shark",
+      "ids": [
+        "HYB-019"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Dead Cells",
+      "ids": [
+        "HYB-010"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Crypt of the NecroDancer",
+      "ids": [
+        "HYB-011"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Dave the Diver",
+      "ids": [
+        "HYB-012"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Slime Rancher",
+      "ids": [
+        "HYB-013"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Satisfactory",
+      "ids": [
+        "HYB-014"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "RimWorld",
+      "ids": [
+        "HYB-015"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "Moonlighter",
+      "ids": [
+        "HYB-016"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    },
+    {
+      "reference": "The Last Spell",
+      "ids": [
+        "HYB-020"
+      ],
+      "current_main": false,
+      "variants": [],
+      "candidate": null
+    }
+  ],
+  "artesao": [
+    {
+      "reference": "Gownmaker",
+      "id": "ART-01",
+      "platform": "Web",
+      "technique": "Costura",
+      "candidate": {
+        "lot": "PR27",
+        "name": "Ateliê das Estrelas",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "reference": "The Gilded Needle",
+      "id": "ART-02",
+      "platform": "Web",
+      "technique": "Costura",
+      "candidate": null
+    },
+    {
+      "reference": "Stitch Atelier",
+      "id": "ART-03",
+      "platform": "Web",
+      "technique": "Costura",
+      "candidate": null
+    },
+    {
+      "reference": "Make A Dress",
+      "id": "ART-04",
+      "platform": "Web",
+      "technique": "Costura",
+      "candidate": null
+    },
+    {
+      "reference": "Sheepweaver",
+      "id": "ART-05",
+      "platform": "Web",
+      "technique": "Tear",
+      "candidate": null
+    },
+    {
+      "reference": "Sweatermaker",
+      "id": "ART-06",
+      "platform": "Web",
+      "technique": "Tricô",
+      "candidate": null
+    },
+    {
+      "reference": "Cozy Thread",
+      "id": "ART-07",
+      "platform": "Web",
+      "technique": "Bordado",
+      "candidate": null
+    },
+    {
+      "reference": "Trinket Charms",
+      "id": "ART-08",
+      "platform": "Web",
+      "technique": "Joalheria",
+      "candidate": null
+    },
+    {
+      "reference": "Diva Bracelet Studio",
+      "id": "ART-09",
+      "platform": "Web",
+      "technique": "Bijuteria",
+      "candidate": null
+    },
+    {
+      "reference": "Stained Glass Studio",
+      "id": "ART-10",
+      "platform": "Web",
+      "technique": "Vitral",
+      "candidate": null
+    },
+    {
+      "reference": "Vetro Vivo",
+      "id": "ART-11",
+      "platform": "Web",
+      "technique": "Vidro soprado",
+      "candidate": null
+    },
+    {
+      "reference": "PotCraft",
+      "id": "ART-12",
+      "platform": "Web",
+      "technique": "Cerâmica",
+      "candidate": null
+    },
+    {
+      "reference": "Pottery Studio",
+      "id": "ART-13",
+      "platform": "Web",
+      "technique": "Cerâmica",
+      "candidate": null
+    },
+    {
+      "reference": "Pottery Master",
+      "id": "ART-14",
+      "platform": "Web",
+      "technique": "Cerâmica",
+      "candidate": null
+    },
+    {
+      "reference": "The Origami Messenger",
+      "id": "ART-15",
+      "platform": "Web",
+      "technique": "Papel",
+      "candidate": null
+    },
+    {
+      "reference": "PRINTLOVE",
+      "id": "ART-16",
+      "platform": "Web",
+      "technique": "Impressão 3D",
+      "candidate": null
+    },
+    {
+      "reference": "3D Print Simulator",
+      "id": "ART-17",
+      "platform": "Web",
+      "technique": "Impressão 3D",
+      "candidate": null
+    },
+    {
+      "reference": "Overcycled",
+      "id": "ART-18",
+      "platform": "Web",
+      "technique": "Reciclagem",
+      "candidate": null
+    },
+    {
+      "reference": "Toy Repair Shop",
+      "id": "ART-19",
+      "platform": "Web",
+      "technique": "Restauro",
+      "candidate": null
+    },
+    {
+      "reference": "Kerzenzieher",
+      "id": "ART-20",
+      "platform": "Web",
+      "technique": "Velas",
+      "candidate": null
+    },
+    {
+      "reference": "Stamp & Peel",
+      "id": "ART-21",
+      "platform": "Web",
+      "technique": "Estamparia",
+      "candidate": null
+    },
+    {
+      "reference": "Chigiri: Paper Puzzle",
+      "id": "ART-22",
+      "platform": "Web",
+      "technique": "Colagem",
+      "candidate": null
+    },
+    {
+      "reference": "Color Match",
+      "id": "ART-23",
+      "platform": "Web",
+      "technique": "Pintura",
+      "candidate": null
+    },
+    {
+      "reference": "Roombox Design",
+      "id": "ART-24",
+      "platform": "Web",
+      "technique": "Miniaturas",
+      "candidate": null
+    },
+    {
+      "reference": "Zoey's Bag Boutique",
+      "id": "ART-25",
+      "platform": "Web",
+      "technique": "Bolsas",
+      "candidate": null
+    },
+    {
+      "reference": "Sticker Art",
+      "id": "ART-26",
+      "platform": "Web",
+      "technique": "Adesivos",
+      "candidate": null
+    },
+    {
+      "reference": "Whittler's Bench",
+      "id": "ART-27",
+      "platform": "Web",
+      "technique": "Entalhe",
+      "candidate": null
+    },
+    {
+      "reference": "Sandspiel",
+      "id": "ART-28",
+      "platform": "Web",
+      "technique": "Materiais",
+      "candidate": null
+    },
+    {
+      "reference": "Scraps Please",
+      "id": "ART-29",
+      "platform": "Web",
+      "technique": "Reciclagem",
+      "candidate": null
+    },
+    {
+      "reference": "Origami Simulator",
+      "id": "ART-30",
+      "platform": "Web",
+      "technique": "Simulador",
+      "candidate": null
+    },
+    {
+      "reference": "Home Crafts: Cozy Craft Kits",
+      "id": "ART-31",
+      "platform": "Android",
+      "technique": "Multitécnicas",
+      "candidate": null
+    },
+    {
+      "reference": "Paperama: Origami Puzzle",
+      "id": "ART-32",
+      "platform": "Android",
+      "technique": "Origami",
+      "candidate": null
+    },
+    {
+      "reference": "Papercraft 3D",
+      "id": "ART-33",
+      "platform": "Android",
+      "technique": "Papel",
+      "candidate": null
+    },
+    {
+      "reference": "Art Puzzle: DIY Craft Master",
+      "id": "ART-34",
+      "platform": "Android",
+      "technique": "Recorte e colagem",
+      "candidate": null
+    },
+    {
+      "reference": "Knit Art: Stitch by Number",
+      "id": "ART-35",
+      "platform": "Android",
+      "technique": "Tricô",
+      "candidate": null
+    },
+    {
+      "reference": "Pourglow",
+      "id": "ART-36",
+      "platform": "Android",
+      "technique": "Resina",
+      "candidate": null
+    },
+    {
+      "reference": "DIY Resin Jewelry",
+      "id": "ART-37",
+      "platform": "Android",
+      "technique": "Joalheria",
+      "candidate": null
+    },
+    {
+      "reference": "Candle Craft",
+      "id": "ART-38",
+      "platform": "Android",
+      "technique": "Velas",
+      "candidate": null
+    },
+    {
+      "reference": "Glassblow 3D",
+      "id": "ART-39",
+      "platform": "Android",
+      "technique": "Vidro soprado",
+      "candidate": null
+    },
+    {
+      "reference": "Pixel Craft: Beads DIY",
+      "id": "ART-40",
+      "platform": "Android",
+      "technique": "Miçangas",
+      "candidate": null
+    },
+    {
+      "reference": "Bead Art: Mosaic Puzzles",
+      "id": "ART-41",
+      "platform": "Android",
+      "technique": "Mosaico",
+      "candidate": null
+    },
+    {
+      "reference": "DIY Colorful Bottle Sand Art",
+      "id": "ART-42",
+      "platform": "Android",
+      "technique": "Areia decorativa",
+      "candidate": null
+    },
+    {
+      "reference": "Rug Maker Master",
+      "id": "ART-43",
+      "platform": "Android",
+      "technique": "Tapetes",
+      "candidate": null
+    },
+    {
+      "reference": "Super Slime Simulator",
+      "id": "ART-44",
+      "platform": "Android",
+      "technique": "Materiais flexíveis",
+      "candidate": null
+    },
+    {
+      "reference": "Tiny Book Nook",
+      "id": "ART-45",
+      "platform": "Android",
+      "technique": "Dioramas",
+      "candidate": null
+    },
+    {
+      "reference": "Quiet Vase",
+      "id": "ART-46",
+      "platform": "Android",
+      "technique": "Arranjos florais",
+      "candidate": null
+    },
+    {
+      "reference": "Cake Art 3D",
+      "id": "ART-47",
+      "platform": "Android",
+      "technique": "Decoração comestível",
+      "candidate": null
+    },
+    {
+      "reference": "Glassbloom",
+      "id": "ART-48",
+      "platform": "Android",
+      "technique": "Vitrais",
+      "candidate": null
+    }
+  ],
+  "status": "draft candidate; human approval/promotion pending"
+}
