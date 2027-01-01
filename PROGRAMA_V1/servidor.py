@@ -6,17 +6,21 @@ Guarda tudo em PROGRAMA_V1/dados: um JSON por projeto, o estado da tela e o
 registro de aprendizado (gep.jsonl). Sem dependencia externa.
 """
 import json
+import re
 import os
 import time
 import sys
 from pathlib import Path
 from project_store import ProjectStore, StoreError, LOCK, atomic_bytes, encode, MAX_BYTES
 from canonical_store import CanonicalStore
+from game_profile_store import GameProfileStore
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from player_version import TAG
 import update_service
+import visual_material_service
 import threading
 import shutil
+import subprocess
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(AQUI, "web")
@@ -40,6 +44,7 @@ UPDATE_ENABLED = _INSTALLED and sys.platform == "win32"
 STORE = ProjectStore(PROJETOS, SAIDA)
 
 CANONICAL = CanonicalStore(os.path.join(DADOS, 'canonical'), SAIDA)
+GAME_PROFILES = GameProfileStore(DADOS)
 
 TIPO = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
         ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
@@ -118,16 +123,16 @@ class Tratador(BaseHTTPRequestHandler):
         if route not in ("/api/player/update/check", "/api/player/update/installer"):
             return self._json({"ok": False, "erro": "Rota desconhecida"}, 404)
         if not UPDATE_ENABLED:
-            return self._json({"ok": False, "erro": "AtualizaÃ§Ãµes disponÃ­veis no PLAYER instalado no Windows."}, 403)
+            return self._json({"ok": False, "erro": "Atualizações disponíveis no PLAYER instalado no Windows."}, 403)
         if not UPDATE_LOCK.acquire(blocking=False):
-            return self._json({"ok": False, "erro": "JÃ¡ existe uma atualizaÃ§Ã£o em andamento."}, 409)
+            return self._json({"ok": False, "erro": "Já existe uma atualização em andamento."}, 409)
         tmp = None
         try:
             candidate = update_service.discover()
             if route.endswith("/check"):
                 return self._json({"ok": True, "version": TAG, "candidate": candidate})
             if not candidate:
-                return self._json({"ok": False, "erro": "Nenhuma versÃ£o compatÃ­vel mais nova."}, 404)
+                return self._json({"ok": False, "erro": "Nenhuma versão compatível mais nova."}, 404)
             tmp = update_service.download_verified(candidate, os.path.join(DADOS, "updates"))
             self.send_response(200)
             self.send_header("Content-Type", "application/octet-stream")
@@ -153,13 +158,13 @@ class Tratador(BaseHTTPRequestHandler):
         try:
             tamanho = int(self.headers.get("Content-Length") or 0)
             if tamanho < 0 or tamanho > MAX_BYTES:
-                raise StoreError("RequisiÃ§Ã£o acima de 64 MiB", 413)
+                raise StoreError("Requisição acima de 64 MiB", 413)
             if rota.startswith("/api/player/recipe-graph/") and (tamanho <= 0 or tamanho > 100_000):
                 raise StoreError("Contrato acima do limite ou vazio",413)
             corpo = self.rfile.read(tamanho) if tamanho else b"{}"
             b = json.loads(corpo.decode("utf-8"))
             if not isinstance(b, dict):
-                raise StoreError("Objeto JSON necessÃ¡rio")
+                raise StoreError("Objeto JSON necessário")
             if rota.startswith("/api/player/recipe-graph/"):
                 return self._dispatch(rota,b)
             with LOCK:
@@ -167,9 +172,9 @@ class Tratador(BaseHTTPRequestHandler):
         except StoreError as e:
             return self._json({"ok": False, "erro": str(e)}, e.status)
         except (ValueError, UnicodeError):
-            return self._json({"ok": False, "erro": "JSON ou tamanho invÃ¡lido"}, 400)
+            return self._json({"ok": False, "erro": "JSON ou tamanho inválido"}, 400)
         except OSError:
-            return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaÃ§o em disco"}, 500)
+            return self._json({"ok": False, "erro": "Falha de armazenamento; verifique a pasta e o espaço em disco"}, 500)
 
     def _dispatch(self, rota, b):
         if rota.startswith("/api/player/recipe-graph/"):
@@ -182,6 +187,71 @@ class Tratador(BaseHTTPRequestHandler):
             if self.headers.get_content_type()!="application/json": return self._json({"ok":False,"erro":"JSON necessario"},415)
             from recipe_graph_service import dispatch
             return self._json(dispatch(Path(DADOS),rota.rsplit("/",1)[-1],b))
+        if rota == "/api/player/visual/material":
+            try: return self._json({"ok": True, "result": visual_material_service.propose(b)})
+            except (ValueError, TypeError): raise StoreError("Pedido visual inválido ou recusado",400)
+        if rota == "/api/player/cain_r24/gerar":
+            expected_host = "127.0.0.1:" + str(self.server.server_port)
+            origin = self.headers.get("Origin")
+            if self.headers.get("Host") != expected_host or (origin and origin != "http://" + expected_host) or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+                return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+            if set(b) != {"composition", "options"} or len(encode(b)) > 100000:
+                raise StoreError("Pedido R24 inválido")
+            node = shutil.which("node")
+            if not node:
+                raise StoreError("CAIN R24 indisponível: Node.js não encontrado. Use R19.", 503)
+            profile = Path(DADOS) / "cain_r24_puzzle_v1.json"
+            state = json.loads(profile.read_text(encoding="utf-8")) if profile.exists() else None
+            feedback_path = Path(DADOS) / "cain_feedback_v1.json"
+            feedback = json.loads(feedback_path.read_text(encoding="utf-8")) if feedback_path.exists() else []
+            if not isinstance(feedback, list) or len(feedback) > 1000:
+                raise StoreError("Feedback inválido; preservado", 409)
+            payload = {**b, "state": state, "feedback": feedback}
+            bridge = Path(WEB) / "engines" / "cain_r24" / "player.cjs"
+            try:
+                proc = subprocess.run([node, str(bridge)], input=json.dumps(payload, allow_nan=False), capture_output=True, encoding="utf-8", timeout=20, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            except subprocess.TimeoutExpired:
+                raise StoreError("Limite de tempo CAIN R24; use R19", 503)
+            if proc.returncode:
+                raise StoreError("CAIN R24 recusou o pedido: " + proc.stderr[:180], 400)
+            data = json.loads(proc.stdout)
+            if not isinstance(data, dict) or set(data) != {"result", "state"}:
+                raise StoreError("Resposta CAIN R24 inválida", 409)
+            atomic_bytes(profile, encode(data["state"]))
+            return self._json({"ok": True, "run": data["result"]})
+        if rota in ("/api/player/cain_feedback/ler", "/api/player/cain_feedback/salvar"):
+            if self.command != "POST":
+                return self._json({"ok": False, "erro": "Use POST"}, 405)
+            expected_host = "127.0.0.1:" + str(self.server.server_port)
+            origin = self.headers.get("Origin")
+            if self.headers.get("Host") != expected_host or (origin and origin != "http://" + expected_host) or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+                return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+            path = Path(DADOS) / 'cain_feedback_v1.json'
+            rows = json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+            if not isinstance(rows, list) or len(rows) > 1000:
+                raise StoreError('Banco de feedback CAIN inválido; preservado', 409)
+            if rota.endswith("/ler"):
+                return self._json({"ok": True, "feedback": rows})
+            f = b.get("feedback")
+            if not isinstance(f, dict) or f.get("schema") != "player-cain-game/1" or not isinstance(f.get("scope"), str) or not 1 <= len(f["scope"]) <= 50000 or not isinstance(f.get("id"), str) or not re.fullmatch(r"[a-f0-9]{8}", f["id"]) or f.get("verdict") not in ("accept", "reject") or not isinstance(f.get("reason"), str) or len(f["reason"]) > 300:
+                raise StoreError("Feedback CAIN inválido")
+            f = {k: f[k] for k in ("schema", "scope", "id", "verdict", "reason")}
+            rows = [x for x in rows if not isinstance(x, dict) or not (x.get("scope") == f["scope"] and x.get("id") == f["id"])]
+            if len(rows) >= 1000:
+                raise StoreError("Banco de feedback CAIN cheio; preserve e exporte antes de novo registro", 409)
+            rows.append(f)
+            atomic_bytes(path, encode(rows))
+            return self._json({"ok": True, "feedback": rows})
+        if rota in ("/api/player/perfis_jogo/ler", "/api/player/perfis_jogo/salvar"):
+            if self.command != "POST":
+                return self._json({"ok": False, "erro": "Use POST"}, 405)
+            host = self.headers.get("Host")
+            expected_host = "127.0.0.1:" + str(self.server.server_port)
+            origin = self.headers.get("Origin")
+            if host != expected_host or (origin and origin != "http://" + expected_host) or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+                return self._json({"ok": False, "erro": "Origem externa recusada"}, 403)
+            result = GAME_PROFILES.read() if rota.endswith("/ler") else GAME_PROFILES.upsert(b.get("revisao"), b.get("perfil"))
+            return self._json({"ok": True, "catalogo": result})
         if rota.startswith("/api/player/canonical/"):
             if self.command != "POST":
                 return self._json({"ok": False, "erro": "Use POST"}, 405)
@@ -230,7 +300,7 @@ class Tratador(BaseHTTPRequestHandler):
             pesos = ler_json(PESOS, {})
             g = b.get("genero")
             if not isinstance(g, str):
-                raise StoreError("GÃªnero invÃ¡lido")
+                raise StoreError("Gênero inválido")
             g = g.strip().lower()
             if g and b.get("certo") is not False:
                 pesos[g] = int(pesos.get(g, 0)) + 1

@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "engine_checks": 78,
+  "factory_profiles": 14,
+  "native_and_specialized_bases": 12,
+  "browser_checks": 17,
+  "checks": [
+    "entry/history transferred",
+    "14 actual presets and genre suggestion",
+    "multi setup and real effects",
+    "priority collision blocks create",
+    "resolved priority permits create",
+    "single profile mode",
+    "custom created and persisted",
+    "edit revision and backup",
+    "filter",
+    "new project uses real rules",
+    "actual 2D engine uses composed lives",
+    "project snapshot persisted through real API",
+    "catalog reload persists revision",
+    "project filtered by profile",
+    "reopened identical snapshot",
+    "zero page errors",
+    "no remote HTTP responses"
+  ],
+  "page_errors": 0,
+  "remote_http_responses": 0,
+  "external_attempts_blocked": 2,
+  "blocked_domains": [
+    "me.kis.v2.scr.kaspersky-labs.com"
+  ],
+  "screenshot_sha256": {
+    "PLAYER-PERFIS-R1-BIBLIOTECA.png": "7410ff24f2f3fab74d7ee2019f7583ae5593b77e7e3a2a3759ef9c0f1f70ee79",
+    "PLAYER-PERFIS-R1-CATALOGO.png": "694198b6f43eb11b2c629984d4d5b3f6d7cc8a8ff078115913b12de1c27cf6a6",
+    "PLAYER-PERFIS-R1-JOGAR.png": "0cc7d00bdfd5fdbcf0347cd589a98a27b6e2069a6159ae8005632d7b2a1e790a",
+    "PLAYER-PERFIS-R1-UI.png": "9cee0df0cdeb1ce53b7a8d49e39afaaf3a44a82d129154d0d1340f62c8556366"
+  },
+  "source_entry": "/index.html via real candidate HTTP + Edge headless",
+  "scope": "synthetic data, not installed native launcher",
+  "project_snapshot_verified": true,
+  "regressions": {
+    "script_inventory": 98,
+    "project_session_checks": 13,
+    "difficulty_checks": 203,
+    "specialized_wins": 18,
+    "project_store_tests": 7,
+    "http_store_tests": 6
+  },
+  "comparison_same_seed": {
+    "cozy": {
+      "vidas": 6,
+      "vel": 197,
+      "fases": 2
+    },
+    "precisao": {
+      "vidas": 3,
+      "vel": 216,
+      "fases": 3
+    },
+    "75_cozy_25_precisao": {
+      "vidas": 5,
+      "vel": 202,
+      "fases": 2
+    }
+  },
+  "installed_or_published": false
+}

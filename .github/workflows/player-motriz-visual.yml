@@ -1,0 +1,36 @@
+name: PLAYER MOTRIZ visual 5.45.9 gate
+on:
+  push:
+    branches: [candidate/player-motriz-visual-5.45.9]
+  pull_request:
+    branches: [candidate/player-cain-r24-5.45.8]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1
+            documentos
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B PROGRAMA_V1/tests/visual_material_http_test.py
+      - run: node --check PROGRAMA_V1/web/texturas_mesa.js
+      - run: node --check PROGRAMA_V1/web/texturas_core.js
+      - run: node PROGRAMA_V1/tests/texturas.test.js
+      - run: node PROGRAMA_V1/tests/texturas_niveis.test.js
+      - run: node PROGRAMA_V1/tests/texturas_emendas.test.js
+      - run: node PROGRAMA_V1/tests/texture_region.test.js
