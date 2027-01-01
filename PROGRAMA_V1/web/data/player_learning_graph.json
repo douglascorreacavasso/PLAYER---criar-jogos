@@ -67,7 +67,8 @@
     "player_cais",
     "player_palco",
     "player_asa",
-    "player_ilha"
+    "player_ilha",
+    "player_mare"
   ],
   "nodes": [
     {
@@ -1249,6 +1250,25 @@
         "sources": 9,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_mare",
+      "type": "experiment",
+      "label": "A Casa das Marés · Descoberta e Guia",
+      "status": "partial",
+      "detail": "Usar o histórico de Crônicas para aceitar ordens alternativas de investigação. Testar todos os estados alcançáveis e dar ajuda em três níveis. Em telas estreitas reservar uma linha ao seletor. Restam 144 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "scenarios": 3,
+        "states": 35,
+        "orders": 22,
+        "endings": 6,
+        "parity_cases": 720,
+        "indexed": 137,
+        "sources": 14,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2210,6 +2230,11 @@
     {
       "source": "player_asa",
       "target": "player_ilha",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_ilha",
+      "target": "player_mare",
       "relation": "playtest"
     }
   ]

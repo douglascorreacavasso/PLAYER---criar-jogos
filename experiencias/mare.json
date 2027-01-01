@@ -1,0 +1,20 @@
+[
+  {
+    "caso": "A carta de amanhã",
+    "estados": 13,
+    "ordens": 10,
+    "sem_saida": 0
+  },
+  {
+    "caso": "O minuto roubado",
+    "estados": 11,
+    "ordens": 6,
+    "sem_saida": 0
+  },
+  {
+    "caso": "A ilha apagada",
+    "estados": 11,
+    "ordens": 6,
+    "sem_saida": 0
+  }
+]

@@ -45,6 +45,8 @@ modes=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringif
 games['WEB-004']=['Asa de Cobre · '+mode for mode in modes]
 modes=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes))',str(logic.with_name('royale.js'))]))
 games['WEB-005']=['Ilha do Vento · '+mode for mode in modes]
+cases=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).cases.map(c=>c[0])))',str(logic.with_name('house.js'))]))
+games['WEB-006']=['A Casa das Marés · '+case for case in cases]
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

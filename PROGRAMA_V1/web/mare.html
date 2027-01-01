@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Casa das Marés · PLAYER</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#213847,#101b25);color:#f6edde;margin:0;font:16px "Segoe UI",sans-serif;min-height:100dvh}
+main{max-width:1460px;margin:auto;padding:18px 3vw}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #ffffff22}header b{margin-right:auto;font:23px Georgia}a{color:#f3ca92}
+button,select{font:inherit;background:#243644;color:inherit;border:1px solid #596a77;padding:9px 16px;border-radius:10px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid white}
+small{font-weight:bold;color:#f3c380;letter-spacing:.13em}h1,h2{font:normal clamp(28px,3vw,48px) Georgia;margin:10px 0}
+h2{font-size:24px}p{line-height:1.52;margin:8px 0 16px}
+article{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:26px;margin-top:24px}
+#art{position:relative;aspect-ratio:2;background:#203847 url(materials/mare.png) center top/100% 200%;border-radius:14px;box-shadow:0 10px 26px #050d1660}
+#art button.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-height:44px!important;padding:0;border:none;background:transparent;box-shadow:none;color:#fff}
+.pin span{display:grid;place-items:center;margin:auto;width:28px;height:28px;border:1px solid #ffdfa0;background:#162334de;border-radius:50%;font-weight:bold}
+.pin.done span{background:#155548;border-color:#8cd3ba}
+.pin:hover span,.pin:focus-visible span{background:#ffda98;color:#151d27}
+#art button.pin:focus-visible{outline:2px solid white}
+nav{margin-bottom:12px;justify-content:start}#guide{margin-left:auto}
+#log{padding:18px 20px;border-left:3px solid #dfb675;background:#213240;margin:15px 0;border-radius:0 10px 10px 0;line-height:1.5;min-height:82px}
+aside{border-left:1px solid #ffffff22;padding-left:22px}
+#bag,#notes,#choices{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}
+#notes button{width:100%;text-align:left}#bag button[aria-pressed=true],#choices button:hover{background:#ffda98;color:#121d26}
+#bag:empty:after{content:'Ainda não há objetos.';padding:10px 0;color:#bdc9cd}
+footer{border-top:1px solid #ffffff22;padding-top:14px}#choices:empty{display:none}
+#choices button{border-color:#e0b873}
+@media(max-width:940px){article{grid-template-columns:1fr;gap:12px;margin-top:12px}aside{border:none;padding:0}#notes button{width:auto}main{padding:10px}header{padding-bottom:8px}#log{margin:8px 0;min-height:0;padding:12px}#guide{margin-left:0}header b{font-size:19px}}
+@media(max-width:550px){body{font-size:14px}nav button,select,button{padding:6px 9px}header select{order:3;flex-basis:100%!important;width:100%}nav{gap:5px}#art{margin:0 2px}.pin span{width:25px;height:25px}h1{font-size:27px}}
+</style>
+<main><header><a href="atlas_r7.html">← Acervo</a><b>A Casa das Marés</b><select aria-label="Caso"></select></header>
+<article><section><nav><button id="dock">Cais da Lua</button><button id="shop">Oficina de Bento</button><button id="guide">Pista</button></nav>
+<div id="art" role="group" aria-label="Cenário"></div>
+<div id="log" role="status"></div><div id="choices"></div>
+<footer><button id="reset">Recomeçar</button><a id="campaign">Campanha da ficha →</a></footer></section>
+<aside><small id="case"></small><h1></h1><p id="story"></p><small>BOLSA</small><div id="bag"></div><small id="count"></small><div id="notes"></div></aside></article></main>
+<link rel="stylesheet" href="engines/palco.css"><script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<script src="data/memoria_mare.js"></script><script src="engines/mare.js"></script><script src="engines/house.js"></script><script src="mare.js"></script></html>

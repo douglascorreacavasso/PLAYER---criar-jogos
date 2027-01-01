@@ -731,7 +731,11 @@ window.ATLAS_INDEX={
   "WEB-006": {
     "titulo": "The Secret of Monkey Island",
     "genero": "Point & click",
-    "prototipos": [],
+    "prototipos": [
+      "A Casa das Marés · A carta de amanhã",
+      "A Casa das Marés · O minuto roubado",
+      "A Casa das Marés · A ilha apagada"
+    ],
     "aprovados": []
   },
   "WEB-007": {

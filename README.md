@@ -4,6 +4,12 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## A Casa das Marés · WEB-006
+
+Abra [A Casa das Marés](PROGRAMA_V1/web/mare.html). Investigue os pontos no cais e na oficina. Selecione um objeto na bolsa e toque no local de uso. Selecione novamente para guardar. O botão Pista oferece ajuda em três níveis. Cada caso guarda progresso local e possui dois desfechos. [Cais](evidencias/mare/cais.png) · [Oficina](evidencias/mare/pista1120.png).
+
+O [estudo anterior à criação](experiencias/estudo_mare.json) reuniu 14 fontes. O [índice](PROGRAMA_V1/web/data/memoria_mare.js) registra o histórico público consultado, com quatro pistas por caso inspiradas na profundidade observada em Crônicas e resoluções de teste recuperadas de Palco. Recompile com `python -B scripts/estudar_mare.py`. Em PROGRAMA_V1 execute `node tests/house.test.js --save`, `node tests/mare_paridade.mjs` e `python tests/mare_browser.py`. [Resultados por caso](experiencias/mare.json).
+
 ## Ilha do Vento · WEB-005
 
 Abra [Ilha do Vento](PROGRAMA_V1/web/ilha.html) localmente com WebGL. A partida solo tem nove adversários simulados, descida com asa, zona segura móvel em raio, coberturas e mira assistida. WASD move, as setas giram, Espaço dispara e R recarrega. Em tela de toque arraste o disco, gire pela cena e segure Disparar. [Voo](evidencias/ilha/voo1100.png) · [Solo](evidencias/ilha/solo.png).
@@ -134,7 +140,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 239 entradas de protótipo em 80 fichas, incluindo os 27 modos de Nove Casas. As outras 145 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 242 entradas de protótipo em 81 fichas, incluindo os 27 modos de Nove Casas. As outras 144 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
