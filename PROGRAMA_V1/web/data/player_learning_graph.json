@@ -1438,6 +1438,37 @@
         "simulations": 300,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "web022_engine_fixture_r1",
+      "type": "experiment",
+      "label": "WEB022 · SuperTux engine nativo — calibração e falha R1",
+      "status": "partial",
+      "detail": "Receita de movimento, salto e colisão testada em nível sintético próprio. R1 falhou frenagem reservada, não promover. Fonte e traço bruto docs/benchmark/WEB022-engine-fixture-heldout-r1.json.",
+      "metrics": {
+        "calibration": 7,
+        "heldout": 7,
+        "regressions": 1,
+        "qualified": false
+      }
+    },
+    {
+      "id": "web022_engine_fixture_r2",
+      "type": "experiment",
+      "label": "WEB022 · SuperTux engine nativo — frenagem R2",
+      "status": "partial",
+      "detail": "Limiar de parada100 reproduziu observação nova, perfil opcional aplicado no Vale do Carvalho; jogo próprio concluído 458 ticks. Sete pares novos, erro normalizado 0.5090→0.1009, zero regressões. Coleta/checkpoint e jogo original integral não provados. docs/benchmark/WEB022-engine-fixture-heldout-r2.json; CI53180616532; sem pesos atualizados.",
+      "metrics": {
+        "heldout": 7,
+        "normalized_mean_before": 0.5090216893424043,
+        "normalized_mean_after": 0.10085842403628191,
+        "reduction": 0.8018582976953712,
+        "regressions": 0,
+        "partial_gain": true,
+        "full_coverage": false,
+        "game_ticks": 458,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2450,6 +2481,21 @@
       "source": "player_revisao",
       "target": "player_farol",
       "relation": "playtest"
+    },
+    {
+      "source": "ota",
+      "target": "web022_engine_fixture_r1",
+      "relation": "observação_nativa_fixture"
+    },
+    {
+      "source": "web022_engine_fixture_r1",
+      "target": "web022_engine_fixture_r2",
+      "relation": "correção_calibrada_e_reserva_nova"
+    },
+    {
+      "source": "cascade",
+      "target": "web022_engine_fixture_r2",
+      "relation": "checkpoint_e_receita_parcial"
     }
   ]
 }
