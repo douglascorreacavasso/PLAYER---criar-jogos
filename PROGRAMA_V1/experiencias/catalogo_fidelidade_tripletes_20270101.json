@@ -1,0 +1,5677 @@
+{
+  "schema": "player.catalog.fidelity/1",
+  "referenceCount": 156,
+  "sourceMain": "3d461c371655726f2ec27193516fe82a21ddcd54",
+  "referencePolicy": "Um título confirmado = três entregas distintas: reconstrução mecânica com expressão própria/licenciada, inspirado A, inspirado B. Fiel significa mecanismos alvo verificados, não marca, arte, música, níveis, narrativa ou código copiados. Cenários do mesmo motor não contam automaticamente como novas obras. Aprovação humana e pacote final separados.",
+  "summary": {
+    "faithfulCoreTripletsVerified": 1,
+    "faithfulCommercialParityVerified": 0,
+    "priorCandidatesArePrototypes": true,
+    "exactPrimaryMechanicalTargets": 19,
+    "priorResearchScenarioGroups": 10,
+    "unknownTitleCards": 68,
+    "artesaoSeparate": 48,
+    "partialCoreTripletsWithTwoInspired": 2
+  },
+  "references": [
+    {
+      "title": "2048",
+      "ids": [
+        "NEW-021"
+      ],
+      "genre": "Merge numérico",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://github.com/gabrielecirulli/2048",
+        "https://github.com/gabrielecirulli/2048/blob/master/index.html",
+        "https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js"
+      ],
+      "target": [
+        "4×4",
+        "duas peças iniciais",
+        "deslize das quatro direções",
+        "fusão única de valores iguais",
+        "pontuação pela soma criada",
+        "nova peça 2 ou 4 após movimento válido",
+        "meta 2048",
+        "continuar após vitória",
+        "fim quando não há movimento"
+      ],
+      "implemented": [
+        "todos os nove mecanismos centrais no motor R12, fonte independente"
+      ],
+      "gaps": [
+        "paridade visual original não desejada",
+        "sem certificação do produto comercial",
+        "limite de 10 mil ações por replay por segurança"
+      ],
+      "faithful": {
+        "title": "Soma 2048",
+        "status": "core_mechanics_verified",
+        "evidence": "CI 53173032882: 625 independent row cases, distribution, 958 real browser actions to tile 2048 and 20276 score, defeat 1360 score, continue, replay, swipe, mobile",
+        "commit": "b642feb26c253b8da56988356dd7372c822bdebc"
+      },
+      "inspiredA": {
+        "title": "Mosaico de Números",
+        "status": "native_ci_pass",
+        "distinct": "Meta de cristal 16 em até 16 movimentos, regras temporais próprias",
+        "ci": 53170003736
+      },
+      "inspiredB": {
+        "title": "Balança de Cristais",
+        "status": "native_ci_pass",
+        "distinct": "Fusão de sinais iguais, cancelamento de opostos gera cargas; objetivo de 4 cargas, saldo equilibrado e 32 pontos em até 32 ações",
+        "ci": 53173032882
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR27",
+        "name": "Mosaico de Números",
+        "status": "native_ci_pass"
+      },
+      "commercialParity": "not_certified"
+    },
+    {
+      "title": "Streets of Rage 4",
+      "ids": [
+        "WEB-001"
+      ],
+      "genre": "Beat ’em up",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Maré de Aço · Travessia",
+        "Maré de Aço · Carga urgente",
+        "Maré de Aço · Sem descanso"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Street Fighter 6",
+      "ids": [
+        "WEB-002"
+      ],
+      "genre": "Luta 1 × 1",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Lona de Ouro · Disputa",
+        "Lona de Ouro · Pontos",
+        "Lona de Ouro · Peso pesado"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Xonotic",
+      "ids": [
+        "WEB-003"
+      ],
+      "genre": "FPS",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Farol de Sal · Vigília",
+        "Farol de Sal · Tempestade",
+        "Farol de Sal · Precisão"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Tyrian",
+      "ids": [
+        "WEB-004"
+      ],
+      "genre": "Shoot ’em up",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Asa de Cobre · Travessia",
+        "Asa de Cobre · Resgate",
+        "Asa de Cobre · Sobrecarga"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Fortnite",
+      "ids": [
+        "WEB-005"
+      ],
+      "genre": "Battle Royale",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Ilha do Vento · Último farol",
+        "Ilha do Vento · Rajada",
+        "Ilha do Vento · Sem abrigo"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "The Secret of Monkey Island",
+      "ids": [
+        "WEB-006"
+      ],
+      "genre": "Point & click",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "A Casa das Marés · A carta de amanhã",
+        "A Casa das Marés · O minuto roubado",
+        "A Casa das Marés · A ilha apagada"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Disco Elysium",
+      "ids": [
+        "WEB-007"
+      ],
+      "genre": "História interativa",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "O Último Ramal · O fio da serra",
+        "O Último Ramal · A passageira de papel",
+        "O Último Ramal · O vagão das sementes"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Detroit: Become Human",
+      "ids": [
+        "WEB-053"
+      ],
+      "genre": "Drama ramificado",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Duas Margens · A sirene",
+        "Duas Margens · A fita azul",
+        "Duas Margens · Última onda"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Diablo II: Resurrected",
+      "ids": [
+        "WEB-008"
+      ],
+      "genre": "ARPG",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Sal da Lua · Porto de sal",
+        "Sal da Lua · Jardim de vidro",
+        "Sal da Lua · Torre da lua"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Final Fantasy",
+      "ids": [
+        "WEB-009"
+      ],
+      "genre": "JRPG",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Orla de Âmbar · As salinas",
+        "Orla de Âmbar · O viveiro",
+        "Orla de Âmbar · O eclipse"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Final Fantasy XIV",
+      "ids": [
+        "WEB-010"
+      ],
+      "genre": "MMORPG",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Vigília Boreal · O primeiro sino",
+        "Vigília Boreal · Geada viva",
+        "Vigília Boreal · Noite polar"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Fire Emblem: Three Houses",
+      "ids": [
+        "WEB-051"
+      ],
+      "genre": "RPG tático",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "A Guarda do Vale · A ponte",
+        "A Guarda do Vale · Os pinheiros",
+        "A Guarda do Vale · Último portão"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Freeciv",
+      "ids": [
+        "WEB-011"
+      ],
+      "genre": "4X",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Cartas do Estuário · Ilhas do Norte",
+        "Cartas do Estuário · Rota do cobre",
+        "Cartas do Estuário · Cerco da barra"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Kingdom Rush",
+      "ids": [
+        "WEB-012"
+      ],
+      "genre": "Tower defense",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Farol de Âmbar · Maré baixa",
+        "Farol de Âmbar · Vento norte",
+        "Farol de Âmbar · Última luz"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Dota 2",
+      "ids": [
+        "WEB-013"
+      ],
+      "genre": "MOBA",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.dota2.com/home"
+      ],
+      "target": [
+        "ação RTS 5×5, heróis distintos e progressão",
+        "controle territorial/objetivo de base",
+        "habilidades e trabalho em equipe"
+      ],
+      "implemented": [
+        "Circuito Três Praças: estratégia de três áreas e alocação de equipes"
+      ],
+      "gaps": [
+        "tempo real, controle de herói individual, IA/coop/PvP, progressão, habilidades, mapa completo"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Circuito das Três Praças",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR32"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR32",
+        "name": "Circuito das Três Praças",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Battle for Wesnoth",
+      "ids": [
+        "WEB-047"
+      ],
+      "genre": "Estratégia por turnos",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "0 A.D.",
+      "ids": [
+        "WEB-050"
+      ],
+      "genre": "RTS",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Cities: Skylines",
+      "ids": [
+        "WEB-014"
+      ],
+      "genre": "Gestão de cidades",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R1.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Só lotes junto à rede viária ativa operam.",
+        "Princípio estudado pela pesquisa de gênero: Moradias crescem de acordo com empregos e serviço disponível.",
+        "Princípio estudado pela pesquisa de gênero: Água e energia compartilham a capacidade de cada estação.",
+        "Princípio estudado pela pesquisa de gênero: O caixa paga a manutenção; expansão sem equilíbrio pode quebrar.",
+        "Princípio estudado pela pesquisa de gênero: Alcance população, atividade e saldo por dois turnos."
+      ],
+      "implemented": [
+        "Só lotes junto à rede viária ativa operam.",
+        "Moradias crescem de acordo com empregos e serviço disponível.",
+        "Água e energia compartilham a capacidade de cada estação.",
+        "O caixa paga a manutenção; expansão sem equilíbrio pode quebrar.",
+        "Alcance população, atividade e saldo por dois turnos."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Bairro das Águas",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "rua conectada, moradia, emprego, água e energia, receita e manutenção"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Bairro das Águas",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Cidade de Pontes",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Orçamento Vivo",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "Stardew Valley",
+      "ids": [
+        "WEB-015"
+      ],
+      "genre": "Fazenda",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R2.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Plantar consome caixa e energia; regar ou chuva permite um estágio por dia.",
+        "Princípio estudado pela pesquisa de gênero: Cultura madura é colhida uma única vez. Incompatível com a estação, murcha.",
+        "Princípio estudado pela pesquisa de gênero: Vendas retiram estoque; metas de caixa, unidades e diversidade são independentes."
+      ],
+      "implemented": [
+        "Plantar consome caixa e energia; regar ou chuva permite um estágio por dia.",
+        "Cultura madura é colhida uma única vez. Incompatível com a estação, murcha.",
+        "Vendas retiram estoque; metas de caixa, unidades e diversidade são independentes."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Canteiros da manhã",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "Gerenciar energia, sazonalidade, insumos e venda."
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Canteiros da manhã",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Horta das duas estações",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Colheita de reserva",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "Factorio",
+      "ids": [
+        "WEB-016"
+      ],
+      "genre": "Automação",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R1.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Cada ligação transporta no máximo sua capacidade por turno.",
+        "Princípio estudado pela pesquisa de gênero: O material não atravessa duas ligações no mesmo turno.",
+        "Princípio estudado pela pesquisa de gênero: Duas unidades brutas rendem uma peça; sem matéria ou espaço a oficina não produz.",
+        "Princípio estudado pela pesquisa de gênero: Um destino congestionado devolve pressão à cadeia.",
+        "Princípio estudado pela pesquisa de gênero: Conserve o inventário e alcance a meta no prazo."
+      ],
+      "implemented": [
+        "Cada ligação transporta no máximo sua capacidade por turno.",
+        "O material não atravessa duas ligações no mesmo turno.",
+        "Duas unidades brutas rendem uma peça; sem matéria ou espaço a oficina não produz.",
+        "Um destino congestionado devolve pressão à cadeia.",
+        "Conserve o inventário e alcance a meta no prazo."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Linha de Oficina",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "origem, estoques finitos, transformação, vias direcionais, destino"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Linha de Oficina",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Fluxo sem Gargalo",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Rede de Duas Oficinas",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "Microsoft Flight Simulator",
+      "ids": [
+        "WEB-017"
+      ],
+      "genre": "Simulação de veículos",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "OpenTTD",
+      "ids": [
+        "WEB-048"
+      ],
+      "genre": "Tycoon / transporte",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R2.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Veículos têm capacidade, duração de ida e retorno e custo por turno.",
+        "Princípio estudado pela pesquisa de gênero: Produção em estoque finito, mercadoria em trânsito e perdas por idade/lotação.",
+        "Princípio estudado pela pesquisa de gênero: Transferir não dá receita. Só entrega no destino correto, com desconto pela idade."
+      ],
+      "implemented": [
+        "Veículos têm capacidade, duração de ida e retorno e custo por turno.",
+        "Produção em estoque finito, mercadoria em trânsito e perdas por idade/lotação.",
+        "Transferir não dá receita. Só entrega no destino correto, com desconto pela idade."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Cartas para a vila",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "Operar frota, rotas, prazo e demanda."
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Cartas para a vila",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Entreposto costeiro",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Rede de abastecimento",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "Minecraft",
+      "ids": [
+        "WEB-018"
+      ],
+      "genre": "Sobrevivência / crafting",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.minecraft.net/en-us/article/what-minecraft",
+        "https://www.minecraft.net/en-us/article/how-minecraft",
+        "https://help.minecraft.net/hc/en-us/articles/360058743992-Minecraft-Differences-Between-Creative-Survival"
+      ],
+      "target": [
+        "mundo voxel explorável e editável",
+        "mineração/coleta/crafting",
+        "construção livre e modos sobrevivência/criativo"
+      ],
+      "implemented": [
+        "Oficina Vale Cúbico base parcial: coleta/estoque/3 bases"
+      ],
+      "gaps": [
+        "chunks e geração, mundo amplo, gameplay contínuo, ecossistema, crafting completo e construção livre ilimitada"
+      ],
+      "faithful": {
+        "title": "Oficina do Vale Cúbico",
+        "status": "partial_core_prototype",
+        "ci": 53171993776
+      },
+      "inspiredA": {
+        "title": "Refúgio de Âmbar",
+        "status": "native_ci_pass",
+        "distinct": "retirada de bloco, ferramentas, abrigo antes da tempestade",
+        "ci": 53173060303
+      },
+      "inspiredB": {
+        "title": "Arquitetura dos Terraços",
+        "status": "native_ci_pass",
+        "distinct": "grid livre finito, apoio, orçamento e remoção",
+        "ci": 53173060303
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR35",
+        "name": "Oficina do Vale Cúbico",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Terraria",
+      "ids": [
+        "WEB-019"
+      ],
+      "genre": "Sandbox / construção",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Baba Is You",
+      "ids": [
+        "WEB-020",
+        "NEW-044"
+      ],
+      "genre": "Puzzle lógico",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://store.steampowered.com/app/736260/Baba_Is_You/"
+      ],
+      "target": [
+        "regras como blocos manipuláveis",
+        "transformação de propriedades e objetos",
+        "mudança de condição de vitória",
+        "puzzles de múltiplos níveis"
+      ],
+      "implemented": [
+        "Forja de Verbos: chave Sol/Lua muda travas; empurrar núcleo e alcançar portal"
+      ],
+      "gaps": [
+        "gramática de regras combináveis, controle mutável de objetos, mudança de objetivo, variedade de níveis"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Forja de Verbos",
+        "status": "native_ci_pass",
+        "ci": 53170003736,
+        "distinct": "Lei Sol/Lua alternada em runa para transportar núcleo"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR27",
+        "name": "Forja de Verbos",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Candy Crush Saga",
+      "ids": [
+        "WEB-021"
+      ],
+      "genre": "Match-3",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R3.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Troca adjacente só vale com linha ou coluna de pelo menos três.",
+        "Princípio estudado pela pesquisa de gênero: Remoção simultânea de cruzamentos, gravidade, reposição e cascatas determinísticas.",
+        "Princípio estudado pela pesquisa de gênero: Metas evoluem por pontos, cores e marcas do piso; movimentos sem combinação não contam."
+      ],
+      "implemented": [
+        "Troca adjacente só vale com linha ou coluna de pelo menos três.",
+        "Remoção simultânea de cruzamentos, gravidade, reposição e cascatas determinísticas.",
+        "Metas evoluem por pontos, cores e marcas do piso; movimentos sem combinação não contam."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Oficina de mosaicos",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "Trocar peças adjacentes, formar linhas e cumprir metas."
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Oficina de mosaicos",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Coleção de prismas",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Azulejos do farol",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "SuperTux",
+      "ids": [
+        "WEB-022"
+      ],
+      "genre": "Plataforma",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Hollow Knight",
+      "ids": [
+        "WEB-023"
+      ],
+      "genre": "Metroidvania",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Portal 2",
+      "ids": [
+        "WEB-052"
+      ],
+      "genre": "Puzzle físico",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://store.steampowered.com/app/620/Portal_2/"
+      ],
+      "target": [
+        "puzzles espaciais com portais",
+        "câmera primeira pessoa e física",
+        "campanha solo",
+        "campanha co-op duas pessoas"
+      ],
+      "implemented": [
+        "Relé de Cristal: empurrar peça, relé espacial em grade 2D"
+      ],
+      "gaps": [
+        "portais em superfícies e fluxo físico 3D, variedade de puzzles, coop real e campanha original"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Relé de Cristal",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR28"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR28",
+        "name": "Relé de Cristal",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Amnesia: The Dark Descent",
+      "ids": [
+        "WEB-024"
+      ],
+      "genre": "Survival horror",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://frictionalgames.com/2010-09-survival-horror-amnesia-the-dark-descent-is-released/",
+        "https://frictionalgames.com/2009-11-the-struggle-between-light-and-dark/",
+        "https://frictionalgames.com/2018-09-what-is-amnesias-hard-mode/"
+      ],
+      "target": [
+        "primeira pessoa imersiva",
+        "exploração e puzzles",
+        "personagem indefeso",
+        "luz/escuridão, medo/sanidade",
+        "ameaças e narrativa"
+      ],
+      "implemented": [
+        "Torre do Silêncio: primeira pessoa, glifos mágicos, luz real ligada ao risco de vigia virtual"
+      ],
+      "gaps": [
+        "puzzles físicos diversos, medo/sanidade, exploração extensa, narrativa/atmosfera de mesma escala"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Torre do Silêncio",
+        "status": "native_ci_pass",
+        "distinct": "Ler glifos sob risco de exposição mágica",
+        "ci": 53172455934
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Silent Hill 2",
+      "ids": [
+        "WEB-025"
+      ],
+      "genre": "Terror psicológico",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "FIFA 23",
+      "ids": [
+        "WEB-026"
+      ],
+      "genre": "Esporte",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.ea.com/news/pitch-notes-fifa-23-gameplay-deep-dive",
+        "https://news.ea.com/press-releases/press-releases-details/2022/EA-SPORTS-FIFA-23-Delivers-the-Most-Complete-Interactive-Football-Experience-Yet-with-HyperMotion2-Generational-Cross-Play-Womens-Club-Football-and-Both-Mens-and-Womens-FIFA-World-Cups/default.aspx"
+      ],
+      "target": [
+        "futebol em tempo real: drible, passe, chute, aceleração",
+        "times e regras",
+        "física/animation",
+        "modos de competição"
+      ],
+      "implemented": [
+        "Campo de Ventos: turnos táticos, drible, passe e chute"
+      ],
+      "gaps": [
+        "11×11, bola e movimento contínuos, regras completas, IA coletiva, modos, animação 3D"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Campo de Ventos",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR29"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR29",
+        "name": "Campo de Ventos",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Assetto Corsa",
+      "ids": [
+        "WEB-027"
+      ],
+      "genre": "Corrida simulada",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "StepMania",
+      "ids": [
+        "WEB-028"
+      ],
+      "genre": "Ritmo",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R1.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Julgue a entrada pelo erro de tempo, não pelo frame desenhado.",
+        "Princípio estudado pela pesquisa de gênero: Cada nota só pode ser julgada uma vez; repetir tecla não soma pontos.",
+        "Princípio estudado pela pesquisa de gênero: Teclas simultâneas em vias distintas são independentes.",
+        "Princípio estudado pela pesquisa de gênero: Notas sustentadas exigem manter a tecla até a cauda.",
+        "Princípio estudado pela pesquisa de gênero: O resultado é definido pela precisão acumulada; exercício visual sem áudio."
+      ],
+      "implemented": [
+        "Julgue a entrada pelo erro de tempo, não pelo frame desenhado.",
+        "Cada nota só pode ser julgada uma vez; repetir tecla não soma pontos.",
+        "Teclas simultâneas em vias distintas são independentes.",
+        "Notas sustentadas exigem manter a tecla até a cauda.",
+        "O resultado é definido pela precisão acumulada; exercício visual sem áudio."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Pulso de Luz",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "quatro vias, relógio monotônico, janela temporal, acordes e notas sustentadas, pontuação e combo"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Pulso de Luz",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Contratempo",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Arcos Sustentados",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "SuperTuxKart",
+      "ids": [
+        "WEB-049"
+      ],
+      "genre": "Kart",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "TrackMania Nations Forever",
+      "ids": [
+        "WEB-054"
+      ],
+      "genre": "Corrida arcade",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://store.steampowered.com/app/11020/TrackMania_Nations_Forever/"
+      ],
+      "target": [
+        "corrida de precisão em velocidade",
+        "pistas progressivas",
+        "solo e multi",
+        "editor de pista e personalização"
+      ],
+      "implemented": [
+        "3D nativo, quatro checkpoints ordenados, velocidade/freio, prazo simulado"
+      ],
+      "gaps": [
+        "dinâmica veicular contínua, inclinações/saltos/derrapagem, física em tempo real, editor, ghost/multiplayer"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Pista de Aurora",
+        "status": "native_ci_pass",
+        "ci": 53171574963,
+        "distinct": "Checkpoint tático em turnos de 0,25 s"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR33",
+        "name": "Pista de Aurora",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Overcooked",
+      "ids": [
+        "WEB-029"
+      ],
+      "genre": "Party / cooperação",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.team17.com/games/overcooked",
+        "https://www.team17.com/news/overcooked-has-launched"
+      ],
+      "target": [
+        "preparar/cook/servir múltiplos pedidos com prazo",
+        "coop local 1–4",
+        "sincronização em tempo real",
+        "variedade de cozinhas e desafios"
+      ],
+      "implemented": [
+        "Cozinha das Marés: estações, preparo progressivo, janela de cozimento, servir dois pedidos"
+      ],
+      "gaps": [
+        "coop real, simultaneidade contínua, receitas/estações diversas, dinâmica de cozinha"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Cozinha das Marés",
+        "status": "native_ci_pass",
+        "distinct": "Cozimento abstrato de dois pedidos com janelas temporais",
+        "ci": 53172455934
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Slay the Spire",
+      "ids": [
+        "WEB-030"
+      ],
+      "genre": "Deck-building",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R4.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Compra limitada de cartas, energia por turno, cartas jogadas e descartadas em pilhas separadas.",
+        "Princípio estudado pela pesquisa de gênero: O clima previsto reduz suprimentos se o abrigo for insuficiente. Progresso permite avançar etapa.",
+        "Princípio estudado pela pesquisa de gênero: Recompensa entre etapas acrescenta uma carta ou recupera suprimentos; baralho conserva identidades."
+      ],
+      "implemented": [
+        "Compra limitada de cartas, energia por turno, cartas jogadas e descartadas em pilhas separadas.",
+        "O clima previsto reduz suprimentos se o abrigo for insuficiente. Progresso permite avançar etapa.",
+        "Recompensa entre etapas acrescenta uma carta ou recupera suprimentos; baralho conserva identidades."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Travessia de lanternas",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "Planejar uma expedição com cartas, energia, previsão e escolhas de baralho."
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Travessia de lanternas",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Rota das nuvens",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Arquivo de montanha",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "Among Us",
+      "ids": [
+        "WEB-031"
+      ],
+      "genre": "Dedução social",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "NetHack",
+      "ids": [
+        "WEB-032"
+      ],
+      "genre": "Roguelike",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Hades",
+      "ids": [
+        "WEB-033"
+      ],
+      "genre": "Roguelite",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Animal Crossing: New Horizons",
+      "ids": [
+        "WEB-034"
+      ],
+      "genre": "Cozy / vida",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Cookie Clicker",
+      "ids": [
+        "WEB-035"
+      ],
+      "genre": "Idle / incremental",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R3.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Pulso manual limitado ou produção por segundo simulado.",
+        "Princípio estudado pela pesquisa de gênero: Geradores repetíveis com custo crescente; reserva ampliável e melhoria comprada uma vez.",
+        "Princípio estudado pela pesquisa de gênero: Contabilidade explícita de geração, gasto, estoque e excesso. Sem dinheiro real ou inflação ilimitada."
+      ],
+      "implemented": [
+        "Pulso manual limitado ou produção por segundo simulado.",
+        "Geradores repetíveis com custo crescente; reserva ampliável e melhoria comprada uma vez.",
+        "Contabilidade explícita de geração, gasto, estoque e excesso. Sem dinheiro real ou inflação ilimitada."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Estação de luz",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "Acumular energia, reinvestir e atingir produção passiva."
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Estação de luz",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Rede de acumuladores",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Reserva autônoma",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "Dishonored",
+      "ids": [
+        "WEB-036"
+      ],
+      "genre": "Immersive Sim",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "DUSK",
+      "ids": [
+        "WEB-037"
+      ],
+      "genre": "Boomer Shooter",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Firewatch",
+      "ids": [
+        "WEB-038"
+      ],
+      "genre": "Walking Simulator",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.firewatchgame.com/about/"
+      ],
+      "target": [
+        "exploração em primeira pessoa",
+        "mistério progressivo",
+        "diálogo por rádio e escolhas interpessoais",
+        "mundo exterior amplo"
+      ],
+      "implemented": [
+        "3D primeira pessoa, exploração de estação, três pistas, decisão causal"
+      ],
+      "gaps": [
+        "rádio, escolhas interpessoais persistentes, exploração ampla e narrativa original de escala equivalente"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Farol de Névoa",
+        "status": "native_ci_pass",
+        "ci": 53171574963,
+        "distinct": "Investigar falha técnica via três registros e hipótese causal"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR33",
+        "name": "Farol de Névoa",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Her Story",
+      "ids": [
+        "WEB-039"
+      ],
+      "genre": "FMV",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Return of the Obra Dinn",
+      "ids": [
+        "WEB-040"
+      ],
+      "genre": "Detective / mistério",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R3.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Pistas podem ser evidências diretas, relações entre itens ou ordem temporal.",
+        "Princípio estudado pela pesquisa de gênero: Cada local, item e horário aparece exatamente uma vez na hipótese.",
+        "Princípio estudado pela pesquisa de gênero: Todas as evidências devem ser abertas; relatório incorreto tem retorno por contradições sem entregar a resposta."
+      ],
+      "implemented": [
+        "Pistas podem ser evidências diretas, relações entre itens ou ordem temporal.",
+        "Cada local, item e horário aparece exatamente uma vez na hipótese.",
+        "Todas as evidências devem ser abertas; relatório incorreto tem retorno por contradições sem entregar a resposta."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "O catálogo trocado",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "Explorar registros, cruzar evidências e reconstruir associações."
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "O catálogo trocado",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "O registro da cúpula",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "A trilha das etiquetas",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "Dead by Daylight",
+      "ids": [
+        "WEB-041"
+      ],
+      "genre": "Terror assimétrico",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Genshin Impact",
+      "ids": [
+        "WEB-042"
+      ],
+      "genre": "Gacha / coleção",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Roblox Studio",
+      "ids": [
+        "WEB-043"
+      ],
+      "genre": "UGC",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "The Universim",
+      "ids": [
+        "WEB-044"
+      ],
+      "genre": "God Game",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Human Resource Machine",
+      "ids": [
+        "WEB-045"
+      ],
+      "genre": "Jogos de programação",
+      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sources": [
+        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R2.md"
+      ],
+      "target": [
+        "Princípio estudado pela pesquisa de gênero: Comandos visuais, sequências, repetições e condições verificadas sem executar código livre.",
+        "Princípio estudado pela pesquisa de gênero: Parede, direção, amostra e destino são estados explícitos. Cada instrução tem custo.",
+        "Princípio estudado pela pesquisa de gênero: A solução final precisa vencer todos os mapas da variante com o mesmo programa."
+      ],
+      "implemented": [
+        "Comandos visuais, sequências, repetições e condições verificadas sem executar código livre.",
+        "Parede, direção, amostra e destino são estados explícitos. Cada instrução tem custo.",
+        "A solução final precisa vencer todos os mapas da variante com o mesmo programa."
+      ],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Mensageiro solar",
+        "status": "native_ci_pass",
+        "lot": "PR26",
+        "distinct": "Programar um robô que coleta uma amostra e entrega em uma estação."
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR26",
+        "status": "native_ci_pass"
+      },
+      "scenarioVariants": [
+        {
+          "title": "Mensageiro solar",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "A volta do pátio",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        },
+        {
+          "title": "Desvio inteligente",
+          "status": "native_ci_pass",
+          "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ]
+    },
+    {
+      "title": "The Black Watchmen",
+      "ids": [
+        "WEB-046"
+      ],
+      "genre": "ARG",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Hole.io",
+      "ids": [
+        "NEW-001"
+      ],
+      "genre": "Consumo e crescimento",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Porto Circular",
+        "Reserva verde",
+        "Corrida das docas"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Agar.io",
+      "ids": [
+        "NEW-002"
+      ],
+      "genre": "Células de massa",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Slither.io",
+      "ids": [
+        "NEW-003"
+      ],
+      "genre": "Cobra competitiva",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Paper.io 2",
+      "ids": [
+        "NEW-004"
+      ],
+      "genre": "Conquista de território",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Crowd City",
+      "ids": [
+        "NEW-005"
+      ],
+      "genre": "Multidão / absorção de equipes",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Aquapark.io",
+      "ids": [
+        "NEW-006"
+      ],
+      "genre": "Corrida competitiva curta",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Diep.io",
+      "ids": [
+        "NEW-007"
+      ],
+      "genre": "Arena de evolução",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Snowball.io",
+      "ids": [
+        "NEW-008"
+      ],
+      "genre": "Sobrevivência de arena",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Yu-Gi-Oh! Master Duel",
+      "ids": [
+        "NEW-009"
+      ],
+      "genre": "Duelo colecionável de monstros",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Pokémon TCG Live",
+      "ids": [
+        "NEW-010"
+      ],
+      "genre": "Cartas de criaturas, energia e evolução",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Magic: The Gathering Arena",
+      "ids": [
+        "NEW-011"
+      ],
+      "genre": "Duelo por recursos e pilha",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Hearthstone",
+      "ids": [
+        "NEW-012"
+      ],
+      "genre": "Duelo de heróis e lacaios",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Pokémon Scarlet / Violet",
+      "ids": [
+        "NEW-013"
+      ],
+      "genre": "Captura, exploração e RPG",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Pokémon GO",
+      "ids": [
+        "NEW-014"
+      ],
+      "genre": "Captura baseada em localização",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Monster Sanctuary",
+      "ids": [
+        "NEW-015"
+      ],
+      "genre": "RPG tático de equipe de monstros",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Digimon World: Next Order",
+      "ids": [
+        "NEW-016"
+      ],
+      "genre": "Treino, cuidado e transformação",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Dragon City",
+      "ids": [
+        "NEW-017"
+      ],
+      "genre": "Criação, incubação e coleção",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Spore",
+      "ids": [
+        "NEW-018"
+      ],
+      "genre": "Evolução biológica e construção de espécie",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Merge Dragons!",
+      "ids": [
+        "NEW-019"
+      ],
+      "genre": "Merge de criaturas e objetos",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Merge Mansion",
+      "ids": [
+        "NEW-020"
+      ],
+      "genre": "Merge com missões",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Suika Game",
+      "ids": [
+        "NEW-022"
+      ],
+      "genre": "Fusão física por queda",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Little Alchemy 2",
+      "ids": [
+        "NEW-023"
+      ],
+      "genre": "Combinação e descoberta de elementos",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Evolution Merge",
+      "ids": [
+        "NEW-024"
+      ],
+      "genre": "Runner de evolução e multiplicação",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Subway Surfers",
+      "ids": [
+        "NEW-025"
+      ],
+      "genre": "Endless runner",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Going Balls",
+      "ids": [
+        "NEW-026"
+      ],
+      "genre": "Percurso físico de bola",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Water Sort Puzzle",
+      "ids": [
+        "NEW-027"
+      ],
+      "genre": "Ordenação por cor",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Alquimia",
+        "Gota a gota",
+        "Vasos selados"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Tetris",
+      "ids": [
+        "NEW-028"
+      ],
+      "genre": "Queda e encaixe de peças",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Sudoku",
+      "ids": [
+        "NEW-031"
+      ],
+      "genre": "Sudoku",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Nove luas",
+        "Vizinhos",
+        "Eclipse"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Picross S6",
+      "ids": [
+        "NEW-032"
+      ],
+      "genre": "Nonograma / Picross",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Tapeçaria",
+        "Espelho",
+        "Negativo"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Sokoban",
+      "ids": [
+        "NEW-033"
+      ],
+      "genre": "Puzzle de blocos empurráveis",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Cais de cobre",
+        "Ímã",
+        "Gelo à deriva"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "The Room",
+      "ids": [
+        "NEW-034"
+      ],
+      "genre": "Escape / mecanismos",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Mystery Case Files: Huntsville",
+      "ids": [
+        "NEW-035"
+      ],
+      "genre": "Objetos escondidos",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Microsoft Jigsaw",
+      "ids": [
+        "NEW-036"
+      ],
+      "genre": "Quebra-cabeça de peças",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Shanghai Mahjong",
+      "ids": [
+        "NEW-037"
+      ],
+      "genre": "Mahjong solitaire",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Bridge Constructor Portal",
+      "ids": [
+        "NEW-038"
+      ],
+      "genre": "Construção e engenharia de puzzle",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.headupgames.com/game/bridge-constructor-portal"
+      ],
+      "target": [
+        "construção de pontes/rampas e outros suportes",
+        "simulação física e passagem de veículos",
+        "portais/elementos de puzzle",
+        "orçamento e testes"
+      ],
+      "implemented": [
+        "Travessia Cinco Vigas: vãos, capacidade abstrata e orçamento"
+      ],
+      "gaps": [
+        "simulação estrutural confiável, veículos físicos 3D, portais e elementos de puzzle"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Travessia das Cinco Vigas",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR28"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR28",
+        "name": "Travessia das Cinco Vigas",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Chess.com",
+      "ids": [
+        "NEW-029"
+      ],
+      "genre": "Xadrez",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Go",
+      "ids": [
+        "NEW-030"
+      ],
+      "genre": "Go / território abstrato",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Kingdom Two Crowns",
+      "ids": [
+        "NEW-039"
+      ],
+      "genre": "Gestão lateral + defesa + exploração",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Bloons TD 6",
+      "ids": [
+        "NEW-040"
+      ],
+      "genre": "Tower defense com evolução persistente",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "AdVenture Capitalist",
+      "ids": [
+        "NEW-041"
+      ],
+      "genre": "Idle empresarial / magnata",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Vampire Survivors",
+      "ids": [
+        "NEW-042"
+      ],
+      "genre": "Survivors-like / bullet heaven",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Balatro",
+      "ids": [
+        "NEW-043"
+      ],
+      "genre": "Deckbuilding de combinações / roguelike",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Gears of War 3",
+      "ids": [
+        "GAP-001"
+      ],
+      "genre": "Shooter em terceira pessoa (TPS)",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.xbox.com/pt-br/games/store/gears-of-war-3/bpkdqssfq9wv"
+      ],
+      "target": [
+        "ação narrativa terceira pessoa",
+        "jogo solo e coop",
+        "progressão de desafios em ambiente ficcional"
+      ],
+      "implemented": [
+        "Estação de Vidro: exploração/esquiva de patrulha 2D"
+      ],
+      "gaps": [
+        "câmera TP 3D, movimentação e ações em tempo real, coop e campanha originais de escala equivalente"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Estação de Vidro",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR32"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR32",
+        "name": "Estação de Vidro",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Baldur's Gate 3",
+      "ids": [
+        "GAP-002"
+      ],
+      "genre": "CRPG clássico de equipe",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "The Witcher 3: Wild Hunt",
+      "ids": [
+        "GAP-003"
+      ],
+      "genre": "WRPG de mundo aberto",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "The Sims 4",
+      "ids": [
+        "GAP-004"
+      ],
+      "genre": "Simulação de vida doméstica",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "RollerCoaster Tycoon 2",
+      "ids": [
+        "GAP-005"
+      ],
+      "genre": "Tycoon de parques temáticos",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Subnautica",
+      "ids": [
+        "GAP-006"
+      ],
+      "genre": "Sobrevivência submarina",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://unknownworlds.com/en/games",
+        "https://unknownworlds.com/en/news/subnautica-seabases-released",
+        "https://unknownworlds.com/en/news/hanging-stingers"
+      ],
+      "target": [
+        "exploração subaquática volumétrica",
+        "oxigênio/escaneamento e retorno",
+        "recursos, manufatura/habitat",
+        "pressão, biomas, fauna, sobrevivência e narrativa"
+      ],
+      "implemented": [
+        "Abismo Safira base parcial: horizontal, scanner, oxigênio/retorno"
+      ],
+      "gaps": [
+        "natação volumétrica contínua, metabolismo, biomas/fauna, pressão, construção livre, narrativa"
+      ],
+      "faithful": {
+        "title": "Abismo de Safira",
+        "status": "partial_core_prototype",
+        "ci": 53171993776
+      },
+      "inspiredA": {
+        "title": "Fendas de Nácar",
+        "status": "native_ci_pass",
+        "distinct": "camadas de profundidade, recarga e escaneamento",
+        "ci": 53173060303
+      },
+      "inspiredB": {
+        "title": "Habitat das Correntes",
+        "status": "native_ci_pass",
+        "distinct": "minérios, fabricante e módulo de recarga",
+        "ci": 53173060303
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR35",
+        "name": "Abismo de Safira",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Oxygen Not Included",
+      "ids": [
+        "GAP-007"
+      ],
+      "genre": "Sobrevivência de colônia e simulação sistêmica",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Klondike",
+      "ids": [
+        "CARD-001"
+      ],
+      "genre": "Paciência Klondike",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Spider Solitaire",
+      "ids": [
+        "CARD-002"
+      ],
+      "genre": "Paciência Spider",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "FreeCell",
+      "ids": [
+        "CARD-003"
+      ],
+      "genre": "FreeCell",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Pyramid Solitaire",
+      "ids": [
+        "CARD-004"
+      ],
+      "genre": "Paciência Pyramid",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Treze sóis",
+        "Quatorze",
+        "Gêmeos"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Truco Brasil",
+      "ids": [
+        "CARD-005"
+      ],
+      "genre": "Truco brasileiro / vazas",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Buraco",
+      "ids": [
+        "CARD-006"
+      ],
+      "genre": "Canastra / Buraco",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Gin Rummy",
+      "ids": [
+        "CARD-007"
+      ],
+      "genre": "Rummy / Pife",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "UNO",
+      "ids": [
+        "CARD-008"
+      ],
+      "genre": "Descarte competitivo (shedding)",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Hearts",
+      "ids": [
+        "CARD-009"
+      ],
+      "genre": "Vazas com evitação",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Bridge Base Online",
+      "ids": [
+        "CARD-010"
+      ],
+      "genre": "Bridge de contrato",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Spades",
+      "ids": [
+        "CARD-011"
+      ],
+      "genre": "Vazas com previsão de resultado",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Memory Match",
+      "ids": [
+        "CARD-012"
+      ],
+      "genre": "Memória e correspondência",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [
+        "Estuário",
+        "Maré móvel",
+        "Duelo de bordo"
+      ],
+      "legacyMainPresent": true
+    },
+    {
+      "title": "Card Crawl",
+      "ids": [
+        "CARD-027"
+      ],
+      "genre": "Paciência de masmorra / dungeon cards",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "SET",
+      "ids": [
+        "CARD-031"
+      ],
+      "genre": "Identificação de padrões / SET",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Dominion",
+      "ids": [
+        "CARD-013"
+      ],
+      "genre": "Deckbuilding de mercado comum",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "7 Wonders",
+      "ids": [
+        "CARD-014"
+      ],
+      "genre": "Draft simultâneo e civilização",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Race for the Galaxy",
+      "ids": [
+        "CARD-015"
+      ],
+      "genre": "Construção de motor / tableau",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Marvel Snap",
+      "ids": [
+        "CARD-016"
+      ],
+      "genre": "Duelo por locais / lanes",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Sushi Go!",
+      "ids": [
+        "CARD-030"
+      ],
+      "genre": "Draft leve e conjuntos",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Magic: The Gathering Arena Draft",
+      "ids": [
+        "CARD-032"
+      ],
+      "genre": "Draft limitado + construção de deck",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "The Crew: Mission Deep Sea",
+      "ids": [
+        "CARD-017"
+      ],
+      "genre": "Vazas de missões cooperativas",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Hanabi",
+      "ids": [
+        "CARD-018"
+      ],
+      "genre": "Informação parcial / dedução cooperativa",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://rnrgames.com/hanabi",
+        "https://rnrgames.com/Content/RRGames/images/ProductRules/hanabiRules.pdf"
+      ],
+      "target": [
+        "coop 2–5, mão própria invisível",
+        "pistas limitadas por tokens",
+        "jogar ou descartar",
+        "ordem por cor/número, distribuição e falhas"
+      ],
+      "implemented": [
+        "Faróis de Sinal: coop local info parcial e alternância"
+      ],
+      "gaps": [
+        "baralho/multiplicidades e regras completas de pista/descarte/falhas/fim, 2–5 e scoring"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Faróis de Sinal",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR28"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR28",
+        "name": "Faróis de Sinal",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Arkham Horror: The Card Game",
+      "ids": [
+        "CARD-019"
+      ],
+      "genre": "Investigação cooperativa com baralho expansível",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Marvel Champions",
+      "ids": [
+        "CARD-020"
+      ],
+      "genre": "Heróis vs cenário cooperativo",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Dixit World",
+      "ids": [
+        "CARD-021"
+      ],
+      "genre": "Narrativa e interpretação de imagens",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.tempete.studio/index.html",
+        "https://www.libellud.com/game/dixit/"
+      ],
+      "target": [
+        "narrador usa pista de imagem",
+        "outros oferecem cartas, voto e pontuação por equilíbrio",
+        "versão app mundos criados e compartilhados"
+      ],
+      "implemented": [
+        "Galeria de Ecos: memória e composição visual"
+      ],
+      "gaps": [
+        "narrador competitivo, submissão/voto de múltiplos jogadores, pontuação equilibrada, criador de mundos"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Galeria de Ecos",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR28"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR28",
+        "name": "Galeria de Ecos",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Coup",
+      "ids": [
+        "CARD-022"
+      ],
+      "genre": "Blefe / dedução de papéis",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://indieboardsandcards.com/our-games/coup/"
+      ],
+      "target": [
+        "papéis ocultos/influência, blefe e contestação",
+        "ações e custos",
+        "perda de influência e último participante"
+      ],
+      "implemented": [
+        "Conselho das Máscaras: investigar evidência, aceitar/contestar"
+      ],
+      "gaps": [
+        "jogadores rivais, papéis privados, economia e ações de blefe recíprocas"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Conselho das Máscaras",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR29"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR29",
+        "name": "Conselho das Máscaras",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Love Letter",
+      "ids": [
+        "CARD-023"
+      ],
+      "genre": "Mão mínima e dedução",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://www.zmangames.com/game/love-letter/",
+        "https://images.zmangames.com/filer_public/5b/6c/5b6c17d7-7e0e-4b70-a311-9a6c32066010/ll-rulebook.pdf"
+      ],
+      "target": [
+        "mão de uma carta, comprar/jogar",
+        "efeitos e dedução/eliminações",
+        "pontuar por rodadas"
+      ],
+      "implemented": [
+        "Correio das Ilhas: cartas de movimento, entregas ordenadas, limite turnos"
+      ],
+      "gaps": [
+        "mãos ocultas, compra/joga uma carta e efeito, eliminação de adversários, rodada por maior valor"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Correio das Ilhas",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR32"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR32",
+        "name": "Correio das Ilhas",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Exploding Kittens",
+      "ids": [
+        "CARD-024"
+      ],
+      "genre": "Gestão de risco lúdico / eliminação",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "The Resistance",
+      "ids": [
+        "CARD-029"
+      ],
+      "genre": "Dedução social e equipes ocultas",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://indieboardsandcards.com/our-games/the-resistance/",
+        "https://indieboardsandcards.com/product/the-resistance-third-edition/"
+      ],
+      "target": [
+        "5–10 jogadores, dedução social sem eliminação",
+        "equipes, voto e missões",
+        "informação assimétrica"
+      ],
+      "implemented": [
+        "Conselho Aurora: investigar emissários, inferir confiabilidade e formar duplas"
+      ],
+      "gaps": [
+        "multiplayer real, papéis ocultos e discussão, votação, missões e informação assimétrica"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Conselho da Aurora",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR32"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR32",
+        "name": "Conselho da Aurora",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Duelyst II",
+      "ids": [
+        "CARD-025"
+      ],
+      "genre": "Cartas + tabuleiro de combate",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Cultist Simulator",
+      "ids": [
+        "CARD-026"
+      ],
+      "genre": "Cartas + simulação narrativa temporal",
+      "sourceStatus": "primary source checked for mechanics target; no protected expression used",
+      "sources": [
+        "https://weatherfactory.biz/cultist-simulator-streamer-press-kit/"
+      ],
+      "target": [
+        "combinação de cartas, ações e tempo",
+        "narrativa emergente com escolhas",
+        "recurso e legado roguelike"
+      ],
+      "implemented": [
+        "Arquivo Crepúsculo: cartas, processamento temporal e recursos"
+      ],
+      "gaps": [
+        "escolhas abertas e combos diversos, narrativa emergente, legado, recursos múltiplos e consequências"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "title": "Arquivo do Crepúsculo",
+        "status": "native_ci_pass",
+        "distinct": "protótipo específico verificado no lote; detalhes no guia correspondente",
+        "lot": "PR29"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR29",
+        "name": "Arquivo do Crepúsculo",
+        "status": "native_ci_pass"
+      }
+    },
+    {
+      "title": "Dicey Dungeons",
+      "ids": [
+        "CARD-028"
+      ],
+      "genre": "Dados e equipamentos por turno",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Hand of Fate 2",
+      "ids": [
+        "HYB-001"
+      ],
+      "genre": "Cartas + aventura + ação",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Fights in Tight Spaces",
+      "ids": [
+        "HYB-002"
+      ],
+      "genre": "Cartas + luta tática em grade",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "One Step From Eden",
+      "ids": [
+        "HYB-003"
+      ],
+      "genre": "Deckbuilding + ação em tempo real + Bullet Hell",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Neon White",
+      "ids": [
+        "HYB-004"
+      ],
+      "genre": "Cartas + plataforma + FPS arcade",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "SteamWorld Quest",
+      "ids": [
+        "HYB-005"
+      ],
+      "genre": "Cartas + RPG de equipe",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Cardboard Town",
+      "ids": [
+        "HYB-006"
+      ],
+      "genre": "Cartas + city builder",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Stacklands",
+      "ids": [
+        "HYB-007"
+      ],
+      "genre": "Cartas + sobrevivência + crafting + vila",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Griftlands",
+      "ids": [
+        "HYB-008"
+      ],
+      "genre": "Cartas + RPG narrativo + negociação",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Inscryption",
+      "ids": [
+        "HYB-009"
+      ],
+      "genre": "Cartas + terror + puzzle/escape",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Loop Hero",
+      "ids": [
+        "HYB-017"
+      ],
+      "genre": "Cartas + roguelike + auto-battle + construção de mapa",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Library of Ruina",
+      "ids": [
+        "HYB-018"
+      ],
+      "genre": "Cartas + RPG tático + narrativa",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Card Shark",
+      "ids": [
+        "HYB-019"
+      ],
+      "genre": "Cartas + aventura narrativa histórica",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Dead Cells",
+      "ids": [
+        "HYB-010"
+      ],
+      "genre": "Roguelite + Metroidvania + plataforma",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Crypt of the NecroDancer",
+      "ids": [
+        "HYB-011"
+      ],
+      "genre": "Ritmo + roguelike + dungeon crawler",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Dave the Diver",
+      "ids": [
+        "HYB-012"
+      ],
+      "genre": "Exploração submarina + restaurante + gestão",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Slime Rancher",
+      "ids": [
+        "HYB-013"
+      ],
+      "genre": "Criaturas + fazenda + exploração + simulação",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Satisfactory",
+      "ids": [
+        "HYB-014"
+      ],
+      "genre": "Automação + sandbox 3D + exploração",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "RimWorld",
+      "ids": [
+        "HYB-015"
+      ],
+      "genre": "Colônia + simulação social + narrativa emergente",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "Moonlighter",
+      "ids": [
+        "HYB-016"
+      ],
+      "genre": "Dungeon crawler + roguelite + comércio",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    },
+    {
+      "title": "The Last Spell",
+      "ids": [
+        "HYB-020"
+      ],
+      "genre": "RPG tático + roguelite + tower defense",
+      "sourceStatus": "exact-title source audit pending",
+      "sources": [],
+      "target": [
+        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      ],
+      "implemented": [],
+      "gaps": [
+        "fonte mecânica e teste de paridade ainda pendentes"
+      ],
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      },
+      "legacyPrototypeLabels": [],
+      "legacyMainPresent": false
+    }
+  ],
+  "artesao": [
+    {
+      "id": "ART-01",
+      "title": "Gownmaker",
+      "craft": "Costura",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "lot": "PR27",
+        "name": "Ateliê das Estrelas",
+        "status": "native_ci_pass"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-02",
+      "title": "The Gilded Needle",
+      "craft": "Costura",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-03",
+      "title": "Stitch Atelier",
+      "craft": "Costura",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-04",
+      "title": "Make A Dress",
+      "craft": "Costura",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-05",
+      "title": "Sheepweaver",
+      "craft": "Tear",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-06",
+      "title": "Sweatermaker",
+      "craft": "Tricô",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-07",
+      "title": "Cozy Thread",
+      "craft": "Bordado",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-08",
+      "title": "Trinket Charms",
+      "craft": "Joalheria",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-09",
+      "title": "Diva Bracelet Studio",
+      "craft": "Bijuteria",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-10",
+      "title": "Stained Glass Studio",
+      "craft": "Vitral",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-11",
+      "title": "Vetro Vivo",
+      "craft": "Vidro soprado",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-12",
+      "title": "PotCraft",
+      "craft": "Cerâmica",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-13",
+      "title": "Pottery Studio",
+      "craft": "Cerâmica",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-14",
+      "title": "Pottery Master",
+      "craft": "Cerâmica",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-15",
+      "title": "The Origami Messenger",
+      "craft": "Papel",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-16",
+      "title": "PRINTLOVE",
+      "craft": "Impressão 3D",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-17",
+      "title": "3D Print Simulator",
+      "craft": "Impressão 3D",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-18",
+      "title": "Overcycled",
+      "craft": "Reciclagem",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-19",
+      "title": "Toy Repair Shop",
+      "craft": "Restauro",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-20",
+      "title": "Kerzenzieher",
+      "craft": "Velas",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-21",
+      "title": "Stamp & Peel",
+      "craft": "Estamparia",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-22",
+      "title": "Chigiri: Paper Puzzle",
+      "craft": "Colagem",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-23",
+      "title": "Color Match",
+      "craft": "Pintura",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-24",
+      "title": "Roombox Design",
+      "craft": "Miniaturas",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-25",
+      "title": "Zoey's Bag Boutique",
+      "craft": "Bolsas",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-26",
+      "title": "Sticker Art",
+      "craft": "Adesivos",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-27",
+      "title": "Whittler's Bench",
+      "craft": "Entalhe",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-28",
+      "title": "Sandspiel",
+      "craft": "Materiais",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-29",
+      "title": "Scraps Please",
+      "craft": "Reciclagem",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-30",
+      "title": "Origami Simulator",
+      "craft": "Simulador",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-31",
+      "title": "Home Crafts: Cozy Craft Kits",
+      "craft": "Multitécnicas",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-32",
+      "title": "Paperama: Origami Puzzle",
+      "craft": "Origami",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-33",
+      "title": "Papercraft 3D",
+      "craft": "Papel",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-34",
+      "title": "Art Puzzle: DIY Craft Master",
+      "craft": "Recorte e colagem",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-35",
+      "title": "Knit Art: Stitch by Number",
+      "craft": "Tricô",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-36",
+      "title": "Pourglow",
+      "craft": "Resina",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-37",
+      "title": "DIY Resin Jewelry",
+      "craft": "Joalheria",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-38",
+      "title": "Candle Craft",
+      "craft": "Velas",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-39",
+      "title": "Glassblow 3D",
+      "craft": "Vidro soprado",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-40",
+      "title": "Pixel Craft: Beads DIY",
+      "craft": "Miçangas",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-41",
+      "title": "Bead Art: Mosaic Puzzles",
+      "craft": "Mosaico",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-42",
+      "title": "DIY Colorful Bottle Sand Art",
+      "craft": "Areia decorativa",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-43",
+      "title": "Rug Maker Master",
+      "craft": "Tapetes",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-44",
+      "title": "Super Slime Simulator",
+      "craft": "Materiais flexíveis",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-45",
+      "title": "Tiny Book Nook",
+      "craft": "Dioramas",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-46",
+      "title": "Quiet Vase",
+      "craft": "Arranjos florais",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-47",
+      "title": "Cake Art 3D",
+      "craft": "Decoração comestível",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "ART-48",
+      "title": "Glassbloom",
+      "craft": "Vitrais",
+      "sourceStatus": "referência fornecida; confirmar regras primárias",
+      "faithful": {
+        "status": "pending"
+      },
+      "inspiredA": {
+        "status": "pending"
+      },
+      "inspiredB": {
+        "status": "pending"
+      }
+    }
+  ]
+}

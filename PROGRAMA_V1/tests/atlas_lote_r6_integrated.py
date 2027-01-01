@@ -5,6 +5,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright,expect
 import json,hashlib
 root=Path(__file__).resolve().parents[1]
+expected_cards=json.loads((root/'experiencias/catalogo_jogos_cobertura_20270101.json').read_text())['counts']['effectiveAtlasCards']
 out=root/'evidence';out.mkdir(exist_ok=True)
 class H(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -18,7 +19,7 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url+'/') or r.request.url.startswith('data:') else r.abort())
     page.goto(url+'/oficina.html')
-    expect(page.locator('#summary')).to_contain_text('117 fichas')
+    expect(page.locator('#summary')).to_contain_text(str(expected_cards)+' fichas')
     assert page.evaluate("Object.keys(ATLAS_INDEX).length")==225
     assert page.evaluate("Object.keys(ATLAS_LOTE_R6).sort()")==['CARD-018','CARD-021','NEW-038','WEB-052']
     assert page.locator('a[href="estuario.html#WEB-011/0"]').count()==1
@@ -41,4 +42,4 @@ with sync_playwright() as p:
     b.close()
 s.shutdown();s.server_close()
 (out/'atlas-r6-integrated.json').write_text(json.dumps(proofs,ensure_ascii=False,indent=2))
-print('117 fichas, 225 canonical records, 4 R6 routes, old routes, mobile view, screenshots',json.dumps(proofs,ensure_ascii=False))
+print(str(expected_cards)+' fichas, 225 canonical records, 4 R6 routes, old routes, mobile view, screenshots',json.dumps(proofs,ensure_ascii=False))

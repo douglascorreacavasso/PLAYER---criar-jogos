@@ -6,3 +6,6 @@ Atlas 225 fichas / 156 títulos de referência únicos confirmados / 68 fichas d
 R9: dois jogos 3D originais nativos. 115 fichas, 46 títulos únicos conhecidos com protótipo main/candidato, 110 pendentes. 16 obras novas R5–R9 (15 Atlas e 1 Artesão). A/B procedural e CC0 opt-in somente onde comprovado. N10 e aprovação visual não certificados.
 
 R10: Abismo de Safira (GAP-006) e Oficina do Vale Cúbico (WEB-018), dois jogos 3D nativos via SGCore/SGGame/SGRenderer, CI 53171993776. 117 fichas, 48 títulos únicos conhecidos cobertos, 108 pendentes. 18 obras novas R5–R10 (17 Atlas e 1 Artesão). R10 demonstra mecânicas introdutórias, não reprodução completa das referências comerciais. A/B materiais procedurais, luz móvel, duas vitórias/derrotas Chromium. N10 e aprovação humana não certificados.
+
+
+R11 duas interações originais 3D, R12 NEW021 fiel aos mecanismos centrais e dois inspirados, R12 variantes GAP006/WEB018 dois inspirados cada com bases parciais. 119 fichas/50 títulos conhecidos/106 pendentes. 1 triplete núcleo mecânico confirmado, 2 tripletes parciais, 0 paridade comercial. Matriz Fiel/A/B 156 títulos + Artesão separado. 19 auditorias primárias específicas; 10 grupos de cenários anteriores. Todos candidatos, não aprovados automaticamente.

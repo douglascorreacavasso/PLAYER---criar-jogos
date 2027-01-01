@@ -1,0 +1,43 @@
+{
+  "schema": "player.learning.receipt/1",
+  "candidate": true,
+  "proofs": [
+    {
+      "lot": "R11",
+      "ci": 53172455934,
+      "artifactSHA": "8866258dc4fdf210497487b8c780565d25cccedc635f46297026fcabffa13176",
+      "samePoseCC0Diff": {
+        "cozinha": 159060,
+        "torre": 189925
+      },
+      "mechanics": "native state interactions, cook timing, fictional watcher brightness, replay/real-input",
+      "limits": "Not commercial recreation or N10."
+    },
+    {
+      "lot": "R12",
+      "ci": 53173032882,
+      "artifactSHA": "5608364a3ab4256a6aaaf5b9dbc5f5a52f54be3a4a482c36f34f7fa013d0b4fb",
+      "core2048": {
+        "oracleRows": 625,
+        "moves": 958,
+        "score": 20276,
+        "tile": 2048,
+        "lossScore": 1360,
+        "continue": true
+      },
+      "inspiredB": {
+        "score": 32,
+        "charges": 4,
+        "moves": 10
+      },
+      "limits": "core mechanic target verified, original expression, bounded replay; no commercial parity."
+    },
+    {
+      "lot": "R12-variants",
+      "ci": 53173060303,
+      "artifact": "source CI run",
+      "scope": "4 original 3D native variants in two refs; base prototypes partial, not fidelity"
+    }
+  ],
+  "authority": "no active learning changes, source candidate only"
+}
