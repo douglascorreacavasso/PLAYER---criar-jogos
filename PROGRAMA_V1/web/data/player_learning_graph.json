@@ -1438,6 +1438,70 @@
         "simulations": 300,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "web022_engine_fixture_r1",
+      "type": "experiment",
+      "label": "WEB022 · SuperTux engine nativo — calibração e falha R1",
+      "status": "partial",
+      "detail": "Receita de movimento, salto e colisão testada em nível sintético próprio. R1 falhou frenagem reservada, não promover. Fonte e traço bruto docs/benchmark/WEB022-engine-fixture-heldout-r1.json.",
+      "metrics": {
+        "calibration": 7,
+        "heldout": 7,
+        "regressions": 1,
+        "qualified": false
+      }
+    },
+    {
+      "id": "web022_engine_fixture_r2",
+      "type": "experiment",
+      "label": "WEB022 · SuperTux engine nativo — frenagem R2",
+      "status": "partial",
+      "detail": "Limiar de parada100 reproduziu observação nova, perfil opcional aplicado no Vale do Carvalho; jogo próprio concluído 458 ticks. Sete pares novos, erro normalizado 0.5090→0.1009, zero regressões. Coleta/checkpoint e jogo original integral não provados. docs/benchmark/WEB022-engine-fixture-heldout-r2.json; CI53180616532; sem pesos atualizados.",
+      "metrics": {
+        "heldout": 7,
+        "normalized_mean_before": 0.5090216893424043,
+        "normalized_mean_after": 0.10085842403628191,
+        "reduction": 0.8018582976953712,
+        "regressions": 0,
+        "partial_gain": true,
+        "full_coverage": false,
+        "game_ticks": 458,
+        "visual_approvals": 0
+      }
+    },
+    {
+      "id": "web022_engine_fixture_r3",
+      "type": "experiment",
+      "label": "WEB022 · coleta e checkpoint em engine nativo R3",
+      "status": "partial",
+      "detail": "Moeda coleta uma vez, revisita sem ganho, moeda elevada alcançável; checkpoint marca spawn e taxa observada 25, sem checkpoint volta à origem. Sete pares reservados válidos exatos, dois de teto inválidos por geometria de spawn (excluídos, R4 necessário). Aplicado perfil experimental observed063r3, jogo próprio vence e reinicia no marcador com moeda descontada. Sem paridade total/atualização de pesos.",
+      "metrics": {
+        "heldout_valid": 7,
+        "heldout_invalid": 2,
+        "normalized_mean_before": 5.526785714285714,
+        "normalized_mean_after": 0,
+        "regressions": 0,
+        "partial_gain": true,
+        "full_coverage": false,
+        "game_ticks": 458,
+        "checkpoint_fee": 25
+      }
+    },
+    {
+      "id": "web022_engine_fixture_r4",
+      "type": "experiment",
+      "label": "WEB022 · teto e salto repetido em fixture válida",
+      "status": "partial",
+      "detail": "R4 corrige somente fixture de teste (spawn abaixo do teto), runtime R3 congelado. Seis pares reservados novos, erro normalizado1.2852→0.5260, zero regressões; baixo/médio/alto. R3 pares inválidos permanecem excluídos. Junto R2 e R3 há observação em cinco famílias, não cobertura total.",
+      "metrics": {
+        "heldout_pairs": 6,
+        "normalized_mean_before": 1.285225308641975,
+        "normalized_mean_after": 0.525966049382717,
+        "regressions": 0,
+        "partial_gain": true,
+        "full_coverage": false
+      }
     }
   ],
   "edges": [
@@ -2450,6 +2514,36 @@
       "source": "player_revisao",
       "target": "player_farol",
       "relation": "playtest"
+    },
+    {
+      "source": "ota",
+      "target": "web022_engine_fixture_r1",
+      "relation": "observação_nativa_fixture"
+    },
+    {
+      "source": "web022_engine_fixture_r1",
+      "target": "web022_engine_fixture_r2",
+      "relation": "correção_calibrada_e_reserva_nova"
+    },
+    {
+      "source": "cascade",
+      "target": "web022_engine_fixture_r2",
+      "relation": "checkpoint_e_receita_parcial"
+    },
+    {
+      "source": "web022_engine_fixture_r2",
+      "target": "web022_engine_fixture_r3",
+      "relation": "aprendizado_coleta_checkpoint"
+    },
+    {
+      "source": "ota",
+      "target": "web022_engine_fixture_r3",
+      "relation": "observação_nativa_fixture"
+    },
+    {
+      "source": "web022_engine_fixture_r3",
+      "target": "web022_engine_fixture_r4",
+      "relation": "reteste_fresh_geometria_válida"
     }
   ]
 }

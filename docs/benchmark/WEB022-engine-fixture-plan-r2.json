@@ -1,0 +1,83 @@
+{
+  "schema": "player.mechanics.plan/1",
+  "game": "WEB022",
+  "mode": "comparison",
+  "epsilon": 0.1,
+  "priorRound": "3701d36b4dd17cdf54d40d2084c798e2b968d01b",
+  "baselineRuntime": "3b03773ebf64b67ce779323f070ff8db4f439039",
+  "trainingPolicy": "Prior R1 released holdout observations reused as R2 calibration only; not reused as new holdout",
+  "cases": [
+    {
+      "id": "train.release.stop",
+      "mechanic": "movement",
+      "split": "train",
+      "unit": "px/s",
+      "tolerance": 35,
+      "context": "R1 hold.left .8 release .5: now calibration"
+    },
+    {
+      "id": "train.release.keep",
+      "mechanic": "movement",
+      "split": "train",
+      "unit": "px/s",
+      "tolerance": 35,
+      "context": "R1 original calibration right.6 release.4: now calibration"
+    },
+    {
+      "id": "hold2.release.stop",
+      "mechanic": "movement",
+      "split": "heldout",
+      "unit": "px/s",
+      "tolerance": 35,
+      "context": "fresh spawn450, right .8 release .5"
+    },
+    {
+      "id": "hold2.release.keep",
+      "mechanic": "movement",
+      "split": "heldout",
+      "unit": "px/s",
+      "tolerance": 35,
+      "context": "fresh spawn200, right .8 release .4"
+    },
+    {
+      "id": "hold2.left.dx",
+      "mechanic": "movement",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 25,
+      "context": "fresh spawn950 left .5, magnitude displacement"
+    },
+    {
+      "id": "hold2.left.vx",
+      "mechanic": "movement",
+      "split": "heldout",
+      "unit": "px/s",
+      "tolerance": 45,
+      "context": "fresh spawn950 left .5, magnitude velocity"
+    },
+    {
+      "id": "hold2.jump",
+      "mechanic": "jump",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 24,
+      "context": "fresh spawn850 jump .35 then release .65 sampled apex"
+    },
+    {
+      "id": "hold2.wall.stop",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "px/s",
+      "tolerance": 12,
+      "context": "fresh spawn400 right2 wall col20"
+    },
+    {
+      "id": "hold2.wall.x",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 24,
+      "context": "same wall relative displacement"
+    }
+  ]
+}

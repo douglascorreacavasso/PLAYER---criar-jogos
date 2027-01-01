@@ -1,0 +1,42 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB022-engine-fixture-r3",
+  "titulo": "SuperTux engine oficial: coleta, checkpoint, reinício e teto",
+  "termos": [
+    "coleta",
+    "checkpoint",
+    "reinício",
+    "teto",
+    "salto",
+    "frenagem",
+    "supertux"
+  ],
+  "fontes": [
+    {
+      "url": "https://raw.githubusercontent.com/SuperTux/supertux/v0.6.3/src/object/firefly.cpp"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperTux/supertux/v0.6.3/src/supertux/player_status.cpp"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperTux/supertux/v0.6.3/src/object/coin.cpp"
+    }
+  ],
+  "proved": {
+    "receipt": "docs/benchmark/WEB022-engine-fixture-heldout-r3.json",
+    "validPairs": 7,
+    "invalidPairs": 2,
+    "partialGainQualified": true,
+    "overallQualified": false,
+    "baselineMean": 5.526785714285714,
+    "selectedMean": 0,
+    "ci": 53182481466,
+    "recipe": "explicit marker collision and spawn; checkpoint coin fee max25/10% as source, observed25 at balance100; held-jump repetition",
+    "application": "optional native observed063r3 PLAYER gameplay and checkpoint restart",
+    "gaps": [
+      "lower ceiling fixture not comparable; fresh round4 required",
+      "actual complete commercial game and original visual/media not measured",
+      "original broader life/coin rules not fully matched; own finite lives remain"
+    ]
+  }
+}

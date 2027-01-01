@@ -496,6 +496,63 @@
           "name": "Oficina das Molas",
           "ci": 53176989791
         }
+      },
+      "observedLearning": {
+        "status": "partial_native_engine_gain_profile_optional_ci_pass",
+        "candidatePR": 67,
+        "candidateCommit": "f91fd74f785f7190ff2717c9b253cc0f3bd62e73",
+        "candidateCI": 53183019476,
+        "profile": "observed063r3",
+        "nativeMemoryRootStudies": [
+          "experiencias/estudo_super_tux_mecanicas_r2.json",
+          "experiencias/estudo_super_tux_mecanicas_r3.json",
+          "experiencias/estudo_super_tux_mecanicas_r4.json"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "status": "heldout_failed_regression",
+            "baseline": 0.5390261111111125,
+            "selected": 0.47450223356009197,
+            "pairs": 7,
+            "regressions": 1
+          },
+          {
+            "round": 2,
+            "status": "partial_gain",
+            "baseline": 0.5090216893424043,
+            "selected": 0.10085842403628191,
+            "pairs": 7,
+            "regressions": 0
+          },
+          {
+            "round": 3,
+            "status": "partial_gain_valid_pairs",
+            "baseline": 5.526785714285714,
+            "selected": 0,
+            "pairs": 7,
+            "invalid": 2,
+            "regressions": 0
+          },
+          {
+            "round": 4,
+            "status": "partial_gain",
+            "baseline": 1.285225308641975,
+            "selected": 0.525966049382717,
+            "pairs": 6,
+            "regressions": 0
+          }
+        ],
+        "coverage": [
+          "movement",
+          "jump",
+          "collision",
+          "collectible",
+          "checkpoint"
+        ],
+        "fullCoverage": false,
+        "weightsChanged": false,
+        "install": false
       }
     },
     {

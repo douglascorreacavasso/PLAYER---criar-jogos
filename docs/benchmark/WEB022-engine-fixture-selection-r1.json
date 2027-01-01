@@ -1,0 +1,105 @@
+{
+  "schema": "player.mechanics.selection/1",
+  "scope": "partial synthetic native ENGINE calibration only",
+  "planCommit": "35af32707b338225f68d0bd1997c0a146fc2b377",
+  "original": {
+    "cal.run.dx": 126,
+    "cal.run.vx": 308.5,
+    "cal.release.vx": 119.5,
+    "cal.jump.long": 131.25,
+    "cal.jump.short": 72.975,
+    "cal.wall.stop": 0,
+    "cal.wall.x": 224.196
+  },
+  "baseline": {
+    "cal.run.dx": 115.75,
+    "cal.run.vx": 225,
+    "cal.release.vx": 0,
+    "cal.jump.long": 84.12499999999989,
+    "cal.jump.short": 54.08333333333326,
+    "cal.wall.stop": 0,
+    "cal.wall.x": 228
+  },
+  "variants": {
+    "A": {
+      "cal.run.dx": 115.5,
+      "cal.run.vx": 280,
+      "cal.release.vx": 100,
+      "cal.jump.long": 130.8333333333332,
+      "cal.jump.short": 70.66666666666663,
+      "cal.wall.stop": 0,
+      "cal.wall.x": 228
+    },
+    "B": {
+      "cal.run.dx": 124.75000000000003,
+      "cal.run.vx": 310,
+      "cal.release.vx": 130,
+      "cal.jump.long": 130.8333333333332,
+      "cal.jump.short": 72.5,
+      "cal.wall.stop": 0,
+      "cal.wall.x": 228
+    },
+    "C": {
+      "cal.run.dx": 120.12499999999994,
+      "cal.run.vx": 294.99999999999994,
+      "cal.release.vx": 105.00000000000001,
+      "cal.jump.long": 130.8333333333332,
+      "cal.jump.short": 78.55555555555554,
+      "cal.wall.stop": 0,
+      "cal.wall.x": 228
+    }
+  },
+  "normalizedMeanErrors": {
+    "baseline": 1.2270051020408173,
+    "A": 0.2689311224489806,
+    "B": 0.08271230158730221,
+    "C": 0.19395285336356885
+  },
+  "selectedName": "B",
+  "selected": {
+    "cal.run.dx": 124.75000000000003,
+    "cal.run.vx": 310,
+    "cal.release.vx": 130,
+    "cal.jump.long": 130.8333333333332,
+    "cal.jump.short": 72.5,
+    "cal.wall.stop": 0,
+    "cal.wall.x": 228
+  },
+  "parameters": {
+    "minStart": 100,
+    "acc": 350,
+    "brake": 450,
+    "max": 325,
+    "g": 1000,
+    "jump": 520,
+    "releaseGravity": 2800
+  },
+  "method": "frozen selection by lowest calibration mean normalized error; no heldout observed yet",
+  "originalReceipts": {
+    "fixture-flat": {
+      "fixture": "(supertux-level (version 2) (name \"Bench flat\") (author \"PLAYER fixture\") (sector (name \"main\") (gravity 10) (init-script \"function sample(tag) { print(\\\"BENCH|\\\"+tag+\\\"|\\\"+Tux.get_x()+\\\"|\\\"+Tux.get_y()+\\\"|\\\"+Tux.get_velocity_x()+\\\"|\\\"+Tux.get_velocity_y()+\\\"|\\\"+Tux.get_coins()+\\\"\\\\n\\\"); } Tux.use_scripting_controller(true); wait(1.0); sample(\\\"start\\\"); Tux.do_scripting_controller(\\\"right\\\",true); for(local i=1;i<=6;i++){ wait(0.1); sample(\\\"right\\\"+i); } Tux.do_scripting_controller(\\\"right\\\",false); for(local i=1;i<=4;i++){ wait(0.1); sample(\\\"release\\\"+i); } Tux.do_scripting_controller(\\\"jump\\\",true); for(local i=1;i<=8;i++){ wait(0.1); sample(\\\"jump\\\"+i); } Tux.do_scripting_controller(\\\"jump\\\",false); wait(0.7); sample(\\\"land\\\"); print(\\\"BENCH_DONE\\\\n\\\");\") (spawnpoint (name \"main\") (x 64) (y 480)) (tilemap (width 44) (height 20) (solid #t) (speed 1.0) (z-pos 0) (tiles 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1))))",
+      "fixture_sha256": "23cee8d9f45b41a175affc99bd4ee130868678f5034cd8af2aeda7380b72dffe",
+      "trace": "[SCRIPTING] BENCH|start|64|545.196|0|0|100\n[SCRIPTING] BENCH|right1|76.39|545.196|131.5|0|100\n[SCRIPTING] BENCH|right2|92.0875|545.196|163|0|100\n[SCRIPTING] BENCH|right3|111.092|545.196|194.5|0|100\n[SCRIPTING] BENCH|right4|133.405|545.196|226|0|100\n[SCRIPTING] BENCH|right5|159.497|545.196|266.5|0|100\n[SCRIPTING] BENCH|right6|190|545.196|308.5|0|100\n[SCRIPTING] BENCH|release1|219.557|545.196|261.25|0|100\n[SCRIPTING] BENCH|release2|244.154|545.196|214|0|100\n[SCRIPTING] BENCH|release3|263.789|545.196|166.75|0|100\n[SCRIPTING] BENCH|release4|278.462|545.196|119.5|0|100\n[SCRIPTING] BENCH|jump1|288.175|496.896|72.25|-415|100\n[SCRIPTING] BENCH|jump2|292.926|459.621|25|-310|100\n[SCRIPTING] BENCH|jump3|293.526|433.371|4.75|-205|100\n[SCRIPTING] BENCH|jump4|293.62|418.146|-2|-100|100\n[SCRIPTING] BENCH|jump5|293.815|413.946|4.75|5|100\n[SCRIPTING] BENCH|jump6|293.909|420.771|-2|110|100\n[SCRIPTING] BENCH|jump7|294.104|438.621|4.75|215|100\n[SCRIPTING] BENCH|jump8|294.198|467.496|-2|320|100\n[SCRIPTING] BENCH|land|294.517|545.196|0|0|100\n[SCRIPTING] BENCH_DONE\n",
+      "trace_sha256": "60bbc3d89a248869ae929dfe43e38e330f62b5b3d06c0f9ae7e7ba67cc452948"
+    },
+    "cal-short": {
+      "fixture": "(supertux-level (version 2) (name \"PLAYER native fixture cal-short\") (author \"PLAYER independent\") (license \"CC0-1.0\") (sector (name \"main\") (gravity 10) (init-script \"function sample(tag) { print(\\\"BENCH|\\\"+tag+\\\"|\\\"+Tux.get_x()+\\\"|\\\"+Tux.get_y()+\\\"|\\\"+Tux.get_velocity_x()+\\\"|\\\"+Tux.get_velocity_y()+\\\"|\\\"+Tux.get_coins()+\\\"\\\\n\\\"); } Tux.use_scripting_controller(true); wait(1.0); sample(\\\"start\\\"); Tux.do_scripting_controller(\\\"jump\\\",true); wait(0.1); sample(\\\"jump1\\\"); Tux.do_scripting_controller(\\\"jump\\\",false); for(local i=2;i<=8;i++){wait(0.1);sample(\\\"jump\\\"+i);} wait(0.5);sample(\\\"land\\\"); print(\\\"BENCH_DONE\\\\n\\\");\") (spawnpoint (name \"main\") (x 64) (y 480)) (tilemap (width 44) (height 20) (solid #t) (speed 1.0) (z-pos 0) (tiles 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1))))",
+      "fixture_sha256": "a4bb0d76889e9a8228380ec593da775c8518097508d81900c4a56be718f92f64",
+      "trace": "[SCRIPTING] BENCH|start|64|545.196|0|0|100\n[SCRIPTING] BENCH|jump1|64|496.896|0|-415|100\n[SCRIPTING] BENCH|jump2|64|472.221|0|-100|100\n[SCRIPTING] BENCH|jump3|64|476.121|0|95|100\n[SCRIPTING] BENCH|jump4|64|492.396|0|200|100\n[SCRIPTING] BENCH|jump5|64|519.696|0|305|100\n[SCRIPTING] BENCH|jump6|64|545.196|0|0|100\n[SCRIPTING] BENCH|jump7|64|545.196|0|0|100\n[SCRIPTING] BENCH|jump8|64|545.196|0|0|100\n[SCRIPTING] BENCH|land|64|545.196|0|0|100\n[SCRIPTING] BENCH_DONE\n",
+      "trace_sha256": "15f9b36b784bafa666a1e8038ffedc9918f334abfe36bbbba79db7f7be618691"
+    },
+    "cal-wall": {
+      "fixture": "(supertux-level (version 2) (name \"PLAYER native fixture cal-wall\") (author \"PLAYER independent\") (license \"CC0-1.0\") (sector (name \"main\") (gravity 10) (init-script \"function sample(tag) { print(\\\"BENCH|\\\"+tag+\\\"|\\\"+Tux.get_x()+\\\"|\\\"+Tux.get_y()+\\\"|\\\"+Tux.get_velocity_x()+\\\"|\\\"+Tux.get_velocity_y()+\\\"|\\\"+Tux.get_coins()+\\\"\\\\n\\\"); } Tux.use_scripting_controller(true); wait(1.0); sample(\\\"start\\\"); Tux.do_scripting_controller(\\\"right\\\",true); for(local i=1;i<=20;i++){wait(0.1);sample(\\\"right\\\"+i);} Tux.do_scripting_controller(\\\"right\\\",false); print(\\\"BENCH_DONE\\\\n\\\");\") (spawnpoint (name \"main\") (x 64) (y 480)) (tilemap (width 44) (height 20) (solid #t) (speed 1.0) (z-pos 0) (tiles 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1))))",
+      "fixture_sha256": "daef49d2c39a422e7bd588ee6223a20e2e17845620284e21150fbf71e8053307",
+      "trace": "[SCRIPTING] BENCH|start|64|545.196|0|0|100\n[SCRIPTING] BENCH|right1|76.39|545.196|131.5|0|100\n[SCRIPTING] BENCH|right2|92.0875|545.196|163|0|100\n[SCRIPTING] BENCH|right3|111.092|545.196|194.5|0|100\n[SCRIPTING] BENCH|right4|133.405|545.196|226|0|100\n[SCRIPTING] BENCH|right5|159.497|545.196|266.5|0|100\n[SCRIPTING] BENCH|right6|190|545.196|308.5|0|100\n[SCRIPTING] BENCH|right7|223.675|545.196|320.5|0|100\n[SCRIPTING] BENCH|right8|257.485|545.196|325|0|100\n[SCRIPTING] BENCH|right9|287.563|545.196|104.5|0|100\n[SCRIPTING] BENCH|right10|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right11|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right12|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right13|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right14|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right15|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right16|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right17|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right18|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right19|288.196|545.196|0|0|100\n[SCRIPTING] BENCH|right20|288.196|545.196|0|0|100\n[SCRIPTING] BENCH_DONE\n",
+      "trace_sha256": "27ff4339379e0c221ac71472babd4be593756b246ec6f0b8fa30048f35fa93e0"
+    }
+  },
+  "candidateBaselineCommit": "fcd9f96d19dcba095a4805aa27e01a5e9f797620",
+  "missing": [
+    "collectible",
+    "checkpoint",
+    "original full game",
+    "audio"
+  ]
+}

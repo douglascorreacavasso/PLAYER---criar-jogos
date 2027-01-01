@@ -7,7 +7,7 @@ el("lamp").disabled=id==="torre";window.addEventListener("hashchange",()=>{if(lo
 const view={yaw:0,pitch:0,zoom:1,dynamic:true};
 function render(){
  const p=SGCore.clone(game.native.p);p.camera=el("camera").value;
- if(pbr&&el("cc0").checked&&!el("flat").checked)RotasVerifiedPBR.apply(p);
+ if(pbr&&el("cc0").checked&&!el("flat").checked)RotasVerifiedPBR.apply(p,pbr);
  if(el("flat").checked)for(const e of p.entities)if(e.surface?.asset)e.surface={kind:"solid",roughness:e.surface.roughness,metallic:e.surface.metallic,scale:1};
  if(id==="cozinha")p.environment.lights[0].enabled=el("lamp").checked;else el("lamp").checked=game.view().lamp;
  view.pointShadowLightId=el("shadow").checked?"hand-light":undefined;r.draw(p,view);
@@ -26,5 +26,6 @@ el("reset").onclick=()=>{try{localStorage.removeItem(key)}catch{}game=api.create
 el("scene").addEventListener("keydown",e=>{const d={ArrowUp:"north",ArrowDown:"south",ArrowLeft:"west",ArrowRight:"east",w:"north",s:"south",a:"west",d:"east",e:"interact",l:"lamp"," ":"idle"}[e.key];if(d){e.preventDefault();act(d)}});
 el("load-maps").onclick=async()=>{el("load-maps").disabled=true;el("map-status").textContent="Verificando mapas…";try{pbr=await RotasVerifiedPBR.install(r,[...el("maps").files]);el("cc0").disabled=false;el("cc0").checked=true;el("map-status").textContent="13 fontes CC0 verificadas, 3 materiais de cinco canais.";draw()}catch(e){pbr=null;el("cc0").disabled=true;el("cc0").checked=false;el("map-status").textContent="HOLD: "+e.message;draw()}finally{el("load-maps").disabled=false}};
 function frame(){const p=render(),c=r.canvas,gl=c.getContext("webgl");if(r.mode!=="WebGL"||!gl)return {mode:r.mode};gl.finish();const pixels=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);if(gl.getError()!==gl.NO_ERROR)throw Error("WebGL readback");return {mode:r.mode,pose:game.view().pose,light:R.lightWorldPosition(p,p.environment.lights[0]),camera:R.camera(p,view,c.width,c.height),geometry:p.entities.map(({surface,...e})=>e),pixels,point:r.pointShadowStatus(),audit:SGTexture.auditScene(p,id=>r.materialStatus(id,6),r.mode),png:c.toDataURL("image/png")}}
+el("load-archive").onclick=async()=>{el("load-archive").disabled=true;el("load-maps").disabled=true;el("map-status").textContent="Verificando arquivo local…";try{pbr=await RotasVerifiedPBR.installArchive(r);el("cc0").disabled=false;el("cc0").checked=true;el("map-status").textContent="8 fontes CC0 locais verificadas, madeira e pedra (5 canais cada); metal procedural nativo.";draw()}catch(e){pbr=null;el("cc0").disabled=true;el("cc0").checked=false;el("map-status").textContent="HOLD: "+e.message;draw()}finally{el("load-archive").disabled=false;el("load-maps").disabled=false}};
 window.PlayerInteracoesQA={frame,status:()=>game.view(),mode:()=>r.mode,pbrReceipt:()=>pbr};draw();el("scene").focus()
 })();

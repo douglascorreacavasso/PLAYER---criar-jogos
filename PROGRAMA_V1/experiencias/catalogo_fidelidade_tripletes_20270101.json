@@ -1143,7 +1143,7 @@
         "WEB-022"
       ],
       "genre": "Plataforma",
-      "sourceStatus": "Original SuperTux 0.6.3-3 engine-native synthetic fixture observed; experimental profile R1 failed heldout regression; baseline own native candidate remains",
+      "sourceStatus": "Official SuperTux 0.6.3-3 native engine in own synthetic fixtures, five mechanism families observed over separate rounds; optional PLAYER R3 profile, no full game equivalence",
       "sources": [
         "https://github.com/SuperTux/supertux/blob/master/README.md",
         "https://github.com/SuperTux/supertux/wiki/User-Manual"
@@ -1156,9 +1156,9 @@
         "acel/freio/salto variável/colisão/powerup/vidas/checkpoint"
       ],
       "gaps": [
-        "agachar/ação/bolso",
-        "variantes de inimigos e mundos",
-        "R1 heldout frenagem final regressão; sem ganho qualificado, collectible/checkpoint e gameplay original não observados"
+        "agachar/ação/bolso, variantes de inimigos/mundos e mecânicas completas ainda não validadas",
+        "original full game/níveis, visual, controles e timing completos não medidos",
+        "R3 own finite lives retained; lower ceiling R4 within tolerance but not exact; no global learned certification"
       ],
       "faithful": {
         "title": "Vale do Carvalho",
@@ -1185,14 +1185,61 @@
         "status": "native_ci_pass"
       },
       "observedLearning": {
-        "status": "experimental_profile_hold_regression",
-        "pr": 60,
-        "commit": "3701d36b4dd17cdf54d40d2084c798e2b968d01b",
-        "engine": "SuperTux 0.6.3-3",
-        "heldoutMeanBaseline": 0.5390261111111125,
-        "heldoutMeanCandidate": 0.47450223356009197,
-        "regression": "hold.release.vx",
-        "runtimePromoted": false
+        "status": "partial_native_engine_gain_profile_optional_ci_pass",
+        "candidatePR": 67,
+        "candidateCommit": "f91fd74f785f7190ff2717c9b253cc0f3bd62e73",
+        "candidateCI": 53183019476,
+        "profile": "observed063r3",
+        "nativeMemoryRootStudies": [
+          "experiencias/estudo_super_tux_mecanicas_r2.json",
+          "experiencias/estudo_super_tux_mecanicas_r3.json",
+          "experiencias/estudo_super_tux_mecanicas_r4.json"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "status": "heldout_failed_regression",
+            "baseline": 0.5390261111111125,
+            "selected": 0.47450223356009197,
+            "pairs": 7,
+            "regressions": 1
+          },
+          {
+            "round": 2,
+            "status": "partial_gain",
+            "baseline": 0.5090216893424043,
+            "selected": 0.10085842403628191,
+            "pairs": 7,
+            "regressions": 0
+          },
+          {
+            "round": 3,
+            "status": "partial_gain_valid_pairs",
+            "baseline": 5.526785714285714,
+            "selected": 0,
+            "pairs": 7,
+            "invalid": 2,
+            "regressions": 0
+          },
+          {
+            "round": 4,
+            "status": "partial_gain",
+            "baseline": 1.285225308641975,
+            "selected": 0.525966049382717,
+            "pairs": 6,
+            "regressions": 0
+          }
+        ],
+        "coverage": [
+          "movement",
+          "jump",
+          "collision",
+          "collectible",
+          "checkpoint"
+        ],
+        "fullCoverage": false,
+        "weightsChanged": false,
+        "install": false
       }
     },
     {

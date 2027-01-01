@@ -1,0 +1,154 @@
+{
+  "schema": "player.mechanics.plan/1",
+  "game": "WEB022",
+  "mode": "comparison",
+  "epsilon": 0.1,
+  "priorRound": "35459adbfac200e5f4f259ec07d2001a3dc8f84b",
+  "scope": "native-engine synthetic geometry, actual collision/collection/death; no original audiovisual; level intro Return event via SDL without physics mutation; independent fresh scenarios",
+  "cases": [
+    {
+      "id": "cal3.coin.once",
+      "mechanic": "collectible",
+      "split": "train",
+      "unit": "coin_delta",
+      "tolerance": 1,
+      "context": "single coin x165 y545 walk right then revisit"
+    },
+    {
+      "id": "cal3.coin.revisit",
+      "mechanic": "collectible",
+      "split": "train",
+      "unit": "coin_delta",
+      "tolerance": 1,
+      "context": "same already-collected coin revisit no additional pickup"
+    },
+    {
+      "id": "cal3.coin.miss",
+      "mechanic": "collectible",
+      "split": "train",
+      "unit": "coin_delta",
+      "tolerance": 1,
+      "context": "coin x165 y350 walk flat, not reached"
+    },
+    {
+      "id": "cal3.checkpoint.x",
+      "mechanic": "checkpoint",
+      "split": "train",
+      "unit": "px",
+      "tolerance": 32,
+      "context": "checkpoint x250, floor ends448; walk into gap, first post-death settled spawn x"
+    },
+    {
+      "id": "cal3.no-checkpoint.x",
+      "mechanic": "checkpoint",
+      "split": "train",
+      "unit": "px",
+      "tolerance": 32,
+      "context": "same gap no checkpoint; restart at x64"
+    },
+    {
+      "id": "cal3.ceiling.apex",
+      "mechanic": "collision",
+      "split": "train",
+      "unit": "px",
+      "tolerance": 12,
+      "context": "flat floor576, ceiling y448-480, hold jump, relative apex"
+    },
+    {
+      "id": "hold3.coin.two",
+      "mechanic": "collectible",
+      "split": "heldout",
+      "unit": "coin_delta",
+      "tolerance": 1,
+      "context": "fresh spawn128, two coins x250 and350, traverse right; count"
+    },
+    {
+      "id": "hold3.coin.revisit",
+      "mechanic": "collectible",
+      "split": "heldout",
+      "unit": "coin_delta",
+      "tolerance": 1,
+      "context": "same two collected coins revisit, count unchanged"
+    },
+    {
+      "id": "hold3.coin.high",
+      "mechanic": "collectible",
+      "split": "heldout",
+      "unit": "coin_delta",
+      "tolerance": 1,
+      "context": "fresh spawn128, high coin x290 y430, right walk and jump into; measure not assume"
+    },
+    {
+      "id": "hold3.checkpoint.x",
+      "mechanic": "checkpoint",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 32,
+      "context": "fresh spawn128, checkpoint x380, gap after640, post-death settled x"
+    },
+    {
+      "id": "hold3.checkpoint.none",
+      "mechanic": "checkpoint",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 32,
+      "context": "fresh spawn128, gap after640 no checkpoint"
+    },
+    {
+      "id": "hold3.ceiling.apex",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 12,
+      "context": "fresh spawn192, ceiling y480-512, hold jump relative apex"
+    },
+    {
+      "id": "cal3.checkpoint.fee",
+      "mechanic": "checkpoint",
+      "split": "train",
+      "unit": "coins",
+      "tolerance": 1,
+      "context": "observed calibration checkpoint death currency delta100→75; append before heldout"
+    },
+    {
+      "id": "cal3.no-checkpoint.fee",
+      "mechanic": "checkpoint",
+      "split": "train",
+      "unit": "coins",
+      "tolerance": 1,
+      "context": "observed calibration no-checkpoint death currency100→100"
+    },
+    {
+      "id": "cal3.ceiling.rebound",
+      "mechanic": "collision",
+      "split": "train",
+      "unit": "count",
+      "tolerance": 1,
+      "context": "observed calibration held jump, count second negative velocity sequence after prior positive sampled"
+    },
+    {
+      "id": "hold3.checkpoint.fee",
+      "mechanic": "checkpoint",
+      "split": "heldout",
+      "unit": "coins",
+      "tolerance": 1,
+      "context": "fresh heldout checkpoint post-death currency loss"
+    },
+    {
+      "id": "hold3.no-checkpoint.fee",
+      "mechanic": "checkpoint",
+      "split": "heldout",
+      "unit": "coins",
+      "tolerance": 1,
+      "context": "fresh no-checkpoint post-death currency loss"
+    },
+    {
+      "id": "hold3.ceiling.rebound",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "count",
+      "tolerance": 1,
+      "context": "fresh lower ceiling held jump second negative sequence (sampled)"
+    }
+  ]
+}

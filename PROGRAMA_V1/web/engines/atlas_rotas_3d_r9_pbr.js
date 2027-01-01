@@ -16,16 +16,36 @@ async function validate(manifest,files){
  for(const m of manifest.maps){let f=by.get(m.file);if(!f||f.size!==m.size||await sha(await f.arrayBuffer())!==m.sha256)throw Error("Mapa ausente ou SHA divergente: "+m.file);let img=await createImageBitmap(f);try{if(img.width!==1024||img.height!==1024)throw Error("Mapa não é 1024²")}finally{img.close()}groups[m.role][m.channel]=f}
  return groups
 }
-async function install(renderer,files){
- if(renderer.mode!=="WebGL")throw Error("Importação PBR requer WebGL");
- const manifest=await (await fetch("data/fotriz-pbr-sources.json")).json(),groups=await validate(manifest,files),receipts=[];
- for(const role of roles){const f=groups[role],list=["albedo","normal","roughness","ao"].map(ch=>alias(f[ch],ch));list.push(await metallic(f.arm));
+async function installGroups(renderer,groups,selectedRoles){const receipts=[];
+ for(const role of selectedRoles){const f=groups[role],list=["albedo","normal","roughness","ao"].map(ch=>alias(f[ch],ch));list.push(await metallic(f.arm));
   let id="CustomR9CC0"+role,channels=await renderer.installMaterial(id,list);
   if(!["albedo","normal","roughness","ao","metallic"].every(ch=>channels.includes(ch)))throw Error("Canais PBR incompletos.");
   receipts.push({id,role,channels,sha256:Object.fromEntries(await Promise.all(list.map(async f=>[f.name.split(".")[0],await sha(await f.arrayBuffer())])))})
  }
  return receipts
 }
-function apply(scene){for(const e of scene.entities){const kind=e.surface?.kind,role=kind==="wood"?"piso":kind==="stone"?"parede":kind==="metal"?"detalhe":null;if(role)e.surface.asset="CustomR9CC0"+role}return scene}
-G.RotasVerifiedPBR=Object.freeze({install,apply});
+async function install(renderer,files){
+ if(renderer.mode!=="WebGL")throw Error("Importação PBR requer WebGL");
+ const manifest=await (await fetch("data/fotriz-pbr-sources.json")).json(),groups=await validate(manifest,files);
+ return installGroups(renderer,groups,roles);
+}
+/* Separate opt-in archive path: never weakens 13-file full validation. Local origin only. */
+async function installArchive(renderer){
+ if(renderer.mode!=="WebGL")throw Error("Importação PBR requer WebGL");
+ const [canonical,archive]=await Promise.all([fetch("data/fotriz-pbr-sources.json").then(r=>{if(!r.ok)throw Error("Manifesto original ausente");return r.json()}),fetch("assets/pbr-cc0-reference/MANIFEST.json").then(r=>{if(!r.ok)throw Error("Arquivo CC0 local ausente");return r.json()})]);
+ const selected=["piso","parede"],channels=["albedo","normal","roughness","ao"],groups={piso:{},parede:{}},seen=new Set();
+ if(canonical?.maps?.length!==13||archive?.schema!=="player.pbr.cc0.archive/1"||archive.license!=="CC0-1.0"||archive.maps?.length!==8)throw Error("Manifesto do arquivo inválido");
+ for(const m of archive.maps){
+  const c=canonical.maps.find(q=>q.file===m.file);
+  if(!c||seen.has(m.file)||!selected.includes(m.role)||!channels.includes(m.channel)||m.role!==c.role||m.asset!==c.asset||m.channel!==c.channel||m.sha256!==c.sha256||m.size!==c.size||m.license!=="CC0-1.0"||!/^[-_A-Za-z0-9]+\.jpg$/.test(m.file)||m.path!=="PROGRAMA_V1/web/assets/pbr-cc0-reference/"+m.file)throw Error("Mapa fora do arquivo verificado: "+m.file);
+  if(groups[m.role][m.channel])throw Error("Canal duplicado: "+m.file);
+  seen.add(m.file);const res=await fetch("assets/pbr-cc0-reference/"+encodeURIComponent(m.file));if(!res.ok)throw Error("Mapa local ausente: "+m.file);const b=await res.blob();if(b.size!==c.size||await sha(await b.arrayBuffer())!==c.sha256)throw Error("Mapa local com SHA divergente: "+m.file);
+  const f=new File([b],m.file,{type:"image/jpeg"}),img=await createImageBitmap(f);try{if(img.width!==1024||img.height!==1024)throw Error("Mapa local não 1024²")}finally{img.close()}groups[m.role][m.channel]=f;
+ }
+ for(const role of selected)if(channels.some(ch=>!groups[role][ch]))throw Error("Arquivo local incompleto: "+role);
+ const receipts=await installGroups(renderer,groups,selected);
+ return receipts.map(e=>({...e,sourceScope:"local-archive-8",metalFallback:"procedural-nativo"}));
+}
+function apply(scene,receipts){const allowed=new Set(receipts?receipts.map(r=>r.role):roles);for(const e of scene.entities){const kind=e.surface?.kind,role=kind==="wood"?"piso":kind==="stone"?"parede":kind==="metal"?"detalhe":null;if(role&&allowed.has(role))e.surface.asset="CustomR9CC0"+role}return scene}
+G.RotasVerifiedPBR=Object.freeze({install,installArchive,apply});
 })(globalThis);

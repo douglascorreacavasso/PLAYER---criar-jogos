@@ -7,7 +7,7 @@ window.addEventListener("hashchange",()=>{if(location.hash.slice(1)!==id)locatio
 const view={yaw:0,pitch:0,zoom:1,dynamic:true};
 function render(){
  const p=SGCore.clone(game.native.p);p.camera=el("camera").value;
- if(pbrReceipt&&el("cc0").checked&&!el("flat").checked)RotasVerifiedPBR.apply(p);
+ if(pbrReceipt&&el("cc0").checked&&!el("flat").checked)RotasVerifiedPBR.apply(p,pbrReceipt);
  if(el("flat").checked)for(const e of p.entities)if(e.surface?.asset)e.surface={kind:"solid",roughness:e.surface.roughness,metallic:e.surface.metallic,scale:1};
  p.environment.lights[0].enabled=el("lamp").checked;
  view.pointShadowLightId=el("shadow").checked?"traveler-lamp":undefined;r.draw(p,view);
@@ -27,5 +27,6 @@ el("reset").onclick=()=>{try{localStorage.removeItem(key)}catch{}game=api.create
 el("scene").addEventListener("keydown",e=>{const d={ArrowUp:"north",ArrowDown:"south",ArrowLeft:"west",ArrowRight:"east",w:"north",s:"south",a:"west",d:"east",q:"accelerate",e:"brake"," ":"idle"}[e.key];if(d){e.preventDefault();act(d)}});
 function frame(){const p=render(),c=r.canvas,gl=c.getContext("webgl");if(r.mode!=="WebGL"||!gl)return {mode:r.mode};gl.finish();let pixels=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);if(gl.getError()!==gl.NO_ERROR)throw Error("WebGL readback falhou");return {mode:r.mode,pose:game.view().pose,light:R.lightWorldPosition(p,p.environment.lights[0]),camera:R.camera(p,view,c.width,c.height),geometry:p.entities.map(({surface,...e})=>e),pixels,point:r.pointShadowStatus(),audit:SGTexture.auditScene(p,id=>r.materialStatus(id,6),r.mode),png:c.toDataURL("image/png")}}
 el("load-maps").onclick=async()=>{el("load-maps").disabled=true;el("map-status").textContent="Verificando o manifesto…";try{pbrReceipt=await RotasVerifiedPBR.install(r,[...el("maps").files]);el("cc0").disabled=false;el("cc0").checked=true;el("map-status").textContent="13 fontes verificadas, três materiais CC0 com cinco canais.";draw()}catch(e){pbrReceipt=null;el("cc0").disabled=true;el("cc0").checked=false;el("map-status").textContent="HOLD: "+e.message;draw()}finally{el("load-maps").disabled=false}};
+el("load-archive").onclick=async()=>{el("load-archive").disabled=true;el("load-maps").disabled=true;el("map-status").textContent="Verificando arquivo local…";try{pbrReceipt=await RotasVerifiedPBR.installArchive(r);el("cc0").disabled=false;el("cc0").checked=true;el("map-status").textContent="8 fontes CC0 locais verificadas, madeira e pedra (5 canais cada); metal procedural nativo.";draw()}catch(e){pbrReceipt=null;el("cc0").disabled=true;el("cc0").checked=false;el("map-status").textContent="HOLD: "+e.message;draw()}finally{el("load-archive").disabled=false;el("load-maps").disabled=false}};
 window.PlayerRotasQA={pbrReceipt:()=>pbrReceipt,frame,status:()=>game.view(),mode:()=>r.mode};draw();el("scene").focus();
 })();

@@ -1,0 +1,120 @@
+{
+  "schema": "player.mechanics.plan/1",
+  "game": "WEB022",
+  "mode": "comparison",
+  "epsilon": 0.1,
+  "cases": [
+    {
+      "id": "cal.run.dx",
+      "mechanic": "movement",
+      "split": "train",
+      "unit": "px",
+      "tolerance": 25,
+      "context": "flat start right 0.6 sec, relative x"
+    },
+    {
+      "id": "cal.run.vx",
+      "mechanic": "movement",
+      "split": "train",
+      "unit": "px/s",
+      "tolerance": 45,
+      "context": "flat right 0.6 sec, final vx magnitude"
+    },
+    {
+      "id": "cal.release.vx",
+      "mechanic": "movement",
+      "split": "train",
+      "unit": "px/s",
+      "tolerance": 35,
+      "context": "right .6 release .4, final vx magnitude"
+    },
+    {
+      "id": "cal.jump.long",
+      "mechanic": "jump",
+      "split": "train",
+      "unit": "px",
+      "tolerance": 24,
+      "context": "after horizontal control, jump hold .8, sampled apex relative y"
+    },
+    {
+      "id": "cal.jump.short",
+      "mechanic": "jump",
+      "split": "train",
+      "unit": "px",
+      "tolerance": 24,
+      "context": "fresh flat spawn jump .1 then release .7, sampled apex"
+    },
+    {
+      "id": "cal.wall.stop",
+      "mechanic": "collision",
+      "split": "train",
+      "unit": "px/s",
+      "tolerance": 12,
+      "context": "fresh start 64, wall tile column 10, hold right 2 sec, final horizontal velocity"
+    },
+    {
+      "id": "cal.wall.x",
+      "mechanic": "collision",
+      "split": "train",
+      "unit": "px",
+      "tolerance": 24,
+      "context": "same fixture relative x displacement; actual body width difference recorded"
+    },
+    {
+      "id": "hold.left.dx",
+      "mechanic": "movement",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 25,
+      "context": "fresh flat spawn x650, left .3 sec relative dx magnitude"
+    },
+    {
+      "id": "hold.left.vx",
+      "mechanic": "movement",
+      "split": "heldout",
+      "unit": "px/s",
+      "tolerance": 45,
+      "context": "fresh flat x650, left .3 sec final vx magnitude"
+    },
+    {
+      "id": "hold.release.vx",
+      "mechanic": "movement",
+      "split": "heldout",
+      "unit": "px/s",
+      "tolerance": 35,
+      "context": "left .8 then release .5 speed magnitude"
+    },
+    {
+      "id": "hold.jump.mid",
+      "mechanic": "jump",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 24,
+      "context": "fresh flat spawn x650 jump .25 then release .65 sampled apex"
+    },
+    {
+      "id": "hold.jump.long",
+      "mechanic": "jump",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 24,
+      "context": "fresh flat spawn x850 jump hold .65 then release .7 sampled apex"
+    },
+    {
+      "id": "hold.wall.stop",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "px/s",
+      "tolerance": 12,
+      "context": "fresh x700, wall left col10, left2 sec, final vx magnitude"
+    },
+    {
+      "id": "hold.wall.x",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 24,
+      "context": "same left wall relative displacement from x700"
+    }
+  ]
+}

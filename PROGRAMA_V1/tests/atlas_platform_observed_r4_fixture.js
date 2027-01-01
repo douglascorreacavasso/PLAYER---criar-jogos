@@ -1,0 +1,7 @@
+function runR4(A,profile,split){
+ function ceiling(x,ceilingY,duration){let s=A.level("vale",1,profile);s.w=1408;if(s.c.checkpointRule)s.worldHeight=640;s.solids=[{x:0,y:576,w:1408,h:64},{x:0,y:0,w:32,h:576},{x:1376,y:0,w:32,h:576},{x:32,y:ceilingY,w:480,h:32}];s.items=[];s.power=[];s.foes=[];s.p.x=x;s.p.y=530;s.checkpoint=0;if(s.c.checkpointRule){s.spawn={x,y:530};s.checkpoints=[];s.currency=100}if(s.solids.some(o=>A.overlap(s.p,o)))throw Error("invalid initial overlap");for(let i=0;i<60;i++)A.step(s,{});if(s.solids.some(o=>A.overlap(s.p,o))||s.p.y<ceilingY+32)throw Error("invalid settled geometry");
+ const start=s.p.y;let min=start,previous=start,down=false,rebound=0,samples=[];for(let i=0;i<duration*6;i++){A.step(s,{jump:true});if((i+1)%6===0){const y=s.p.y;min=Math.min(min,y);if(y>previous+0.05)down=true;else if(y<previous-0.05&&down){rebound++;down=false}previous=y;samples.push(y)}}return {apex:start-min,rebound,start,samples}
+ }
+ let r={};if(split==="train"){const a=ceiling(96,448,9);r["cal4.apex"]=a.apex;r["cal4.rebound"]=a.rebound;return {metrics:r,raw:{cal:a}}}if(split!=="heldout")throw Error("split");let raw={};for(const [id,x,y,n]of [["low",224,480,9],["mid",300,448,12],["high",384,416,9]]){const a=ceiling(x,y,n);r["hold4."+id+".apex"]=a.apex;r["hold4."+id+".rebound"]=a.rebound;raw[id]=a}return {metrics:r,raw}
+}
+module.exports={runR4};
