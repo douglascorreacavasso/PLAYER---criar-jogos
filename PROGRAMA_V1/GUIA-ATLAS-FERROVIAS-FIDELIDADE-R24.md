@@ -1,0 +1,9 @@
+# WEB-048 — Fiel parcial + A/B originais
+Referência mecânica OpenTTD: [manual](https://wiki.openttd.org/en/Manual/Main%20Page), [trens](https://wiki.openttd.org/en/Manual/Tutorial/Trains), [ordens](https://wiki.openttd.org/en/Manual/Orders), [carga](https://wiki.openttd.org/en/Manual/Cargo), [estações](https://wiki.openttd.org/en/Manual/Stations), [construção](https://wiki.openttd.org/en/Manual/Railway%20construction), [veículos](https://wiki.openttd.org/en/Manual/Vehicles).
+Verificação externa independente: OpenTTD 16.0 / OpenGFX, inicialização e geração de mapa nativa getseed40321; economia e transporte não medidos. Sem áudio ou código/arte do original. Não há paridade comercial nem calibração de valores.
+- Núcleo parcial Companhia do Estuário: construção ferroviária, estações, depósito, compra, ordens, carga completa, distância/idade da carga e receitas/despesas abstratas, objetivo positivo.
+- A Cargas do Pomar: transferência multimodal sem receita e envelhecimento persistente até entrega. Objetivo cadeia logística, não lucro.
+- B Janelas da Linha: demandas simultâneas por tipo de carga, dois corredores ferroviários, reserva de células/sinais abstratos.
+SGCore + SGGame + SGRenderer, entidades e materiais procedurais 3D reais. Grade de edição separada da renderização. Replay local por ações, restauração, vitória/derrota, desfazer, auto/pause. Regras são de jogo, não projeto ferroviário.
+Lacunas: mundo amplo aleatório, pontes/túneis, empréstimos, crescimento urbano, confiabilidade/manutenção, empresas/competidores, sinalização completa, timetable, variantes de veículos, multiplayer, equivalência numérica e benchmark econômico original. A/B não são o original. Mantém WEB-048 histórica sem contagem duplicada.
+Testes oficiais Node + Chromium WebGL com replay, entrega e A/B luz/material. Resultados somente após CI. Não alterar main, produção, PC ou dados pessoais.
