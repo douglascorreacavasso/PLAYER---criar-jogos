@@ -1,0 +1,26 @@
+name: PLAYER WEB032 pinned reserved controls
+on:
+  push:
+    branches: [candidate/player-net-hack-r20b-reserved-controls]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_expedicoes_r20_reserved_controls.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web032-heldout-controls
+          path: PROGRAMA_V1/evidence/web032-heldout-controls/
+          retention-days: 7
