@@ -1,0 +1,80 @@
+{
+  "ficha": "WEB-006",
+  "titulo": "A Casa das Marés",
+  "observacao": "Cenário com objetos, conversa e uso de itens.",
+  "fontes": [
+    {
+      "url": "https://www.inklestudios.com/ink/web-tutorial/",
+      "uso": "Separar a apresentação das escolhas do estado narrativo."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/inkle/ink/master/Documentation/WritingWithInk.md",
+      "uso": "Condicionar respostas a descobertas anteriores."
+    },
+    {
+      "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.generic.shortest_path.html",
+      "uso": "Calcular uma rota mínima até um desfecho."
+    },
+    {
+      "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.dag.descendants.html",
+      "uso": "Enumerar estados alcançáveis para encontrar bloqueios."
+    },
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+      "uso": "Conter o foco no diálogo e devolvê-lo ao sair."
+    },
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+      "uso": "Oferecer ações em botões nativos."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html",
+      "uso": "Manter alvos principais de pelo menos 44 pixels."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "uso": "Anunciar o resultado de interações sem exigir foco."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+      "uso": "Manter o foco do teclado visível."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+      "uso": "Permitir uso de itens sem arrastar."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+      "uso": "Identificar descobertas com símbolos e texto."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html",
+      "uso": "Disponibilizar a investigação pelo teclado."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "uso": "Permitir desligar as animações."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "uso": "Verificar a leitura a 320 pixels de largura."
+    }
+  ],
+  "termos": [
+    "ordem",
+    "pistas",
+    "diálogo",
+    "escolha",
+    "narrativa",
+    "inventário",
+    "contraste",
+    "toque",
+    "texto",
+    "interface",
+    "enigmas",
+    "estado",
+    "desfecho",
+    "ações",
+    "trajetória"
+  ]
+}
