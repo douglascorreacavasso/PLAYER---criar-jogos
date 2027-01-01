@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Recipe worker verifies original source bytes, including mixed line endings.
+PROGRAMA_V1/recipe_engine/*.cs -text
+PROGRAMA_V1/recipe_engine/provenance.json -text
