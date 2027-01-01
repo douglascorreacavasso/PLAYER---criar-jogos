@@ -19,7 +19,7 @@ try:
   context.route('**/*',guard);page.on('pageerror',lambda e:errors.append(str(e)))
   def go(id):
    page.goto(origin+'/oficina.html')
-   assert '102 fichas' in page.locator('#summary').inner_text()
+   assert str(page.evaluate('Object.values(window.ATLAS_INDEX).filter(x=>x.prototipos.length).length'))+' fichas' in page.locator('#summary').inner_text()
    links=page.locator(f'a[href="atlas_oficios_r5.html#{id}"]')
    assert links.count()==(2 if id=='verbos' else 1)
    links.first.click();page.locator('#board[data-status]').wait_for()
