@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 29,
+    "candidateUniqueProven": 34,
     "pendingR7": 0,
-    "unimplemented": 106,
+    "unimplemented": 101,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 50,
-    "effectiveAtlasCards": 119,
+    "totalUniqueCoveredCandidate": 55,
+    "effectiveAtlasCards": 124,
     "faithfulCoreTripletsVerified": 3,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 2,
+    "partialCoreTripletsWithTwoInspired": 7,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -260,7 +260,26 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR49",
+        "name": "Aldeias de Âmbar",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Aldeias de Âmbar",
+          "status": "partial_core_prototype",
+          "ci": 53176728219
+        },
+        "inspiredA": {
+          "name": "Mercadores do Vale",
+          "ci": 53176728219
+        },
+        "inspiredB": {
+          "name": "Cartógrafos do Horizonte",
+          "ci": 53176728219
+        }
+      }
     },
     {
       "reference": "Cities: Skylines",
@@ -399,7 +418,26 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR51",
+        "name": "Vale do Carvalho",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Vale do Carvalho",
+          "status": "partial_core_prototype",
+          "ci": 53176989791
+        },
+        "inspiredA": {
+          "name": "Jardineiro Lunar",
+          "ci": 53176989791
+        },
+        "inspiredB": {
+          "name": "Oficina das Molas",
+          "ci": 53176989791
+        }
+      }
     },
     {
       "reference": "Hollow Knight",
@@ -486,7 +524,26 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR53",
+        "name": "Circuito das Lanternas",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Circuito das Lanternas",
+          "status": "partial_core_prototype",
+          "ci": 53177239720
+        },
+        "inspiredA": {
+          "name": "Relógio de Bronze",
+          "ci": 53177239720
+        },
+        "inspiredB": {
+          "name": "Rota dos Cristais",
+          "ci": 53177239720
+        }
+      }
     },
     {
       "reference": "TrackMania Nations Forever",
@@ -542,7 +599,26 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR52",
+        "name": "Santuário de Quartzo",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Santuário de Quartzo",
+          "status": "partial_core_prototype",
+          "ci": 53177081355
+        },
+        "inspiredA": {
+          "name": "Biólogo da Névoa",
+          "ci": 53177081355
+        },
+        "inspiredB": {
+          "name": "Correio do Relógio",
+          "ci": 53177081355
+        }
+      }
     },
     {
       "reference": "Hades",
@@ -1132,7 +1208,26 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR47",
+        "name": "Parque Horizonte",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Parque Horizonte",
+          "status": "partial_core_prototype",
+          "ci": 53175549642
+        },
+        "inspiredA": {
+          "name": "Jardim das Marés",
+          "ci": 53175549642
+        },
+        "inspiredB": {
+          "name": "Festival dos Trilhos",
+          "ci": 53175549642
+        }
+      }
     },
     {
       "reference": "Subnautica",
