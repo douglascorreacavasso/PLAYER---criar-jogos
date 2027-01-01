@@ -1,0 +1,96 @@
+{
+  "schema": "player.openttd.observation.summary/1",
+  "collector": "independent-agent-original-native",
+  "source": {
+    "version": "16.0",
+    "binary_sha256": "dc66cb196e0bac1630bfebb7ca6af4cb070be457dd7254212f0a1d003ab30438",
+    "script_sha256": "ad0de48442e50f1ea4692923b4b6bb353414fa94d4882f77b09b64d323cd4005",
+    "scenario": "NoAI native passenger road bus; 40 samples, 370 ticks per sample",
+    "raw_trace_reverification": true,
+    "config_sha256": "bfc5f148e22ff1ad824aa578f38878f6353e49eec0b15aa195ace54049a6e9ff",
+    "sample_index": "0..39; first sample after 370 ticks; no calendar"
+  },
+  "sessions": [
+    {
+      "seed": 40321,
+      "role": "calibration",
+      "route_tiles": 19,
+      "initial_cash": 100000,
+      "loan": 100000,
+      "station_costs": [
+        307,
+        509
+      ],
+      "links_costs": [
+        71
+      ],
+      "depot_cost": 390,
+      "vehicle_cost": 4921,
+      "capacity": 31,
+      "orders": 2,
+      "started": true,
+      "after_build_cash": 93802,
+      "first_delivery_sample": 3,
+      "first_positive_income": 209,
+      "max_reported_quarter_cargo": 62,
+      "max_reported_quarter_income": 434,
+      "final_balance": 90647,
+      "trace_sha256": "51e2307c5513c8aca790c42c0993c3311285062a03b27c50a81e16fa9a497c65"
+    },
+    {
+      "seed": 57311,
+      "role": "heldout",
+      "route_tiles": 20,
+      "initial_cash": 100000,
+      "loan": 100000,
+      "station_costs": [
+        307,
+        322
+      ],
+      "links_costs": [
+        71,
+        71
+      ],
+      "depot_cost": 390,
+      "vehicle_cost": 4921,
+      "capacity": 31,
+      "orders": 2,
+      "started": true,
+      "after_build_cash": 93918,
+      "first_delivery_sample": 9,
+      "first_positive_income": 181,
+      "max_reported_quarter_cargo": 31,
+      "max_reported_quarter_income": 209,
+      "final_balance": 88576,
+      "trace_sha256": "fcaf5b8dd56b751cf9d0fd41dc40c5bc73fa92205d36e6d97048f5695491d101"
+    },
+    {
+      "seed": 81273,
+      "role": "heldout",
+      "route_tiles": 21,
+      "initial_cash": 100000,
+      "loan": 100000,
+      "station_costs": [
+        307,
+        307
+      ],
+      "links_costs": [
+        71,
+        71
+      ],
+      "depot_cost": 390,
+      "vehicle_cost": 4921,
+      "capacity": 31,
+      "orders": 2,
+      "started": true,
+      "after_build_cash": 93933,
+      "first_delivery_sample": null,
+      "first_positive_income": null,
+      "max_reported_quarter_cargo": 0,
+      "max_reported_quarter_income": 0,
+      "max_load": 31,
+      "final_balance": 87824,
+      "trace_sha256": "a16082a792be4cac08c3af006657882f4f7cd8f75ef4364aa82103ddff74427b"
+    }
+  ]
+}
