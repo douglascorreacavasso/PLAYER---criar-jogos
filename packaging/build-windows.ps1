@@ -25,7 +25,7 @@ Get-ChildItem -LiteralPath 'PROGRAMA_V1/web' | Where-Object Name -ne 'atlas_loca
     $dest = if ($_.PSIsContainer) { "web/$($_.Name)" } else { 'web' }
     $webArgs += @('--add-data', "$($_.FullName);$dest")
 }
-python -m PyInstaller --noconfirm --clean --onedir --windowed --name PLAYER --icon packaging/player.ico @webArgs --add-data "$staging;recipe_engine" --collect-all webview --hidden-import servidor --hidden-import recipe_graph_service --hidden-import game_profile_store --hidden-import visual_material_service --hidden-import visual_frozen_qa PROGRAMA_V1/desktop.py
+python -m PyInstaller --noconfirm --clean --onedir --windowed --name PLAYER --icon packaging/player.ico @webArgs --add-data "$staging;recipe_engine" --collect-all webview --hidden-import servidor --hidden-import recipe_graph_service --hidden-import game_profile_store --hidden-import visual_factory_service --hidden-import visual_material_service --hidden-import visual_frozen_qa PROGRAMA_V1/desktop.py
 if ($LASTEXITCODE) { throw "PyInstaller: $LASTEXITCODE" }
 Set-Content -LiteralPath "dist/PLAYER/versao.txt" -Value $version -Encoding ascii
 if ($SemInstalador) { return }
