@@ -114,4 +114,25 @@ class Benchmark(unittest.TestCase):
             self.assertEqual(json.loads(subprocess.check_output(args+["--selection",str(paths[2]),"--heldout",str(paths[3])],text=True)),b.evaluate(p,t,s,h))
             self.assertEqual({x.name:x.read_bytes() for x in pathlib.Path(tmp).iterdir()},before)
 
+    def test_web032_partial_comparison_receipt(self):
+        # Real measured numeric traces, limited scope; no raw original assets/saves.
+        doc=ROOT/"docs"/"benchmark"
+        read=lambda name:json.loads((doc/("WEB032-"+name+"-r1.json")).read_text(encoding="utf-8"))
+        p,t,s,h=(read(x) for x in ("plan","calibration","selection","heldout"))
+        expected=read("receipt")
+        self.assertEqual(b.rank_training(p,t),s)
+        self.assertEqual(b.evaluate(p,t,s,h),expected)
+        self.assertEqual(expected["status"],"incomplete_coverage")
+        self.assertEqual(expected["paired"],10)
+        self.assertEqual(expected["heldout_expected"],14)
+        self.assertEqual(expected["gain"],0)
+        self.assertEqual(expected["regressions"],[])
+        self.assertFalse(expected["original_install_removal_authorized"])
+        self.assertFalse(expected["max_learning_claimed"])
+        self.assertFalse(expected["observations_verified_by_tool"])
+        self.assertFalse(expected["weights_updated"])
+        self.assertFalse(expected["graph_updated"])
+        self.assertEqual(b.progress([expected])["WEB032"]["status"],"continue_or_review")
+
 if __name__=="__main__":unittest.main()
+

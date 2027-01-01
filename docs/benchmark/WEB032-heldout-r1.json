@@ -1,0 +1,155 @@
+{
+  "original": {
+    "source": {
+      "kind": "observed_original",
+      "version": "5.0.1",
+      "revision": "08eef34d844507c0da7366bb3d06edfd60bedc28",
+      "evidence_sha256": "b5d805f613e3ba986b5449a9e639822c21d6e95ea762fe018df4503953117bfb",
+      "method": "TTY_trace_manifest"
+    },
+    "rows": [
+      {
+        "id": "g.rest",
+        "value": 1
+      },
+      {
+        "id": "h.rest3",
+        "value": 3
+      },
+      {
+        "id": "g.north",
+        "value": 1
+      },
+      {
+        "id": "g.sw",
+        "value": 1
+      },
+      {
+        "id": "h.east",
+        "value": 1
+      },
+      {
+        "id": "h.ne",
+        "value": 1
+      },
+      {
+        "id": "g.wall",
+        "value": 0
+      },
+      {
+        "id": "h.wall",
+        "value": 0
+      },
+      {
+        "id": "g.invalid",
+        "value": 0
+      },
+      {
+        "id": "h.invalid",
+        "value": 0
+      }
+    ]
+  },
+  "baseline": {
+    "source": {
+      "kind": "measured_player",
+      "version": "R20",
+      "revision": "de298fa4631275ee791a99cd081e1395c192fe10",
+      "evidence_sha256": "7cd32f8ea09442cdeeee7c1e7a65c4b979be1eb2534aa25e601bb3aa6f4615ce",
+      "method": "Chromium_CI53178056736"
+    },
+    "rows": [
+      {
+        "id": "g.rest",
+        "value": 1
+      },
+      {
+        "id": "g.north",
+        "value": 1
+      },
+      {
+        "id": "g.sw",
+        "value": 1
+      },
+      {
+        "id": "g.wall",
+        "value": 0
+      },
+      {
+        "id": "g.invalid",
+        "value": 0
+      },
+      {
+        "id": "h.rest3",
+        "value": 3
+      },
+      {
+        "id": "h.east",
+        "value": 1
+      },
+      {
+        "id": "h.ne",
+        "value": 1
+      },
+      {
+        "id": "h.wall",
+        "value": 0
+      },
+      {
+        "id": "h.invalid",
+        "value": 0
+      }
+    ]
+  },
+  "selected": {
+    "source": {
+      "kind": "measured_player",
+      "version": "R20b",
+      "revision": "7e789e613ca50bc7226e5529247a0c3f0f905652",
+      "evidence_sha256": "63b18780acab2882a9635ae9952c16872801186c5f6f8d2ff5efb8af68a789c5",
+      "method": "Chromium_CI53178056736"
+    },
+    "rows": [
+      {
+        "id": "g.rest",
+        "value": 1
+      },
+      {
+        "id": "g.north",
+        "value": 1
+      },
+      {
+        "id": "g.sw",
+        "value": 1
+      },
+      {
+        "id": "g.wall",
+        "value": 0
+      },
+      {
+        "id": "g.invalid",
+        "value": 0
+      },
+      {
+        "id": "h.rest3",
+        "value": 3
+      },
+      {
+        "id": "h.east",
+        "value": 1
+      },
+      {
+        "id": "h.ne",
+        "value": 1
+      },
+      {
+        "id": "h.wall",
+        "value": 0
+      },
+      {
+        "id": "h.invalid",
+        "value": 0
+      }
+    ]
+  }
+}

@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             scripts/benchmark_mecanicas.py
             tests/test_benchmark_mecanicas.py
+            docs/benchmark/WEB032-*.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/setup-python@v5

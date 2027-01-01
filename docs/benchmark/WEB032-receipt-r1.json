@@ -1,0 +1,184 @@
+{
+  "baseline_loss": 0,
+  "case_errors": [
+    {
+      "baseline": 0,
+      "id": "g.invalid",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "g.north",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "g.rest",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "g.sw",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "g.wall",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "h.east",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "h.invalid",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "h.ne",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "h.rest3",
+      "selected": 0
+    },
+    {
+      "baseline": 0,
+      "id": "h.wall",
+      "selected": 0
+    }
+  ],
+  "coverage": {
+    "exploration": {
+      "heldout_paired": 4,
+      "heldout_planned": 4,
+      "sufficient": true,
+      "tolerance_pass": 4,
+      "train": 2
+    },
+    "inventory": {
+      "heldout_paired": 0,
+      "heldout_planned": 0,
+      "sufficient": false,
+      "tolerance_pass": 0,
+      "train": 0
+    },
+    "resource": {
+      "heldout_paired": 0,
+      "heldout_planned": 0,
+      "sufficient": false,
+      "tolerance_pass": 0,
+      "train": 0
+    },
+    "save_replay": {
+      "heldout_paired": 0,
+      "heldout_planned": 0,
+      "sufficient": false,
+      "tolerance_pass": 0,
+      "train": 0
+    },
+    "turn": {
+      "heldout_paired": 6,
+      "heldout_planned": 10,
+      "sufficient": false,
+      "tolerance_pass": 6,
+      "train": 4
+    }
+  },
+  "epsilon": 0.1,
+  "gain": 0,
+  "game": "WEB032",
+  "graph_updated": false,
+  "heldout_contexts": [
+    "fb45a1d20577d857a9e8ea651cfd2e54a13c46a1a225e0488cfa6cb0a3c46924",
+    "3a876de640d0232d53f00bf86f9493db1dbc32cf79ff060c57562d33e6099f54",
+    "3cfc3c23da495c5c709641348c95bc5f9bd8c91dd5cb70cdb1c4557720c86f0b",
+    "66075e40e8ee5330c09fe4332146af1d68282b6dbfb251a01731daa0463dca3d",
+    "d8831dd7e0fc9bd49eae80208f9a250131b51e56cfcd1e2b93bb91f59f89007b",
+    "98590b9e328844e9014bf4280959a81172380d71fae4f52747b6c052bc823692",
+    "00454573fea0f0cd6f5c2c58dd8d540d6999fbe97d8ba1b27271bcc0a7c6fb56",
+    "4d9664b5643cf292de5c0676344f38d4ff7bf4c9ca5f8251817f6af19a60f880",
+    "c00c893bf1973903c410fb3184ad314b46995e533bc5c7b86f02f53294f40a59",
+    "2070edca5e897914ad44bf098616f0d07cf4a08e4aab09b00241f20ef59cad16"
+  ],
+  "heldout_expected": 14,
+  "heldout_sha256": "593ab521944a308e6d306979f582379bedbe8a1677050539384bacdc002f79de",
+  "human_review_required": true,
+  "max_learning_claimed": false,
+  "mode": "comparison",
+  "observations_verified_by_tool": false,
+  "original_install_removal_authorized": false,
+  "paired": 10,
+  "regressions": [],
+  "schema": "player.mechanics.review/1",
+  "selected_loss": 0,
+  "selection": {
+    "baseline_loss": 0.3333333333333333,
+    "game": "WEB032",
+    "plan_sha256": "5be2e200cef1a51f2a0c4c625961d5d596702cb4db17bb06c395287cadc9b4cf",
+    "ranking": [
+      {
+        "loss": 0,
+        "variant": "R20b"
+      }
+    ],
+    "schema": "player.mechanics.selection/1",
+    "selected": "R20b",
+    "train_sha256": "fd4e2caa6313bfeb8e2ccdcbaf0b80cc535650775e954c1b9f4cf68609cce440"
+  },
+  "source_provenance": {
+    "heldout": {
+      "baseline": {
+        "evidence_sha256": "7cd32f8ea09442cdeeee7c1e7a65c4b979be1eb2534aa25e601bb3aa6f4615ce",
+        "kind": "measured_player",
+        "method": "Chromium_CI53178056736",
+        "revision": "de298fa4631275ee791a99cd081e1395c192fe10",
+        "version": "R20"
+      },
+      "original": {
+        "evidence_sha256": "b5d805f613e3ba986b5449a9e639822c21d6e95ea762fe018df4503953117bfb",
+        "kind": "observed_original",
+        "method": "TTY_trace_manifest",
+        "revision": "08eef34d844507c0da7366bb3d06edfd60bedc28",
+        "version": "5.0.1"
+      },
+      "selected": {
+        "evidence_sha256": "63b18780acab2882a9635ae9952c16872801186c5f6f8d2ff5efb8af68a789c5",
+        "kind": "measured_player",
+        "method": "Chromium_CI53178056736",
+        "revision": "7e789e613ca50bc7226e5529247a0c3f0f905652",
+        "version": "R20b"
+      }
+    },
+    "selected_train": {
+      "evidence_sha256": "93dfd7b9c0b1e3e78f9dfd2eda9a6eb5ffb46f4420efa8ce0350ac57cec67194",
+      "kind": "measured_player",
+      "method": "Chromium_CI53177665786",
+      "revision": "7e789e613ca50bc7226e5529247a0c3f0f905652",
+      "version": "R20b"
+    },
+    "training": {
+      "baseline": {
+        "evidence_sha256": "b510cfdfded9a9a597354573625fbdfb8611a2402d7cb92912f12eee756b7e48",
+        "kind": "measured_player",
+        "method": "Chromium_CI53177665786",
+        "revision": "de298fa4631275ee791a99cd081e1395c192fe10",
+        "version": "R20"
+      },
+      "original": {
+        "evidence_sha256": "46a17cd20135ce0cf86fbd358300078a6b05ee726ff6c3d3ae576021c5b84bbc",
+        "kind": "observed_original",
+        "method": "TTY_trace_manifest",
+        "revision": "08eef34d844507c0da7366bb3d06edfd60bedc28",
+        "version": "5.0.1"
+      }
+    }
+  },
+  "status": "incomplete_coverage",
+  "stop": "manual review; never infer maximum from finite scenarios",
+  "weights_updated": false
+}
