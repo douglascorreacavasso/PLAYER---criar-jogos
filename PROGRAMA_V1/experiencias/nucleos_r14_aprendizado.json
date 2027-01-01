@@ -1,0 +1,172 @@
+{
+  "schema": "player.experience.proof/1",
+  "source": "PR42",
+  "commit": "4f7f77873d5c5404acc53ab1c1823407760612fe",
+  "ci": 53174243810,
+  "artifact": {
+    "id": 18415656380,
+    "sha256": "045ac081410da0438ac7485925430953593a273c77dfc7fce0fa7c59a48150e5"
+  },
+  "observations": [
+    {
+      "id": "ocean",
+      "win": {
+        "id": "ocean",
+        "mode": "survival",
+        "seed": 17,
+        "status": "won",
+        "turns": 47,
+        "pose": [
+          0,
+          7,
+          5
+        ],
+        "yaw": 0,
+        "depth": 0,
+        "oxygen": 26,
+        "health": 5,
+        "hunger": 12,
+        "stock": {
+          "crystal": 0,
+          "metal": 0,
+          "soil": 0,
+          "wood": 0,
+          "stone": 0,
+          "panel": 0,
+          "berry": 0
+        },
+        "tools": 0,
+        "kit": 0,
+        "habitat": true,
+        "charged": true,
+        "scan": true,
+        "blocks": 0,
+        "placed": [],
+        "sheltered": false,
+        "day": "noite",
+        "message": "Expedição concluída.",
+        "nativeTime": 11.99999999999996
+      },
+      "defeat": "lost",
+      "material": 61926,
+      "light": 88567,
+      "triangles": 11364,
+      "pose": [
+        0,
+        2,
+        3
+      ],
+      "sha256": "16045b26d62d63cf35bf9274f44e92c0319b98dbe2edadab8ca0b9deaedededd"
+    },
+    {
+      "id": "voxel",
+      "win": {
+        "id": "voxel",
+        "mode": "survival",
+        "seed": 17,
+        "status": "won",
+        "turns": 21,
+        "pose": [
+          0,
+          0,
+          2
+        ],
+        "yaw": 0,
+        "depth": null,
+        "oxygen": null,
+        "health": 5,
+        "hunger": 7,
+        "stock": {
+          "crystal": 0,
+          "metal": 0,
+          "soil": 0,
+          "wood": 0,
+          "stone": 1,
+          "panel": 0,
+          "berry": 0
+        },
+        "tools": 1,
+        "kit": 0,
+        "habitat": false,
+        "charged": false,
+        "scan": false,
+        "blocks": 124,
+        "placed": [
+          "-1,0,2",
+          "-1,1,2",
+          "1,0,2",
+          "1,1,2",
+          "0,0,3",
+          "0,1,3",
+          "0,2,2"
+        ],
+        "sheltered": true,
+        "day": "dia",
+        "message": "Abrigo construído e validado.",
+        "nativeTime": 5.500000000000063
+      },
+      "defeat": "lost",
+      "material": 17812,
+      "light": 8744,
+      "triangles": 7380,
+      "pose": [
+        0,
+        0,
+        -3
+      ],
+      "sha256": "4ddfebadfb55e90f5c7760431053ac151ee77e82ec552e7692f7f99f7b9a0f1b"
+    },
+    {
+      "id": "creative",
+      "win": {
+        "id": "voxel",
+        "mode": "creative",
+        "seed": 19,
+        "status": "won",
+        "turns": 6,
+        "pose": [
+          1,
+          2,
+          -3
+        ],
+        "yaw": 90,
+        "depth": null,
+        "oxygen": null,
+        "health": 5,
+        "hunger": 12,
+        "stock": {
+          "crystal": 0,
+          "metal": 0,
+          "soil": 0,
+          "wood": 0,
+          "stone": 0,
+          "panel": 0,
+          "berry": 0
+        },
+        "tools": 0,
+        "kit": 0,
+        "habitat": false,
+        "charged": false,
+        "scan": false,
+        "blocks": 139,
+        "placed": [
+          "-3,0,0",
+          "-3,1,0",
+          "-2,1,0"
+        ],
+        "sheltered": false,
+        "day": "dia",
+        "message": "Exposição criada.",
+        "nativeTime": 1.7499999999999962
+      },
+      "sha256": "a867fb1204088a03539df7f009b3a1f524b4933931586835e71254518be34aec"
+    }
+  ],
+  "lesson": [
+    "swept XYZ with native solid collision, no terrain overwrite in volumetric mode",
+    "voxel deterministic generation, mutation and inventory conservation",
+    "same-camera geometry invariance for material/light A/B",
+    "replay validated mode/seed and rejects invalid actions"
+  ],
+  "scope": "candidate evidence only; no learned weights, no commercial parity, no approval or deployment"
+}

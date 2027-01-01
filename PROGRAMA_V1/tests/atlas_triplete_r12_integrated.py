@@ -9,7 +9,7 @@ assert ledger['counts']['effectiveAtlasCards']==119 and ledger['counts']['totalU
 assert len(matrix['references'])==156 and matrix['summary']['faithfulCoreTripletsVerified']==1 and matrix['summary']['faithfulCommercialParityVerified']==0 and matrix['summary']['partialCoreTripletsWithTwoInspired']==2
 r=next(x for x in matrix['references'] if 'NEW-021' in x['ids']);assert r['faithful']['status']=='core_mechanics_verified' and r['inspiredA']['status']=='native_ci_pass' and r['inspiredB']['status']=='native_ci_pass'
 for id in ['GAP-006','WEB-018']:
- r=next(x for x in matrix['references'] if id in x['ids']);assert r['faithful']['status']=='partial_core_prototype' and r['inspiredA']['status']=='native_ci_pass' and r['inspiredB']['status']=='native_ci_pass'
+ r=next(x for x in matrix['references'] if id in x['ids']);assert r['faithful']['status']=='partial_core_expanded' and r['historical']['status']=='partial_core_prototype' and r['inspiredA']['status']=='native_ci_pass' and r['inspiredB']['status']=='native_ci_pass'
 class H(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 s=ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=str(root/'web')));Thread(target=s.serve_forever,daemon=True).start();origin=f'http://127.0.0.1:{s.server_port}'
@@ -19,8 +19,8 @@ try:
   p.goto(origin+'/oficina.html');expect(p.locator('#summary')).to_contain_text('119 fichas')
   assert p.evaluate('Object.keys(ATLAS_INDEX).length')==225
   assert p.evaluate('ATLAS_INDEX["NEW-021"].prototipos')==['Soma 2048','Mosaico de Números','Balança de Cristais']
-  assert p.evaluate('ATLAS_INDEX["GAP-006"].prototipos')==['Abismo de Safira','Fendas de Nácar','Habitat das Correntes']
-  assert p.evaluate('ATLAS_INDEX["WEB-018"].prototipos')==['Oficina do Vale Cúbico','Refúgio de Âmbar','Arquitetura dos Terraços']
+  assert p.evaluate('ATLAS_INDEX["GAP-006"].prototipos')==['Oceano de Âmbar','Fendas de Nácar','Habitat das Correntes','Abismo de Safira']
+  assert p.evaluate('ATLAS_INDEX["WEB-018"].prototipos')==['Terras de Argila','Refúgio de Âmbar','Arquitetura dos Terraços','Oficina do Vale Cúbico']
   assert p.evaluate('Object.values(ATLAS_INDEX).filter(x=>x.aprovados?.length).length')==0
   links=[('atlas_soma_r12.html#soma','Soma 2048'),('atlas_oficios_r5.html#mosaico','Mosaico de Números'),('atlas_soma_r12.html#balanca','Balança de Cristais'),('atlas_interacoes_3d_r11.html#cozinha','Cozinha das Marés'),('atlas_interacoes_3d_r11.html#torre','Torre do Silêncio'),('atlas_variantes_r12.html#fendas','Fendas de Nácar'),('atlas_variantes_r12.html#habitat','Habitat das Correntes'),('atlas_variantes_r12.html#refugio','Refúgio de Âmbar'),('atlas_variantes_r12.html#terracos','Arquitetura dos Terraços')]
   for url,name in links:

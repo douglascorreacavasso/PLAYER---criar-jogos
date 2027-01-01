@@ -890,15 +890,20 @@
         "construção livre e modos sobrevivência/criativo"
       ],
       "implemented": [
-        "Oficina Vale Cúbico base parcial: coleta/estoque/3 bases"
+        "R14 grid cúbico 9×9 gerado por semente, edição real de blocos (mineração remove sólido, colocação cria sólido), alcance e estoque",
+        "ferramenta/receitas, fome/saúde/noite, abrigo verificado por sete sólidos e posição",
+        "modo criativo com voo XYZ e estoque ilimitado no grid, seed/modo persistidos; CI WebGL vitória/derrota e criativo"
       ],
       "gaps": [
-        "chunks e geração, mundo amplo, gameplay contínuo, ecossistema, crafting completo e construção livre ilimitada"
+        "chunks expansivos/mundo infinito e cavernas/mineração profunda",
+        "ecossistema, criaturas, modalidades multiplayer e biomas amplos",
+        "catálogo de blocos/receitas/progressão extensa, tempo contínuo e física de salto realista"
       ],
       "faithful": {
-        "title": "Oficina do Vale Cúbico",
-        "status": "partial_core_prototype",
-        "ci": 53171993776
+        "title": "Terras de Argila",
+        "status": "partial_core_expanded",
+        "ci": 53174243810,
+        "scope": "narrow native core, explicit gaps"
       },
       "inspiredA": {
         "title": "Refúgio de Âmbar",
@@ -915,9 +920,15 @@
       "legacyPrototypeLabels": [],
       "legacyMainPresent": false,
       "recoveredEvidence": {
-        "lot": "PR35",
-        "name": "Oficina do Vale Cúbico",
+        "lot": "PR42",
+        "name": "Terras de Argila",
         "status": "native_ci_pass"
+      },
+      "historical": {
+        "title": "Oficina do Vale Cúbico",
+        "status": "partial_core_prototype",
+        "ci": 53171993776,
+        "route": "atlas_expedicoes_r10.html#WEB-018"
       }
     },
     {
@@ -3391,15 +3402,20 @@
         "pressão, biomas, fauna, sobrevivência e narrativa"
       ],
       "implemented": [
-        "Abismo Safira base parcial: horizontal, scanner, oxigênio/retorno"
+        "R14 XYZ em mesma cena por sweep nativo com limites/colisão; profundidade altera reserva de oxigênio e retorno à superfície reabastece",
+        "dois recursos tipados, fabricação de kit, instalação de habitat sólido, recarga exigida e leitura profunda",
+        "CI WebGL vitória/derrota, light follows Y, A/B material/luz com geometria/câmera invariantes"
       ],
       "gaps": [
-        "natação volumétrica contínua, metabolismo, biomas/fauna, pressão, construção livre, narrativa"
+        "oceano aberto extenso, biomas/fauna/ecossistema e narrativa",
+        "natação analógica/hidrodinâmica, pressão real, fauna, fome/sede, ameaças/persistent base",
+        "construção modular livre, fabricação ampla, múltiplos veículos"
       ],
       "faithful": {
-        "title": "Abismo de Safira",
-        "status": "partial_core_prototype",
-        "ci": 53171993776
+        "title": "Oceano de Âmbar",
+        "status": "partial_core_expanded",
+        "ci": 53174243810,
+        "scope": "narrow native core, explicit gaps"
       },
       "inspiredA": {
         "title": "Fendas de Nácar",
@@ -3416,9 +3432,15 @@
       "legacyPrototypeLabels": [],
       "legacyMainPresent": false,
       "recoveredEvidence": {
-        "lot": "PR35",
-        "name": "Abismo de Safira",
+        "lot": "PR42",
+        "name": "Oceano de Âmbar",
         "status": "native_ci_pass"
+      },
+      "historical": {
+        "title": "Abismo de Safira",
+        "status": "partial_core_prototype",
+        "ci": 53171993776,
+        "route": "atlas_expedicoes_r10.html#GAP-006"
       }
     },
     {
