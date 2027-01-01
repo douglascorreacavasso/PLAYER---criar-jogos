@@ -7,11 +7,11 @@
     "faithfulCoreTripletsVerified": 3,
     "faithfulCommercialParityVerified": 0,
     "priorCandidatesArePrototypes": true,
-    "exactPrimaryMechanicalTargets": 24,
+    "exactPrimaryMechanicalTargets": 27,
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 7,
+    "partialCoreTripletsWithTwoInspired": 10,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -554,26 +554,46 @@
         "WEB-047"
       ],
       "genre": "Estratégia por turnos",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary source checked, own native candidate tested; commercial parity not claimed",
+      "sources": [
+        "https://wiki.wesnoth.org/WesnothManual",
+        "https://wiki.wesnoth.org/ItalianWesnothManual",
+        "https://github.com/wesnoth/wesnoth/blob/master/README.md"
       ],
-      "implemented": [],
+      "target": [
+        "tática hexagonal por turnos, custos terreno, recrutamento e economia, disputa probabilística"
+      ],
+      "implemented": [
+        "Dijkstra axial, move/turno, capture, receita/manutenção, unidade recrutada inativa, energia/retorno probabilístico, IA mesma economia"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "facções/unidades originais, zona de controle, tempos/dia, experiência, campanha, recrutamento completo, probabilidade e movimento original não observado"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Disputa das Colinas",
+        "status": "partial_core_prototype",
+        "ci": 53177946598,
+        "commit": "e80de26c9f6f4b4ee8a61fbb0346fb1a4ef787b9"
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Resgate no Hexágono",
+        "status": "native_ci_pass",
+        "distinct": "Resgate civil de três equipes com limite rodadas",
+        "ci": 53177946598
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Hortas Orbitais",
+        "status": "native_ci_pass",
+        "distinct": "Irrigação simultânea de três jardins até rodada7",
+        "ci": 53177946598
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR55",
+        "name": "Disputa das Colinas",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "0 A.D.",
@@ -847,39 +867,48 @@
         "WEB-048"
       ],
       "genre": "Tycoon / transporte",
-      "sourceStatus": "docs primary sources prior genre analysis; exact-title fidelity incomplete",
+      "sourceStatus": "primary source checked, own native candidate tested; commercial parity not claimed",
       "sources": [
-        "PROGRAMA_V1/GUIA-ATLAS-REGRAS-R2.md"
+        "https://wiki.openttd.org/en/Manual/Main%20Page",
+        "https://wiki.openttd.org/en/Manual/Tutorial/Trains",
+        "https://wiki.openttd.org/en/Manual/Orders",
+        "https://wiki.openttd.org/en/Manual/Cargo",
+        "https://wiki.openttd.org/en/Manual/Stations",
+        "https://wiki.openttd.org/en/Manual/Railway%20construction",
+        "https://wiki.openttd.org/en/Manual/Vehicles"
       ],
       "target": [
-        "Princípio estudado pela pesquisa de gênero: Veículos têm capacidade, duração de ida e retorno e custo por turno.",
-        "Princípio estudado pela pesquisa de gênero: Produção em estoque finito, mercadoria em trânsito e perdas por idade/lotação.",
-        "Princípio estudado pela pesquisa de gênero: Transferir não dá receita. Só entrega no destino correto, com desconto pela idade."
+        "construção estação/ferrovia, frota, ordens, capacidade/carga, transferências, despesas/receita e rede"
       ],
       "implemented": [
-        "Veículos têm capacidade, duração de ida e retorno e custo por turno.",
-        "Produção em estoque finito, mercadoria em trânsito e perdas por idade/lotação.",
-        "Transferir não dá receita. Só entrega no destino correto, com desconto pela idade."
+        "estação/depósito, compra, ordens carga completa, entrega idade/distância, despesas/net, transferência sem receita, reserva/sinal abstrato, 3D nativo"
       ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "mundo amplo, pontes/túneis, empréstimo, cidades, manutenção, concorrentes, timetable/sinalização completa, economia/transporte original não observado; OpenTTD16.0 iniciou e gerou mapa seed40321 somente"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Companhia do Estuário",
+        "status": "partial_core_prototype",
+        "ci": 53179014584,
+        "commit": "0b56fd3586c71da99869604084cba36524467793"
       },
       "inspiredA": {
-        "title": "Cartas para a vila",
+        "title": "Cargas do Pomar",
         "status": "native_ci_pass",
-        "lot": "PR26",
-        "distinct": "Operar frota, rotas, prazo e demanda."
+        "distinct": "Transferência multimodal sem receita, idade preservada até entrega",
+        "ci": 53179014584
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Janelas da Linha",
+        "status": "native_ci_pass",
+        "distinct": "Dois corredores e mercadorias simultâneas com reserva, demanda e janelas",
+        "ci": 53179014584
       },
       "legacyPrototypeLabels": [],
       "legacyMainPresent": false,
       "recoveredEvidence": {
-        "lot": "PR26",
+        "lot": "PR59",
+        "name": "Companhia do Estuário",
         "status": "native_ci_pass"
       },
       "scenarioVariants": [
@@ -897,6 +926,26 @@
           "title": "Rede de abastecimento",
           "status": "native_ci_pass",
           "classification": "cenário/variante do mesmo motor; não é automaticamente uma obra independente"
+        }
+      ],
+      "historicalScenarios": [
+        {
+          "title": "Cartas para a vila",
+          "status": "historical_shared_engine",
+          "route": "atlas_genre_rules_r2.html#WEB-048/0",
+          "lot": "PR26"
+        },
+        {
+          "title": "Entreposto costeiro",
+          "status": "historical_shared_engine",
+          "route": "atlas_genre_rules_r2.html#WEB-048/1",
+          "lot": "PR26"
+        },
+        {
+          "title": "Rede de abastecimento",
+          "status": "historical_shared_engine",
+          "route": "atlas_genre_rules_r2.html#WEB-048/2",
+          "lot": "PR26"
         }
       ]
     },
@@ -1094,7 +1143,7 @@
         "WEB-022"
       ],
       "genre": "Plataforma",
-      "sourceStatus": "primary source checked, own native candidate tested; original executable benchmark not claimed",
+      "sourceStatus": "Original SuperTux 0.6.3-3 engine-native synthetic fixture observed; experimental profile R1 failed heldout regression; baseline own native candidate remains",
       "sources": [
         "https://github.com/SuperTux/supertux/blob/master/README.md",
         "https://github.com/SuperTux/supertux/wiki/User-Manual"
@@ -1109,7 +1158,7 @@
       "gaps": [
         "agachar/ação/bolso",
         "variantes de inimigos e mundos",
-        "física numérica original não observada"
+        "R1 heldout frenagem final regressão; sem ganho qualificado, collectible/checkpoint e gameplay original não observados"
       ],
       "faithful": {
         "title": "Vale do Carvalho",
@@ -1134,6 +1183,16 @@
         "lot": "PR51",
         "name": "Vale do Carvalho",
         "status": "native_ci_pass"
+      },
+      "observedLearning": {
+        "status": "experimental_profile_hold_regression",
+        "pr": 60,
+        "commit": "3701d36b4dd17cdf54d40d2084c798e2b968d01b",
+        "engine": "SuperTux 0.6.3-3",
+        "heldoutMeanBaseline": 0.5390261111111125,
+        "heldoutMeanCandidate": 0.47450223356009197,
+        "regression": "hold.release.vx",
+        "runtimePromoted": false
       }
     },
     {
@@ -1628,7 +1687,7 @@
         "WEB-032"
       ],
       "genre": "Roguelike",
-      "sourceStatus": "primary source checked, own native candidate tested; original executable benchmark not claimed",
+      "sourceStatus": "Original NetHack5.0.1 TTY partial observations; two candidate changes tested, heldout controls 10 pairs 0→0, no qualified gain",
       "sources": [
         "https://www.nethack.org/v500/Guidebook.html",
         "https://www.nethack.org/common/license.html"
@@ -1643,7 +1702,8 @@
       ],
       "gaps": [
         "classes/raças/magia/itens, IA/combate/oclusão/geração ampla",
-        "original não observado nesta baseline"
+        "original não observado nesta baseline",
+        "4 reserved threat comparisons missing; incomplete coverage"
       ],
       "faithful": {
         "title": "Santuário de Quartzo",
@@ -1668,6 +1728,15 @@
         "lot": "PR52",
         "name": "Santuário de Quartzo",
         "status": "native_ci_pass"
+      },
+      "observedLearning": {
+        "status": "partial_incomplete_coverage",
+        "pr": 54,
+        "ci": 53177665786,
+        "heldoutPR": 56,
+        "heldoutCI": 53178056736,
+        "receiptPR": 50,
+        "runtimePromoted": false
       }
     },
     {
@@ -2875,26 +2944,45 @@
         "NEW-028"
       ],
       "genre": "Queda e encaixe de peças",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary source checked, own native candidate tested; commercial parity not claimed",
+      "sources": [
+        "https://play.tetris.com/games/",
+        "https://tetris.com/products/video-game/tetris-firetv"
       ],
-      "implemented": [],
+      "target": [
+        "sete formas em queda, giro e movimento, linhas completas, pontuação e sprint40"
+      ],
+      "implemented": [
+        "10×20, bolsa7, hold, ghost, queda suave/rápida, giro, linha, score, nível, top-out, sprint40/maratona"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "kicks/pivô próprios, lock delay discretizado, mini T-spin e combo, curva temporização; não equivalência comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Torre de Poliominós",
+        "status": "partial_core_prototype",
+        "ci": 53178373707,
+        "commit": "8d2704b71bcad369a43198e6ec74f3d2651d6488"
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Estufa de Peças",
+        "status": "native_ci_pass",
+        "distinct": "Cobertura de cinco sementes em até doze peças; compostagem por linha",
+        "ci": 53178373707
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Pátio de Polígonos",
+        "status": "native_ci_pass",
+        "distinct": "Colocação estática de 8 marcas sem sobreposição, seis peças",
+        "ci": 53178373707
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR58",
+        "name": "Torre de Poliominós",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Sudoku",

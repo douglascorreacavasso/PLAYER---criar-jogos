@@ -1,0 +1,61 @@
+{
+  "schema": "player.learning.receipt/1",
+  "status": "candidate_not_ingested",
+  "sources": [
+    {
+      "reference": "NEW-028",
+      "commit": "8d2704b71bcad369a43198e6ec74f3d2651d6488",
+      "ci": 53178373707,
+      "mechanics": [
+        "10×20, bolsa7, hold, ghost, queda suave/rápida, giro, linha, score, nível, top-out, sprint40/maratona"
+      ],
+      "gaps": [
+        "kicks/pivô próprios, lock delay discretizado, mini T-spin e combo, curva temporização; não equivalência comercial"
+      ]
+    },
+    {
+      "reference": "WEB-047",
+      "commit": "e80de26c9f6f4b4ee8a61fbb0346fb1a4ef787b9",
+      "ci": 53177946598,
+      "mechanics": [
+        "Dijkstra axial, move/turno, capture, receita/manutenção, unidade recrutada inativa, energia/retorno probabilístico, IA mesma economia"
+      ],
+      "gaps": [
+        "facções/unidades originais, zona de controle, tempos/dia, experiência, campanha, recrutamento completo, probabilidade e movimento original não observado"
+      ]
+    },
+    {
+      "reference": "WEB-048",
+      "commit": "0b56fd3586c71da99869604084cba36524467793",
+      "ci": 53179014584,
+      "mechanics": [
+        "estação/depósito, compra, ordens carga completa, entrega idade/distância, despesas/net, transferência sem receita, reserva/sinal abstrato, 3D nativo"
+      ],
+      "gaps": [
+        "mundo amplo, pontes/túneis, empréstimo, cidades, manutenção, concorrentes, timetable/sinalização completa, economia/transporte original não observado; OpenTTD16.0 iniciou e gerou mapa seed40321 somente"
+      ]
+    }
+  ],
+  "observedOriginalSeparate": [
+    {
+      "status": "experimental_profile_hold_regression",
+      "pr": 60,
+      "commit": "3701d36b4dd17cdf54d40d2084c798e2b968d01b",
+      "engine": "SuperTux 0.6.3-3",
+      "heldoutMeanBaseline": 0.5390261111111125,
+      "heldoutMeanCandidate": 0.47450223356009197,
+      "regression": "hold.release.vx",
+      "runtimePromoted": false
+    },
+    {
+      "status": "partial_incomplete_coverage",
+      "pr": 54,
+      "ci": 53177665786,
+      "heldoutPR": 56,
+      "heldoutCI": 53178056736,
+      "receiptPR": 50,
+      "runtimePromoted": false
+    }
+  ],
+  "noWeightsClaim": true
+}

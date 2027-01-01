@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 34,
+    "candidateUniqueProven": 36,
     "pendingR7": 0,
-    "unimplemented": 101,
+    "unimplemented": 99,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 55,
-    "effectiveAtlasCards": 124,
+    "totalUniqueCoveredCandidate": 57,
+    "effectiveAtlasCards": 126,
     "faithfulCoreTripletsVerified": 3,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 7,
+    "partialCoreTripletsWithTwoInspired": 10,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -251,7 +251,26 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR55",
+        "name": "Disputa das Colinas",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Disputa das Colinas",
+          "status": "partial_core_prototype",
+          "ci": 53177946598
+        },
+        "inspiredA": {
+          "name": "Resgate no Hexágono",
+          "ci": 53177946598
+        },
+        "inspiredB": {
+          "name": "Hortas Orbitais",
+          "ci": 53177946598
+        }
+      }
     },
     {
       "reference": "0 A.D.",
@@ -334,8 +353,48 @@
       "current_main": false,
       "variants": [],
       "candidate": {
+        "lot": "PR59",
+        "name": "Companhia do Estuário",
+        "status": "native_ci_pass"
+      },
+      "legacyCandidate": {
         "lot": "PR26",
         "status": "native_ci_pass"
+      },
+      "historicalScenarios": [
+        {
+          "title": "Cartas para a vila",
+          "status": "historical_shared_engine",
+          "route": "atlas_genre_rules_r2.html#WEB-048/0",
+          "lot": "PR26"
+        },
+        {
+          "title": "Entreposto costeiro",
+          "status": "historical_shared_engine",
+          "route": "atlas_genre_rules_r2.html#WEB-048/1",
+          "lot": "PR26"
+        },
+        {
+          "title": "Rede de abastecimento",
+          "status": "historical_shared_engine",
+          "route": "atlas_genre_rules_r2.html#WEB-048/2",
+          "lot": "PR26"
+        }
+      ],
+      "triplete": {
+        "faithful": {
+          "name": "Companhia do Estuário",
+          "status": "partial_core_prototype",
+          "ci": 53179014584
+        },
+        "inspiredA": {
+          "name": "Cargas do Pomar",
+          "ci": 53179014584
+        },
+        "inspiredB": {
+          "name": "Janelas da Linha",
+          "ci": 53179014584
+        }
       }
     },
     {
@@ -1008,7 +1067,26 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR58",
+        "name": "Torre de Poliominós",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Torre de Poliominós",
+          "status": "partial_core_prototype",
+          "ci": 53178373707
+        },
+        "inspiredA": {
+          "name": "Estufa de Peças",
+          "ci": 53178373707
+        },
+        "inspiredB": {
+          "name": "Pátio de Polígonos",
+          "ci": 53178373707
+        }
+      }
     },
     {
       "reference": "Sudoku",

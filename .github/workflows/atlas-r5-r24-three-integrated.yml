@@ -1,0 +1,114 @@
+name: Atlas R5–R24 consolidated
+on:
+  push:
+    branches: [candidate/player-atlas-r5-r24-three-integrated]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prior-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_genre_rules_r*.test.js PROGRAMA_V1/tests/atlas_reconciled.test.js PROGRAMA_V1/tests/atlas_oficios_r5.test.js PROGRAMA_V1/tests/atlas_lote_r6.test.js PROGRAMA_V1/tests/atlas_trilhas_r7.test.js PROGRAMA_V1/tests/atlas_lote_r8.test.js PROGRAMA_V1/tests/atlas_rotas_3d_r9.test.js PROGRAMA_V1/tests/atlas_rotas_3d_r9_catalog.test.js PROGRAMA_V1/tests/atlas_expedicoes_r10.test.js PROGRAMA_V1/tests/atlas_interacoes_3d_r11.test.js PROGRAMA_V1/tests/atlas_soma_r12.test.js PROGRAMA_V1/tests/atlas_variantes_r12.test.js PROGRAMA_V1/tests/atlas_nucleos_3d_r14.test.js PROGRAMA_V1/tests/atlas_sinais_r13.test.js PROGRAMA_V1/tests/atlas_influencia_r15.test.js PROGRAMA_V1/tests/atlas_mensagens_r16.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_oficios_r5_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_lote_r6_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_lote_r6_integrated.py
+      - run: python PROGRAMA_V1/tests/atlas_trilhas_r7_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_lote_r8_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_lote_r8_integrated.py
+      - run: python PROGRAMA_V1/tests/atlas_rotas_3d_r9_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_rotas_3d_r9_pbr_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_expedicoes_r10_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_expedicoes_r10_integrated.py
+      - run: python PROGRAMA_V1/tests/atlas_interacoes_3d_r11_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_soma_r12_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_variantes_r12_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_triplete_r12_integrated.py
+      - run: python PROGRAMA_V1/tests/atlas_nucleos_3d_r14_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_nucleos_r14_integrated.py
+      - run: python PROGRAMA_V1/tests/atlas_sinais_r13_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_influencia_r15_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_mensagens_r16_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_tripletes_r13_r15_r16_integrated.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-atlas-r5-r16-triplets
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
+  new-native-3d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_parques_r16.test.js PROGRAMA_V1/tests/atlas_aldeias_r20.test.js PROGRAMA_V1/tests/atlas_karts_r22.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_parques_r16_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_aldeias_r20_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_karts_r22_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-atlas-r22-new-3d
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
+  new-platform-dungeon-and-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_plataformas_r19.test.js PROGRAMA_V1/tests/atlas_expedicoes_r20.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_plataformas_r19_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_expedicoes_r20_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_five_r22_integrated.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-atlas-r22-new-2d-and-index
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
+  new-three-triplets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_blocos_r17.test.js PROGRAMA_V1/tests/atlas_hex_r21.test.js PROGRAMA_V1/tests/atlas_ferrovias_r24.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_blocos_r17_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_hex_r21_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_ferrovias_r24_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_three_r24_integrated.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-atlas-r24-three-triplets
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
