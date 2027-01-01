@@ -1,0 +1,3 @@
+# Três jogos originais R7
+
+Campo de Ventos (WEB-026, esporte tático de passes e posicionamento), Conselho das Máscaras (CARD-022, dedução de declarações com evidências), Arquivo do Crepúsculo (CARD-026, fluxo temporal de cartas e recursos). Sem marcas, áudio ou assets de terceiros. Cada título tem vitória, derrota, ações válidas, teclado/toque e armazenamento via replay, independente dos outros jogos. Arquivo tem prazos e cadeia de três operações; Conselho tem cenário determinístico e não simula adversários humanos; Campo é esporte tático abstrato, não futebol 3D realista. Reutiliza ergonomia nativa Palco. Aprovação humana pendente. Sobre R5, 105 fichas efetivas, 3 títulos únicos novos. Não mistura R6 até CI comprovado.
