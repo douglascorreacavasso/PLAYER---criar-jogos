@@ -40,7 +40,7 @@ try:
    page.reload();assert page.locator('#board').get_attribute('data-status')=='lost'
    page.evaluate("id=>localStorage.setItem('PLAYER.trilhas.r7.'+id,JSON.stringify({v:1,id,actions:['unknown']}))",id);page.reload()
    assert page.locator('#board').get_attribute('data-status')=='running';assert 'inválido' in page.locator('#storage').inner_text()
-   page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1');page.set_viewport_size({'width':1280,'height':800})
+   page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(id,page.evaluate('({w:innerWidth,d:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll("*")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>[e.tagName,e.className,e.getBoundingClientRect().right]).slice(0,10)})'));page.set_viewport_size({'width':1280,'height':800})
   assert not errors and not external,(errors,external);b.close()
 finally:server.shutdown();server.server_close()
 (evidence/'atlas-trilhas-r7.json').write_text(json.dumps(out,indent=2))

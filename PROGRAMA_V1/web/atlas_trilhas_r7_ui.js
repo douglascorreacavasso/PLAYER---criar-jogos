@@ -11,7 +11,7 @@ function draw(){
  const s=game.view();board.replaceChildren();ctrl.replaceChildren();board.dataset.status=s.status;$('#progress').max=s.max;$('#progress').value=s.n;
  $('#status').textContent=s.msg;$('#meter').textContent="Ações "+s.n+"/"+s.max;
  if(id==="campo"){
-  board.style.gridTemplateColumns="repeat(8,1fr)";
+  board.style.gridTemplateColumns="repeat(8,minmax(0,1fr))";
   for(let y=0;y<5;y++)for(let x=0;x<8;x++){let cls="cell pitch",t="";if(x===7){t="Meta";if(y===s.defender){t="Guarda";cls+=" keeper"}}if(x===Math.min(6,s.x+2)&&y===s.teammate){t="Apoio";cls+=" friend"}if(x===s.x&&y===s.y){t="● Você";cls+=" ball"}elem("div",t,cls)}
   $('#meter').textContent+=" · "+s.score+"–"+s.against;$('#legend').textContent="Setas movimentam. P passa para o apoio; não pode passar duas vezes seguidas. Espaço chuta a partir da coluna 6. O guarda acompanha a bola.";
   for(const [a,t] of Object.entries({north:"↑ Norte",south:"↓ Sul",west:"← Oeste",east:"→ Leste"}))button(a,t);
