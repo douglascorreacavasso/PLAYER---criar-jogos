@@ -1,0 +1,2 @@
+/* Add only unoccupied references, never override earlier candidate or approval. */
+(function(G){"use strict";const base=G.ATLAS_INDEX,next={...base},routes={};const meta={"GAP-006":"Abismo de Safira","WEB-018":"Oficina do Vale Cúbico"};if(!base)throw Error("Atlas unavailable");for(const [id,title] of Object.entries(meta)){const p=base[id];if(!p||p.prototipos.length||p.aprovados?.length)continue;next[id]={...p,prototipos:[title],regrasR10:true};routes[id]=id;}G.ATLAS_INDEX=next;G.ATLAS_EXPEDICOES_R10=Object.freeze(routes);})(globalThis);
