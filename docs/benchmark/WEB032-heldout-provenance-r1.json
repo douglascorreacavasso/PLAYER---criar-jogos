@@ -1,0 +1,725 @@
+{
+  "original": {
+    "trace_sha256": [
+      "2a85f15efe311b665f22f64e2360a7098998350cde1b3e320428172f4754db4f",
+      "9b8ff097df3a8dad7b61cf632a4c348a139aa5d717223af686a6948ba134ae65"
+    ],
+    "rows": [
+      {
+        "id": "g.rest",
+        "value": 1
+      },
+      {
+        "id": "h.rest3",
+        "value": 3
+      },
+      {
+        "id": "g.north",
+        "value": 1
+      },
+      {
+        "id": "g.sw",
+        "value": 1
+      },
+      {
+        "id": "h.east",
+        "value": 1
+      },
+      {
+        "id": "h.ne",
+        "value": 1
+      },
+      {
+        "id": "g.wall",
+        "value": 0
+      },
+      {
+        "id": "h.wall",
+        "value": 0
+      },
+      {
+        "id": "g.invalid",
+        "value": 0
+      },
+      {
+        "id": "h.invalid",
+        "value": 0
+      }
+    ],
+    "source_sha256": "4cf201bd1871ae3124d15ebe7d4189af03a0909a13a524f42e383e6fb610745e",
+    "binary_sha256": "9272fa379f1b36deee31c70d6c4f717d37598a2b5a3deb0a59c45f881e4633d5",
+    "scope": "Source controls G/H captured before protocol freeze; prior capture distinct from calibration; fresh natural dungeon starts, exact map differs. Threat reserve did not produce positive warning.",
+    "warning_reserve": {
+      "procedure": "BenchThreat0–11: fresh natural maps, max 8 default rest inputs per session, stop after 2 warning events, no artificial threat; all 12 attempts executed, zero warning events; accepted turn count not retained",
+      "attempted": 12,
+      "observed_warning_events": 0,
+      "expected_positive_slots": 2,
+      "cases_unavailable": [
+        "rn.prompt",
+        "rn.no-confirm-turn",
+        "h2.prompt",
+        "h2.no-confirm-turn"
+      ],
+      "trace_sha256_by_session": [
+        {
+          "session": 0,
+          "sha256": "82b4ca5a068651a655cd8054a8e19ab808a395b32b5a1818ca85558472d1f9b4",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 1,
+          "sha256": "b7ea75a87c40bab483baa7b232d1f7a117488fb6be95393a0ecb043b467cee5d",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 2,
+          "sha256": "ae555a80ec9e503018f9e655e407928d0e318a27b17d55eebaa36837f7f30825",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 3,
+          "sha256": "3e3b072a29933af3b836c150afad7b3a3db0f88e4bdd542c9192a786e0e9943e",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 4,
+          "sha256": "e5d210068882fec74489b437877ca6b56c08fa9c1ba0808e3dc37c419fbd33ce",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 5,
+          "sha256": "330649e8417aa986642eb8998b76e2e650d69d96563b2041409c7d77c7345d70",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 6,
+          "sha256": "1a22af265e460b2a4496d454a51dc5feaab6ca5f6e7295fabea7f650cb2c7f14",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 7,
+          "sha256": "bfcd0a3edcb58b843591567ce66e9ab83bc58b641de7052a0c9d36e8763ef8f1",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 8,
+          "sha256": "d171b4b8bf4aa39b90d67975671050e69519e5637f7cb5edadb2c371a0cfad98",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 9,
+          "sha256": null,
+          "reported_invalid_prefix": "6890a379e3c8f4a5b3db1c7ac1060a0a0c3b6e156fdd17ed393cc2562e124e"
+        },
+        {
+          "session": 10,
+          "sha256": "2bd44dba0a6c44ff558aad6df84131b93043c33fd082f0338fe315d886adf8ab",
+          "reported_invalid_prefix": null
+        },
+        {
+          "session": 11,
+          "sha256": "37ec9c5e190b1a1a9fe69c3484da31b92211498751aa5dcdfb344af1eb7b21e9",
+          "reported_invalid_prefix": null
+        }
+      ],
+      "scope": "Negative result: no test against nearby-threat predicate; do not claim 96 accepted turns; session9 trace SHA reported as 62 chars and invalid."
+    }
+  },
+  "candidate_captures": {
+    "schema": "player.mechanics.heldout.native/1",
+    "reference": "WEB032",
+    "plan_revision": "c12165e026da5f8080f046e7649e7dd4a732d7e9",
+    "selection_revision": "f7be84ec",
+    "runs": {
+      "baseline": {
+        "revision": "de298fa4631275ee791a99cd081e1395c192fe10",
+        "files": {
+          "atlas_expedicoes_r20.html": "326b4e1fe781a8616b96ef57e249b238f667f88248dcf56ff747b16dca70b943",
+          "atlas_expedicoes_r20_ui.js": "6194727303c09a6c6cfa11754bdc91f9ed508d8545de8daa79bfc4cc492dffb9",
+          "engines/atlas_expedicoes_r20.js": "16ecfa0239728ccce28015c1d2da9173ec4469e7280265cbe4d9f239c99a3305"
+        },
+        "rows": [
+          {
+            "id": "g.rest",
+            "value": 1,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 1,
+              "before": {
+                "turn": 0,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 1,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": ".",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "g.north",
+            "value": 1,
+            "raw": {
+              "dx": 0,
+              "dy": -1,
+              "dt": 1,
+              "before": {
+                "turn": 1,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 2,
+                "x": 2,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "ArrowUp",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "g.sw",
+            "value": 1,
+            "raw": {
+              "dx": -1,
+              "dy": 1,
+              "dt": 1,
+              "before": {
+                "turn": 2,
+                "x": 2,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "b",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "g.wall",
+            "value": 0,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 0,
+              "before": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "ArrowLeft",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "g.invalid",
+            "value": 0,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 0,
+              "before": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "Tab",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "h.rest3",
+            "value": 3,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 3,
+              "before": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 6,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": ".",
+              "repeats": 3
+            },
+            "context": "h"
+          },
+          {
+            "id": "h.east",
+            "value": 1,
+            "raw": {
+              "dx": 1,
+              "dy": 0,
+              "dt": 1,
+              "before": {
+                "turn": 6,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 7,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "ArrowRight",
+              "repeats": 1
+            },
+            "context": "h"
+          },
+          {
+            "id": "h.ne",
+            "value": 1,
+            "raw": {
+              "dx": 1,
+              "dy": -1,
+              "dt": 1,
+              "before": {
+                "turn": 7,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "u",
+              "repeats": 1
+            },
+            "context": "h"
+          },
+          {
+            "id": "h.wall",
+            "value": 0,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 0,
+              "before": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "ArrowUp",
+              "repeats": 1
+            },
+            "context": "h"
+          },
+          {
+            "id": "h.invalid",
+            "value": 0,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 0,
+              "before": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "Tab",
+              "repeats": 1
+            },
+            "context": "h"
+          }
+        ]
+      },
+      "selected": {
+        "revision": "7e789e613ca50bc7226e5529247a0c3f0f905652",
+        "files": {
+          "atlas_expedicoes_r20.html": "bb4116bc8756c00bcf1df974103f602860d324fe1e94d3c3660d616623599ef5",
+          "atlas_expedicoes_r20_ui.js": "7a81a233825cdde413ba45a2acbf936f62d1a9030fb34198836e4390d89cdc2b",
+          "engines/atlas_expedicoes_r20.js": "735e06e261374f130f743d57a7a62b15901575164e383e778603d4aa25b47f23"
+        },
+        "rows": [
+          {
+            "id": "g.rest",
+            "value": 1,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 1,
+              "before": {
+                "turn": 0,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 1,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "m",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "g.north",
+            "value": 1,
+            "raw": {
+              "dx": 0,
+              "dy": -1,
+              "dt": 1,
+              "before": {
+                "turn": 1,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 2,
+                "x": 2,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "ArrowUp",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "g.sw",
+            "value": 1,
+            "raw": {
+              "dx": -1,
+              "dy": 1,
+              "dt": 1,
+              "before": {
+                "turn": 2,
+                "x": 2,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "b",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "g.wall",
+            "value": 0,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 0,
+              "before": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "ArrowLeft",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "g.invalid",
+            "value": 0,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 0,
+              "before": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "Tab",
+              "repeats": 1
+            },
+            "context": "g"
+          },
+          {
+            "id": "h.rest3",
+            "value": 3,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 3,
+              "before": {
+                "turn": 3,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 6,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "m",
+              "repeats": 3
+            },
+            "context": "h"
+          },
+          {
+            "id": "h.east",
+            "value": 1,
+            "raw": {
+              "dx": 1,
+              "dy": 0,
+              "dt": 1,
+              "before": {
+                "turn": 6,
+                "x": 1,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 7,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "ArrowRight",
+              "repeats": 1
+            },
+            "context": "h"
+          },
+          {
+            "id": "h.ne",
+            "value": 1,
+            "raw": {
+              "dx": 1,
+              "dy": -1,
+              "dt": 1,
+              "before": {
+                "turn": 7,
+                "x": 2,
+                "y": 2,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "u",
+              "repeats": 1
+            },
+            "context": "h"
+          },
+          {
+            "id": "h.wall",
+            "value": 0,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 0,
+              "before": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "ArrowUp",
+              "repeats": 1
+            },
+            "context": "h"
+          },
+          {
+            "id": "h.invalid",
+            "value": 0,
+            "raw": {
+              "dx": 0,
+              "dy": 0,
+              "dt": 0,
+              "before": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "after": {
+                "turn": 8,
+                "x": 3,
+                "y": 1,
+                "hp": 12,
+                "bag": {},
+                "depth": 0
+              },
+              "input": "Tab",
+              "repeats": 1
+            },
+            "context": "h"
+          }
+        ]
+      }
+    },
+    "reserved_threat_pair_status": "missing source; excluded; no synthetic substitution",
+    "method": "pinned native Chromium game, two fresh routes, no state injection, baseline safe wait vs candidate force wait equivalent output"
+  },
+  "ci": 53178056736,
+  "job": 164675148928,
+  "artifact": {
+    "id": 18416973314,
+    "sha256": "79ee58571b29e449c08daa38a824f37db4f9ac89d6e93849af50dae9e4ba6f94"
+  },
+  "scope": "Numeric observations only; no raw original trace/state/save/audio or external media. The comparison engine does not authenticate sources."
+}
