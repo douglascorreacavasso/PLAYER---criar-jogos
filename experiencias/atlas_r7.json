@@ -801,7 +801,11 @@
   "WEB-011": {
     "titulo": "Freeciv",
     "genero": "4X",
-    "prototipos": [],
+    "prototipos": [
+      "Cartas do Estuário · Ilhas do Norte",
+      "Cartas do Estuário · Rota do cobre",
+      "Cartas do Estuário · Cerco da barra"
+    ],
     "aprovados": []
   },
   "WEB-012": {

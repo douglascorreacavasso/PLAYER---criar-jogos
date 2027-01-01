@@ -1,0 +1,55 @@
+[
+  {
+    "title": "Ilhas do Norte",
+    "wins": 182,
+    "losses": 218,
+    "checks": 6025,
+    "route": [
+      7,
+      0,
+      0,
+      1,
+      2,
+      3,
+      0,
+      4,
+      11
+    ]
+  },
+  {
+    "title": "Rota do cobre",
+    "wins": 376,
+    "losses": 24,
+    "checks": 6114,
+    "route": [
+      21,
+      1,
+      22,
+      23,
+      34,
+      15,
+      14,
+      30,
+      38,
+      15
+    ]
+  },
+  {
+    "title": "Cerco da barra",
+    "wins": 80,
+    "losses": 320,
+    "checks": 8160,
+    "route": [
+      15,
+      16,
+      17,
+      18,
+      14,
+      19,
+      20,
+      13,
+      6,
+      27
+    ]
+  }
+]

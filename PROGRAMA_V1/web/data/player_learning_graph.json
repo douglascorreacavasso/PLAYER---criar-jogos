@@ -74,7 +74,8 @@
     "player_sal",
     "player_orla",
     "player_vigilia",
-    "player_vale"
+    "player_vale",
+    "player_estuario"
   ],
   "nodes": [
     {
@@ -1383,6 +1384,25 @@
         "sources": 27,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_estuario",
+      "type": "experiment",
+      "label": "Cartas do Estuário · Folga cervical e luz",
+      "status": "partial",
+      "detail": "Manter a malha do pescoço e ancorar a base com pesos graduais. Abrir a gola à frente e verificar a distância em múltiplas poses. Usar medidas de iluminação de retratos reais sem copiar identidade. Restam 137 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "actors": 2,
+        "parity_cases": 2400,
+        "indexed": 159,
+        "sources": 15,
+        "photos": 10,
+        "poses": 720,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2379,6 +2399,11 @@
     {
       "source": "player_vigilia",
       "target": "player_vale",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_vale",
+      "target": "player_estuario",
       "relation": "playtest"
     }
   ]

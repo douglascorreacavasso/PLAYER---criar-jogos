@@ -18,9 +18,17 @@ for kind in ['female','male']:
  xyz=(xyz-[obj.location.x,center[1],center[2]])*1000
  xyz=xyz[:,[0,2,1]]*[1,1,-1]
  tris=np.array([list(tri.vertices) for tri in mesh.loop_triangles])
- tris=tris[(xyz[tris,1]>-124).all(axis=1)]
+ tris=tris[(xyz[tris,1]>-222).all(axis=1)]
  used,idx=np.unique(tris.flatten(),return_inverse=True)
  pos=xyz[used]
+ # Fit the lower neck inside the garment. Preserve chin and upper cervical contours.
+ x,y,z=pos.T
+ k=np.clip((-y-116)/20,0,1)
+ build=int(kind=='male')
+ radius=np.hypot(x/(61+build*6),(z+91)/(70+build*6))
+ scale=1-k+k/np.maximum(1,radius)
+ x*=scale
+ z[:]=(z+91)*scale-91
  print(kind,len(pos),len(tris),pos.min(0),pos.max(0),flush=True)
  data.append(dict(pos=np.rint(pos*100).astype(int).flatten().tolist(),tri=idx.tolist()))
  live.to_mesh_clear()

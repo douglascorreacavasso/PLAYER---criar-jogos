@@ -59,6 +59,8 @@ titles=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringi
 games['WEB-010']=['Vigília Boreal · '+title for title in titles]
 titles=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes.map(c=>c[0])))',str(logic.with_name('valley.js'))]))
 games['WEB-051']=['A Guarda do Vale · '+title for title in titles]
+titles=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes.map(c=>c[0])))',str(logic.with_name('delta.js'))]))
+games['WEB-011']=['Cartas do Estuário · '+title for title in titles]
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

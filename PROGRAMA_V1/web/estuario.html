@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartas do Estuário · PLAYER</title>
+<link rel="stylesheet" href="engines/palco.css">
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 40% 20%,#30413d,#0c1519 76%);margin:auto;width:min(1040px,96%);color:#fff2d3;font:16px/1.42 "Segoe UI",sans-serif;min-height:100vh}
+header,footer,nav{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+h1{font:normal 31px Georgia;flex:1;margin:0;color:#ffdc9e}
+a,button,select{font:600 15px "Segoe UI";color:#fff3d8;background:#243536;min-height:44px;border:1px solid #657372;border-radius:9px;text-decoration:none;display:inline-grid;place-items:center;padding:8px 14px;cursor:pointer}
+a:hover,button:hover,select:hover,:focus-visible{outline:2px solid #ffe8b5}
+main{display:grid;grid-template-columns:39% 61%;background:#142329;border-radius:18px;overflow:hidden;border:1px solid #657372}
+aside{position:relative;overflow:hidden;background:radial-gradient(ellipse at 45% 38%,#b9ac89,#374f55 55%,#14262c)}
+canvas{width:100%;height:100%;position:absolute;display:block}
+#bio{position:absolute;bottom:0;width:100%;padding:48px 18px 14px;background:linear-gradient(transparent,#0a1419e8);pointer-events:none}
+#bio strong{font:30px Georgia;color:#ffdc9e;margin-right:10px}
+small,#round{font:bold 13px monospace;letter-spacing:1px;color:#b3e0cd}
+section{padding:10px 21px 17px}nav{justify-content:space-between}
+#map{position:relative;width:min(100%,505px);aspect-ratio:1.38;margin:8px auto}
+#map button{position:absolute;width:13.33%;height:21.05%;min-height:0;clip-path:polygon(50% 1%,99% 26%,99% 74%,50% 99%,1% 74%,1% 26%);border:0;padding:0}
+.hex svg{width:100%;height:100%;pointer-events:none}
+.hex.fog{background:#435967}.hex.land0{background:#357691}.hex.land1{background:#75a877}.hex.land2{background:#ae865e}.hex.land3{background:#7b7d6d}
+.hex.port1{background:#14706c}.hex.port2{background:#9b443e}
+.hex[aria-pressed=true],.hex:hover,.hex:focus-visible{box-shadow:inset 0 0 0 6px #ffdc89;filter:brightness(1.34)}
+#info{font-size:15px;color:#abdfd5;margin:5px 0}#action{width:100%;color:#142625;background:#ffd191}
+#goal{max-width:420px;font-size:15px;color:#d6ecde}
+#msg{min-height:1.6em;margin:6px 0}nav{margin:6px 0}#stock{color:#f6d196;font-size:15px}
+@media(max-width:720px){main{display:block}aside{height:220px}#bio{padding:8px}section{padding:8px}header,footer,nav{margin:5px 0;gap:4px}h1{font-size:20px}a,select,button{padding:6px;font-size:14px}html[data-palco] body header select{order:5;flex:0 0 100%!important}#bio strong{font-size:22px}#goal{flex-basis:100%}#stock,#msg,#info,#team,#round{font-size:13px}}
+@media(max-height:500px) and (min-width:721px){#map{max-width:300px}header,footer,nav{margin:4px 0}section{padding:5px 10px}#goal{font-size:12px}#stock,#info,#msg{font-size:13px}}
+</style>
+<header><a href="atlas_r7.html">‹ Acervo</a><h1>Cartas do Estuário</h1><select aria-label="Missão"></select></header>
+<main><aside><canvas aria-label="Retrato animado em três dimensões"></canvas><div id="bio"><strong></strong><small></small></div></aside>
+<section><nav><b id="round"></b><span id="team"></span></nav><div id="stock"></div><div id="map" aria-label="Mapa do estuário"></div><div id="info"></div><button id="action"></button><p id="msg" aria-live="polite"></p></section></main>
+<footer><span id="goal"></span><button id="switch">Conselheiro</button><button id="undo">Voltar</button><button id="reset">Reiniciar</button></footer>
+<script src="vendor/three.min.js"></script><script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<script src="data/memoria_vale.js"></script><script src="data/memoria_estuario.js"></script><script src="engines/estuario.js"></script><script src="data/vale_mesh.js?v=2"></script><script src="data/vale_cloth.js"></script>
+<script src="engines/ramal.js"></script><script src="engines/orla.js"></script><script src="engines/vale.js"></script><script src="engines/delta.js"></script><script src="engines/vale_portrait.js?v=2"></script><script src="estuario.js?v=1"></script></html>

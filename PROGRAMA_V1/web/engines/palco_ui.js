@@ -13,6 +13,7 @@
   cronicas:['e8be95','Cartas de Véspera','Leia a cena e escolha uma resposta. Suas decisões mudam o desfecho.'],
   mares:['a7c9ff','Oito marés','Arraste para pilotar. Use Pulso quando os projéteis fecharem a passagem.'],
   inspirados:['eaca91','Sinos do poente','Alterne entre Rosácea das Marés e Vigília das Cinzas na barra superior.'],
+  estuario:['a1e4d3','Cartas do Estuário','Selecione uma casa com ponto dourado e confirme a ação. Explore a névoa, funde portos vizinhos e produza nos portos azuis. Para retomar um porto rubro vizinho reúna três guardas. Os rubros crescem a cada três turnos ou cinco no Cerco.'],
   vale:['9adbc6','A Guarda do Vale','Escolha um losango para avançar até duas casas. O ataque é automático, inclusive através de terreno difícil. Manter posição ataca ou cura 2 se não houver alvo. Elimine todos os invasores antes de terminar a última rodada.'],
   vigilia:['91e5d1','Vigília Boreal','Use 1, 2 ou 3 para entrar no abrigo azul antes do impacto. J ataca, K cura e revive por duas energias. Ataquem juntos no último terço da onda para ganhar bônus.'],
   orla:['ebbf86','Orla de Âmbar','1 corta, 2 lança magia, 3 protege a dupla e 4 cura e revive. A magia da fraqueza interrompe o ataque. Corte e barreira geram energia.'],

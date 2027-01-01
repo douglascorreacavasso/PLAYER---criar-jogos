@@ -1,4 +1,4 @@
-function valePortrait(canvas){
+function valePortrait(canvas,naval=false){
  const T=THREE,r=new T.WebGLRenderer({canvas,antialias:true,alpha:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(31,1,1,2000);
  r.setPixelRatio(Math.min(devicePixelRatio,1.7));
  const mat=(color,opt={})=>new T.MeshStandardMaterial({color,...opt});
@@ -12,7 +12,9 @@ function valePortrait(canvas){
   const o=mesh(parent,sphere,m,x,y,z);o.scale.set(a,b,c);return o;
  }
  function lamp(col,p,x,y,z){const l=new T.DirectionalLight(col,p);l.position.set(x,y,z);scene.add(l)}
- lamp(0xffe2c6,2.13,-4,5,5);lamp(0xc0e4ff,1.22,5,1,3);lamp(0xffb254,3.1,2,4,-4);
+ const light=MemoriaEstuario.aplicacao.luz;
+ const lights=portraitLight({ratio:light.ratio,contrast:light.contrast/255,depth:0});
+ lamp(0xffe2c6,lights.key,-4,5,5);lamp(0xc0e4ff,lights.fill,5,1,3);lamp(0xffb254,3.1,2,4,-4);
  scene.add(new T.HemisphereLight(0xffe8dd,0xc1a1a7,1.02));
  const maps=ValeCloth.map(uri=>{const tex=new T.TextureLoader().load(uri);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(5,2);return tex});
  let seed=1729;
@@ -21,13 +23,14 @@ function valePortrait(canvas){
   const path=new T.CatmullRomCurve3(pts.map(a=>new T.Vector3(...a)));
   return mesh(p,new T.TubeGeometry(path,18,rad,6,false),m);
  }
+ const chinShadeGain=depth=>1-chinShade({depth}).occlusion;
  function make(id){
   const root=group(scene),head=group(root),eyes=[],brows=[];
   const skin=mat(0xffffff,{vertexColors:true,roughness:.64});
   const hair=mat(id?0x281a13:0x301822),shine=mat(id?0x664833:0x6d372e);
-  const weave=mat(id?0x632e35:0x165053,{map:maps[0],roughnessMap:maps[1],bumpMap:maps[2],bumpScale:.9,side:T.DoubleSide});
+  const weave=mat(naval?(id?0x23476b:0x804632):(id?0x632e35:0x165053),{map:maps[0],roughnessMap:maps[1],bumpMap:maps[2],bumpScale:.9,side:T.DoubleSide});
   const {pos,tri}=ValeMesh[id],g=new T.BufferGeometry(),p=new T.Float32BufferAttribute(pos.map(x=>x/100),3);
-  const colors=[],weights=[],tone=new T.Color(id?0xb8724c:0xe8a581);
+  const base=p.array.slice(),neck=[],colors=[],weights=[],tone=new T.Color(id?0xb8724c:0xe8a581);
   g.setIndex(tri);g.setAttribute('position',p);
   for(let i=0;i<p.count;i++){
    const x=p.getX(i),y=p.getY(i),z=p.getZ(i),u=Math.abs(x);
@@ -37,9 +40,11 @@ function valePortrait(canvas){
    const corner=gauss(20,-65,15,9)*front,cheek=gauss(40,-31,22,15)*front;
    const lip=gauss(0,(id?-69:-66)+.007*u*u,21,6.9)*front;
    const shade=1-.33*gauss(32,5,19,10)*front-.34*gauss(7,-40,13,4)*front;
-   const grain=.94+.09*rand()-(rand()>.967?.22*cheek:0);
-   const beard=id&&z>-8&&y< -55-u*.14&&u<64?.6+.28*rand():1;
-   const c=tone.clone().multiplyScalar(grain*shade*beard);
+   const grain=.962+.063*rand()-(rand()>.967?.22*cheek:0);
+   const beard=id&&z>-8&&y>-100&&y< -55-u*.14&&u<64?.6+.28*rand():1;
+   const depth=y< -91?Math.exp(-((y+118)**2)/1650)*T.MathUtils.smoothstep(-z,-10,65):0;
+   const c=tone.clone().multiplyScalar(grain*shade*beard*chinShadeGain(depth));
+   if(y< -67)neck.push([i,x,y,z,T.MathUtils.smoothstep(-y,68,133)]);
    c.g*=1-.24*cheek;c.b*=1-.15*cheek;
    c.lerp(new T.Color(id?0x713a34:0x9e3841),Math.min(1,lip*1.65));
    colors.push(c.r,c.g,c.b);
@@ -103,33 +108,39 @@ function valePortrait(canvas){
   }
   const hg=new T.BufferGeometry();hg.setIndex(indices);hg.setAttribute('position',new T.Float32BufferAttribute(strands,3));hg.setAttribute('color',new T.Float32BufferAttribute(tints,3));hg.computeVertexNormals();
   const comb=mesh(head,hg,mat(0xffffff,{vertexColors:true,side:T.DoubleSide,roughness:.52}));
-  // Pattern-cut tunic with fluted shoulders, raised piping and a standing collar.
-  const tailor=group(root);tailor.position.y=-33;
-  orb(root,mat(id?0x945e3f:0xd68b65),0,-109,-47,55,54,51);
-  const band=mesh(tailor,new T.CylinderGeometry(71,76,17,64,1,true),weave,0,-83,-56);
-  band.scale.z=1.06;
-  const trim=mesh(tailor,new T.TorusGeometry(71,2.4,8,72),metal,0,-75,-56);
-  trim.rotation.x=Math.PI/2;trim.scale.y=1.06;
-  const rows=[[-325,228,134],[-208,215,117],[-164,196,102],[-142,171,88],[-134,136,85],[-111,77,78],[-98,72,75],[-79,70,72]];
-  const cloth=[],uv=[],idx=[];
-  rows.forEach(([y,rx,rz],j)=>{
-   for(let k=0;k<=96;k++){
-    const a=k*Math.PI/48,f=1+.018*Math.cos(a*22+j*.3)+.008*Math.sin(37*a);
-    cloth.push(rx*f*Math.sin(a),y-10*Math.sin(a)**2,rz*f*Math.cos(a)-56);uv.push(k/96,j/7);
-    const n=j*97+k;if(j&&k)idx.push(n-98,n-97,n,n-98,n,n-1);
-   }
-  });
-  const coat=new T.BufferGeometry();coat.setIndex(idx);coat.setAttribute('position',new T.Float32BufferAttribute(cloth,3));coat.setAttribute('uv',new T.Float32BufferAttribute(uv,2));coat.computeVertexNormals();mesh(tailor,coat,weave);
-  for(const sign of [-1,1]){
-   for(let j=0;j<6;j++){
-    const x=sign*(24+j*7.2);
-    const badge=mesh(tailor,new T.OctahedronGeometry(3.3),metal,x,-84,Math.sqrt(74**2-x*x)*1.06-54);
-    badge.scale.y=1.62;
-   }
-   tube(tailor,[[sign*14,-81,18],[sign*13,-112,23],[sign*32,-142,36],[sign*53,-168,50],[sign*72,-215,62]],2,metal);
-   for(let j=0;j<3;j++)tube(tailor,[[sign*76,-126-j*6,2],[sign*115,-144-j*7,9],[sign*151,-157-j*7,6],[sign*188,-178-j*7,-4]],3,metal);
+  // The seam follows an elliptical neckline and falls away from the chin at the front.
+  const tailor=group(root),cloth=[],uv=[],idx=[];
+  function pattern(a,t){
+   const f=Math.cos(a),h=Math.sin(a),fit=collarFit({build:id,front:Math.max(0,f)});
+   const shoulder=T.MathUtils.smoothstep(t,0,.54);
+   const fold=1+t*(.024*Math.sin(24*a+3*t)+.013*Math.cos(40*a));
+   const rx=fit.rx+shoulder*119+32*t,rz=fit.rz+shoulder*28+32*t;
+   const y=fit.y*(1-t)-340*t-14*shoulder*h*h;
+   return [rx*h*fold,y,rz*f*fold-91+47*t];
   }
-  for(let j=0;j<3;j++)orb(tailor,metal,0,-116-32*j,27+j*16,6,6,4);
+  for(let row=0;row<=20;row++)for(let k=0;k<=128;k++){
+   const t=row/20,a=k*Math.PI/64,n=row*129+k;
+   cloth.push(...pattern(a,t));uv.push(k/128,1-t);
+   if(row&&k)idx.push(n-130,n-1,n,n-130,n,n-129);
+  }
+  const coat=new T.BufferGeometry();coat.setIndex(idx);coat.setAttribute('position',new T.Float32BufferAttribute(cloth,3));coat.setAttribute('uv',new T.Float32BufferAttribute(uv,2));coat.computeVertexNormals();mesh(tailor,coat,weave);
+  const edge=Array.from({length:97},(_,i)=>pattern(i*Math.PI/48,0));
+  const pipe=new T.CatmullRomCurve3(edge.slice(0,-1).map(a=>new T.Vector3(...a)),true);
+  mesh(tailor,new T.TubeGeometry(pipe,160,2.5,8,true),metal);
+  const lining=mat(0x1a2025,{side:T.DoubleSide});
+  const liner=mesh(tailor,new T.CylinderGeometry(1,1,32,96,1,true),lining,0,-205,-91);
+  liner.scale.set(70+id*6,1,78+id*6);
+  for(const sign of [-1,1]){
+   for(const delta of [.01,.075])tube(tailor,Array.from({length:17},(_,j)=>{
+    const t=j/25,v=pattern(sign*(delta+t*.35),t);v[2]+=1;return v
+   }),1.9,metal);
+   for(let j=0;j<3;j++){
+    const v=pattern(sign*(.8+.12*j),.23);v[2]+=2;
+    mesh(tailor,new T.OctahedronGeometry(4.2),metal,...v);
+   }
+  }
+  for(const t of [.09,.26,.43])orb(tailor,metal,...pattern(0,t),5,5,4);
+  const inv=new T.Quaternion(),tmp=new T.Vector3();
   return {root,animate(time,dt,strain,smile,phase,still){
    const blink=still?0:blinkCycle({time,actor:id}).lid;
    const field=faceField({blink,strain,smile});
@@ -138,9 +149,16 @@ function valePortrait(canvas){
    comb.rotation.z=still?0:.008*pose.trail+.003*Math.sin(time*1.65);
    root.position.y=1.55*Math.sin(time*2.43);
    eyes.forEach((o,i)=>{o.rotation.y=-.135+.044*Math.sin(time*1.24);o.rotation.x=.012+strain*.14;brows[i].position.y=field.arch});
+   p.array.set(base);
    for(const {i,x,y,z,lid,brow,corner,cheek} of weights){
     const closure=field.close*lid;
     p.setXYZ(i,x+Math.sign(x)*corner*smile*2,y+closure*(y>0?-6.8:3.6)+field.arch*brow+corner*field.lift+cheek*field.cheek,z+closure*2.9+cheek*field.cheek*.5);
+   }
+   // Cancel the head rotation progressively towards the fixed base of the neck.
+   inv.copy(head.quaternion).invert();
+   for(const [i,x,y,z,w] of neck){
+    tmp.set(x,y,z).applyQuaternion(inv);
+    p.setXYZ(i,p.getX(i)*(1-w)+tmp.x*w,p.getY(i)*(1-w)+tmp.y*w,p.getZ(i)*(1-w)+tmp.z*w);
    }
    p.needsUpdate=true;g.computeVertexNormals();
   }};
@@ -150,7 +168,7 @@ function valePortrait(canvas){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h)return;
   if(canvas.width!==Math.floor(w*r.getPixelRatio())||canvas.height!==Math.floor(h*r.getPixelRatio()))r.setSize(w,h,false);
-  camera.aspect=w/h;camera.position.set(0,-13,Math.max(640,415/camera.aspect));camera.lookAt(0,-39,0);camera.updateProjectionMatrix();
+  camera.aspect=w/h;camera.position.set(0,-13,Math.max(705,445/camera.aspect));camera.lookAt(0,-65,0);camera.updateProjectionMatrix();
   actors.forEach((a,i)=>a.root.visible=i===id);
   actors[id].animate(t,dt,strain,smile,phase,still);r.render(scene,camera);
  };
