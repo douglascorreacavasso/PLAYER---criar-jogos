@@ -18,6 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from player_version import TAG
 import update_service
 import visual_material_service
+import visual_factory_service
 import threading
 import shutil
 import subprocess
@@ -165,7 +166,7 @@ class Tratador(BaseHTTPRequestHandler):
             b = json.loads(corpo.decode("utf-8"))
             if not isinstance(b, dict):
                 raise StoreError("Objeto JSON necessário")
-            if rota.startswith("/api/player/recipe-graph/"):
+            if rota.startswith("/api/player/recipe-graph/") or rota == "/api/player/visual/factory":
                 return self._dispatch(rota,b)
             with LOCK:
                 return self._dispatch(rota, b)
@@ -187,6 +188,16 @@ class Tratador(BaseHTTPRequestHandler):
             if self.headers.get_content_type()!="application/json": return self._json({"ok":False,"erro":"JSON necessario"},415)
             from recipe_graph_service import dispatch
             return self._json(dispatch(Path(DADOS),rota.rsplit("/",1)[-1],b))
+        if rota == "/api/player/visual/factory":
+            host="127.0.0.1:"+str(self.server.server_port)
+            origin=self.headers.get("Origin")
+            if self.command!="POST" or self.headers.get("Host")!=host or (origin and origin!="http://"+host) or self.headers.get("Sec-Fetch-Site") in ("cross-site","same-site"):
+                return self._json({"ok":False,"erro":"Origem externa recusada"},403)
+            if self.headers.get_content_type()!="application/json":return self._json({"ok":False,"erro":"JSON necessário"},415)
+            if len(encode(b))>8192:raise StoreError("Contrato excede limite",400)
+            try:return self._json({"ok":True,"result":visual_factory_service.run(b)})
+            except RuntimeError:return self._json({"ok":False,"erro":"Minifábrica ocupada; aguarde"},503)
+            except (ValueError,TypeError,KeyError):raise StoreError("Pedido de fábrica inválido ou recusado",400)
         if rota == "/api/player/visual/material":
             try: return self._json({"ok": True, "result": visual_material_service.propose(b)})
             except (ValueError, TypeError): raise StoreError("Pedido visual inválido ou recusado",400)

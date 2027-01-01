@@ -1,0 +1,99 @@
+{
+  "schema": "fotriz.digital-factory/1",
+  "id": "player.material-trio",
+  "revision": 1,
+  "scope": "artistic-procedural-albedo",
+  "motors": {
+    "harmonia": "269ccd91dcd00f74c4cb8c080d0b50cb5da1961bf44927a8d0440b1da6b2023d",
+    "textura": "4a3f0210f881883323d9d36b5dbc67d4832747b5a6763f4c42b907c4e0cdf4be",
+    "luz": "4662f2e551b273790f84269c4bbc978c32646a6c42ebe9cbdb159710bb4d8c19",
+    "estilo": "b45507d4727bca3bbfad1016a1d135e27b8c1459543e6df10cc2c5cb4c62a158"
+  },
+  "stages": [
+    {
+      "id": "direcao",
+      "kind": "shared_palette",
+      "requires": [],
+      "motors": [
+        "harmonia",
+        "estilo"
+      ]
+    },
+    {
+      "id": "piso",
+      "kind": "material_recipe",
+      "requires": [
+        "direcao"
+      ],
+      "motors": [
+        "harmonia",
+        "estilo",
+        "textura",
+        "luz"
+      ],
+      "default_mode": "madeira",
+      "allowed_modes": [
+        "madeira",
+        "pedra",
+        "marmore",
+        "granulado",
+        "ondas"
+      ]
+    },
+    {
+      "id": "parede",
+      "kind": "material_recipe",
+      "requires": [
+        "direcao"
+      ],
+      "motors": [
+        "harmonia",
+        "estilo",
+        "textura",
+        "luz"
+      ],
+      "default_mode": "pedra",
+      "allowed_modes": [
+        "pedra",
+        "marmore",
+        "madeira",
+        "granulado",
+        "ondas"
+      ]
+    },
+    {
+      "id": "detalhe",
+      "kind": "material_recipe",
+      "requires": [
+        "direcao"
+      ],
+      "motors": [
+        "harmonia",
+        "estilo",
+        "textura",
+        "luz"
+      ],
+      "default_mode": "tecido",
+      "allowed_modes": [
+        "tecido",
+        "madeira",
+        "pedra",
+        "ondas",
+        "granulado"
+      ]
+    },
+    {
+      "id": "convergencia",
+      "kind": "review_pack",
+      "requires": [
+        "piso",
+        "parede",
+        "detalhe"
+      ],
+      "motors": []
+    }
+  ],
+  "output": "player.visual.factory/1",
+  "physical_certification": false,
+  "automatic_apply": false
+}

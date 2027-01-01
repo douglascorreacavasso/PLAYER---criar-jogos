@@ -1,0 +1,53 @@
+name: PLAYER FOTRIZ material factory candidate
+on:
+  push:
+    branches: ['candidate/player-fotriz-material-trio']
+  pull_request:
+    paths: ['PROGRAMA_V1/visual_factory_service.py','PROGRAMA_V1/tests/fotriz_*','.github/workflows/player-fotriz-factory.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    strategy:
+      matrix:
+        os: [ubuntu-latest,windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -B PROGRAMA_V1/tests/fotriz_factory_http.py
+      - run: python -B PROGRAMA_V1/tests/visual_material_http_test.py
+      - run: node --check PROGRAMA_V1/web/texturas_mesa.js
+      - run: node PROGRAMA_V1/tests/texturas.test.js
+      - run: node PROGRAMA_V1/tests/texturas_niveis.test.js
+      - run: node PROGRAMA_V1/tests/texturas_emendas.test.js
+      - run: node PROGRAMA_V1/tests/texture_region.test.js
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B PROGRAMA_V1/tests/fotriz_factory_browser.py
+      - run: python -B PROGRAMA_V1/tests/visual_material_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-fotriz-native-preview
+          path: |
+            factory-gui-evidence/
+            visual-gui-evidence/
