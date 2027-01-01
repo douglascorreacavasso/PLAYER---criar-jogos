@@ -20,7 +20,7 @@ try:
   ctx.route('**/*',guard);page.on('pageerror',lambda e:errors.append(str(e)))
   def route(id,v):
    page.goto(origin+'/oficina.html');page.locator('main article').first.wait_for()
-   assert '99 fichas' in page.locator('#summary').inner_text()
+   assert str(page.evaluate('Object.values(window.ATLAS_INDEX).filter(x=>x.prototipos.length).length'))+' fichas' in page.locator('#summary').inner_text()
    assert page.locator('a[href="estuario.html#WEB-011/0"]').count()==1
    assert page.locator('a[href="facho.html#WEB-012/0"]').count()==1
    page.locator('input').fill(id);page.locator(f'a[href="atlas_genre_rules_r1.html#{id}/{v}"]').click()

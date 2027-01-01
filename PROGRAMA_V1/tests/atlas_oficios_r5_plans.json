@@ -1,0 +1,77 @@
+{
+  "verbos": {
+    "win": [
+      "north",
+      "east",
+      "switch",
+      "south",
+      "east",
+      "east"
+    ],
+    "lose": [
+      "north",
+      "east",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch",
+      "switch"
+    ]
+  },
+  "mosaico": {
+    "win": [
+      "east",
+      "south",
+      "north",
+      "east",
+      "north"
+    ],
+    "lose": [
+      "south",
+      "north",
+      "west",
+      "east",
+      "south",
+      "north",
+      "west",
+      "east",
+      "south",
+      "east",
+      "west",
+      "east",
+      "south",
+      "north",
+      "south",
+      "east"
+    ]
+  },
+  "atelie": {
+    "win": [
+      "medida:40",
+      "medida:64",
+      "corte:A",
+      "corte:B",
+      "corte:C",
+      "pino:A",
+      "pino:C",
+      "costura:AB",
+      "costura:BC",
+      "costura:CA",
+      "acabamento:estrela"
+    ],
+    "lose": [
+      "medida:38",
+      "medida:42",
+      "medida:66"
+    ]
+  }
+}
