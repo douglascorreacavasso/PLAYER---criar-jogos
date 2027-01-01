@@ -1,0 +1,109 @@
+{
+  "ficha": "WEB-011",
+  "titulo": "Cartas do Estuário",
+  "observacao": "Estratégia territorial em hexágonos. Reusar também o retrato revisado em WEB-051. Medições de luz por luminância média de duas regiões laterais em caixas faciais OpenCV. Fotos somente em memória. Sem transferência de identidade.",
+  "fontes": [
+    {
+      "url": "https://www.pexels.com/photo/415829/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.939,
+      "contrast": 183.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/220453/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.833,
+      "contrast": 200.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/774909/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.762,
+      "contrast": 199.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/91227/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.932,
+      "contrast": 198.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/2379004/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.925,
+      "contrast": 202.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/1239291/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.906,
+      "contrast": 157.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/614810/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.422,
+      "contrast": 152.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/733872/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.858,
+      "contrast": 192.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/1681010/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.736,
+      "contrast": 196.0
+    },
+    {
+      "url": "https://www.pexels.com/photo/762020/",
+      "uso": "Relação de luminosidade entre regiões das bochechas e contraste do retrato, sem guardar fotografias.",
+      "ratio": 0.958,
+      "contrast": 175.0
+    },
+    {
+      "url": "https://www.redblobgames.com/grids/hexagons/",
+      "uso": "Vizinhança hexagonal por linhas alternadas."
+    },
+    {
+      "url": "https://propercloth.com/reference/how-the-dress-shirt-collar-should-fit/",
+      "uso": "Manter espaço para movimento sem colar o tecido ao pescoço."
+    },
+    {
+      "url": "https://propercloth.com/reference/choosing-the-optimal-neck-posture-setting/",
+      "uso": "Ajustar a abertura à postura."
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/latest/modeling/meshes/properties/vertex_groups/vertex_weights.html",
+      "uso": "Distribuir rotação entre cabeça e base do pescoço por peso de vértice."
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/3.0/physics/collision.html",
+      "uso": "Verificar distância da roupa à pele."
+    }
+  ],
+  "termos": [
+    "malha",
+    "anatomia",
+    "pele",
+    "colisão",
+    "roupa",
+    "gola",
+    "pescoço",
+    "cabeça",
+    "retrato",
+    "luz",
+    "expressão",
+    "estratégia",
+    "grade",
+    "mapa",
+    "caminho",
+    "defesa",
+    "terreno",
+    "turno",
+    "recurso",
+    "textura"
+  ]
+}
