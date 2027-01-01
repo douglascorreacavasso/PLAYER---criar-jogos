@@ -1,0 +1,76 @@
+{
+  "schema": "player.mechanics.plan/1",
+  "game": "WEB022",
+  "mode": "comparison",
+  "epsilon": 0.1,
+  "scope": "R4 fixes test geometry only; candidate runtime pinned R3 and R2 before fresh observations. R3 invalid ceiling excluded forever. Spawn y530 below any ceiling, same floor, sample each nominal .1s, count y reversal after downward movement (sampled), not velocity sign which missed fast collisions.",
+  "priorRound": "9583d351a1a41786d4846c4387491fae58f9c62c",
+  "baselineRuntime": "35459adbfac200e5f4f259ec07d2001a3dc8f84b",
+  "candidateRuntime": "b30011cb384205a3120552b48e97cc883445d9cb",
+  "cases": [
+    {
+      "id": "cal4.apex",
+      "mechanic": "collision",
+      "split": "train",
+      "unit": "px",
+      "tolerance": 12,
+      "context": "fresh x96 ceiling top448 bottom480, spawn y530, held .9"
+    },
+    {
+      "id": "cal4.rebound",
+      "mechanic": "collision",
+      "split": "train",
+      "unit": "count",
+      "tolerance": 1,
+      "context": "same fixture sample y reversal"
+    },
+    {
+      "id": "hold4.low.apex",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 12,
+      "context": "fresh x224 ceiling480 bottom512, y530, held .9"
+    },
+    {
+      "id": "hold4.low.rebound",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "count",
+      "tolerance": 1,
+      "context": "same low ceiling y reversal"
+    },
+    {
+      "id": "hold4.mid.apex",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 12,
+      "context": "fresh x300 ceiling448 bottom480, y530, held1.2"
+    },
+    {
+      "id": "hold4.mid.rebound",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "count",
+      "tolerance": 1,
+      "context": "same mid ceiling y reversal"
+    },
+    {
+      "id": "hold4.high.apex",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "px",
+      "tolerance": 12,
+      "context": "fresh x384 ceiling416 bottom448, y530, held .9"
+    },
+    {
+      "id": "hold4.high.rebound",
+      "mechanic": "collision",
+      "split": "heldout",
+      "unit": "count",
+      "tolerance": 1,
+      "context": "same high ceiling y reversal"
+    }
+  ]
+}
