@@ -77,7 +77,21 @@ const dies={
  '▲':'M2 38L18 8L27 23L32 16L46 38ZM13 24L18 20L23 24L18 14Z'
 };
 const glyphs={'♟':'Viajante','⌑':'Portão','♜':'Guarda','☼':'Sentinela','·':'Zona de alerta','⌂':'Abrigo','♧':'Ave','⚿':'Chave','⚑':'Bandeira','▲':'Rocha','»':'Impulso','✦':'Luz','═':'Estrada'};
-let id,m,key,p,s,node,stock,history,bonus,stage,active,memory,aid,trail;
+const progress=CampaignProgress;
+let storage=null;
+try{storage=window.localStorage}catch{}
+let id,m,key,p,s,node,stock,history,bonus,stage,active,memory,aid,trail,saveFailed;
+function renderProgress(){
+ const overview=progress.overview(storage,PILARES,id);
+ $('#progress').textContent=overview.completed+' / '+overview.total+' campanhas concluídas neste navegador';
+ const record=overview.routes[m];
+ $('#record').textContent=saveFailed?'Conclusão nesta sessão; registro local indisponível.':record?'Melhor saldo desta rota: '+record.stock+' provisões.':'Esta rota ainda não foi concluída neste navegador.';
+ overview.routes.forEach((r,i)=>{
+  const b=$('#modes').children[i];
+  b.textContent=['Base','Rota II','Rota III'][i]+(r?' ✓':'');
+  b.setAttribute('aria-label',['Base','Rota II','Rota III'][i]+(r?' concluída':' não concluída'));
+ });
+}
 for(const [k,v] of Object.entries(ATLAS_INDEX))select.add(new Option(k+' · '+v.genero,k));
 function read(k){try{return Math.max(0,Number(localStorage.getItem(k))||0)}catch{return 0}}
 function save(v){memory=v;try{localStorage.setItem('r7.loss.'+key,v)}catch{}}
@@ -90,14 +104,14 @@ function reset(){
  m=/^[012]$/.test(m)?+m:0;
  key=id+'-'+m;p=PILARES[key];select.value=id;
  memory=read('r7.loss.'+key);aid=Math.min(3,Math.floor(memory/2));
- stock=p.energy+Math.min(1,read('r7.medal.'+key));node=stage=bonus=0;active=false;trail=[];
+ stock=p.energy+Math.min(1,read('r7.medal.'+key));node=stage=bonus=0;active=false;trail=[];saveFailed=false;
  document.body.style.setProperty('--mat','url(materials/m'+p.material+'.webp)');
  document.body.style.setProperty('--accent',p.color.accent);
  $('#genre').textContent=id+'　/　'+E.labels[p.family].toUpperCase();
  $('h1').textContent=p.title;
  $('#modes').replaceChildren();
  ['Base','Rota II','Rota III'].forEach((t,i)=>button('#modes',t,()=>location.hash=id+'/'+i).classList.toggle('active',i===m));
- restart();
+ renderProgress();restart();
 }
 function restart(){
  history=[];s=E.create(p,m,stage,bonus+aid);render();
@@ -109,7 +123,7 @@ function choose([,to,cost,risk,reward]){
   bonus=Math.max(0,Math.min(4,Math.floor((stock+1)/3)+2-Math.floor(risk/2)));
   restart();
  }else{
-  save(0);render();
+  save(0);saveFailed=!progress.complete(storage,key,p,trail,stock).saved;renderProgress();render();
  }
 }
 function act(i){

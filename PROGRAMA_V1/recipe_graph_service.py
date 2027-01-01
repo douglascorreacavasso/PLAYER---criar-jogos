@@ -1,5 +1,5 @@
 """Opt-in isolated QA recipe worker; no game process, saves or native certification."""
-import atexit,json,os,queue,subprocess,threading,time,sys
+import atexit,json,os,queue,subprocess,threading,time,sys,shutil
 from pathlib import Path
 from project_store import StoreError
 ROOT=Path(__file__).resolve().parent.parent
@@ -16,7 +16,10 @@ class Worker:
         self.q=queue.Queue()
         self.log=open(self.data/'worker-stderr.log','ab')
         t=time.perf_counter()
-        dotnet=Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'dotnet'/'dotnet.exe'
+        # Installed Windows keeps its system runtime. Explicit source QA accepts
+        # the platform SDK provisioned on the runner PATH, including Linux.
+        system_dotnet=Path(os.environ.get('ProgramFiles',r'C:\Program Files'))/'dotnet'/'dotnet.exe'
+        dotnet=system_dotnet if getattr(sys,'frozen',False) else Path(shutil.which('dotnet') or system_dotnet)
         binary=ENGINE/'runtime/recipegraph.dll' if getattr(sys,'frozen',False) else ENGINE/'bin/Release/net10.0/recipegraph.dll'
         if not dotnet.is_file() or not binary.is_file(): self.log.close(); raise StoreError('Recipe engine needs installed .NET 10 runtime and packaged worker',503)
         env={**os.environ,'PLAYER_RECIPE_DATA_ROOT':str(profile)}

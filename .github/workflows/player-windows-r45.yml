@@ -23,6 +23,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-quality: ga
+      - name: Build recipe worker for strict source QA
+        run: dotnet build PROGRAMA_V1/recipe_engine/recipegraph.csproj -c Release --nologo
       - name: Test desktop/data path source
         run: python PROGRAMA_V1/tests/desktop_r45_test.py
       - name: Install Inno Setup if needed
