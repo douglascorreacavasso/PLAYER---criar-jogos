@@ -71,7 +71,8 @@
     "player_mare",
     "player_ramal",
     "player_margens",
-    "player_sal"
+    "player_sal",
+    "player_orla"
   ],
   "nodes": [
     {
@@ -1328,6 +1329,24 @@
         "sources": 39,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_orla",
+      "type": "experiment",
+      "label": "Orla de Âmbar · Relevo e Reação em grupo",
+      "status": "partial",
+      "detail": "Calibrar a intensidade do relevo na câmera próxima. Usar camadas para ocultar armas e cenário no retrato. Alternar a câmera no impacto. Testar vitória e derrota até o nono turno. Restam 140 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "actors": 2,
+        "transitions": 159950,
+        "parity_cases": 1200,
+        "indexed": 149,
+        "sources": 59,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2309,6 +2328,11 @@
     {
       "source": "player_margens",
       "target": "player_sal",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_sal",
+      "target": "player_orla",
       "relation": "playtest"
     }
   ]

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orla de Âmbar · PLAYER</title><link rel="stylesheet" href="engines/palco.css">
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#203c44,#091319 85%);color:#f6ecd4;margin:auto;width:min(1040px,97%);font:16px/1.4 'Segoe UI',sans-serif;min-height:100vh}
+header,footer,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}
+h1{font:normal 31px Georgia;letter-spacing:2px;color:#ffda99;flex:1;margin:0}
+button,a,select{font:600 15px 'Segoe UI';padding:9px 14px;min-height:44px;border:1px solid #52666e;background:#1c3039;color:#e3efe9;text-decoration:none;border-radius:10px;cursor:pointer}
+button:hover,a:hover,:focus-visible{border-color:#ffd395;background:#35434a}
+main{background:#13232b;border:1px solid #38515a;overflow:hidden;border-radius:17px}
+#stage{height:clamp(270px,52vh,490px);position:relative}
+canvas{width:100%;height:100%;display:block}
+#portrait{position:absolute;left:2%;top:5%;width:20%;aspect-ratio: .85;border:1px solid #d4b279;border-radius:9px;pointer-events:none;box-shadow:0 0 0 4px #172431}
+#portrait span{position:absolute;bottom:0;width:100%;text-align:center;color:#ffdb9a;background:#12202bce;font:bold 13px/24px Georgia;letter-spacing:2px}
+section{padding:0 18px 8px}.row>div{flex:1;font-size:14px;font-weight:bold}meter,progress{display:block;width:100%;height:11px;accent-color:#70cebd;margin-top:4px}
+#foe{accent-color:#e78869}#energy{accent-color:#e6bf74}
+#warning{position:absolute;right:3%;top:6%;font:bold 14px monospace;background:#091319c9;padding:10px 16px;border-radius:9px;color:#c0e7de}
+#warning.danger{background:#84471e;color:white}
+nav button{flex:1;min-height:54px;color:#ffe2ae;border-color:#987d50}
+nav button:first-child{background:#eabc78;color:#1c2229}nav button:active{transform:scale(.98)}
+#msg{margin:12px 0;color:#fff0d8}footer span{flex:1;color:#a8d4ca}
+.pl-large section,.pl-large button{font-size:19px}
+@media(max-width:650px){h1{font-size:21px}header{gap:5px}html[data-palco] body header select{order:5;flex:0 0 100%!important;width:100%}button,a,select{font-size:14px;padding:7px}#stage{height:282px}#portrait{width:26%;top:3%;left:3%}#warning{font-size:12px}section{padding:0 9px}nav{gap:5px}nav button{padding:5px}.row>div{font-size:12px}}
+@media(max-height:500px) and (min-width:660px){main{display:grid;grid-template-columns:58% 42%}#stage{height:245px}#portrait{width:22%}section{padding:0 8px}nav button{padding:5px;font-size:14px}header,footer{margin:4px 0}#msg{font-size:14px}}
+@media(max-width:360px){#stage{height:245px}header,footer{margin:4px 0}footer span{font-size:13px}}#who{color:#eaca91;font:600 14px 'Segoe UI'}nav button:disabled{opacity:.6;cursor:default}
+#stage{height:clamp(294px,48vh,480px)}#warning{max-width:63%;line-height:1.45}
+@media(max-width:650px),(max-height:500px){nav{display:grid;grid-template-columns:1fr 1fr}#stage{height:288px}nav button{min-height:44px}#warning{font-size:12px;padding:7px}}
+@media(max-width:360px){#stage{height:238px}footer span{flex-basis:100%}}
+@media(max-height:500px) and (min-width:660px){#stage{height:265px}footer{margin:3px 0}}
+@media(max-width:360px){#stage{height:225px}#msg{font-size:14px;margin:6px 0}footer span{flex-basis:auto}nav button{font-size:13px}}
+</style>
+<header><a href="atlas_r7.html">‹ Acervo</a><h1>Orla de Âmbar</h1><select aria-label="Missão"></select></header>
+<main><div id="stage"><canvas aria-label="Arena tridimensional"></canvas><div id="portrait"><span>NARA</span></div><div id="warning"></div></div>
+<section><div class="row"><div>Nara <b></b><progress max="100"></progress></div><div>Ivo <b></b><progress id="energy" max="100"></progress></div><div>Arraia <b></b><progress id="foe"></progress></div></div>
+<p id="msg" aria-live="polite">Preparando a arena…</p><strong id="who"></strong><nav></nav></section></main>
+<footer><span id="bag"></span><button id="switch">Ver rival</button><button id="reset">Reiniciar</button></footer>
+<script src="vendor/three.min.js"></script><script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<script src="data/memoria_orla.js"></script><script src="engines/ramal.js"></script><script src="engines/cais.js"></script><script src="engines/margens.js"></script>
+<script src="engines/player_rig.js"></script><script src="engines/sal.js"></script><script src="engines/orla.js"></script><script src="engines/amber.js"></script><script src="engines/amber_face.js"></script><script src="engines/amber_stage.js"></script><script src="orla.js?v=1"></script></html>

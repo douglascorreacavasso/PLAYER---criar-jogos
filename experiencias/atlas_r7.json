@@ -771,7 +771,11 @@
   "WEB-009": {
     "titulo": "Final Fantasy",
     "genero": "JRPG",
-    "prototipos": [],
+    "prototipos": [
+      "Orla de Âmbar · As salinas",
+      "Orla de Âmbar · O viveiro",
+      "Orla de Âmbar · O eclipse"
+    ],
     "aprovados": []
   },
   "WEB-010": {

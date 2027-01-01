@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 251 entradas de protótipo em 84 fichas, incluindo os 27 modos de Nove Casas. As outras 141 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 254 entradas de protótipo em 85 fichas, incluindo os 27 modos de Nove Casas. As outras 140 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -288,3 +288,13 @@ Três missões de duelo em tempo real no mesmo cenário. Use 1 para corte, 2 par
 A pesquisa indexou 146 registros incluindo o estudo atual. O jogo aplica proporções e rugosidade de Ilha, transição de Cais, piscadas de Ramal e atuação de Duas Margens. A pele é deformada por vértices e os acessórios e olhos são malhas separadas. Os dois personagens compartilham a estrutura facial estilizada. Os ajustes são procedurais.
 
 Execute `node PROGRAMA_V1/tests/lunar.test.js`, `node PROGRAMA_V1/tests/sal_paridade.mjs` e `python PROGRAMA_V1/tests/sal_browser.py`. Para a paridade configure MOTRIZ_SRC com o caminho do MOTRIZ. O teste visual usa Playwright e Edge.
+
+## Orla de Âmbar · WEB-009
+
+[Jogar](PROGRAMA_V1/web/orla.html) · [Vídeo](evidencias/orla/turnos.mp4) · [Pesquisa](experiencias/estudo_orla.json)
+
+Nara e Ivo enfrentam a arraia de vidro por turnos em três missões na mesma arena. Use 1 para cortar, 2 para lançar magia, 3 para proteger ambos e 4 para curar e reviver. A magia que corresponde à fraqueza interrompe o ataque. Cada vitória deixa uma medalha no navegador. Requer WebGL.
+
+O estudo anterior à implementação indexou 149 registros incluindo a pesquisa atual. O jogo usa o corpo articulado do PLAYER, proporções de Ilha, transições de Cais, piscadas de Ramal, atuação de Duas Margens e a máscara e o duelo de Sal da Lua. Os materiais, expressões e mechas são procedurais. A câmera de rosto usa uma camada separada.
+
+Execute `node PROGRAMA_V1/tests/amber.test.js` para explorar estados distintos até o nono turno. A contagem de transições inclui apenas ações válidas. Para paridade execute `node PROGRAMA_V1/tests/orla_paridade.mjs` com MOTRIZ_SRC apontando para o MOTRIZ. Com Playwright e Edge execute `python PROGRAMA_V1/tests/orla_browser.py` para repetir as rotas vencedoras.

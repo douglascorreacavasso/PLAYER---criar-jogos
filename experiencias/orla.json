@@ -1,0 +1,48 @@
+[
+  {
+    "title": "As salinas",
+    "checks": 51308,
+    "wins": 5972,
+    "losses": 236,
+    "route": [
+      1,
+      2,
+      1,
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "title": "O viveiro",
+    "checks": 51974,
+    "wins": 136,
+    "losses": 726,
+    "route": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      2
+    ]
+  },
+  {
+    "title": "O eclipse",
+    "checks": 56668,
+    "wins": 2050,
+    "losses": 4178,
+    "route": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      2
+    ]
+  }
+]
