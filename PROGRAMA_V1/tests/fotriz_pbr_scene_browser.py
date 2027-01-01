@@ -6,7 +6,9 @@ out=P.parent/"fotriz-scene-evidence";out.mkdir(exist_ok=True)
 manifest=json.loads((P/"web"/"data"/"fotriz-pbr-sources.json").read_text(encoding="utf8"))
 runtime=P/"web"/"studio-runtime"
 pins=json.loads((runtime/"socket-advisor-pins.json").read_text(encoding="utf8"))
-assert hashlib.sha256((runtime/"project.js").read_bytes()).hexdigest()==pins["socketR1Project"]
+assert hashlib.sha256((runtime/"project_socket.js").read_bytes()).hexdigest()==pins["socketR1Project"]
+assert hashlib.sha256((runtime/"project.js").read_bytes()).hexdigest()==pins["baseProject"]["sha256"]
+assert hashlib.sha256((runtime/"renderer.js").read_bytes()).hexdigest()==pins["baseRenderer"]["sha256"]
 assert hashlib.sha256((runtime/"frame_advisor.js").read_bytes()).hexdigest()==pins["frameAdvisor"]
 wrapper=(runtime/"view_policy_browser.js").read_bytes()
 prefix=b"(function(root){const module={exports:{}};\\n".replace(b"\\n",b"\n")

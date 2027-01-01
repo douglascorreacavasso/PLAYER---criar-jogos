@@ -3,7 +3,7 @@ on:
   push:
     branches: ['candidate/player-fotriz-point-shadow-advisor']
   pull_request:
-    paths: ['PROGRAMA_V1/web/studio-runtime/renderer.js','PROGRAMA_V1/web/studio-runtime/project.js','PROGRAMA_V1/tests/fotriz_pbr_scene_browser.py','.github/workflows/player-point-shadow-advisor.yml']
+    paths: ['PROGRAMA_V1/web/studio-runtime/renderer_socket.js','PROGRAMA_V1/web/studio-runtime/project_socket.js','PROGRAMA_V1/tests/fotriz_pbr_scene_browser.py','.github/workflows/player-point-shadow-advisor.yml']
 permissions:
   contents: read
 jobs:
@@ -27,8 +27,8 @@ jobs:
           node-version: '22'
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: node --check PROGRAMA_V1/web/studio-runtime/renderer.js
-      - run: node --check PROGRAMA_V1/web/studio-runtime/project.js
+      - run: node --check PROGRAMA_V1/web/studio-runtime/renderer_socket.js
+      - run: node --check PROGRAMA_V1/web/studio-runtime/project_socket.js
       - run: node --check PROGRAMA_V1/web/studio-runtime/frame_advisor.js
       - run: node --check PROGRAMA_V1/web/studio-runtime/view_policy_browser.js
       - run: python -B PROGRAMA_V1/tests/fotriz_pbr_scene_browser.py
