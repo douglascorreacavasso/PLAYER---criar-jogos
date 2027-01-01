@@ -1,0 +1,29 @@
+[
+  {
+    "title": "O fio da serra",
+    "paths": 35,
+    "endings": {
+      "Vigília": 16,
+      "Bilhete de volta": 16,
+      "Vozes na pedra": 3
+    }
+  },
+  {
+    "title": "A passageira de papel",
+    "paths": 35,
+    "endings": {
+      "Sem retrato": 16,
+      "Álbum de família": 16,
+      "A janela": 3
+    }
+  },
+  {
+    "title": "O vagão das sementes",
+    "paths": 36,
+    "endings": {
+      "Primeira chuva": 16,
+      "Concerto de domingo": 16,
+      "Duas viagens": 4
+    }
+  }
+]

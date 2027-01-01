@@ -4,6 +4,14 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## O Último Ramal · WEB-007
+
+Abra [O Último Ramal](PROGRAMA_V1/web/ramal.html). Escolha uma das três histórias, responda por toque ou com 1, 2 e 3 e consulte o diário. Voltar restaura a situação anterior. Cada história tem duas saídas diretas e uma condicionada a dois indícios e confiança de pelo menos +2. O navegador guarda as escolhas e os finais localmente. Os três retratos vetoriais são animados por código e a fala é visual, sem dublagem. Desative os efeitos no menu de ajustes para imobilizar os retratos.
+
+[Celina](evidencias/ramal/celina.png) · [Dário](evidencias/ramal/dario.png) · [Iara](evidencias/ramal/iara.png) · [Dados de percurso](experiencias/ramal.json).
+
+O [estudo](experiencias/estudo_ramal.json) precedeu a implementação. Refaça o índice com `python -B scripts/estudar_ramal.py`. O histórico de Marés orienta o mínimo de rotas testadas, Palco fornece larguras e o Cais fornece o coeficiente da transição. Em PROGRAMA_V1 execute `node tests/rail.test.js --save`, `node tests/ramal_paridade.mjs` e `python tests/ramal_browser.py`. A paridade requer MOTRIZ_SRC ou o repositório vizinho MOTRIZ-R7.
+
 ## A Casa das Marés · WEB-006
 
 Abra [A Casa das Marés](PROGRAMA_V1/web/mare.html). Investigue os pontos no cais e na oficina. Selecione um objeto na bolsa e toque no local de uso. Selecione novamente para guardar. O botão Pista oferece ajuda em três níveis. Cada caso guarda progresso local e possui dois desfechos. [Cais](evidencias/mare/cais.png) · [Oficina](evidencias/mare/pista1120.png).
@@ -140,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 242 entradas de protótipo em 81 fichas, incluindo os 27 modos de Nove Casas. As outras 144 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 245 entradas de protótipo em 82 fichas, incluindo os 27 modos de Nove Casas. As outras 143 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

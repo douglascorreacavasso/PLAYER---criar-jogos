@@ -68,7 +68,8 @@
     "player_palco",
     "player_asa",
     "player_ilha",
-    "player_mare"
+    "player_mare",
+    "player_ramal"
   ],
   "nodes": [
     {
@@ -1269,6 +1270,25 @@
         "sources": 14,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_ramal",
+      "type": "experiment",
+      "label": "O Último Ramal · Expressão e Consequência",
+      "status": "partial",
+      "detail": "Reproduzir o percurso ao retomar decisões. Usar relógios distintos para piscadas e articulação, transição gradual de humor e gesto por personagem. Dez percursos desbloquearam a terceira alternativa final. Restam 143 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "stories": 3,
+        "actors": 3,
+        "paths": 106,
+        "endings": 9,
+        "parity_cases": 720,
+        "indexed": 140,
+        "sources": 20,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2235,6 +2255,11 @@
     {
       "source": "player_ilha",
       "target": "player_mare",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_mare",
+      "target": "player_ramal",
       "relation": "playtest"
     }
   ]

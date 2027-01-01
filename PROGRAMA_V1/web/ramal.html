@@ -1,0 +1,51 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O Último Ramal · PLAYER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101e25;color:#fff3db;font:16px "Segoe UI",sans-serif;--gold:#f1c080}
+header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{box-sizing:border-box;padding:12px 4vw;border-bottom:1px solid #35434a}
+header b{font:22px Georgia;margin-right:auto}a{color:var(--gold)}
+button,select{padding:10px 14px;background:#21323c;border:1px solid #52646a;color:inherit;font:inherit;border-radius:9px}
+main{display:grid;grid-template-columns:46% 54%;max-width:1570px;margin:auto;min-height:calc(100dvh - 76px)}
+#stage{position:relative;isolation:isolate;background:linear-gradient(0deg,#09141bd9,transparent 40%),url(materials/ramal.png) center 35%/cover;overflow:hidden;min-height:520px}
+#actor{position:absolute;bottom:-1%;width:90%;height:86%;left:5%;display:flex;align-items:end}
+#actor svg{height:auto;max-height:100%;overflow:visible}
+#caption{position:absolute;bottom:0;left:0;right:0;padding:50px 7% 24px;background:linear-gradient(transparent,#0b1922f7);pointer-events:none}
+#name{font:32px Georgia;margin:4px 0}
+small{color:var(--gold);font-size:.8em;font-weight:700;letter-spacing:.13em}
+#panel{padding:clamp(20px,4vw,68px);align-self:center}
+#rel{font-size:.9em;color:#a9dfd6}
+h1{font:clamp(32px,3.4vw,54px)/1.08 Georgia;margin:18px 0}
+#speech{font:clamp(19px,1.6vw,25px)/1.5 Georgia;color:#f4e8d5;margin:20px 0}
+#answers{display:grid;gap:10px}
+#answers button{display:flex;align-items:center;text-align:left;gap:14px;padding:15px;background:#1e3540;border:1px solid #506570}
+#answers button:hover{background:#284451;border-color:var(--gold)}
+#answers span{color:var(--gold);font:bold 19px Georgia}
+#trace{font-size:.94em;color:#bdd1d6;line-height:1.45;margin:16px 0}
+footer{padding-top:14px;border-top:1px solid #384951}
+dialog{background:#13232d;border:1px solid #506570;color:#fff3db;border-radius:14px;padding:20px;width:min(510px,92vw);max-height:80dvh;line-height:1.5}
+dialog::backdrop{background:#08161dce}
+dialog p{border-bottom:1px solid #435964;padding-bottom:14px;white-space:pre-line}
+@media(max-width:920px){body{font-size:14px}header b{font-size:18px}#panel{padding:16px}footer button{padding:8px}}
+@media(max-width:690px) and (orientation:portrait){
+ main{display:block}header{padding:6px 12px}header select{order:4;flex-basis:100%!important}#stage{height:34dvh;min-height:210px;background-position:center 21%}
+ #actor{left:29%;width:72%;height:99%}#caption{padding:48px 14px 12px}#name{font-size:24px}
+ h1{margin:9px 0;font-size:28px}#speech{margin:12px 0;font-size:18px}#answers button{padding:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ header{padding:4px 12px}#stage{min-height:0;height:calc(100dvh - 60px);position:sticky;top:0}
+ #caption{padding:20px 10px 5px}#name{font-size:22px}#panel{padding:12px}#speech{font-size:17px;margin:8px 0}h1{font-size:24px;margin:6px 0}
+ #answers button{padding:7px}#trace{margin:6px 0}
+}
+@media(max-width:365px){header b{font-size:16px}#panel{padding:12px}#caption{padding-left:8px}#name{font-size:21px}}
+</style>
+<header><a href="atlas_r7.html">← Acervo</a><b>O Último Ramal</b><select aria-label="História"></select></header>
+<main><section id="stage"><div id="actor"></div><div id="caption"><small id="role"></small><div id="name"></div></div></section>
+<section id="panel"><div class="line"><small id="scene"></small><span id="rel"></span></div>
+<h1></h1><div id="speech" aria-live="polite"></div>
+<div id="answers"></div><div id="trace"></div>
+<footer><button id="undo">Voltar</button><button id="diary">Diário</button><button id="reset">Recomeçar</button><a id="campaign">Campanha ↗</a></footer></section></main>
+<dialog id="book"><h2></h2><div id="entries"></div><nav><button id="ok">Reiniciar história</button><button id="close">Fechar</button></nav></dialog>
+<link rel="stylesheet" href="engines/palco.css"><script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<script src="data/memoria_ramal.js"></script><script src="engines/cais.js"></script><script src="engines/ramal.js"></script><script src="engines/rail.js"></script><script src="engines/portrait.js"></script><script src="ramal.js"></script></html>

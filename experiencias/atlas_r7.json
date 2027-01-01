@@ -741,7 +741,11 @@
   "WEB-007": {
     "titulo": "Disco Elysium",
     "genero": "História interativa",
-    "prototipos": [],
+    "prototipos": [
+      "O Último Ramal · O fio da serra",
+      "O Último Ramal · A passageira de papel",
+      "O Último Ramal · O vagão das sementes"
+    ],
     "aprovados": []
   },
   "WEB-053": {
