@@ -14,9 +14,10 @@
     "artesaoCandidates": 1,
     "totalUniqueCoveredCandidate": 50,
     "effectiveAtlasCards": 119,
-    "faithfulCoreTripletsVerified": 1,
+    "faithfulCoreTripletsVerified": 3,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 2
+    "partialCoreTripletsWithTwoInspired": 2,
+    "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
     {
@@ -1385,9 +1386,30 @@
       "current_main": false,
       "variants": [],
       "candidate": {
+        "lot": "PR43",
+        "name": "Observatório dos Sinais",
+        "status": "native_ci_pass"
+      },
+      "legacyCandidate": {
         "lot": "PR28",
         "name": "Faróis de Sinal",
         "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Observatório dos Sinais",
+          "status": "core_mechanics_verified",
+          "ci": 53174282009
+        },
+        "inspiredA": {
+          "name": "Faróis de Sinal",
+          "ci": 53170094321
+        },
+        "inspiredB": {
+          "name": "Eco das Constelações",
+          "ci": 53174282009
+        },
+        "commercialParity": "not_certified"
       }
     },
     {
@@ -1429,9 +1451,30 @@
       "current_main": false,
       "variants": [],
       "candidate": {
+        "lot": "PR44",
+        "name": "Círculo de Influências",
+        "status": "native_ci_pass"
+      },
+      "legacyCandidate": {
         "lot": "PR29",
         "name": "Conselho das Máscaras",
         "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Círculo de Influências",
+          "status": "core_mechanics_verified",
+          "ci": 53174742861
+        },
+        "inspiredA": {
+          "name": "Conselho das Máscaras",
+          "ci": 53170454492
+        },
+        "inspiredB": {
+          "name": "Mercado de Rumores",
+          "ci": 53174742861
+        },
+        "commercialParity": "not_certified"
       }
     },
     {
@@ -1442,9 +1485,30 @@
       "current_main": false,
       "variants": [],
       "candidate": {
+        "lot": "PR46",
+        "name": "Mensagens de Âmbar",
+        "status": "native_ci_pass"
+      },
+      "legacyCandidate": {
         "lot": "PR32",
         "name": "Correio das Ilhas",
         "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Mensagens de Âmbar",
+          "status": "core_mechanics_verified_with_declared_gap",
+          "ci": 53175488483
+        },
+        "inspiredA": {
+          "name": "Correio das Ilhas",
+          "ci": 53170879386
+        },
+        "inspiredB": {
+          "name": "Mosaico de Selos",
+          "ci": 53175488483
+        },
+        "commercialParity": "not_certified"
       }
     },
     {

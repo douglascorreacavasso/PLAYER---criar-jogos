@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright,expect
 import json
 root=Path(__file__).resolve().parents[1];ledger=json.loads((root/'experiencias/catalogo_jogos_cobertura_20270101.json').read_text());matrix=json.loads((root/'experiencias/catalogo_fidelidade_tripletes_20270101.json').read_text())
 assert ledger['counts']['effectiveAtlasCards']==119 and ledger['counts']['totalUniqueCoveredCandidate']==50 and ledger['counts']['unimplemented']==106
-assert len(matrix['references'])==156 and matrix['summary']['faithfulCoreTripletsVerified']==1 and matrix['summary']['faithfulCommercialParityVerified']==0 and matrix['summary']['partialCoreTripletsWithTwoInspired']==2
+assert len(matrix['references'])==156 and matrix['summary']['faithfulCoreTripletsVerified']==3 and matrix['summary']['coreTripletsWithDeclaredGap']==1 and matrix['summary']['faithfulCommercialParityVerified']==0 and matrix['summary']['partialCoreTripletsWithTwoInspired']==2
 r=next(x for x in matrix['references'] if 'NEW-021' in x['ids']);assert r['faithful']['status']=='core_mechanics_verified' and r['inspiredA']['status']=='native_ci_pass' and r['inspiredB']['status']=='native_ci_pass'
 for id in ['GAP-006','WEB-018']:
  r=next(x for x in matrix['references'] if id in x['ids']);assert r['faithful']['status']=='partial_core_expanded' and r['historical']['status']=='partial_core_prototype' and r['inspiredA']['status']=='native_ci_pass' and r['inspiredB']['status']=='native_ci_pass'
@@ -29,4 +29,4 @@ try:
     link.click();expect(p.locator('#title')).to_have_text(name)
   assert not errors,errors;b.close()
 finally:s.shutdown();s.server_close()
-print('119 cards, 50 covered,106 pending. One core mechanical triplet, two partial, explicit routes, no automatic approvals.')
+print('119 cards, 50 covered,106 pending. Three core mechanical triplets and one with declared gap, two partial, explicit routes, no automatic approvals.')
