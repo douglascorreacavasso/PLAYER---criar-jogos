@@ -1,0 +1,22 @@
+name: Atlas Lote R6
+on:
+  push:
+    branches: [candidate/player-atlas-lote-r6]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_lote_r6.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_lote_r6_browser.py
