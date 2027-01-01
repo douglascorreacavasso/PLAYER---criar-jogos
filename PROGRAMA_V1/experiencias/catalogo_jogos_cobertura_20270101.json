@@ -7,13 +7,13 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 19,
+    "candidateUniqueProven": 23,
     "pendingR7": 0,
-    "unimplemented": 116,
+    "unimplemented": 112,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 40,
-    "effectiveAtlasCards": 109
+    "totalUniqueCoveredCandidate": 44,
+    "effectiveAtlasCards": 113
   },
   "atlas": [
     {
@@ -218,7 +218,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR32",
+        "name": "Circuito das Três Praças",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Battle for Wesnoth",
@@ -1023,7 +1027,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR32",
+        "name": "Estação de Vidro",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Baldur's Gate 3",
@@ -1340,7 +1348,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR32",
+        "name": "Correio das Ilhas",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Exploding Kittens",
@@ -1358,7 +1370,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR32",
+        "name": "Conselho da Aurora",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Duelyst II",
