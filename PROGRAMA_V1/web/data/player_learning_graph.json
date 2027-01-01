@@ -75,7 +75,8 @@
     "player_orla",
     "player_vigilia",
     "player_vale",
-    "player_estuario"
+    "player_estuario",
+    "player_revisao"
   ],
   "nodes": [
     {
@@ -1403,6 +1404,22 @@
         "poses": 720,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_revisao",
+      "type": "experiment",
+      "label": "Vale e Estuário · Fala e exploração 3D",
+      "status": "partial",
+      "detail": "Deformar lábios e mandíbula juntos. Manter um tema por jogo, setas legíveis e comandos dimensionados para toque. Antes de gerar cenários, testar rotas de ambos os lados e abrir inspeção 3D sobre o mapa. Fala guiada por texto, sem áudio.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 6,
+        "actors": 2,
+        "parity_cases": 2400,
+        "poses": 720,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2404,6 +2421,11 @@
     {
       "source": "player_vale",
       "target": "player_estuario",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_estuario",
+      "target": "player_revisao",
       "relation": "playtest"
     }
   ]

@@ -11,7 +11,12 @@ const results=modes.map(([title],m)=>{
    const rank=x=>Math.abs(Math.min(...s.e.filter(e=>e.hp).map(e=>dist(x,e.p)))-(i?1:2));
    options.sort((a,b)=>rank(a)-rank(b));
    const to=options[j<30?0:Math.floor((seed=seed*16807%2147483647)/2147483647*options.length)];
-   assert(move(s,to));checks++;path.push(to);
+   assert(move(s,to));
+   for(const {route,hit,id} of s.events){
+    assert(route.length<=(id<2?3:2));
+    route.forEach((x,j)=>{assert(!modes[m][2].includes(x));if(j)assert.equal(dist(x,route[j-1]),1)});
+    if(hit!==undefined)assert(require('../web/engines/valley').inRange(s,route.at(-1),hit,id<2?(id?1:2):s.e[id-2].range));
+   }checks++;path.push(to);
    const occupied=[...s.h,...s.e].filter(x=>x.hp).map(x=>x.p);
    assert.equal(occupied.length,new Set(occupied).size);assert(path.length<=24);
   }

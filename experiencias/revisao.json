@@ -1,0 +1,24 @@
+{
+  "jogos": [
+    "WEB-051",
+    "WEB-011"
+  ],
+  "estudo": {
+    "referencia": "https://www.pexels.com/photo/415829/",
+    "procedimento": "scripts/labios.py, região de alta cromaticidade vermelha dentro do retângulo facial, uma detecção em cinco tentativas. Medida aproximada, não identifica a pessoa nem separa os vermelhos da pele com precisão.",
+    "larguraPx": 88,
+    "alturaPx": 35,
+    "proporcao": 0.398,
+    "anatomia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799052/",
+    "aplicacao": "Mira usa 49 mm de largura em repouso e cerca de 18 mm de altura central, com arco superior de dois picos. A amplitude depende do texto, sem áudio."
+  },
+  "aprendizado": [
+    "Projetar lábios e mandíbula em conjunto. Conferir posição da gola em movimento. Não acumular deformações.",
+    "Manter uma família tipográfica por jogo, inclusive nos seletores e ações. Testar toque, foco e áreas pequenas.",
+    "Separar visão geral e inspeção 3D. Traçar rotas e confirmar alcance sobre os mesmos obstáculos usados na cena. Manter legíveis as travessias e os personagens."
+  ],
+  "paridade": 2400,
+  "invalidos": 2400,
+  "partidas": 2100,
+  "aprovacaoVisualUsuario": false
+}

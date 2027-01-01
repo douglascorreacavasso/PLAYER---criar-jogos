@@ -1,0 +1,16 @@
+[
+  {
+    "id": 0,
+    "poses": 360,
+    "chinToFrontMm": 63.4,
+    "radialMarginMm": 10.2,
+    "drift": false
+  },
+  {
+    "id": 1,
+    "poses": 360,
+    "chinToFrontMm": 62.2,
+    "radialMarginMm": 10.3,
+    "drift": false
+  }
+]

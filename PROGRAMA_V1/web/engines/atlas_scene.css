@@ -1,0 +1,54 @@
+[hidden]{display:none!important}
+body{--edge:#bca276;--panel:#233f39;--accent:#f6d291;--tint:#cce3c2;font:17px/1.28 Georgia,serif;width:min(1140px,96%);background:radial-gradient(ellipse at 33% 10%,#324943,#0c191b 75%)}
+body.estuario{--panel:#203d51;--edge:#87b8bd;--accent:#ffdb9f;--tint:#b8e7ec;background:radial-gradient(ellipse at 42% 20%,#274756,#091826 80%)}
+body *{font-family:Georgia,serif!important}
+h1,#bio strong{color:var(--accent)}
+h1{font-size:clamp(23px,3vw,34px);white-space:nowrap}
+a,button,select{font-size:19px;line-height:1.12;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#ffedcc;border:1px solid var(--edge);border-radius:8px;min-height:48px;background:linear-gradient(#ffffff0d,#0002),var(--panel);box-shadow:inset 0 0 0 3px #101d2266;padding:9px 15px}
+select{appearance:none;padding-right:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 8L12 16L20 8' fill='none' stroke='%23ffedcc' stroke-width='3'/%3E%3C/svg%3E") right 12px center/25px no-repeat,var(--panel)}
+option{background:var(--panel)}
+button:not(:disabled):hover,a:hover,select:hover{filter:brightness(1.17)}
+button:disabled{opacity:.68}
+a svg,footer svg,#back svg{width:26px;height:26px;flex:none}
+nav,#stock,#msg,#info,#goal,footer span{font-size:17px}
+small,#round,#info{font-size:16px;letter-spacing:.3px;color:var(--tint)}
+#msg{margin:8px 0;min-height:1.4em}
+nav{margin:5px 0 9px}
+section{min-width:0;padding:12px 16px}
+main{grid-template-columns:36% 64%;border-color:var(--edge)}
+aside{background:radial-gradient(ellipse at 55% 32%,#b7af8c,var(--panel) 64%,#0d191e)}
+#field{position:relative;isolation:isolate;border-radius:10px;overflow:hidden}
+#world{inset:0;pointer-events:none}
+#back,#go,.estuario #world,.detail #map{visibility:hidden}
+.detail #back,.detail #go,.estuario .detail #world{visibility:visible}
+#back,#go{position:absolute;z-index:3;bottom:9px;left:9px}
+#go{right:9px;left:auto}
+#action,#go,#stay{background:linear-gradient(#ffe5b7,#e3b575);color:#24221e;border:1px solid #ffe9bd;box-shadow:inset 0 0 0 3px #88552833}
+#action{font-size:clamp(19px,2.12vw,26px);min-height:58px;line-height:1.17}
+.vale #map{position:relative;background:none;aspect-ratio:1.44;width:100%;max-width:none;gap:0;border:0}
+.vale #map button{aspect-ratio:auto;background:none;box-shadow:none;filter:none;border:0;overflow:visible;cursor:zoom-in;opacity:1}
+.vale #map .legal:after{display:none}
+.vale #map .legal{border:2px dashed #faffd599;background:#dafdc01a;cursor:pointer}
+.vale #map .focus,.vale #map button:hover,.vale #map button:focus-visible{border:3px solid #ffe3a4;background:#ffdf9226}
+.vale #map em{font: bold 16px Georgia;bottom:2px;right:4px}
+#map .legal.hex{background-image:linear-gradient(130deg,#fff3,transparent)}
+#map .hex svg{filter:drop-shadow(0 3px 2px #17261666)}
+.estuario #map{margin:6px auto}
+footer span{flex:1}
+#goal{max-width:none}
+body.large section :is(#msg,#stock,#info,#round,#team),body.large footer span{font-size:21px}
+@media(max-width:950px){footer span{flex-basis:100%}a,button,select{font-size:17px;padding:8px}select{padding-right:41px}}
+@media(max-width:720px){
+main{display:block}header,footer{justify-content:center}header h1{flex-basis:100%;order:-1;text-align:center}
+aside{height:215px}section{padding:5px}nav,#info,#team,#stock,#msg,#goal,#round,footer span{font-size:15px}
+#bio{padding:22px 8px 4px}#bio small{font-size:12px}
+#action{font-size:20px}#go,#back{font-size:16px;padding:5px}
+#field.detail #world{height:100%}#map em{font-size:13px!important}
+footer button{flex:auto}
+#larger{min-width:44px}
+header{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+header h1{grid-column:1/-1}
+header select{width:100%;padding-left:4px;padding-right:25px;background-position:right 4px center}
+header a{padding:4px}a,button,select{padding:6px;gap:4px;font-size:16px}select{padding-right:35px}
+}
+@media(max-height:500px) and (min-width:721px){.vale #field{width:min(100%,385px);margin:auto}aside{max-height:380px}}

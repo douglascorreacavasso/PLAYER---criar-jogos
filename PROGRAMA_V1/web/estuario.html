@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cartas do Estuário · PLAYER</title>
-<link rel="stylesheet" href="engines/palco.css">
+
 <style>
 *{box-sizing:border-box}body{background:radial-gradient(ellipse at 40% 20%,#30413d,#0c1519 76%);margin:auto;width:min(1040px,96%);color:#fff2d3;font:16px/1.42 "Segoe UI",sans-serif;min-height:100vh}
 header,footer,nav{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
@@ -27,10 +27,11 @@ section{padding:10px 21px 17px}nav{justify-content:space-between}
 @media(max-width:720px){main{display:block}aside{height:220px}#bio{padding:8px}section{padding:8px}header,footer,nav{margin:5px 0;gap:4px}h1{font-size:20px}a,select,button{padding:6px;font-size:14px}html[data-palco] body header select{order:5;flex:0 0 100%!important}#bio strong{font-size:22px}#goal{flex-basis:100%}#stock,#msg,#info,#team,#round{font-size:13px}}
 @media(max-height:500px) and (min-width:721px){#map{max-width:300px}header,footer,nav{margin:4px 0}section{padding:5px 10px}#goal{font-size:12px}#stock,#info,#msg{font-size:13px}}
 </style>
-<header><a href="atlas_r7.html">‹ Acervo</a><h1>Cartas do Estuário</h1><select aria-label="Missão"></select></header>
+<link rel="stylesheet" href="engines/atlas_scene.css"><body class="estuario">
+<header><a href="atlas_r7.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L3 12L11 20M3 12H22"/></svg>Acervo</a><h1>Cartas do Estuário</h1><select aria-label="Missão"></select><button id="larger" aria-pressed="false" aria-label="Texto maior">A+</button></header>
 <main><aside><canvas aria-label="Retrato animado em três dimensões"></canvas><div id="bio"><strong></strong><small></small></div></aside>
-<section><nav><b id="round"></b><span id="team"></span></nav><div id="stock"></div><div id="map" aria-label="Mapa do estuário"></div><div id="info"></div><button id="action"></button><p id="msg" aria-live="polite"></p></section></main>
-<footer><span id="goal"></span><button id="switch">Conselheiro</button><button id="undo">Voltar</button><button id="reset">Reiniciar</button></footer>
-<script src="vendor/three.min.js"></script><script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<section><nav><b id="round"></b><span id="team"></span></nav><div id="stock"></div><div id="field"><canvas id="world" aria-label="Terreno tridimensional"></canvas><div id="map" aria-label="Mapa do estuário"></div><button id="back"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L3 12L11 20M3 12H22"/></svg>Mapa</button></div><div id="info"></div><button id="action"></button><p id="msg" aria-live="polite"></p></section></main>
+<footer><span id="goal"></span><button id="switch">Conselheiro</button><button id="undo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L2 11L9 18M3 11H15Q21 11 21 18V20"/></svg>Desfazer</button><button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3V10H11M4 10A8.4 8.4 0 1 1 5 17"/></svg>Reiniciar</button></footer>
+<script src="vendor/three.min.js"></script><script src="engines/player_rig.js"></script><script src="engines/revisao.js"></script><script src="engines/viseme.js"></script><script src="engines/terrain.js"></script>
 <script src="data/memoria_vale.js"></script><script src="data/memoria_estuario.js"></script><script src="engines/estuario.js"></script><script src="data/vale_mesh.js?v=2"></script><script src="data/vale_cloth.js"></script>
-<script src="engines/ramal.js"></script><script src="engines/orla.js"></script><script src="engines/vale.js"></script><script src="engines/delta.js"></script><script src="engines/vale_portrait.js?v=2"></script><script src="estuario.js?v=1"></script></html>
+<script src="engines/ramal.js"></script><script src="engines/orla.js"></script><script src="engines/vale.js"></script><script src="engines/delta.js"></script><script src="engines/vale_portrait.js?v=3"></script><script src="estuario.js?v=2"></script></html>

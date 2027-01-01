@@ -32,7 +32,7 @@ const Delta=(()=>{
  }
  function act(s,i){
   if(!legal(s,i))return false;
-  s.msg=label(s,i);
+  s.msg=!s.seen[i]?'A expedição revelou novos caminhos.':s.owner[i]===1?'Provisões embarcadas.':s.owner[i]===2?'O porto voltou à nossa bandeira.':'Novo porto fundado.';
   if(!s.seen[i]){
    s.seen[i]=true;for(const j of near(i))s.seen[j]=true;s.coins++;
   }else if(s.owner[i]===1){

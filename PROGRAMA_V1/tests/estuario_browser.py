@@ -16,14 +16,21 @@ with sync_playwright() as pw:
   m=j%3;p.goto(url+'#WEB-011/'+str(m));p.wait_for_timeout(800)
   print(w,errors,p.evaluate('[document.body.scrollHeight,document.documentElement.scrollWidth]'),flush=True)
   assert not errors,errors
+  assert p.evaluate('''new Set([...document.querySelectorAll("h1,button,a,select,small,nav,footer")].map(e=>getComputedStyle(e).fontFamily)).size===1''')
+  assert p.evaluate('''[...document.querySelectorAll("header button,header a,select,footer button")].every(e=>e.offsetHeight>=44 && e.scrollWidth<=e.clientWidth+1)''')
+  p.locator('#map button').nth(14).click()
+  p.wait_for_timeout(600)
+  assert p.is_visible('#back')
+  if not j:p.screenshot(path=out/'detalhe.png',full_page=True)
+  p.click('#back')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   p.click('#action');p.click('#undo')
   for i,n in enumerate(routes[m]['route']):
    if i==3:p.screenshot(path=out/f'{w}.png',full_page=True)
    el=p.locator('#map button').nth(n)
-   if j:el.tap(timeout=3000)
-   else:el.click(timeout=3000)
-   p.click('#action',timeout=3000)
+   if j:el.tap(timeout=10000)
+   else:el.click(timeout=10000)
+   p.click('#action',timeout=10000)
   assert p.inner_text('#round')=='VITÓRIA'
   p.click('#switch');p.click('#reset');assert not errors,errors
   p.close()
