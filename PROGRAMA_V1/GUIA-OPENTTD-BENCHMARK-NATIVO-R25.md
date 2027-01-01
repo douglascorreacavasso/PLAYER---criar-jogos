@@ -1,0 +1,8 @@
+# WEB-048: avaliação comparativa original OpenTTD 16.0 / PLAYER R24
+Dados agregados da execução real independente, sem reexecutar o original neste adapter e sem ler traço bruto. Fonte laboratório separada, NoAI, áudio nulo. Pin de binário/script, digest trace informado e digest do JSON agregado. A prova de origem precisa ser preservada pelo coletor.
+- 40321 calibração: 19 tiles, capacidade31, dois pedidos, primeira entrega amostra3, renda209; 40 amostras/370 ticks cada.
+- 57311 reservado: 20 tiles, primeira entrega amostra9; modelo simples prevê4, erro5, portanto não passa.
+- 81273 reservado: 21 tiles, carregou31, zero entrega e zero renda no horizonte. Modelo simples prevê entrega4, portanto falha. Não converter presença de passageiros em entrega.
+Contabilidade de recibos (soma de custos, não previsão): 93802/93918/93933 após construção. Valores caixa final 90647/88576/87824 não provam lucro. Máximos trimestrais não somados. Transferência não observada no original; não homologada.
+Baseline roda partida PLAYER R24 real `pomar`, mas carga fruta e trem/estrada em unidade abstrata, capacidade2/4, versus ônibus de passageiros real31. Dias de jogo não são ticks de OpenTTD. Não afirmar melhoria relativa numérica.
+Regra experimental usa apenas calibração (capacidade, custos fixos e tempo escalado por comprimento). Rejeição holdout explícita: NÃO transferir parâmetros para produção/aprendizado, nem alegar fidelidade. A próxima amostragem precisa separar fila/origens, tempo de carga e descarga, congestionamento, volta e timing, e registrar transições completas. Calibração futura >=2 sessões independentes e >=2 reservadas; regra escolhida antes de olhar holdout. Pinos e estados negativos ficam preservados.
