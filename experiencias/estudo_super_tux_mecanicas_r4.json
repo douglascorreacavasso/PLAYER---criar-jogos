@@ -1,0 +1,41 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB022-engine-fixture-r4",
+  "titulo": "SuperTux engine oficial: três alturas de teto e salto repetido",
+  "termos": [
+    "colisão",
+    "teto",
+    "salto",
+    "movimento",
+    "checkpoint",
+    "coleta",
+    "frenagem",
+    "supertux"
+  ],
+  "fontes": [
+    {
+      "url": "https://raw.githubusercontent.com/SuperTux/supertux/v0.6.3/src/scripting/player.hpp"
+    },
+    {
+      "url": "https://github.com/SuperTux/supertux/wiki/ScriptingPlayer"
+    }
+  ],
+  "proved": {
+    "receipt": "docs/benchmark/WEB022-engine-fixture-heldout-r4.json",
+    "validPairs": 6,
+    "partialGainQualified": true,
+    "overallQualified": false,
+    "baselineMean": 1.285225308641975,
+    "selectedMean": 0.525966049382717,
+    "regressions": 0,
+    "application": "R3 profile held-jump repeat, validation only; no new runtime"
+  },
+  "coverage": {
+    "movement": "R2",
+    "jump": "R2",
+    "collision": "R2/R4",
+    "collectible": "R3",
+    "checkpoint": "R3",
+    "meaning": "observed in separate synthetic rounds, not global complete benchmark"
+  }
+}

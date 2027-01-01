@@ -1,0 +1,12 @@
+function runR3(A,profile,split){
+ function fixture(x,coins=[],checkpoint=null,gap=1408,ceiling=null){let s=A.level("vale",1,profile);s.w=1408;if(s.c.checkpointRule)s.worldHeight=640;s.solids=[{x:0,y:576,w:gap,h:64},{x:0,y:0,w:32,h:576},{x:1376,y:0,w:32,h:576}];if(ceiling!==null)s.solids.push({x:32,y:ceiling,w:480,h:32});s.items=coins.map(([x,y],id)=>({x:x+16,y:y+16,kind:"coin",id,taken:false}));s.power=[];s.foes=[];s.p.x=x;s.p.y=480;s.checkpoint=0;if(s.c.checkpointRule){s.spawn={x,y:480};s.checkpoints=checkpoint===null?[]:[{id:1,x:checkpoint,y:545,w:32,h:32,spawnX:checkpoint,spawnY:480}];s.currency=100}for(let i=0;i<60;i++)A.step(s,{});return s}
+ function step(s,n,i){for(let j=0;j<n;j++)A.step(s,i)}
+ function collect(s){let start=s.coins;step(s,72,{right:true});let once=s.coins-start;step(s,30,{});step(s,90,{left:true});return [once,s.coins-start]}
+ function death(s){const currency=s.currency??100,attempts=s.attempts;for(let j=0;j<400&&s.attempts===attempts;j++)A.step(s,{right:true});if(s.attempts===attempts)throw Error("no death fixture");return {x:s.p.x,fee:currency-(s.currency??100)}}
+ function ceiling(s){let y=s.p.y,min=y,down=false,rebound=0;for(let j=0;j<54;j++){A.step(s,{jump:true});if((j+1)%6===0){min=Math.min(min,s.p.y);if(s.p.vy>0)down=true;else if(s.p.vy<0&&down){rebound++;down=false}}}return {apex:y-min,rebound}}
+ let o,s,v;
+ if(split==="train"){v=collect(fixture(64,[[165,545]]));o={"cal3.coin.once":v[0],"cal3.coin.revisit":v[1]-v[0],"cal3.coin.miss":collect(fixture(64,[[165,350]]))[0]};v=death(fixture(64,[],250,448));o["cal3.checkpoint.x"]=v.x;o["cal3.checkpoint.fee"]=v.fee;v=death(fixture(64,[],null,448));o["cal3.no-checkpoint.x"]=v.x;o["cal3.no-checkpoint.fee"]=v.fee;v=ceiling(fixture(64,[],null,1408,448));o["cal3.ceiling.apex"]=v.apex;o["cal3.ceiling.rebound"]=v.rebound;return o}
+ if(split!=="heldout")throw Error("split");v=collect(fixture(128,[[250,545],[350,545]]));o={"hold3.coin.two":v[0],"hold3.coin.revisit":v[1]-v[0]};s=fixture(128,[[290,430]]);step(s,24,{right:true});step(s,48,{right:true,jump:true});step(s,42,{});o["hold3.coin.high"]=s.coins;
+ v=death(fixture(128,[],380,640));o["hold3.checkpoint.x"]=v.x;o["hold3.checkpoint.fee"]=v.fee;v=death(fixture(128,[],null,640));o["hold3.checkpoint.none"]=v.x;o["hold3.no-checkpoint.fee"]=v.fee;v=ceiling(fixture(192,[],null,1408,480));o["hold3.ceiling.apex"]=v.apex;o["hold3.ceiling.rebound"]=v.rebound;return o
+}
+module.exports={runR3};

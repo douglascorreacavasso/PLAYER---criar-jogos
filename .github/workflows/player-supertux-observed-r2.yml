@@ -1,0 +1,31 @@
+name: PLAYER WEB022 observed R2 candidate
+on:
+  push:
+    branches: [candidate/player-supertux-engine-fixture-r2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_plataformas_r19.test.js PROGRAMA_V1/tests/atlas_platform_observed.test.js PROGRAMA_V1/tests/atlas_platform_observed_heldout.test.js PROGRAMA_V1/tests/atlas_platform_observed_r2.test.js PROGRAMA_V1/tests/atlas_platform_observed_r2_heldout.test.js
+      - run: python -B PROGRAMA_V1/tests/atlas_platform_observed_memory.py
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_plataformas_r19_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_platform_observed_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_platform_observed_r2_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-supertux-observed-r2
+          path: PROGRAMA_V1/evidence/atlas-platform-observed-r2/
+          retention-days: 7
