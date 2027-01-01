@@ -41,6 +41,8 @@ for ref,names in cais:
     games[ref]=names
 modes=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes))',str(logic.with_name('farol.js'))]))
 games['WEB-003']=['Farol de Sal · '+mode for mode in modes]
+modes=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes))',str(logic.with_name('flight.js'))]))
+games['WEB-004']=['Asa de Cobre · '+mode for mode in modes]
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

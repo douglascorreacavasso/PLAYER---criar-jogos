@@ -13,6 +13,7 @@
   cronicas:['e8be95','Cartas de Véspera','Leia a cena e escolha uma resposta. Suas decisões mudam o desfecho.'],
   mares:['a7c9ff','Oito marés','Arraste para pilotar. Use Pulso quando os projéteis fecharem a passagem.'],
   inspirados:['eaca91','Sinos do poente','Alterne entre Rosácea das Marés e Vigília das Cinzas na barra superior.'],
+  asa:['f4c68e','Asa de Cobre','Arraste para pilotar ou use as setas. O disparo é automático. Use Pulso para limpar a tela e ativar o escudo.'],
   farol:['9adfd5','Farol de Sal','Mova com WASD ou com o disco. Arraste a mira sobre os drones e dispare.']
  };
  const id=location.pathname.split('/').pop().split('.')[0],theme=themes[id];if(!theme)return;

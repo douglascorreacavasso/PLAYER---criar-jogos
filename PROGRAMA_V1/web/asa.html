@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asa de Cobre · PLAYER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e6f1f2;font:16px "Segoe UI",sans-serif;user-select:none}
+main{background:radial-gradient(ellipse at 38% 62%,#213f48,#101c27 70%);display:flex;align-items:center;justify-content:center;min-height:100dvh;gap:4vw;padding:12px}
+#flight{position:relative;width:min(54vw,calc((100dvh - 24px)*.66666));aspect-ratio:2/3;overflow:hidden;border-radius:15px;box-shadow:0 12px 40px #09111c}
+canvas{width:100%;height:100%;touch-action:none}
+aside{width:min(36vw,350px)}header,nav,#buttons,#stats{display:flex;gap:8px;justify-content:space-between;align-items:center}
+small{font-size:.78em;color:#88ded6;letter-spacing:.17em;font-weight:700}
+h1{font:italic 900 clamp(40px,5vw,76px)/.94 "Segoe UI";letter-spacing:-.05em;margin:22px 0;text-transform:uppercase;color:#ffcf94}
+p{line-height:1.5;color:#c1d2dc}button,select{font:inherit;background:#243b48;color:white;padding:10px 14px;border:1px solid #607686}
+select{width:100%}#stats{margin:22px 0;border-block:1px solid #ffffff2e;padding:16px 0;font-weight:bold;font-variant-numeric:tabular-nums}
+#buttons button{flex:1}#status{min-height:32px;font-weight:bold;color:#ffc98e;margin:12px 0}
+#banner{position:absolute;bottom:14%;width:100%;background:#0f1c29ed;text-align:center;font-size:1.36em;padding:16px;color:#ffdcad;pointer-events:none}
+@media(max-width:700px),(max-height:590px){
+ body{font-size:13px}main{padding:4px;gap:12px}h1{font-size:29px;margin:6px 0}#story{display:none}#stats,#status,p{margin:6px 0;padding:4px 0;min-height:0}#flight{width:min(50vw,calc((100dvh - 8px)*.66666))}aside{width:43vw}
+}
+@media(max-width:620px) and (orientation:portrait){
+ main{flex-direction:column;gap:4px}#flight{width:min(100%,calc((100dvh - 214px)*.66666))}aside{width:100%;max-width:440px;display:grid;grid-template-columns:1fr 1fr;gap:5px;align-items:center}
+ h1,#help,header small{display:none}header{grid-column:2;grid-row:1;justify-content:end}header:before{content:'Asa de Cobre';font-weight:bold}
+ #stats,#buttons,#rule,#status,nav{grid-column:1/-1;margin:0}select{grid-column:1;grid-row:1}nav{justify-content:center}#rule,#status{text-align:center}
+}
+@media(min-width:701px) and (max-height:760px){
+ h1{font-size:42px;margin:8px 0}#story,#rule,#help{margin:8px 0}#stats,#status{margin:6px 0;padding:6px 0}#status{min-height:25px}
+}
+@media(orientation:landscape) and (max-height:590px){
+ #help{display:none}h1{font-size:25px;margin:2px 0}h1 br{display:none}#status{margin:0;padding:2px}#stats{margin:4px 0;padding:4px 0}#rule{margin:3px 0}aside{width:min(52vw,450px)}
+}
+@media(orientation:landscape) and (max-height:360px){h1{display:none}}
+</style>
+<main><div id="flight"><canvas width="960" height="1440" aria-label="Desfiladeiro de cobre. Arraste para pilotar."></canvas><strong id="banner" hidden></strong></div>
+<aside><header><small>PLAYER　/　WEB-004</small></header>
+<h1>Asa de<br> Cobre</h1><p id="story">A última rádio do vale pediu socorro. Abra passagem pelo rio antes que a fortaleza feche a rota.</p>
+<select aria-label="Missão"></select><p id="rule"></p>
+<div id="stats"><span id="hp"></span><span id="wave"></span><span id="points"></span></div>
+<div id="buttons"><button id="play">Decolar</button><button id="pulse">Pulso</button></div>
+<div id="status" role="status"></div><p id="help">Arraste ou use WASD ou as setas. A nave dispara sozinha. Espaço remove projéteis com um pulso. Esc pausa.</p>
+<nav><a href="atlas_r7.html">← Biblioteca</a><a id="campaign">Campanha ↗</a></nav></aside></main>
+<link rel="stylesheet" href="engines/palco.css"><script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<script src="data/estudo_asa.js"></script><script src="engines/asa.js"></script><script src="engines/flight.js"></script><script src="asa.js"></script></html>

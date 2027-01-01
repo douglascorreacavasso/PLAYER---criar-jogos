@@ -711,7 +711,11 @@ window.ATLAS_INDEX={
   "WEB-004": {
     "titulo": "Tyrian",
     "genero": "Shoot ’em up",
-    "prototipos": [],
+    "prototipos": [
+      "Asa de Cobre · Travessia",
+      "Asa de Cobre · Resgate",
+      "Asa de Cobre · Sobrecarga"
+    ],
     "aprovados": []
   },
   "WEB-005": {

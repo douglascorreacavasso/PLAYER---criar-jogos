@@ -65,7 +65,8 @@
     "player_ferro",
     "player_estudo_cais",
     "player_cais",
-    "player_palco"
+    "player_palco",
+    "player_asa"
   ],
   "nodes": [
     {
@@ -1215,6 +1216,21 @@
         "parity_cases": 720,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_asa",
+      "type": "experiment",
+      "label": "Asa de Cobre · Varredura",
+      "status": "partial",
+      "detail": "Usar trajetória relativa para tiros rápidos. Com disparo automático as três missões ainda exigiram movimento. Medir as duas dimensões da janela. A primeira versão excedeu a altura em 52 e 39 pixels. Após compactar o painel as três telas couberam. Restam 146 fichas.",
+      "metrics": {
+        "motors": 2,
+        "supermotors": 1,
+        "scenarios": 3,
+        "simulations": 6,
+        "parity_cases": 360,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2166,6 +2182,11 @@
     {
       "source": "player_cais",
       "target": "player_palco",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_palco",
+      "target": "player_asa",
       "relation": "playtest"
     }
   ]

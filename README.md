@@ -4,6 +4,12 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Asa de Cobre · WEB-004
+
+Abra [Asa de Cobre](PROGRAMA_V1/web/asa.html). Arraste sobre o rio ou use WASD e setas. A nave dispara automaticamente. Espaço ativa o pulso defensivo e Esc pausa. Em Travessia, rompa três ondas e derrote a fortaleza. Em Resgate, colete também três cápsulas. Sobrecarga troca resistência por tiro triplo e aumenta a frequência de ataque.
+
+[Captura no PC](evidencias/asa/voo1080.png) · [Celular](evidencias/asa/voo375.png) · [Simulações](experiencias/asa.json). Em PROGRAMA_V1 execute `node tests/flight.test.js --save`, `node tests/asa_paridade.mjs` e `python tests/asa_browser.py`. A paridade requer o projeto vizinho MOTRIZ-R7 ou MOTRIZ_SRC.
+
 ## Palco e Farol de Sal · WEB-003
 
 Abra [Farol de Sal](PROGRAMA_V1/web/farol.html) com WebGL. Proteja o sinal costeiro em Vigília, Tempestade e Precisão. Arraste ou use as setas para mirar, mova com WASD ou o disco, dispare com Espaço ou o botão e recarregue com R. [Captura da defesa](evidencias/palco/defesa.png).
@@ -118,7 +124,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 233 entradas de protótipo em 78 fichas, incluindo os 27 modos de Nove Casas. As outras 147 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 236 entradas de protótipo em 79 fichas, incluindo os 27 modos de Nove Casas. As outras 146 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

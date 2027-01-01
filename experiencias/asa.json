@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "Travessia",
+    "ticks": 1676,
+    "saved": 6,
+    "hp": 5,
+    "result": "Rota liberada",
+    "idle": "Nave perdida"
+  },
+  {
+    "mode": "Resgate",
+    "ticks": 1676,
+    "saved": 12,
+    "hp": 6,
+    "result": "Rota liberada",
+    "idle": "Nave perdida"
+  },
+  {
+    "mode": "Sobrecarga",
+    "ticks": 1614,
+    "saved": 6,
+    "hp": 3,
+    "result": "Rota liberada",
+    "idle": "Nave perdida"
+  }
+]
