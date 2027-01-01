@@ -29,10 +29,10 @@ function e(id,pos,size,color,shape="box",mat="solid"){return C.entity(id,{role:"
 function scene(id){const n=meta[id].size,p=C.blank(meta[id].title),h=(n-1)/2;p.area=n+6;p.genre="simulacao";p.camera="top";p.environment={biome:"flat",sky:"#263e3c",ground:"#334440",light:1.18,fog:.008,sunDirection:[.5,.9,.3]};p.render={style:"realistic",quality:"medium",level:6,settings:{tiling:1,normalStrength:.75,microStrength:.15,shadowStrength:.55,exposure:1}};
  const add=(...v)=>p.entities.push(e(...v));
  add("base",[0,-.44,0],[n+1,.42,n+1],"#74503b","box","wood");add("board",[0,-.02,0],[n,.42,n],"#d9ac6e","box","wood");
- for(let i=0;i<n;i++){let q=i-h;add("line-x-"+i,[q,.404,0],[.025,.012,n-1],"#654536");add("line-y-"+i,[0,.405,q],[n-1,.012,.025],"#654536");}
- const stars=n===19?[3,9,15]:n===9?[2,4,6]:[3];for(let x of stars)for(let y of stars)add("star-"+x+"-"+y,[x-h,.42,y-h],[.115,.012,.115],"#6b4731","cylinder");
- if(id==="pontes"){for(let i of rock){let [x,y]=coord(i,n);add("rock-"+i,[x-h,.43,y-h],[.82,.24,.82],"#616968","box","stone");}for(let i of water){let [x,y]=coord(i,n);add("water-"+i,[x-h,.42,y-h],[.76,.013,.76],"#417a91","cylinder");}}
- if(id==="jardim"){for(const i of jardinInside){let [x,y]=coord(i,n);add("garden-"+i,[x-h,.42,y-h],[.68,.012,.68],"#789f65","cylinder");}}
+ for(let i=0;i<n;i++){let q=i-h;add("line-x-"+i,[q,.404,0],[.025,.025,n-1],"#654536");add("line-y-"+i,[0,.405,q],[n-1,.025,.025],"#654536");}
+ const stars=n===19?[3,9,15]:n===9?[2,4,6]:[3];for(let x of stars)for(let y of stars)add("star-"+x+"-"+y,[x-h,.42,y-h],[.115,.025,.115],"#6b4731","cylinder");
+ if(id==="pontes"){for(let i of rock){let [x,y]=coord(i,n);add("rock-"+i,[x-h,.43,y-h],[.82,.24,.82],"#616968","box","stone");}for(let i of water){let [x,y]=coord(i,n);add("water-"+i,[x-h,.42,y-h],[.76,.025,.76],"#417a91","cylinder");}}
+ if(id==="jardim"){for(const i of jardinInside){let [x,y]=coord(i,n);add("garden-"+i,[x-h,.42,y-h],[.68,.025,.68],"#789f65","cylinder");}}
  return C.validate(p);}
 function create(id,replay){if(!ids.includes(id))throw Error("Jogo inválido");const n=meta[id].size,actions=[],native=G.create(W.create(scene(id)));let board=Array(n*n).fill(0),turn=1,passes=0,captures=[0,0],energy=id==="jardim"?3:id==="pontes"?10:null,status="playing",winner=null,message="Escolha uma interseção.";
  if(id==="jardim"){for(let y=2;y<=6;y++)for(let x=2;x<=6;x++)if((x===2||x===6||y===2||y===6)&&!gaps.some(([a,b])=>a===x&&b===y))board[ix(x,y,n)]=1;board[0]=2;}
