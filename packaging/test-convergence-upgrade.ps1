@@ -23,7 +23,7 @@ function Probe([string]$name,[string]$v,[bool]$existing,[bool]$recipe) {
     if ($recipe -and (!$r.recipeGraph.status.ok -or $r.recipeGraph.microtest.outcome -ne 'PASSED_MICROTEST' -or $r.recipeGraph.microtest.nativeValidated)) {throw 'Combined recipe worker did not pass'}
     Copy-Item $out 'release'
 }
-function H([string]$p) {return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash}
+function Get-Sha256([string]$p) {return (Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash}
 $before=Setup $old 'convergence-before'
 Probe 'convergence-before' '5.45.9' $false $false
 $project=Get-ChildItem $env:PLAYER_DATA_DIR -Recurse -Filter 'r45-installer-proof.json'|Select-Object -First 1
@@ -38,14 +38,14 @@ $oldGraph | Add-Member -NotePropertyName 'qa_local_provenance' -NotePropertyValu
 $oldGraph | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $graph -Encoding utf8
 $marker=Join-Path $install 'versao.txt'
 Set-Content -LiteralPath $marker -Encoding ascii -Value '5.45.8'
-$projectHash=H $project.FullName; $atlasHash=H $atlas; $graphHash=H $graph
+$projectHash=Get-Sha256 $project.FullName; $atlasHash=Get-Sha256 $atlas; $graphHash=Get-Sha256 $graph
 $cain=Join-Path $web 'engines/cain_r24'
 $cainHashes=@{}
-Get-ChildItem -LiteralPath $cain -Recurse -File | ForEach-Object { $cainHashes[$_.FullName.Substring($cain.Length+1)]=H $_.FullName }
+Get-ChildItem -LiteralPath $cain -Recurse -File | ForEach-Object { $cainHashes[$_.FullName.Substring($cain.Length+1)]=Get-Sha256 $_.FullName }
 if ($cainHashes.Count -ne 16) {throw 'R9 CAIN engine package incomplete'}
 function Preserved {
-    if ((H $project.FullName) -ne $projectHash -or (H $atlas) -ne $atlasHash -or (H $graph) -ne $graphHash) {throw 'Local fixture changed'}
-    foreach($name in $cainHashes.Keys) {if ((H (Join-Path $cain $name)) -ne $cainHashes[$name]) {throw "CAIN engine changed: $name"}}
+    if ((Get-Sha256 $project.FullName) -ne $projectHash -or (Get-Sha256 $atlas) -ne $atlasHash -or (Get-Sha256 $graph) -ne $graphHash) {throw 'Local fixture changed'}
+    foreach($name in $cainHashes.Keys) {if ((Get-Sha256 (Join-Path $cain $name)) -ne $cainHashes[$name]) {throw "CAIN engine changed: $name"}}
 }
 $after=Setup $new 'convergence-after'
 if ($after -eq $before -or (Get-Content $marker -Raw).Trim() -ne $version) {throw 'Monotonic version or binary did not update'}
@@ -58,7 +58,7 @@ Get-ChildItem -LiteralPath $sourceRoot -Recurse -File | ForEach-Object {
     $relative=$_.FullName.Substring($sourceRoot.Length+1)
     if ($relative -eq 'data\player_learning_graph.json' -or $relative.StartsWith('atlas_local\')) {return}
     $dest=Join-Path $web $relative
-    if (!(Test-Path -LiteralPath $dest) -or (H $dest) -ne (H $_.FullName)) {throw "Packaged canonical web mismatch: $relative"}
+    if (!(Test-Path -LiteralPath $dest) -or (Get-Sha256 $dest) -ne (Get-Sha256 $_.FullName)) {throw "Packaged canonical web mismatch: $relative"}
     $script:checked++
 }
 $expected=(git ls-tree -r --name-only HEAD PROGRAMA_V1/web | Where-Object {$_ -notmatch '/data/player_learning_graph\.json$' -and $_ -notmatch '/atlas_local/' } | Measure-Object).Count
@@ -70,5 +70,5 @@ $rollback=Setup $old 'convergence-rollback'
 Probe 'convergence-rollback' '5.45.9' $true $false
 Preserved
 if ($rollback -ne $before) {throw 'Rollback did not restore R9 executable'}
-@{status='PASS';oldCommit='ce712e0809bbc5979b444bf840a15b321147d176';sourceRebuildNotLocalBinary=$true;oldVersion='5.45.9';simulatedStaleTextMarker='5.45.8';newVersion=$version;oldInstallerSHA256=(H $old);newInstallerSHA256=(H $new);oldExeSHA256=$before;newExeSHA256=$after;rollbackExeSHA256=$rollback;projectSHA256=$projectHash;localAtlasSHA256=$atlasHash;localLearningGraphSHA256=$graphHash;preservedCainFiles=$cainHashes.Count;canonicalWebFilesChecked=$checked;recipeWorkerPassed=$true} | ConvertTo-Json | Tee-Object -FilePath 'release/convergence-upgrade-report.json'
+@{status='PASS';oldCommit='ce712e0809bbc5979b444bf840a15b321147d176';sourceRebuildNotLocalBinary=$true;oldVersion='5.45.9';simulatedStaleTextMarker='5.45.8';newVersion=$version;oldInstallerSHA256=(Get-Sha256 $old);newInstallerSHA256=(Get-Sha256 $new);oldExeSHA256=$before;newExeSHA256=$after;rollbackExeSHA256=$rollback;projectSHA256=$projectHash;localAtlasSHA256=$atlasHash;localLearningGraphSHA256=$graphHash;preservedCainFiles=$cainHashes.Count;canonicalWebFilesChecked=$checked;recipeWorkerPassed=$true} | ConvertTo-Json | Tee-Object -FilePath 'release/convergence-upgrade-report.json'
 Copy-Item (Join-Path $root '*.log') 'release'
