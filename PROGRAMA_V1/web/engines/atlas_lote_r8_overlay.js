@@ -1,0 +1,2 @@
+/* R8: only vacant, unapproved records receive the new route. */
+(function(G){"use strict";const base=G.ATLAS_INDEX,next={...base},routes={};if(!base||!G.AtlasR8)throw Error("Atlas R8 engine unavailable");for(const id of G.AtlasR8.ids){const prior=base[id];if(!prior||prior.prototipos.length||prior.aprovados?.length)continue;next[id]={...prior,prototipos:[G.AtlasR8.catalog[id].title],regrasR8:true};routes[id]=id;}G.ATLAS_INDEX=next;G.ATLAS_LOTE_R8=Object.freeze(routes);})(globalThis);
