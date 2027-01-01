@@ -18,7 +18,7 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url+'/') or r.request.url.startswith('data:') else r.abort())
     page.goto(url+'/oficina.html')
-    expect(page.locator('#summary')).to_contain_text('113 fichas')
+    expect(page.locator('#summary')).to_contain_text('115 fichas')
     assert page.evaluate("Object.keys(ATLAS_INDEX).length")==225
     assert page.evaluate("Object.keys(ATLAS_LOTE_R6).sort()")==['CARD-018','CARD-021','NEW-038','WEB-052']
     assert page.locator('a[href="estuario.html#WEB-011/0"]').count()==1
@@ -41,4 +41,4 @@ with sync_playwright() as p:
     b.close()
 s.shutdown();s.server_close()
 (out/'atlas-r6-integrated.json').write_text(json.dumps(proofs,ensure_ascii=False,indent=2))
-print('113 fichas, 225 canonical records, 4 R6 routes, old routes, mobile view, screenshots',json.dumps(proofs,ensure_ascii=False))
+print('115 fichas, 225 canonical records, 4 R6 routes, old routes, mobile view, screenshots',json.dumps(proofs,ensure_ascii=False))

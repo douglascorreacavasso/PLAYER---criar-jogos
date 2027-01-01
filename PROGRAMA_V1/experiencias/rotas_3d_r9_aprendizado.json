@@ -1,0 +1,41 @@
+{
+  "schema": "player.learning.receipt/1",
+  "candidate": true,
+  "sourceCommit": "5d30b4c956185c4d21fdc8f56c2cbe6dcc978222",
+  "ci": 53171574963,
+  "artifact": {
+    "id": 18414458430,
+    "sha256": "042a863c8444f8ab94f7df083e891ad708b714489d84a912cf89e479fe6b42c7"
+  },
+  "scope": "Native SGGame/SGRenderer software WebGL; no physical GPU,N10 or physical simulation validation",
+  "findings": [
+    {
+      "id": "independent-hash",
+      "issue": "Navigating between games on same document hash retained old session",
+      "fix": "hashchange reload and playlist explicit id assertion, independent save keys validated through replay",
+      "evidence": "Both real browser replays pass"
+    },
+    {
+      "id": "material-ab",
+      "geometryUnchanged": true,
+      "farol": {
+        "proceduralVsFlat": 134655,
+        "cc0VsProcedural": 154130,
+        "lightOnOff": 118881
+      },
+      "pista": {
+        "proceduralVsFlat": 125486,
+        "cc0VsProcedural": 143764,
+        "lightOnOff": 128712
+      },
+      "moveMeters": 1,
+      "lampFollowsMeters": 1,
+      "source": "13 prior verified CC0 PBR maps; 5 channels each, optional session import; no external image download during game"
+    },
+    {
+      "id": "completion",
+      "proof": "Two actual 3D win/loss paths, input via browser, replay/reload, mobile, speed and braking; correction reverified"
+    }
+  ],
+  "authority": "candidate learning findings only; no automatic ingestion/promotion or changes to MOTRIZ/FOTRIZ active systems"
+}
