@@ -1,0 +1,40 @@
+name: PLAYER socket cubemap and camera advisor candidate
+on:
+  push:
+    branches: ['candidate/player-fotriz-point-shadow-advisor']
+  pull_request:
+    paths: ['PROGRAMA_V1/web/studio-runtime/renderer_socket.js','PROGRAMA_V1/web/studio-runtime/project_socket.js','PROGRAMA_V1/tests/fotriz_pbr_scene_browser.py','.github/workflows/player-point-shadow-advisor.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/checkout@v4
+        with:
+          ref: fdc65bf0e606a561ce94e6f3c1cc3eee6fcf4636
+          path: baseline-pr24
+          sparse-checkout: PROGRAMA_V1/web/studio-runtime
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: node --check PROGRAMA_V1/web/studio-runtime/renderer_socket.js
+      - run: node --check PROGRAMA_V1/web/studio-runtime/project_socket.js
+      - run: node --check PROGRAMA_V1/web/studio-runtime/frame_advisor.js
+      - run: node --check PROGRAMA_V1/web/studio-runtime/view_policy_browser.js
+      - run: python -B PROGRAMA_V1/tests/fotriz_pbr_scene_browser.py
+      - run: python -B PROGRAMA_V1/tests/fotriz_factory_http.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-socket-shadow-advisor-native-evidence
+          path: fotriz-scene-evidence/

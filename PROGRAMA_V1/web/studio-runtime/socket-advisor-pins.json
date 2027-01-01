@@ -1,0 +1,31 @@
+{
+  "schema": "player.socket-advisor.rebase/1",
+  "base": "fdc65bf0e606a561ce94e6f3c1cc3eee6fcf4636",
+  "baseRenderer": {
+    "gitBlob": "cfdc27451dd0ba8c4f02a253f0958e0db2f85265",
+    "sha256": "9839733f587733cd4775bf61e157e5f1754273c6d0d20760e2c8933265e716c0"
+  },
+  "baseProject": {
+    "gitBlob": "01cdb47683a6c5a1150c0c7c130b300f08c745d0",
+    "sha256": "a073f8f0e0d8dda32a5c3303a10a10b74c9c8553231a79f693fde4af649ac78c"
+  },
+  "socketR1Project": "dea48b420463bc468e0f9092429cad86d92e9a043131775986c5b7b1e5e3ca8c",
+  "cubeR2OverlaySource": "60546b4b08cbe712a66b46f96ecad04a9f8dca48d7fa6443ef0e713d512f9393",
+  "frameAdvisor": "b900006dab0377a8c5a28ed3b6cb426bcb7da682e0fcf97f5715b509b8c92002",
+  "policyPayload": "3c7a0b519300d914c0c6ebcd81d5d76d473a67d27ab49c2d9a0b59c6ac5df9b0",
+  "r1Archive": "b3fe0c6c76cd0e0b1df9a0c8b1ff87df249673e2051070a8919043e929693dc9",
+  "r2Archive": "ec6358544278910cf7eedf181d001c476b30fe43ffbf9093339250d0514a5a7a",
+  "advisorArchive": "a5047b074ddd3d6bf76bff0fa66f337497bde6de32b947a5ca3d07290f5a9002",
+  "policyArchive": "99fe935e89e66afe8cee90e00195ff8a88bec946578070ef094979e9362c9129",
+  "dependencies": {
+    "runtime.js": "36a749ac39e601380aaec7f4ef6134197d893f7d",
+    "geometry.js": "5bd0c868485aa5a8400aeecfedf98f54c63ac670",
+    "rig.js": "cf266ead052c3a2986345e08629c4c437be62113",
+    "navigation.js": "b58ea4769cf8ae633ef9d8f3d00dd66a1232085c",
+    "solidity.js": "2288dac18457b6310904785625d1f2e912d03d58",
+    "texture-engine.js": "65dbd401c6222c00062060f4f7f7b6d75afc1772",
+    "surface-structure.js": "c176a369f3836879fb697aeada11e4c4ca9a3d45",
+    "game.js": "0222ea054a50fee2bb30f828000271824e20edea",
+    "workspace.js": "10797942e5e7daa29d778b06f394602531d5cc13"
+  }
+}
