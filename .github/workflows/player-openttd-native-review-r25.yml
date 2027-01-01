@@ -16,7 +16,7 @@ jobs:
       - run: node --test PROGRAMA_V1/tests/atlas_ferrovias_r24.test.js PROGRAMA_V1/tests/openttd_r25_native_review.test.js
       - run: |
           mkdir -p PROGRAMA_V1/evidence
-          node -e 'let a=require("./PROGRAMA_V1/web/engines/atlas_ferrovias_r24_benchmark.cjs");console.log(JSON.stringify(a.compare(require("./PROGRAMA_V1/tests/openttd_r25_native_summary.json"),require("./PROGRAMA_V1/tests/atlas_ferrovias_r24_plans.json")),null,2))' > PROGRAMA_V1/evidence/openttd-r25-review.json
+          node -e 'let a=require("./PROGRAMA_V1/web/engines/atlas_ferrovias_r24_benchmark.cjs");console.log(JSON.stringify(a.compare(require("./PROGRAMA_V1/tests/openttd_r25_native_summary.json"),require("./PROGRAMA_V1/tests/atlas_ferrovias_r24_plans.json"),require("./PROGRAMA_V1/tests/openttd_r25_native_traces.json")),null,2))' > PROGRAMA_V1/evidence/openttd-r25-review.json
       - uses: actions/upload-artifact@v4
         with:
           name: openttd-r25-reviewed-negative-holdouts

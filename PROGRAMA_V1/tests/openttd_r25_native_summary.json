@@ -6,7 +6,9 @@
     "binary_sha256": "dc66cb196e0bac1630bfebb7ca6af4cb070be457dd7254212f0a1d003ab30438",
     "script_sha256": "ad0de48442e50f1ea4692923b4b6bb353414fa94d4882f77b09b64d323cd4005",
     "scenario": "NoAI native passenger road bus; 40 samples, 370 ticks per sample",
-    "raw_trace_reverification": false
+    "raw_trace_reverification": true,
+    "config_sha256": "bfc5f148e22ff1ad824aa578f38878f6353e49eec0b15aa195ace54049a6e9ff",
+    "sample_index": "0..39; first sample after 370 ticks; no calendar"
   },
   "sessions": [
     {
@@ -56,7 +58,7 @@
       "started": true,
       "after_build_cash": 93918,
       "first_delivery_sample": 9,
-      "first_positive_income": null,
+      "first_positive_income": 181,
       "max_reported_quarter_cargo": 31,
       "max_reported_quarter_income": 209,
       "final_balance": 88576,
