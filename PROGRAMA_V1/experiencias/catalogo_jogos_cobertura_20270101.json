@@ -326,15 +326,15 @@
       "current_main": false,
       "variants": [],
       "candidate": {
-        "lot": "PR35",
-        "name": "Oficina do Vale Cúbico",
+        "lot": "PR42",
+        "name": "Terras de Argila",
         "status": "native_ci_pass"
       },
       "triplete": {
         "faithful": {
-          "name": "Oficina do Vale Cúbico",
-          "status": "partial_core_prototype",
-          "ci": 53171993776
+          "name": "Terras de Argila",
+          "status": "partial_core_expanded",
+          "ci": 53174243810
         },
         "inspiredA": {
           "name": "Refúgio de Âmbar",
@@ -343,7 +343,17 @@
         "inspiredB": {
           "name": "Arquitetura dos Terraços",
           "ci": 53173060303
+        },
+        "historical": {
+          "name": "Oficina do Vale Cúbico",
+          "status": "partial_core_prototype",
+          "ci": 53171993776
         }
+      },
+      "legacyCandidate": {
+        "lot": "PR35",
+        "name": "Oficina do Vale Cúbico",
+        "status": "native_ci_pass"
       }
     },
     {
@@ -1131,15 +1141,15 @@
       "current_main": false,
       "variants": [],
       "candidate": {
-        "lot": "PR35",
-        "name": "Abismo de Safira",
+        "lot": "PR42",
+        "name": "Oceano de Âmbar",
         "status": "native_ci_pass"
       },
       "triplete": {
         "faithful": {
-          "name": "Abismo de Safira",
-          "status": "partial_core_prototype",
-          "ci": 53171993776
+          "name": "Oceano de Âmbar",
+          "status": "partial_core_expanded",
+          "ci": 53174243810
         },
         "inspiredA": {
           "name": "Fendas de Nácar",
@@ -1148,7 +1158,17 @@
         "inspiredB": {
           "name": "Habitat das Correntes",
           "ci": 53173060303
+        },
+        "historical": {
+          "name": "Abismo de Safira",
+          "status": "partial_core_prototype",
+          "ci": 53171993776
         }
+      },
+      "legacyCandidate": {
+        "lot": "PR35",
+        "name": "Abismo de Safira",
+        "status": "native_ci_pass"
       }
     },
     {
