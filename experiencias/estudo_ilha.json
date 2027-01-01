@@ -1,0 +1,57 @@
+{
+  "ficha": "WEB-005",
+  "titulo": "Ilha do Vento",
+  "observacao": "Descida aérea, orientação, terreno de ilha, leitura de vida e proteção.",
+  "fontes": [
+    {
+      "url": "https://threejs.org/docs/pages/InstancedMesh.html",
+      "uso": "Agrupar árvores e pedras de geometria e material iguais para reduzir chamadas de desenho."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/PerspectiveCamera.html",
+      "uso": "Usar perspectiva para distinguir distâncias durante o pouso e a partida."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/FogExp2.html",
+      "uso": "Aplicar neblina crescente ao fundo e preservar a leitura de alvos próximos."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/RingGeometry.html",
+      "uso": "Mostrar o perímetro seguro com uma coroa circular no chão."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/HemisphereLight.html",
+      "uso": "Separar a cor da iluminação do céu e a refletida pelo terreno."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/DirectionalLight.html",
+      "uso": "Manter uma direção comum de luz na ilha."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/Sphere.html",
+      "uso": "Aproximar personagens por volumes de colisão simples."
+    },
+    {
+      "url": "https://threejs.org/docs/pages/CanvasTexture.html",
+      "uso": "Usar uma textura produzida localmente para sombras de contato."
+    },
+    {
+      "url": "https://gafferongames.com/post/fix_your_timestep/",
+      "uso": "Acumular o tempo real em passos constantes com limite de recuperação por quadro."
+    }
+  ],
+  "termos": [
+    "câmera",
+    "camera",
+    "textura",
+    "escudo",
+    "trajetória",
+    "material",
+    "marcha",
+    "collision",
+    "movimento",
+    "tela",
+    "tiro",
+    "3d"
+  ]
+}
