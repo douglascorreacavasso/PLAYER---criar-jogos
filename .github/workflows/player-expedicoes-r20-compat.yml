@@ -1,0 +1,31 @@
+name: PLAYER NetHack original-observed compatibility probes
+on:
+  push:
+    branches: [candidate/player-net-hack-observation-r20b]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_expedicoes_r20.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_expedicoes_r20_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_expedicoes_r20_compat.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-expedicoes-r20-compat
+          path: PROGRAMA_V1/evidence/atlas-expedicoes-compat-r20/
+          retention-days: 7

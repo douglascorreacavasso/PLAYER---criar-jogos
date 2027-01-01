@@ -12,7 +12,7 @@ function total(s){return Object.values(s.bag).reduce((n,v)=>n+v,0)}
 function message(s,t){s.log.push(t);if(s.log.length>80)s.log.shift()}
 function act(s,a){if(s.status!=="play")return false;const p=s.p,f=F(s),c=C[s.id];let used=false;
 if(a.kind==="move"&&DIR[a.dir]){const [dx,dy]=DIR[a.dir],x=p.x+dx,y=p.y+dy;if(f.map[y]?.[x]!=="."||dx&&dy&&(f.map[p.y]?.[x]==="#"||f.map[y]?.[p.x]==="#"))return false;const enemy=f.sentinels.find(e=>e.hp>0&&e.x===x&&e.y===y);if(enemy){enemy.hp-=p.equipped?3:2;message(s,"Energia contra guardião");if(enemy.hp<=0)s.score+=3}else{p.x=x;p.y=y;message(s,"move")}used=true}
-else if(a.kind==="wait"){used=true}
+else if(a.kind==="wait"||a.kind==="force_wait"){if(a.kind==="wait"&&s.id==="cavern"&&f.sentinels.some(x=>x.hp>0&&dist(x,p)<=1))return false;used=true}
 else if(a.kind==="pickup"){const item=f.items.find(i=>i.x===p.x&&i.y===p.y&&i.n>0&&(a.item===undefined||a.item===i.kind));if(!item||total(s)+item.n>12)return false;add(s,item.kind,item.n);item.n=0;message(s,"Guardou "+item.kind);used=true}
 else if(a.kind==="drop"){if(!s.bag[a.item]||a.item==="prism")return false;add(s,a.item,-1);const item=f.items.find(i=>i.kind===a.item&&i.x===p.x&&i.y===p.y);if(item)item.n++;else f.items.push({x:p.x,y:p.y,kind:a.item,n:1});if(a.item==="ward"&&!s.bag.ward)p.equipped=false;used=true}
 else if(a.kind==="eat"){if(!s.bag.food)return false;add(s,"food",-1);p.hunger=Math.min(100,p.hunger+30);used=true;message(s,"Comeu")}
