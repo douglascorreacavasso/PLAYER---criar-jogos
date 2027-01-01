@@ -102,7 +102,15 @@ class ProjectStore:
             for ident in sorted(ids):
                 try:
                     p = self.read(ident)
-                    items.append(dict(id=ident, nome=p.get('nome', ident), salvo_em=p.get('salvo_em', ''), rev=p['_rev']))
+                    data = p.get('perfisJogo')
+                    selection = data.get('selecao', []) if isinstance(data, dict) and data.get('schema') == 1 else []
+                    profiles = []
+                    if isinstance(selection, list):
+                        for selected in selection[:12]:
+                            profile = selected.get('perfil') if isinstance(selected, dict) else None
+                            if isinstance(profile, dict) and isinstance(profile.get('id'), str) and isinstance(profile.get('nome'), str):
+                                profiles.append(dict(id=profile['id'][:60], nome=profile['nome'][:80]))
+                    items.append(dict(id=ident, nome=p.get('nome', ident), salvo_em=p.get('salvo_em', ''), rev=p['_rev'], perfis_jogo=profiles))
                 except StoreError as e:
                     items.append(dict(id=ident, nome='Projeto com erro: ' + ident, erro=str(e)))
             return items

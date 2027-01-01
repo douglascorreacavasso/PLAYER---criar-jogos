@@ -1,0 +1,96 @@
+name: PLAYER 5.45.10 convergence candidate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-gui:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'candidate/player-reconcile-5.45.10'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: PROGRAMA_V1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B PROGRAMA_V1/tests/visual_material_browser.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/MOTRIZ-Fabrica-de-Motores
+          ref: c61647d8bf997e3514e8cea5b601758f7da21d55
+          path: motriz-farol
+          sparse-checkout: |
+            motores/player-farol-sentry/1.0.0
+            motores/player-farol-mortar/1.0.0
+      - name: Farol virtual game motor parity against pinned MOTRIZ
+        env:
+          MOTRIZ_SRC: ${{ github.workspace }}/motriz-farol
+        run: node PROGRAMA_V1/tests/farol_paridade.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-convergence-visual-gui
+          path: visual-gui-evidence/
+  windows-r9-compatibility:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'candidate/player-reconcile-5.45.10'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA_V1
+            packaging
+            documentos
+      - uses: actions/checkout@v4
+        with:
+          ref: ce712e0809bbc5979b444bf840a15b321147d176
+          path: old-r9
+          sparse-checkout: |
+            PROGRAMA_V1
+            packaging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.405'
+      - name: Inno Setup availability
+        shell: pwsh
+        run: |
+          $iscc=Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) {choco install innosetup --no-progress -y; if ($LASTEXITCODE) {throw 'Inno Setup unavailable'}}
+      - name: Build exact prior R9 source (not the user's binary)
+        shell: pwsh
+        run: ./old-r9/packaging/build-windows.ps1
+      - name: Build reconciled 5.45.10 candidate
+        shell: pwsh
+        run: ./packaging/build-windows.ps1
+      - name: Reconcile R9 upgrade, frozen endpoints and rollback
+        shell: pwsh
+        run: ./packaging/test-convergence-upgrade.ps1 -OldInstaller (Join-Path $PWD 'old-r9/release/PLAYER-Setup-5.45.9-x64.exe')
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: player-convergence-windows
+          path: release/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: player-convergence-errors
+          path: |
+            release/*.json
+            release/*.log
+            ${{ runner.temp }}/player-convergence-upgrade-*/*.log
+            ${{ runner.temp }}/player-convergence-upgrade-*/*.json

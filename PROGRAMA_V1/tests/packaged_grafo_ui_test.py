@@ -2,7 +2,8 @@ import json,os,sys,time,subprocess,hashlib,uuid
 from pathlib import Path
 import psutil
 from playwright.sync_api import sync_playwright,expect
-r=Path(__file__).resolve().parents[2];exe=r/'dist/PLAYER/PLAYER.exe';qa=r/('EXE-UI-QA-'+uuid.uuid4().hex[:8]);qa.mkdir()
+r=Path(__file__).resolve().parents[2];sys.path.insert(0,str(r/'PROGRAMA_V1'));from player_version import TAG
+exe=r/'dist/PLAYER/PLAYER.exe';qa=r/('EXE-UI-QA-'+uuid.uuid4().hex[:8]);qa.mkdir()
 profile=qa/'data';profile.mkdir();ready=profile/'ready.json';stop=profile/'stop.flag';edge=r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 checks=[];errors=[];external=[];proc=None
 assert psutil.virtual_memory().available/2**30>=10 and not any((x.info.get('name') or '').lower() in ['dungeontycoon.exe','opera.exe'] for x in psutil.process_iter(['name']))
@@ -18,7 +19,7 @@ def start(flag='1'):
   if ready.exists():break
   if proc.poll()!=None:raise RuntimeError('QA server exited')
   time.sleep(.1)
- j=json.loads(ready.read_text());assert j['frozen'] and j['version']=='v5.45.5-rc.1' and j['pid']==proc.pid and j['url'].startswith('http://127.0.0.1:');base=j['url']
+ j=json.loads(ready.read_text());assert j['frozen'] and j['version']==TAG and j['pid']==proc.pid and j['url'].startswith('http://127.0.0.1:');base=j['url']
 def close_server():
  global proc
  if proc:

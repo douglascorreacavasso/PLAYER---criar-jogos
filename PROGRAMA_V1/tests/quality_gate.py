@@ -7,8 +7,13 @@ ROOT=Path(__file__).resolve().parent
 commands=[
     [sys.executable,str(ROOT/'project_store_test.py')],
     [sys.executable,str(ROOT/'http_store_test.py')],
+    [sys.executable,str(ROOT/'test_game_profiles_http.py')],
     [sys.executable,str(ROOT/'desktop_r45_test.py')],
     [sys.executable,str(ROOT/'update_r45_test.py')],
+    [sys.executable,str(ROOT/'cain_r24_http_test.py')],
+    [sys.executable,str(ROOT/'feedback_http_test.py')],
+    [sys.executable,str(ROOT/'visual_material_http_test.py')],
+    ['node',str(ROOT/'cain_r24_puzzle.test.cjs')],
     ['node',str(ROOT/'run_tests.js')],
 ]
 failed=[]

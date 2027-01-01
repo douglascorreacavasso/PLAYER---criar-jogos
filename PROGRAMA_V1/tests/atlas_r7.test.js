@@ -1,7 +1,12 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {deck,city,fits}=require('../web/atlas_r7.js');
-const catalog=require('../../experiencias/atlas_r7.json');
+// Validate the exact catalog served by PLAYER rather than an out-of-tree duplicate.
+const {readFileSync}=require('node:fs');
+const source=readFileSync(require('node:path').join(__dirname,'../web/data/atlas_index.js'),'utf8');
+const payload=source.match(/^\s*window\.ATLAS_INDEX\s*=\s*([\s\S]+?)\s*;\s*$/);
+assert.ok(payload,'ATLAS_INDEX must be a single serialized JSON assignment');
+const catalog=JSON.parse(payload[1]);
 assert.equal(Object.keys(catalog).length,225);
 assert.equal(Object.entries(catalog).filter(([id])=>id==='01.01'||!/^0[1234567]\./.test(id)).flatMap(([,r])=>r.prototipos).length,65);
 const {chapters}=require('../web/engines/tide.js');
