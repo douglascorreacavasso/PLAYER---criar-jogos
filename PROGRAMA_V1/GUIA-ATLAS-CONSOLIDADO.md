@@ -9,3 +9,5 @@ R10: Abismo de Safira (GAP-006) e Oficina do Vale Cúbico (WEB-018), dois jogos 
 
 
 R11 duas interações originais 3D, R12 NEW021 fiel aos mecanismos centrais e dois inspirados, R12 variantes GAP006/WEB018 dois inspirados cada com bases parciais. 119 fichas/50 títulos conhecidos/106 pendentes. 1 triplete núcleo mecânico confirmado, 2 tripletes parciais, 0 paridade comercial. Matriz Fiel/A/B 156 títulos + Artesão separado. 19 auditorias primárias específicas; 10 grupos de cenários anteriores. Todos candidatos, não aprovados automaticamente.
+
+R14: Oceano de Âmbar e Terras de Argila passam a ser núcleos de fidelidade **parcial ampliada**, com XYZ/oxigênio/habitat e mundo de blocos gerado/editável/sobrevivência/criativo. As A/B R12 permanecem e as bases R10 ficam em quarta posição, histórico acessível. CI 53174243810, prova nativa e lacunas em GUIA-ATLAS-NUCLEOS-MECANICOS-R14.md. Contagens preservadas: 119 fichas, 50 títulos, 106 pendentes; 1 triplete de núcleo confirmado, 2 parciais, 0 paridade comercial.
