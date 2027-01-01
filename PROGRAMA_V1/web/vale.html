@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Guarda do Vale · PLAYER</title>
+<link rel="stylesheet" href="engines/palco.css">
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 40% 20%,#30413d,#0c1519 76%);margin:auto;width:min(1040px,96%);color:#fff2d3;font:16px/1.42 "Segoe UI",sans-serif;min-height:100vh}
+header,footer,nav{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+h1{font:normal 31px Georgia;flex:1;margin:0;color:#ffdc9e}
+a,button,select{font:600 15px "Segoe UI";color:#fff3d8;background:#243536;min-height:44px;border:1px solid #657372;border-radius:9px;text-decoration:none;display:inline-grid;place-items:center;padding:8px 14px;cursor:pointer}
+a:hover,button:hover,select:hover,:focus-visible{outline:2px solid #ffe8b5}
+main{display:grid;grid-template-columns:39% 61%;background:#142329;border-radius:18px;overflow:hidden;border:1px solid #657372}
+aside{position:relative;overflow:hidden;background:radial-gradient(ellipse at 45% 38%,#b9ac89,#374f55 55%,#14262c)}
+canvas{width:100%;height:100%;position:absolute;display:block}
+#bio{position:absolute;bottom:0;width:100%;padding:48px 18px 14px;background:linear-gradient(transparent,#0a1419e8);pointer-events:none}
+#bio strong{font:30px Georgia;color:#ffdc9e;margin-right:10px}
+small,#round{font:bold 13px monospace;letter-spacing:1px;color:#b3e0cd}
+section{padding:10px 21px 17px}nav{justify-content:space-between}
+#map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#131e20;grid-gap:3px;border:4px solid #394743;border-radius:10px}
+#map button{position:relative;min-width:0;min-height:0;padding:0;aspect-ratio:1.14;border-radius:4px;background:radial-gradient(ellipse at top,#667362,#3e5248);border:1px solid #627362;overflow:hidden}
+#map button:nth-child(3n){filter:brightness(.93)}
+#map button.legal{background:linear-gradient(140deg,#45817b,#215357);border:1px solid #87dbce}
+#map button.legal:after{content:"";width:8px;height:8px;background:#a8e8d6;transform:rotate(45deg);position:absolute}
+#map button.focus{border:2px solid #ffdc89}
+#map button.focus:after{display:none}
+#map button.block{background:#293334}
+#map button:not(.legal){cursor:default}
+#map svg{width:95%;height:96%;position:absolute;filter:drop-shadow(1px 4px 2px #10151a66)}
+#map em{position:absolute;right:3px;bottom:2px;background:#11252a;padding:1px 5px;border-radius:5px;font:bold 14px monospace;color:white}
+#map button.enemy{border-color:#d58969;background:#644339}
+#map button.enemy em{background:#6a211b}
+#msg{margin:10px 0 0;min-height:2.85em}footer span{flex:1;color:#c6e1d2}
+.pl-large #msg,.pl-large footer{font-size:19px}
+@media(max-width:720px){main{display:block}aside{height:245px}#bio{padding:10px 12px}section{padding:1px 10px 7px}header,footer,nav{margin:6px 0;gap:5px}h1{font-size:21px}button,a,select{padding:6px;font-size:14px}#map{gap:2px}#map button{aspect-ratio:1}#map em{font-size:12px;right:0;bottom:0;padding:1px 3px}#bio strong{font-size:22px}footer span{flex-basis:100%}#msg{font-size:14px}html[data-palco] body header select{order:5;flex:0 0 100%!important}}
+@media(max-height:500px) and (min-width:721px){header,footer,nav{margin:3px 0}section{padding:2px 10px}#map{max-width:300px;margin:auto}#map button{aspect-ratio:1.16}#msg{font-size:14px}main{grid-template-columns:42% 58%}#map em{font-size:11px}}
+#map button:disabled{opacity:1}#map button.enemy{box-shadow:inset 0 0 20px #30181888}
+@media(max-height:450px) and (min-width:721px){#map{max-width:269px}#map button{aspect-ratio:1}footer span{font-size:13px}}
+</style>
+<header><a href="atlas_r7.html">‹ Acervo</a><h1>A Guarda do Vale</h1><select aria-label="Missão"></select></header>
+<main><aside><canvas aria-label="Retrato animado em três dimensões"></canvas><div id="bio"><strong></strong><small></small></div></aside>
+<section><nav><b id="round"></b><span id="team"></span></nav><div id="map" aria-label="Campo de batalha"></div><p id="msg" aria-live="polite"></p></section></main>
+<footer><span>◆ Mover e atacar　·　♠ Floresta reduz dano</span><button id="stay">Manter posição</button><button id="undo">Voltar</button><button id="reset">Reiniciar</button></footer>
+<script src="vendor/three.min.js"></script><script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<script src="data/memoria_vale.js"></script><script src="data/vale_mesh.js"></script><script src="data/vale_cloth.js"></script>
+<script src="engines/ramal.js"></script><script src="engines/orla.js"></script><script src="engines/vale.js"></script><script src="engines/valley.js"></script><script src="engines/vale_portrait.js"></script><script src="vale.js?v=1"></script></html>

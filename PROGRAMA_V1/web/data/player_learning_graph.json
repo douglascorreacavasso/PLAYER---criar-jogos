@@ -73,7 +73,8 @@
     "player_margens",
     "player_sal",
     "player_orla",
-    "player_vigilia"
+    "player_vigilia",
+    "player_vale"
   ],
   "nodes": [
     {
@@ -1365,6 +1366,23 @@
         "sources": 84,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_vale",
+      "type": "experiment",
+      "label": "A Guarda do Vale · Anatomia e alfaiataria",
+      "status": "partial",
+      "detail": "Compor malhas Blender com campo orbital e zigomático. Corrigir comissuras e interseção de gola. Calibrar a trama com FOTON. VOTRA serve para verificar contraste, sem pontuar realismo. Restam 138 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "actors": 2,
+        "parity_cases": 2400,
+        "indexed": 155,
+        "sources": 27,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2356,6 +2374,11 @@
     {
       "source": "player_orla",
       "target": "player_vigilia",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_vigilia",
+      "target": "player_vale",
       "relation": "playtest"
     }
   ]

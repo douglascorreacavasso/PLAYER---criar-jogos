@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 257 entradas de protótipo em 86 fichas, incluindo os 27 modos de Nove Casas. As outras 139 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 260 entradas de protótipo em 87 fichas, incluindo os 27 modos de Nove Casas. As outras 138 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -310,3 +310,15 @@ A dupla requer Node 22 ou superior. No Windows abra `PROGRAMA_V1/VIGILIA_DUPLA.c
 O estudo prévio indexou 152 registros incluindo a nova pesquisa. Reaproveita corpo articulado, materiais de Orla, atuação e transição de jogos anteriores. A íris é uma textura fixa recortada pelas pálpebras. Os personagens são estilizados.
 
 Testes em `PROGRAMA_V1/tests` com Node para boreal.test.js e vigilia_paridade.mjs e Python com Playwright e Edge para vigilia_browser.py. Configure MOTRIZ_SRC para apontar à pasta do MOTRIZ.
+
+## A Guarda do Vale · WEB-051
+
+[Jogar](PROGRAMA_V1/web/vale.html) · [Comparação](evidencias/vale/comparacao.png) · [Partida](evidencias/vale/guarda.mp4) · [Estudo](experiencias/estudo_vale.json)
+
+Selecione um losango para andar até duas casas e atacar automaticamente. Mira tem alcance de duas casas e Dário de uma. Manter posição ataca ou recupera vida se não houver alvo. Os retratos 3D usam WebGL e o tabuleiro tem peças vetoriais.
+
+A pesquisa indexou 155 registros incluindo o estudo atual. Os retratos combinam topologia Blender, movimentos do PLAYER e campos do MOTRIZ. Os mapas do uniforme usam Alfaiataria e FOTON. A comparação VOTRA usa capturas de 400 × 450 dos dois jogos com suas próprias câmeras e luzes. As métricas ópticas não avaliam naturalidade.
+
+### Créditos e reprodução
+
+Geometria de cabeça e pescoço adaptada de [Human Base Meshes v1.1.0](https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.1.0.zip) por Blender Studio e comunidade Blender, domínio público CC0 conforme README interno. Somente a geometria recortada e processada foi incluída. Para reproduzir, use Python 3.11 com bpy 4.3.0 e NumPy 1.26.4 em `python scripts/vale_blender.py human_base_meshes_bundle.blend`. Execute `scripts/vale_foton.py` com FOTON_SRC apontando à raiz do FOTON Studio e `scripts/vale_votra.py` com VOTRA_SRC apontando à instalação do VOTRA. A avaliação requer Edge, Playwright, OpenCV e NumPy. Os testes estão em PROGRAMA_V1/tests/valley.test.js, vale_paridade.mjs e vale_browser.py.

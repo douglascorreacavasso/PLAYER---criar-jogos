@@ -1,0 +1,26 @@
+{
+  "vigilia_jogo": {
+    "analysis_size_px": [
+      400,
+      450
+    ],
+    "dark_fraction": 0.004488888888888889,
+    "bright_fraction": 0.0,
+    "contrast_p05_p95": 118.0,
+    "laplacian_variance": 1217.283277404321,
+    "warnings": [],
+    "basis": "heuristic_not_calibrated"
+  },
+  "vale_jogo": {
+    "analysis_size_px": [
+      400,
+      450
+    ],
+    "dark_fraction": 0.0003444444444444444,
+    "bright_fraction": 2.777777777777778e-05,
+    "contrast_p05_p95": 116.0,
+    "laplacian_variance": 406.13464942070993,
+    "warnings": [],
+    "basis": "heuristic_not_calibrated"
+  }
+}

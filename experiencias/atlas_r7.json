@@ -791,7 +791,11 @@
   "WEB-051": {
     "titulo": "Fire Emblem: Three Houses",
     "genero": "RPG tático",
-    "prototipos": [],
+    "prototipos": [
+      "A Guarda do Vale · A ponte",
+      "A Guarda do Vale · Os pinheiros",
+      "A Guarda do Vale · Último portão"
+    ],
     "aprovados": []
   },
   "WEB-011": {
