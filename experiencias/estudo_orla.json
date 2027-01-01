@@ -1,0 +1,274 @@
+{
+  "ficha": "WEB-009",
+  "titulo": "Orla de Âmbar",
+  "observacao": "Combate em grupo por comandos. Alternar dois protagonistas, anunciar o alvo e o elemento inimigo antes da resposta.",
+  "fontes": [
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/materials/MeshPhysicalMaterial.html",
+      "tema": "Superfícies e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/materials/Material.html",
+      "tema": "Superfícies e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/materials/MeshToonMaterial.html",
+      "tema": "Superfícies e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/materials/MeshPhongMaterial.html",
+      "tema": "Superfícies e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/materials/PointsMaterial.html",
+      "tema": "Superfícies e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/textures/Texture.html",
+      "tema": "Texturas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/textures/DataTexture.html",
+      "tema": "Texturas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/textures/DepthTexture.html",
+      "tema": "Texturas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/core/InterleavedBuffer.html",
+      "tema": "Atributos da malha"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/core/BufferGeometry.html",
+      "tema": "Atributos da malha"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/core/Layers.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/core/Clock.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/core/InstancedBufferAttribute.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/objects/InstancedMesh.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/objects/Points.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/objects/Group.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/objects/Bone.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/objects/Skeleton.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/objects/SkinnedMesh.html",
+      "tema": "Transformações e hierarquia"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/extras/curves/CatmullRomCurve3.html",
+      "tema": "Curvas para mechas e sobrancelhas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/extras/curves/CubicBezierCurve3.html",
+      "tema": "Curvas para mechas e sobrancelhas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/extras/curves/QuadraticBezierCurve3.html",
+      "tema": "Curvas para mechas e sobrancelhas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/extras/core/Curve.html",
+      "tema": "Curvas para mechas e sobrancelhas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Color.html",
+      "tema": "Coordenadas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Matrix4.html",
+      "tema": "Coordenadas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Vector2.html",
+      "tema": "Coordenadas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Spherical.html",
+      "tema": "Coordenadas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Box3.html",
+      "tema": "Coordenadas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Plane.html",
+      "tema": "Coordenadas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Line3.html",
+      "tema": "Coordenadas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Triangle.html",
+      "tema": "Coordenadas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/cameras/PerspectiveCamera.html",
+      "tema": "Câmera de rosto"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/cameras/Camera.html",
+      "tema": "Câmera de rosto"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/lights/PointLight.html",
+      "tema": "Luz e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/lights/SpotLight.html",
+      "tema": "Luz e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/lights/AmbientLight.html",
+      "tema": "Luz e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/lights/shadows/LightShadow.html",
+      "tema": "Luz e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/scenes/FogExp2.html",
+      "tema": "Luz e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/scenes/Scene.html",
+      "tema": "Luz e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/renderers/WebGLRenderer.html",
+      "tema": "Luz e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/OctahedronGeometry.html",
+      "tema": "Geometria do cenário"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/IcosahedronGeometry.html",
+      "tema": "Geometria do cenário"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/PlaneGeometry.html",
+      "tema": "Geometria do cenário"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/CircleGeometry.html",
+      "tema": "Geometria do cenário"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/RingGeometry.html",
+      "tema": "Geometria do cenário"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/ConeGeometry.html",
+      "tema": "Geometria do cenário"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/ExtrudeGeometry.html",
+      "tema": "Geometria do cenário"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/ShapeGeometry.html",
+      "tema": "Geometria do cenário"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyelookinright.json",
+      "tema": "Pálpebras e direção do olhar"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyelookdownright.json",
+      "tema": "Pálpebras e direção do olhar"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyelookupright.json",
+      "tema": "Pálpebras e direção do olhar"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyeblinkright.json",
+      "tema": "Pálpebras e direção do olhar"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthdimpleright.json",
+      "tema": "Lábios e tensão nasal"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthupperupright.json",
+      "tema": "Lábios e tensão nasal"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthlowerdownright.json",
+      "tema": "Lábios e tensão nasal"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/nosesneerright.json",
+      "tema": "Lábios e tensão nasal"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthpressright.json",
+      "tema": "Lábios e tensão nasal"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthrollupper.json",
+      "tema": "Lábios e tensão nasal"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthshrugupper.json",
+      "tema": "Lábios e tensão nasal"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthshruglower.json",
+      "tema": "Lábios e tensão nasal"
+    }
+  ],
+  "termos": [
+    "olhar",
+    "rosto",
+    "malha",
+    "normal",
+    "gesto",
+    "lábio",
+    "boca",
+    "cabelo",
+    "olho",
+    "força",
+    "pele",
+    "expressão",
+    "animação",
+    "textura",
+    "relevo",
+    "passo",
+    "equipe",
+    "turno",
+    "rodada",
+    "magia",
+    "cura",
+    "dano",
+    "energia",
+    "câmera",
+    "combate"
+  ]
+}
