@@ -1,0 +1,609 @@
+{
+  "sourcePins": {
+    "47": "726945447ebd1fde750ad859841f4730e1536b18",
+    "49": "a8172d85a6d935db970a7edd6c6732dadf13449b",
+    "51": "fcd9f96d19dcba095a4805aa27e01a5e9f797620",
+    "52": "de298fa4631275ee791a99cd081e1395c192fe10",
+    "53": "cb22d6deccc95a8240158c96cd0c6755f85427a9"
+  },
+  "sourceBlobs": [
+    {
+      "pr": "47",
+      "path": "PROGRAMA_V1/GUIA-ATLAS-PARQUES-FIDELIDADE-R16.md",
+      "blob": "fcfc0a35b6c351363952a45a5f43c10fa0f00d51"
+    },
+    {
+      "pr": "47",
+      "path": "PROGRAMA_V1/tests/atlas_parques_r16.test.js",
+      "blob": "580bc6b1806ca899380ee90099f600a54bce9f76"
+    },
+    {
+      "pr": "47",
+      "path": "PROGRAMA_V1/tests/atlas_parques_r16_browser.py",
+      "blob": "d092c0f430f60874fa4e07dff4ecfaaa1b0de5f9"
+    },
+    {
+      "pr": "47",
+      "path": "PROGRAMA_V1/tests/atlas_parques_r16_plans.json",
+      "blob": "9390ede3b4c871cf71fe9e386d6c767b63056251"
+    },
+    {
+      "pr": "47",
+      "path": "PROGRAMA_V1/web/atlas_parques_r16.html",
+      "blob": "db5caaa3de27e985996cc31815ba11e8de27ef6c"
+    },
+    {
+      "pr": "47",
+      "path": "PROGRAMA_V1/web/atlas_parques_r16_ui.js",
+      "blob": "3224e08d418d98c60fc36d08e1fc2a48fb920c60"
+    },
+    {
+      "pr": "47",
+      "path": "PROGRAMA_V1/web/engines/atlas_parques_r16.js",
+      "blob": "fa04832d56232c12b57c846d62451651ed6df7a5"
+    },
+    {
+      "pr": "49",
+      "path": "PROGRAMA_V1/GUIA-ATLAS-ALDEIAS-FIDELIDADE-R20.md",
+      "blob": "bbd0eb0de26f733c02b598a37feb58aeacda3847"
+    },
+    {
+      "pr": "49",
+      "path": "PROGRAMA_V1/tests/atlas_aldeias_r20.test.js",
+      "blob": "cfa8f2f53b76d6b6cb67db449aaaf1f116ae9ee2"
+    },
+    {
+      "pr": "49",
+      "path": "PROGRAMA_V1/tests/atlas_aldeias_r20_browser.py",
+      "blob": "f825cb3c0814ab12a69ae7c7670490d03dd901fd"
+    },
+    {
+      "pr": "49",
+      "path": "PROGRAMA_V1/tests/atlas_aldeias_r20_plans.json",
+      "blob": "dae932cde8d5db96b324864c0a1e6febe91f247e"
+    },
+    {
+      "pr": "49",
+      "path": "PROGRAMA_V1/web/atlas_aldeias_r20.html",
+      "blob": "ee5ecc19d2dd6a76cabb19393f33327f5040721b"
+    },
+    {
+      "pr": "49",
+      "path": "PROGRAMA_V1/web/atlas_aldeias_r20_ui.js",
+      "blob": "8fa694225d74466e3af8e6a8534c6de0ed1fbf68"
+    },
+    {
+      "pr": "49",
+      "path": "PROGRAMA_V1/web/engines/atlas_aldeias_r20.js",
+      "blob": "6f5203d56d888fbaabf3361a8d40e95172e3bd92"
+    },
+    {
+      "pr": "51",
+      "path": "PROGRAMA_V1/GUIA-ATLAS-PLATAFORMAS-R19.md",
+      "blob": "24ce26019c6dd75a2530e5e61861f43a1de65576"
+    },
+    {
+      "pr": "51",
+      "path": "PROGRAMA_V1/tests/atlas_plataformas_r19.test.js",
+      "blob": "205b3b45d793a9d2c05b9079a33272be4098388d"
+    },
+    {
+      "pr": "51",
+      "path": "PROGRAMA_V1/tests/atlas_plataformas_r19_browser.py",
+      "blob": "17678fdca50103865a47ee3736f3e016a5c99796"
+    },
+    {
+      "pr": "51",
+      "path": "PROGRAMA_V1/tests/atlas_plataformas_r19_plans.json",
+      "blob": "897de34224b544320314a40560791a9f265d1877"
+    },
+    {
+      "pr": "51",
+      "path": "PROGRAMA_V1/web/atlas_plataformas_r19.html",
+      "blob": "ab4901b706f69820696b150a9f075a1556c62fb5"
+    },
+    {
+      "pr": "51",
+      "path": "PROGRAMA_V1/web/atlas_plataformas_r19_ui.js",
+      "blob": "9109c5979228a99422d97d7156fd207ede137277"
+    },
+    {
+      "pr": "51",
+      "path": "PROGRAMA_V1/web/engines/atlas_plataformas_r19.js",
+      "blob": "ad0f52809ba4151098d3eeb3ccdf15ec9d2d408a"
+    },
+    {
+      "pr": "52",
+      "path": "PROGRAMA_V1/GUIA-ATLAS-EXPEDICOES-R20.md",
+      "blob": "38530c64fa8c499f34d7fe9eb52c7d31ff7505f8"
+    },
+    {
+      "pr": "52",
+      "path": "PROGRAMA_V1/tests/atlas_expedicoes_r20.test.js",
+      "blob": "b8311545f3fd8e2498cde26d76b685008f78133d"
+    },
+    {
+      "pr": "52",
+      "path": "PROGRAMA_V1/tests/atlas_expedicoes_r20_browser.py",
+      "blob": "9ffcbd764014f18cb2f39add3bbd9878db2299ea"
+    },
+    {
+      "pr": "52",
+      "path": "PROGRAMA_V1/tests/atlas_expedicoes_r20_plans.json",
+      "blob": "ffa4de4b25907eaad097854668c421e9ef4ce677"
+    },
+    {
+      "pr": "52",
+      "path": "PROGRAMA_V1/web/atlas_expedicoes_r20.html",
+      "blob": "e275c9d6a8cab494489e15ade974b8229237e745"
+    },
+    {
+      "pr": "52",
+      "path": "PROGRAMA_V1/web/atlas_expedicoes_r20_ui.js",
+      "blob": "a3d68bed3ed9eb71078d2ef6b0b4a9f87fc45e4e"
+    },
+    {
+      "pr": "52",
+      "path": "PROGRAMA_V1/web/engines/atlas_expedicoes_r20.js",
+      "blob": "0802cceaed57c6d01d616837d45473ef286c806f"
+    },
+    {
+      "pr": "53",
+      "path": "PROGRAMA_V1/GUIA-ATLAS-KARTS-FIDELIDADE-R22.md",
+      "blob": "e67eb03cd05514e02688c4ea93c2274e152ed544"
+    },
+    {
+      "pr": "53",
+      "path": "PROGRAMA_V1/tests/atlas_karts_r22.test.js",
+      "blob": "fedd8595c7fe39c21f621017ea47ffedc0df13d8"
+    },
+    {
+      "pr": "53",
+      "path": "PROGRAMA_V1/tests/atlas_karts_r22_browser.py",
+      "blob": "a471adf757a9012c11360f8aa43c20fcf99e346c"
+    },
+    {
+      "pr": "53",
+      "path": "PROGRAMA_V1/tests/atlas_karts_r22_plans.json",
+      "blob": "77aa3b7048d30c5dbf976d4f1a23b3f52ab87f1d"
+    },
+    {
+      "pr": "53",
+      "path": "PROGRAMA_V1/web/atlas_karts_r22.html",
+      "blob": "830f7c77ccb46389455a2d3020ddd071e022b64b"
+    },
+    {
+      "pr": "53",
+      "path": "PROGRAMA_V1/web/atlas_karts_r22_ui.js",
+      "blob": "439fd422239c739f92fbd55c47d9056f2b60cac5"
+    },
+    {
+      "pr": "53",
+      "path": "PROGRAMA_V1/web/engines/atlas_karts_r22.js",
+      "blob": "df56e0f739ccdcc18e52456ee1b8587fccde1c4e"
+    }
+  ],
+  "observations": {
+    "GAP005": [
+      {
+        "id": "parque",
+        "win": {
+          "status": "won",
+          "day": 7,
+          "cash": 121,
+          "net": 63,
+          "served": 14,
+          "happiness": 81,
+          "litter": 0,
+          "food": 14,
+          "track": [
+            {
+              "x": 1,
+              "z": 0,
+              "h": 0
+            },
+            {
+              "x": 2,
+              "z": 0,
+              "h": 0
+            },
+            {
+              "x": 3,
+              "z": 0,
+              "h": 1
+            },
+            {
+              "x": 3,
+              "z": 1,
+              "h": 1
+            },
+            {
+              "x": 2,
+              "z": 1,
+              "h": 1
+            },
+            {
+              "x": 1,
+              "z": 1,
+              "h": 0
+            }
+          ],
+          "closed": true,
+          "staff": {
+            "operators": 1,
+            "cleaners": 1
+          }
+        },
+        "defeat": "lost",
+        "material": 10933,
+        "light": 134993,
+        "triangles": 13860,
+        "sha256": "16ee4aa12ca1625db2e1ea3bf7d51de1ae94012b2fc4db3d9d9a5ffe7e9df15d"
+      },
+      {
+        "id": "jardim",
+        "win": {
+          "status": "won",
+          "day": 7,
+          "cash": 94,
+          "net": 30,
+          "served": 10,
+          "happiness": 86,
+          "litter": 0,
+          "food": 10,
+          "track": [],
+          "closed": false,
+          "staff": {
+            "operators": 1,
+            "cleaners": 1
+          }
+        },
+        "defeat": "lost",
+        "material": 5946,
+        "light": 134994,
+        "triangles": 13532,
+        "sha256": "6b71bf403a47406d09f9958ee46788fb08271806338ef7faebf7744665c9110e"
+      },
+      {
+        "id": "trilhos",
+        "win": {
+          "status": "won",
+          "day": 7,
+          "cash": 114,
+          "net": 48,
+          "served": 12,
+          "happiness": 73,
+          "litter": 0,
+          "food": 0,
+          "track": [
+            {
+              "x": 1,
+              "z": 0,
+              "h": 0
+            },
+            {
+              "x": 2,
+              "z": 0,
+              "h": 1
+            },
+            {
+              "x": 3,
+              "z": 0,
+              "h": 2
+            },
+            {
+              "x": 3,
+              "z": 1,
+              "h": 2
+            },
+            {
+              "x": 2,
+              "z": 1,
+              "h": 1
+            },
+            {
+              "x": 1,
+              "z": 1,
+              "h": 0
+            }
+          ],
+          "closed": true,
+          "staff": {
+            "operators": 1,
+            "cleaners": 1
+          }
+        },
+        "defeat": "lost",
+        "material": 9891,
+        "light": 134994,
+        "triangles": 11936,
+        "sha256": "130f9379ed17cdd48b2ec7b92924b707abaf4c890e305a8fa094534a4c757a69"
+      }
+    ],
+    "WEB050": [
+      {
+        "id": "aldeia",
+        "win": {
+          "status": "won",
+          "tickNo": 18,
+          "stock": {
+            "food": 9,
+            "wood": 5,
+            "stone": 1,
+            "metal": 2
+          },
+          "gathered": {
+            "food": 8,
+            "wood": 8,
+            "stone": 2,
+            "metal": 2
+          },
+          "tech": true,
+          "trades": 0,
+          "found": [],
+          "rival": 2,
+          "influence": 9,
+          "buildings": [
+            [
+              "0,-3",
+              "base"
+            ],
+            [
+              "-1,-4",
+              "house"
+            ],
+            [
+              "1,-4",
+              "workshop"
+            ],
+            [
+              "-1,-1",
+              "outpost"
+            ],
+            [
+              "-1,1",
+              "outpost"
+            ]
+          ]
+        },
+        "defeat": "lost",
+        "material": 3647,
+        "light": 114764,
+        "triangles": 7756,
+        "sha256": "cb3bb6738e1303ca39e1f75801628d8e59fe965d3d233165872ce4fa1b89a4b4"
+      },
+      {
+        "id": "mercado",
+        "win": {
+          "status": "won",
+          "tickNo": 16,
+          "stock": {
+            "food": 18,
+            "wood": 7,
+            "stone": 3,
+            "metal": 2
+          },
+          "gathered": {
+            "food": 14,
+            "wood": 6,
+            "stone": 0,
+            "metal": 0
+          },
+          "tech": false,
+          "trades": 4,
+          "found": [],
+          "rival": 0,
+          "influence": 1,
+          "buildings": [
+            [
+              "0,-3",
+              "base"
+            ],
+            [
+              "1,-4",
+              "market"
+            ]
+          ]
+        },
+        "defeat": "lost",
+        "material": 3501,
+        "light": 114764,
+        "triangles": 7656,
+        "sha256": "ce682d07f61234ad96bde4dafb6014a6be02ac36de3126161f5f1107ecb181aa"
+      },
+      {
+        "id": "fronteira",
+        "win": {
+          "status": "won",
+          "tickNo": 5,
+          "stock": {
+            "food": 6,
+            "wood": 2,
+            "stone": 0,
+            "metal": 2
+          },
+          "gathered": {
+            "food": 0,
+            "wood": 0,
+            "stone": 0,
+            "metal": 0
+          },
+          "tech": false,
+          "trades": 0,
+          "found": [
+            1,
+            2,
+            0
+          ],
+          "rival": 0,
+          "influence": 7,
+          "buildings": [
+            [
+              "0,-3",
+              "base"
+            ],
+            [
+              "-1,-1",
+              "outpost"
+            ],
+            [
+              "-1,1",
+              "outpost"
+            ]
+          ]
+        },
+        "defeat": "lost",
+        "material": 3709,
+        "light": 114764,
+        "triangles": 8972,
+        "sha256": "092999ed9a6f22846ee95e51c14fd0d9dca12afe8127e934a3cbfc8a16b5d2c6"
+      }
+    ],
+    "WEB049": [
+      {
+        "id": "circuito",
+        "win": {
+          "id": "circuito",
+          "status": "won",
+          "progress": 12.709200000000003,
+          "laps": 2,
+          "targetLap": 2,
+          "turns": 45,
+          "limit": 75,
+          "lane": 0,
+          "speed": 2.7,
+          "throttle": 3,
+          "drifting": false,
+          "meter": 0,
+          "boost": 0,
+          "nitro": 1,
+          "driftBoosts": 1,
+          "nitroUses": 1,
+          "pickups": [
+            "0:0",
+            "1:0"
+          ],
+          "collisions": 0,
+          "ai": [
+            {
+              "name": "Rubi",
+              "progress": 9.052317583872302,
+              "lane": -0.8,
+              "rate": 0.204,
+              "color": "#bb817f"
+            },
+            {
+              "name": "Sálvia",
+              "progress": 8.505247507235348,
+              "lane": 0.82,
+              "rate": 0.195,
+              "color": "#83b9a1"
+            },
+            {
+              "name": "Cobalto",
+              "progress": 7.8929171205937845,
+              "lane": -1.4,
+              "rate": 0.185,
+              "color": "#79a7c7"
+            }
+          ],
+          "position": [
+            2.277508084426269,
+            0,
+            11.877806542898496
+          ],
+          "message": "Meta da pista alcançada.",
+          "nativeTime": 11.250000000000002
+        },
+        "defeat": "lost",
+        "material": 80541,
+        "light": 232778,
+        "triangles": 21876,
+        "sha256": "a2213b840f91903f7d32ea44d49e941d71fa65fa15897a21380674ba9d630b63"
+      },
+      {
+        "id": "relogio",
+        "win": {
+          "id": "relogio",
+          "status": "won",
+          "progress": 12.610500000000002,
+          "laps": 2,
+          "targetLap": 2,
+          "turns": 46,
+          "limit": 62,
+          "lane": 0,
+          "speed": 2.7,
+          "throttle": 3,
+          "drifting": false,
+          "meter": 0,
+          "boost": 0,
+          "nitro": 0,
+          "driftBoosts": 1,
+          "nitroUses": 0,
+          "pickups": [],
+          "collisions": 0,
+          "ai": [],
+          "position": [
+            0.7058410254096505,
+            0,
+            11.988317480003287
+          ],
+          "message": "Meta da pista alcançada.",
+          "nativeTime": 11.499999999999988
+        },
+        "defeat": "lost",
+        "material": 82370,
+        "light": 232646,
+        "triangles": 15044,
+        "sha256": "61b9a072ee176e07711e0b6f379f560aff9abb2a87d33eda1d85a67887e1e398"
+      },
+      {
+        "id": "cristais",
+        "win": {
+          "id": "cristais",
+          "status": "won",
+          "progress": 6.363000000000001,
+          "laps": 1,
+          "targetLap": 1,
+          "turns": 35,
+          "limit": 95,
+          "lane": 0,
+          "speed": 1.8,
+          "throttle": 2,
+          "drifting": false,
+          "meter": 0,
+          "boost": 0,
+          "nitro": 0,
+          "driftBoosts": 0,
+          "nitroUses": 0,
+          "pickups": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "collisions": 0,
+          "ai": [],
+          "position": [
+            1.2756796493655054,
+            0,
+            11.961797975455426
+          ],
+          "message": "Meta da pista alcançada.",
+          "nativeTime": 8.750000000000144
+        },
+        "defeat": "lost",
+        "material": 79096,
+        "light": 231930,
+        "triangles": 16804,
+        "sha256": "204a768fb7c771fd621653cb2d549b37a19b704e0a9784fcf61bc069b8c3afc8"
+      }
+    ]
+  },
+  "otherVerifiedCI": {
+    "WEB022": 53176989791,
+    "WEB032": 53177081355
+  },
+  "scope": "own-candidate CI only, no original benchmark equivalence, no weights trained/accepted"
+}
