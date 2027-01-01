@@ -1,0 +1,28 @@
+name: PLAYER native 3D original games R9
+on:
+  push:
+    branches: [candidate/player-atlas-rotas-3d-r9]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_rotas_3d_r9.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_rotas_3d_r9_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-native-3d-r9
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
