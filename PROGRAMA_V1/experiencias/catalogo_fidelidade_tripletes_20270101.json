@@ -7,11 +7,11 @@
     "faithfulCoreTripletsVerified": 3,
     "faithfulCommercialParityVerified": 0,
     "priorCandidatesArePrototypes": true,
-    "exactPrimaryMechanicalTargets": 19,
+    "exactPrimaryMechanicalTargets": 24,
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 2,
+    "partialCoreTripletsWithTwoInspired": 7,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -581,26 +581,53 @@
         "WEB-050"
       ],
       "genre": "RTS",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary source checked, own native candidate tested; original executable benchmark not claimed",
+      "sources": [
+        "https://play0ad.com/1-game-objectives-and-rules/",
+        "https://play0ad.com/3-gathering-resources/",
+        "https://play0ad.com/4-training-units/",
+        "https://play0ad.com/6-exploring-the-map/",
+        "https://play0ad.com/game-info/features/"
       ],
-      "implemented": [],
+      "target": [
+        "quatro recursos, transporte/depósito e economia",
+        "trabalhadores, treino/construção/pesquisa",
+        "território/competidor, comércio e exploração"
+      ],
+      "implemented": [
+        "BFS e trabalhadores transportam quatro recursos",
+        "casas/treino/população/tecnologia/postos",
+        "influência abstrata, tempo real por ciclos, mercado e revelação"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "execução original ainda não observada",
+        "sem combate, IA/formaçōes/civilizações e tecnologias extensas",
+        "grade finita, construção/tempo simplificados"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Aldeias de Âmbar",
+        "status": "partial_core_prototype",
+        "ci": 53176728219
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Mercadores do Vale",
+        "status": "native_ci_pass",
+        "distinct": "produção e 4 trocas comerciais",
+        "ci": 53176728219
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Cartógrafos do Horizonte",
+        "status": "native_ci_pass",
+        "distinct": "exploração, três marcos e dois postos",
+        "ci": 53176728219
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR49",
+        "name": "Aldeias de Âmbar",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Cities: Skylines",
@@ -1067,26 +1094,47 @@
         "WEB-022"
       ],
       "genre": "Plataforma",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary source checked, own native candidate tested; original executable benchmark not claimed",
+      "sources": [
+        "https://github.com/SuperTux/supertux/blob/master/README.md",
+        "https://github.com/SuperTux/supertux/wiki/User-Manual"
       ],
-      "implemented": [],
+      "target": [
+        "plataforma, aceleração/freio e salto",
+        "colisão, powerups, vidas e checkpoint"
+      ],
+      "implemented": [
+        "acel/freio/salto variável/colisão/powerup/vidas/checkpoint"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "agachar/ação/bolso",
+        "variantes de inimigos e mundos",
+        "física numérica original não observada"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Vale do Carvalho",
+        "status": "partial_core_prototype",
+        "ci": 53176989791
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Jardineiro Lunar",
+        "status": "native_ci_pass",
+        "distinct": "gravidade local e coleta de sementes",
+        "ci": 53176989791
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Oficina das Molas",
+        "status": "native_ci_pass",
+        "distinct": "mola/plataforma móvel/engrenagens",
+        "ci": 53176989791
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR51",
+        "name": "Vale do Carvalho",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Hollow Knight",
@@ -1363,26 +1411,50 @@
         "WEB-049"
       ],
       "genre": "Kart",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary source checked, own native candidate tested; original executable benchmark not claimed",
+      "sources": [
+        "https://supertuxkart.net/Discover",
+        "https://www.supertuxkart.net/FAQ"
       ],
-      "implemented": [],
+      "target": [
+        "corrida arcade 3D, voltas e rivais",
+        "aceleração, trajetória, derrapagem, itens/nitro",
+        "time trial e coleta"
+      ],
+      "implemented": [
+        "circuito 3D original e rivais determinísticos duas voltas",
+        "aceleração/freio/tração lateral, drift boost e nitro respawn",
+        "time-trial solo sem itens, rota de cinco cristais"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "original executável não observado",
+        "uma pista, sem dinâmica física de pneus/suspensão, IA avançada",
+        "sem multiplayer/campeonato, itens e mapas próprios simplificados"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Circuito das Lanternas",
+        "status": "partial_core_prototype",
+        "ci": 53177239720
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Relógio de Bronze",
+        "status": "native_ci_pass",
+        "distinct": "duas voltas solo contra relógio sem itens",
+        "ci": 53177239720
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Rota dos Cristais",
+        "status": "native_ci_pass",
+        "distinct": "cinco cristais por linhas e retorno",
+        "ci": 53177239720
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR53",
+        "name": "Circuito das Lanternas",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "TrackMania Nations Forever",
@@ -1556,26 +1628,47 @@
         "WEB-032"
       ],
       "genre": "Roguelike",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary source checked, own native candidate tested; original executable benchmark not claimed",
+      "sources": [
+        "https://www.nethack.org/v500/Guidebook.html",
+        "https://www.nethack.org/common/license.html"
       ],
-      "implemented": [],
+      "target": [
+        "turnos/direções e exploração subterrânea",
+        "inventário, fome, mapa, progressão e retorno"
+      ],
+      "implemented": [
+        "turnos 8 dirs, cantos, três pisos persistentes",
+        "inventário 12 pilhas, comida/tônico, fome, guardião abstrato, mapa revelado, prisma e retorno"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "classes/raças/magia/itens, IA/combate/oclusão/geração ampla",
+        "original não observado nesta baseline"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Santuário de Quartzo",
+        "status": "partial_core_prototype",
+        "ci": 53177081355
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Biólogo da Névoa",
+        "status": "native_ci_pass",
+        "distinct": "habitats e scan",
+        "ci": 53177081355
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Correio do Relógio",
+        "status": "native_ci_pass",
+        "distinct": "entrega e fase 4 turnos",
+        "ci": 53177081355
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR52",
+        "name": "Santuário de Quartzo",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Hades",
@@ -3363,26 +3456,50 @@
         "GAP-005"
       ],
       "genre": "Tycoon de parques temáticos",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary source checked, own native candidate tested; original executable benchmark not claimed",
+      "sources": [
+        "https://atari.com/products/rollercoaster-tycoon-2-triple-thrill-pack",
+        "https://atari.com/products/rollercoaster-tycoon-classic/"
       ],
-      "implemented": [],
+      "target": [
+        "parque/atrativos e caminhos",
+        "economia/equipe/serviços/visitantes",
+        "projeto coaster por peças e cenários"
+      ],
+      "implemented": [
+        "3D construção e caminhos BFS",
+        "visitantes/filas/receita/despesa/funcionários",
+        "circuito fechado por trechos elevados e rails mesh"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "terra grande/editor terreno, física coaster real",
+        "catálogo atração/finanças/marketing/técnicas IA extensas",
+        "não paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Parque Horizonte",
+        "status": "partial_core_prototype",
+        "ci": 53175549642
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Jardim das Marés",
+        "status": "native_ci_pass",
+        "distinct": "jardins e limpeza, atendimento/satisfação",
+        "ci": 53175549642
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Festival dos Trilhos",
+        "status": "native_ci_pass",
+        "distinct": "projeto trilho seis nós pico2, throughput",
+        "ci": 53175549642
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR47",
+        "name": "Parque Horizonte",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Subnautica",
