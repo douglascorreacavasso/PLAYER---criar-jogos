@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
+. (Join-Path $PSScriptRoot 'bounded-process.ps1')
 $root = Join-Path $env:RUNNER_TEMP 'player-r45-upgrade'
 $install = Join-Path $root 'installed'
 $env:PLAYER_DATA_DIR = Join-Path $root 'dados'
@@ -14,14 +15,19 @@ $version=(python -c "import sys;sys.path.insert(0,'PROGRAMA_V1');from player_ver
 $tag="v$version-rc.1"
 $new=(Resolve-Path "release/PLAYER-Setup-$version-x64.exe").Path
 function Install([string]$setup,[string]$stage) {
-    $p = Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CURRENTUSER',("/DIR="+$install),("/LOG="+(Join-Path $root "$stage.log"))) -Wait -PassThru
-    if ($p.ExitCode -ne 0 -or !(Test-Path (Join-Path $install 'PLAYER.exe'))) { throw "Instalação $stage falhou: $($p.ExitCode)" }
+    $exitCode=Invoke-BoundedPlayerProcess -Executable $setup -Arguments @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CURRENTUSER',("/DIR="+$install),("/LOG="+(Join-Path $root "$stage.log"))) -Stage "$stage install"
+    if ($exitCode -ne 0 -or !(Test-Path (Join-Path $install 'PLAYER.exe'))) { throw "Instalação $stage falhou: $exitCode" }
     return (Get-FileHash (Join-Path $install 'PLAYER.exe') -Algorithm SHA256).Hash
 }
 function Probe([string]$stage,[bool]$existing,[bool]$newVersion) {
     $output=Join-Path $root "$stage.json"
-    $p=Start-Process (Join-Path $install 'PLAYER.exe') -ArgumentList @('--self-test',$output) -Wait -PassThru
-    if ($p.ExitCode -ne 0 -or !(Test-Path $output)) { throw "Prova $stage falhou" }
+    $exitCode=Invoke-BoundedPlayerProcess -Executable (Join-Path $install 'PLAYER.exe') -Arguments @('--self-test',$output) -Stage "$stage proof" -TimeoutSeconds 120
+    if ($exitCode -ne 0 -or !(Test-Path $output)) {
+        if (Test-Path $output) { Get-Content $output | Write-Host }
+        $workerLog=Join-Path $env:PLAYER_DATA_DIR 'recipe-graph/worker-stderr.log'
+        if (Test-Path $workerLog) { Get-Content $workerLog -Tail 40 | Write-Host }
+        throw "Prova $stage falhou: $exitCode"
+    }
     $proof=Get-Content $output -Raw | ConvertFrom-Json
     if ($proof.status -ne 'PASS' -or !$proof.frozen -or $proof.existingProject -ne $existing -or $proof.projectRevision -ne 1) { throw "Prova $stage inválida" }
     if ($newVersion -and $proof.version -ne $tag) { throw "Versão nova esperada: $tag" }

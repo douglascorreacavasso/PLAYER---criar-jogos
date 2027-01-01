@@ -23,6 +23,7 @@ jobs:
           sparse-checkout: |
             PROGRAMA_V1
             exemplos
+            experiencias
           sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:
@@ -30,6 +31,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-quality: ga
+      - name: Build recipe worker for strict source QA
+        run: dotnet build PROGRAMA_V1/recipe_engine/recipegraph.csproj -c Release --nologo
       - run: python PROGRAMA_V1/tests/quality_gate.py
 
       - run: node --test PROGRAMA_V1/tests/vision-reference.test.cjs
