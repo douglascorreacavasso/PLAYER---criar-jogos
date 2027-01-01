@@ -1,0 +1,143 @@
+{
+  "schema": "player.fotriz.pbr.sources/1",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "sourcePages": {
+    "piso": "https://polyhaven.com/a/wood_floor",
+    "parede": "https://polyhaven.com/a/stone_wall",
+    "detalhe": "https://polyhaven.com/a/rusty_iron"
+  },
+  "maps": [
+    {
+      "role": "piso",
+      "asset": "wood_floor",
+      "channel": "albedo",
+      "file": "wood_floor_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg",
+      "md5": "b7e927d2bf2f8f103820ff3890c8407c",
+      "size": 734493,
+      "sha256": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789"
+    },
+    {
+      "role": "piso",
+      "asset": "wood_floor",
+      "channel": "normal",
+      "file": "wood_floor_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg",
+      "md5": "620f174d2c09b579c5d02d37b2106668",
+      "size": 423303,
+      "sha256": "452247f0d0d1b7fc7f8324ff3b6ed60bcc6de1405f4284eeb8d9bce90d4939c2"
+    },
+    {
+      "role": "piso",
+      "asset": "wood_floor",
+      "channel": "roughness",
+      "file": "wood_floor_rough_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_rough_1k.jpg",
+      "md5": "36146634f1dbd1bc30cd071857584c10",
+      "size": 527754,
+      "sha256": "061f1e1293251b2d28c76e3fac1ea9452b0e8648bb8f9b3728e09db386166e5c"
+    },
+    {
+      "role": "piso",
+      "asset": "wood_floor",
+      "channel": "ao",
+      "file": "wood_floor_ao_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_ao_1k.jpg",
+      "md5": "14cb478dcc8d3b7ea8a64c8a71d5eced",
+      "size": 693227,
+      "sha256": "ef1dedddb9c23c6cc16168d3e2728216755921df1d6457e6a10718cf67931252"
+    },
+    {
+      "role": "parede",
+      "asset": "stone_wall",
+      "channel": "albedo",
+      "file": "stone_wall_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_diff_1k.jpg",
+      "md5": "451e4c5e2309af341fcdc1f1d637b1d6",
+      "size": 836975,
+      "sha256": "390969aead48d9a10ac731a5e0af8761cc4ed89faa02ba775b913930b4398d87"
+    },
+    {
+      "role": "parede",
+      "asset": "stone_wall",
+      "channel": "normal",
+      "file": "stone_wall_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_nor_gl_1k.jpg",
+      "md5": "5c686c6c907ae2a1bb5c438ad96da055",
+      "size": 1172420,
+      "sha256": "801d7ff8bc472e5ad95872546c19a4c63cc776060b4ced629fece2d08591964e"
+    },
+    {
+      "role": "parede",
+      "asset": "stone_wall",
+      "channel": "roughness",
+      "file": "stone_wall_rough_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_rough_1k.jpg",
+      "md5": "ddc708ee3b0730ec9c5e79c52990aff1",
+      "size": 301003,
+      "sha256": "8c06e7c67d0d9701966732cc90c4e356b5bd5656aa35bf82650576e78322cbdd"
+    },
+    {
+      "role": "parede",
+      "asset": "stone_wall",
+      "channel": "ao",
+      "file": "stone_wall_ao_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_wall/stone_wall_ao_1k.jpg",
+      "md5": "e149063a67a8d60c790542297100d6ad",
+      "size": 594347,
+      "sha256": "92b98832bd941106810faab6cf7bce575e1f2c5026eca2cb685f6b0502451654"
+    },
+    {
+      "role": "detalhe",
+      "asset": "rusty_iron",
+      "channel": "albedo",
+      "file": "rusty_iron_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_iron/rusty_iron_diff_1k.jpg",
+      "md5": "5cbf0d56528b5f0558bfa39e08311680",
+      "size": 733167,
+      "sha256": "04efe66cc0cc235b4b9954351a3d53020510fa347db135b2826851ae8b7919bb"
+    },
+    {
+      "role": "detalhe",
+      "asset": "rusty_iron",
+      "channel": "normal",
+      "file": "rusty_iron_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_iron/rusty_iron_nor_gl_1k.jpg",
+      "md5": "a6608698b04be002a52bf0dc75b97aaa",
+      "size": 489576,
+      "sha256": "7e578fca0f1c281c9d19ee9d77ce85698e7443d04912645728f108aa0aff31c1"
+    },
+    {
+      "role": "detalhe",
+      "asset": "rusty_iron",
+      "channel": "roughness",
+      "file": "rusty_iron_rough_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_iron/rusty_iron_rough_1k.jpg",
+      "md5": "b1b0b3f71939641c2a1bc0e4ee236035",
+      "size": 873519,
+      "sha256": "cc08d370358b0f8bd2c44757d688f41f03b6d393887273d07b3b111eef5532a3"
+    },
+    {
+      "role": "detalhe",
+      "asset": "rusty_iron",
+      "channel": "ao",
+      "file": "rusty_iron_ao_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_iron/rusty_iron_ao_1k.jpg",
+      "md5": "8d1950bfd2883a5d638721ede052c517",
+      "size": 372234,
+      "sha256": "372ed869538e63a75f8ce06c126fc3d47fbf793f3f89106f329211393228b2a6"
+    },
+    {
+      "role": "detalhe",
+      "asset": "rusty_iron",
+      "channel": "arm",
+      "file": "rusty_iron_arm_1k.png",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rusty_iron/rusty_iron_arm_1k.png",
+      "md5": "682fcebb573c823566105f903ae25d2f",
+      "size": 3866572,
+      "sha256": "49e03e8dddedbc5ada730536c35835ebf0201331a0a28ff6e4d82e7857313e00"
+    }
+  ],
+  "notes": "1K original JPG maps; rusty_iron metallic extracted from blue ARM PNG. Wood and stone metallic zero is explicit dielectric assumption, not measured source map. No displacement used."
+}
