@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 254 entradas de protótipo em 85 fichas, incluindo os 27 modos de Nove Casas. As outras 140 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 257 entradas de protótipo em 86 fichas, incluindo os 27 modos de Nove Casas. As outras 139 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -298,3 +298,15 @@ Nara e Ivo enfrentam a arraia de vidro por turnos em três missões na mesma are
 O estudo anterior à implementação indexou 149 registros incluindo a pesquisa atual. O jogo usa o corpo articulado do PLAYER, proporções de Ilha, transições de Cais, piscadas de Ramal, atuação de Duas Margens e a máscara e o duelo de Sal da Lua. Os materiais, expressões e mechas são procedurais. A câmera de rosto usa uma camada separada.
 
 Execute `node PROGRAMA_V1/tests/amber.test.js` para explorar estados distintos até o nono turno. A contagem de transições inclui apenas ações válidas. Para paridade execute `node PROGRAMA_V1/tests/orla_paridade.mjs` com MOTRIZ_SRC apontando para o MOTRIZ. Com Playwright e Edge execute `python PROGRAMA_V1/tests/orla_browser.py` para repetir as rotas vencedoras.
+
+## Vigília Boreal · WEB-010
+
+[Solo](PROGRAMA_V1/web/vigilia.html) · [Vídeo](evidencias/vigilia/abrigo.mp4) · [Pesquisa](experiencias/estudo_vigilia.json)
+
+Controle Luma com Raul automático ou jogue uma missão cooperativa em dois navegadores. Use 1, 2 ou 3 para escolher o abrigo azul. J ataca, K consome duas energias para curar e reviver. Golpes sincronizados e ataques no último terço da onda dão bônus. A batalha termina com a destruição do núcleo, queda da dupla ou fim das ondas. As medalhas ficam no navegador.
+
+A dupla requer Node 22 ou superior. No Windows abra `PROGRAMA_V1/VIGILIA_DUPLA.cmd` ou execute `node PROGRAMA_V1/vigilia_server.cjs`. Abra http://127.0.0.1:8791 em duas abas. Para dois aparelhos na mesma rede confiável, use `node PROGRAMA_V1/vigilia_server.cjs --lan` e abra o IP local do anfitrião na porta 8791. HTTP sem autenticação de usuários, uma sala temporária, sem persistência no servidor. Encerre com Ctrl+C. A saída de um jogador pausa o combate e a primeira vaga livre pode ser ocupada por outra sessão.
+
+O estudo prévio indexou 152 registros incluindo a nova pesquisa. Reaproveita corpo articulado, materiais de Orla, atuação e transição de jogos anteriores. A íris é uma textura fixa recortada pelas pálpebras. Os personagens são estilizados.
+
+Testes em `PROGRAMA_V1/tests` com Node para boreal.test.js e vigilia_paridade.mjs e Python com Playwright e Edge para vigilia_browser.py. Configure MOTRIZ_SRC para apontar à pasta do MOTRIZ.

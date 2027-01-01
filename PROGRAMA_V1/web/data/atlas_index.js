@@ -781,7 +781,11 @@ window.ATLAS_INDEX={
   "WEB-010": {
     "titulo": "Final Fantasy XIV",
     "genero": "MMORPG",
-    "prototipos": [],
+    "prototipos": [
+      "Vigília Boreal · O primeiro sino",
+      "Vigília Boreal · Geada viva",
+      "Vigília Boreal · Noite polar"
+    ],
     "aprovados": []
   },
   "WEB-051": {

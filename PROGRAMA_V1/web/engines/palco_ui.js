@@ -13,6 +13,7 @@
   cronicas:['e8be95','Cartas de Véspera','Leia a cena e escolha uma resposta. Suas decisões mudam o desfecho.'],
   mares:['a7c9ff','Oito marés','Arraste para pilotar. Use Pulso quando os projéteis fecharem a passagem.'],
   inspirados:['eaca91','Sinos do poente','Alterne entre Rosácea das Marés e Vigília das Cinzas na barra superior.'],
+  vigilia:['91e5d1','Vigília Boreal','Use 1, 2 ou 3 para entrar no abrigo azul antes do impacto. J ataca, K cura e revive por duas energias. Ataquem juntos no último terço da onda para ganhar bônus.'],
   orla:['ebbf86','Orla de Âmbar','1 corta, 2 lança magia, 3 protege a dupla e 4 cura e revive. A magia da fraqueza interrompe o ataque. Corte e barreira geram energia.'],
   sal:['ebbf86','Sal da Lua','1 corta, 2 defende e 3 aplica golpe forte. Use P para pausar. Defenda abaixo de 0,7 segundo.'],
   margens:['f1bc83','Duas Margens','Responda com 1 ou 2. Voltar desfaz a resposta. Desative efeitos para imobilizar os retratos.'],

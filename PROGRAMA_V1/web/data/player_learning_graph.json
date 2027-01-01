@@ -72,7 +72,8 @@
     "player_ramal",
     "player_margens",
     "player_sal",
-    "player_orla"
+    "player_orla",
+    "player_vigilia"
   ],
   "nodes": [
     {
@@ -1347,6 +1348,23 @@
         "sources": 59,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_vigilia",
+      "type": "experiment",
+      "label": "Vigília Boreal · Expressão e cooperação",
+      "status": "partial",
+      "detail": "Mover os limites da abertura ocular e manter a textura da íris em escala constante. Calibrar o enquadramento do núcleo e os limites dos abrigos. Pausar a dupla após desconexão. Restam 139 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "actors": 2,
+        "parity_cases": 1800,
+        "indexed": 152,
+        "sources": 84,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2333,6 +2351,11 @@
     {
       "source": "player_sal",
       "target": "player_orla",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_orla",
+      "target": "player_vigilia",
       "relation": "playtest"
     }
   ]

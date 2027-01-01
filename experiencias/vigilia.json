@@ -1,0 +1,20 @@
+[
+  {
+    "title": "O primeiro sino",
+    "solo": 1,
+    "duo": 1,
+    "idle": 4
+  },
+  {
+    "title": "Geada viva",
+    "solo": 3,
+    "duo": 3,
+    "idle": 5
+  },
+  {
+    "title": "Noite polar",
+    "solo": 3,
+    "duo": 3,
+    "idle": 5
+  }
+]
