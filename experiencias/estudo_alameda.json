@@ -1,0 +1,35 @@
+{
+  "ficha": "WEB-014",
+  "termos": [
+    "cidade",
+    "economia",
+    "água",
+    "gestão",
+    "terreno",
+    "rua",
+    "luz",
+    "sombra",
+    "trajeto",
+    "alcance",
+    "interface",
+    "recurso"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.epa.gov/smartgrowth/about-smart-growth",
+      "uso": "Combinar habitação, comércio e espaços abertos nos bairros."
+    },
+    {
+      "url": "https://www.redblobgames.com/pathfinding/distance-to-any/",
+      "uso": "Busca com múltiplas origens para medir distâncias pela malha viária."
+    },
+    {
+      "url": "https://nacto.org/publication/urban-street-design-guide/streets/",
+      "uso": "Ruas legíveis, com calçadas e travessias."
+    },
+    {
+      "url": "https://www.epa.gov/green-infrastructure/environmental-benefits-green-infrastructure",
+      "uso": "Inspiração para jardins de chuva. Capacidade e custos são regras fictícias de jogo."
+    }
+  ]
+}

@@ -851,7 +851,11 @@ window.ATLAS_INDEX={
   "WEB-014": {
     "titulo": "Cities: Skylines",
     "genero": "Gestão de cidades",
-    "prototipos": [],
+    "prototipos": [
+      "Baía das Acácias · Primeiro bairro",
+      "Baía das Acácias · Duas margens",
+      "Baía das Acácias · Jardins da baía"
+    ],
     "aprovados": []
   },
   "WEB-015": {

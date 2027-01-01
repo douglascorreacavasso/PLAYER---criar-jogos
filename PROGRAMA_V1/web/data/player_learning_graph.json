@@ -78,7 +78,8 @@
     "player_estuario",
     "player_revisao",
     "player_farol",
-    "player_trinca"
+    "player_trinca",
+    "player_alameda"
   ],
   "nodes": [
     {
@@ -1458,6 +1459,23 @@
         "poses": 1440,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_alameda",
+      "type": "experiment",
+      "label": "Baía das Acácias · Gestão urbana",
+      "status": "partial",
+      "detail": "Calcular primeiro a rede de ruas, depois o acesso à água, o emprego e o caixa. Bloquear conexões laterais entre pontes. Usar sementes por lote, sombras e trânsito na rede ativa. Confirmar toque na largura de 320 px. Restam 132 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "parity_cases": 2400,
+        "indexed": 174,
+        "sources": 4,
+        "simulations": 300,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2474,6 +2492,11 @@
     {
       "source": "player_farol",
       "target": "player_trinca",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_trinca",
+      "target": "player_alameda",
       "relation": "playtest"
     }
   ]

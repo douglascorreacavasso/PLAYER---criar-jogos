@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 275 entradas de protótipo em 92 fichas, incluindo os 27 modos de Nove Casas. As outras 133 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 278 entradas de protótipo em 93 fichas, incluindo os 27 modos de Nove Casas. As outras 132 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -350,3 +350,13 @@ Consulte a [fila do Atlas](FILA_ATLAS.md) ou atualize a lista com `python script
 - [Vila do Cobre](PROGRAMA_V1/web/cobre50.html) · WEB-050. Bento coordena a colheita e a defesa final. Dalva assume na missão das fundições. Alterne entre trigo e madeira, recrute guardas, construa a torre e repare o portão. Toque na estrada para mudar o ponto de reunião.
 
 O elenco usa a malha CC0 descrita na seção de A Guarda do Vale. Cada personagem tem parâmetros de geometria, materiais e indumentária próprios. Consulte [pesquisa](experiencias/estudo_trinca.json), [simulações](experiencias/trinca.json) e [poses](experiencias/trinca_gola.json). Os testes de lógica usam cenários simulados e não medem a experiência de jogadores reais. Execute com Node os testes fronts.test.js, trinca_gola.cjs e trinca_paridade.mjs em PROGRAMA_V1/tests. Para as partidas gravadas, execute `python PROGRAMA_V1/tests/trinca_browser.py` com Playwright, Edge e FFmpeg.
+
+## Baía das Acácias · WEB-014
+
+[Jogar](PROGRAMA_V1/web/alameda.html) · [Partida](evidencias/alameda/baia.mp4) · [Estudo](experiencias/estudo_alameda.json)
+
+Construa em lotes destacados ao lado das ruas ativas. A entrada viária fica no oeste. Use Rua ao lado do rio para estender uma ponte horizontal nas linhas 3 a 5. As estações de água atendem casas a até cinco trechos pela rede. Cada estação e cada mercado sustentam até 60 pessoas. Cada jardim retém três pontos de chuva. Os valores são regras do simulador. Avance um mês para arrecadar, pagar despesas e receber moradores.
+
+As três missões compartilham uma maquete e têm objetivos próprios. Conclua Primeiro bairro com 80 moradores. Em Duas margens, alcance 100 moradores e duas casas ligadas a leste. Em Jardins da baía, mantenha 100 moradores e drenagem suficiente no fechamento do ano. Em todas, o saldo mensal deve ser não negativo e os lotes devem estar ligados. O comando Desfazer restaura o mês anterior ou a última obra.
+
+Para reproduzir os testes execute `node PROGRAMA_V1/tests/bay14.test.js`, `node PROGRAMA_V1/tests/alameda_paridade.mjs` e `python PROGRAMA_V1/tests/alameda_browser.py`. O último usa Edge, Playwright e FFmpeg.
