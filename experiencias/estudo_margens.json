@@ -1,0 +1,151 @@
+{
+  "ficha": "WEB-053",
+  "titulo": "Duas Margens",
+  "observacao": "Dois interlocutores e alternativas de fala. Mostrar também reações silenciosas.",
+  "fontes": [
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/browinnerup",
+      "uso": "Elevar as pontas internas das sobrancelhas."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/browdownleft",
+      "uso": "Baixar a parte externa da sobrancelha."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/browouterupleft",
+      "uso": "Levantar uma sobrancelha de forma assimétrica."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/eyeblinkleft",
+      "uso": "Separar piscada do movimento de fala."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/eyesquintleft",
+      "uso": "Contrair o contorno dos olhos."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/eyewideleft",
+      "uso": "Ampliar a abertura das pálpebras na surpresa."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/eyelookinleft",
+      "uso": "Conduzir o olhar ao interlocutor."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/jawopen",
+      "uso": "Separar abertura de mandíbula da largura labial."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/jawleft",
+      "uso": "Deslocar a mandíbula lateralmente."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/mouthclose",
+      "uso": "Fechar os lábios nas consoantes bilabiais."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/mouthfunnel",
+      "uso": "Arredondar vogais abertas."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/mouthpucker",
+      "uso": "Comprimir os lábios."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/mouthsmileleft",
+      "uso": "Elevar cantos da boca."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/mouthfrownleft",
+      "uso": "Baixar cantos da boca."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/mouthstretchleft",
+      "uso": "Estirar os lábios."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/cheekpuff",
+      "uso": "Expandir as bochechas com ar."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/cheeksquintleft",
+      "uso": "Elevar as bochechas no sorriso."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation/mouthpressleft",
+      "uso": "Comprimir o lábio inferior."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/persistent.html",
+      "uso": "Manter finais descobertos entre partidas."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/screen_actions.html",
+      "uso": "Associar controles ao estado da cena."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/python.html",
+      "uso": "Inicializar variáveis ao começar um episódio."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/transforms.html",
+      "uso": "Transformar grupos de desenho."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/atl.html",
+      "uso": "Interpolar mudanças de pose."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/displaying_images.html",
+      "uso": "Apresentar personagens em camadas."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/animate",
+      "uso": "Animar entradas de painel."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Animation/pause",
+      "uso": "Suspender animações."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Animation/play",
+      "uso": "Retomar animações."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/radialGradient",
+      "uso": "Iluminar rostos com gradientes radiais."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/mask",
+      "uso": "Separar as áreas visíveis da cena."
+    }
+  ],
+  "termos": [
+    "olhar",
+    "fala",
+    "mandíbula",
+    "pálpebras",
+    "rosto",
+    "confiança",
+    "diálogo",
+    "expressão",
+    "ramificação",
+    "decisão",
+    "narrativa",
+    "movimento",
+    "interpolação",
+    "contraste",
+    "interface",
+    "estado",
+    "desfecho",
+    "ações",
+    "escolha",
+    "gesto",
+    "animação",
+    "toque",
+    "fase",
+    "teclado",
+    "pista",
+    "ordem"
+  ]
+}
