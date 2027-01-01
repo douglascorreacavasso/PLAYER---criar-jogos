@@ -1,0 +1,188 @@
+{
+  "ficha": "WEB-008",
+  "titulo": "Sal da Lua",
+  "observacao": "Inventário e equipamento em RPG de ação. Estudar expressões sem perder leitura no combate.",
+  "fontes": [
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyeblinkleft.json",
+      "tema": "Piscar"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyelookupleft.json",
+      "tema": "Olhar alto"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyelookdownleft.json",
+      "tema": "Olhar baixo"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyelookoutleft.json",
+      "tema": "Desviar pupilas"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyewideright.json",
+      "tema": "Abrir olhos"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyesquintright.json",
+      "tema": "Contrair pálpebras"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/browdownright.json",
+      "tema": "Franzir sobrancelha"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/browouterupright.json",
+      "tema": "Arquear sobrancelha"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/nosesneerleft.json",
+      "tema": "Tensão nasal"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthdimpleleft.json",
+      "tema": "Recuar canto labial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthupperupleft.json",
+      "tema": "Erguer lábio"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthlowerdownleft.json",
+      "tema": "Abrir lábio inferior"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthpressleft.json",
+      "tema": "Pressão labial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/jawforward.json",
+      "tema": "Avançar queixo"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthrolllower.json",
+      "tema": "Retrair lábio"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthstretchright.json",
+      "tema": "Estender boca"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/cheeksquintright.json",
+      "tema": "Elevar maçãs"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthfrownright.json",
+      "tema": "Tristeza"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthsmileright.json",
+      "tema": "Alívio"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/jawright.json",
+      "tema": "Assimetria da mandíbula"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/tongueout.json",
+      "tema": "Limite da língua"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/core/BufferAttribute.html",
+      "tema": "Posições da pele"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/core/BufferGeometry.html",
+      "tema": "Normais da face"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/objects/Mesh.html",
+      "tema": "Malhas articuladas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Quaternion.html",
+      "tema": "Interpolação de atitude"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Euler.html",
+      "tema": "Ordem de rotação"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/Vector3.html",
+      "tema": "Direção do retrato"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/materials/MeshStandardMaterial.html",
+      "tema": "Rugosidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/textures/CanvasTexture.html",
+      "tema": "Textura local"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/lights/HemisphereLight.html",
+      "tema": "Luz difusa"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/lights/DirectionalLight.html",
+      "tema": "Contraluz"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/LatheGeometry.html",
+      "tema": "Perfis"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/SphereGeometry.html",
+      "tema": "Olhos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/TorusGeometry.html",
+      "tema": "Adornos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/CapsuleGeometry.html",
+      "tema": "Membros"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/geometries/TubeGeometry.html",
+      "tema": "Curvas"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/cameras/OrthographicCamera.html",
+      "tema": "Câmera de combate"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/core/Object3D.html",
+      "tema": "Hierarquia corporal"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/docs/api/en/math/MathUtils.html",
+      "tema": "Limites"
+    }
+  ],
+  "termos": [
+    "pálpebra",
+    "olhar",
+    "animação",
+    "material",
+    "combate",
+    "colisão",
+    "espada",
+    "passo",
+    "tecido",
+    "armadura",
+    "humano",
+    "gesto",
+    "expressão",
+    "movimento",
+    "rosto",
+    "modelo",
+    "cabeça",
+    "rugosidade",
+    "dano",
+    "defesa",
+    "equipamento",
+    "inimigo",
+    "iluminação"
+  ]
+}
