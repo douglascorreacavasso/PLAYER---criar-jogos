@@ -1487,6 +1487,21 @@
         "game_ticks": 458,
         "checkpoint_fee": 25
       }
+    },
+    {
+      "id": "web022_engine_fixture_r4",
+      "type": "experiment",
+      "label": "WEB022 · teto e salto repetido em fixture válida",
+      "status": "partial",
+      "detail": "R4 corrige somente fixture de teste (spawn abaixo do teto), runtime R3 congelado. Seis pares reservados novos, erro normalizado1.2852→0.5260, zero regressões; baixo/médio/alto. R3 pares inválidos permanecem excluídos. Junto R2 e R3 há observação em cinco famílias, não cobertura total.",
+      "metrics": {
+        "heldout_pairs": 6,
+        "normalized_mean_before": 1.285225308641975,
+        "normalized_mean_after": 0.525966049382717,
+        "regressions": 0,
+        "partial_gain": true,
+        "full_coverage": false
+      }
     }
   ],
   "edges": [
@@ -2524,6 +2539,11 @@
       "source": "ota",
       "target": "web022_engine_fixture_r3",
       "relation": "observação_nativa_fixture"
+    },
+    {
+      "source": "web022_engine_fixture_r3",
+      "target": "web022_engine_fixture_r4",
+      "relation": "reteste_fresh_geometria_válida"
     }
   ]
 }
