@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 245 entradas de protótipo em 82 fichas, incluindo os 27 modos de Nove Casas. As outras 143 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 248 entradas de protótipo em 83 fichas, incluindo os 27 modos de Nove Casas. As outras 142 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -268,3 +268,13 @@ A análise usa luminância, contraste, distribuição de cor, regiões quentes e
 A ficha 01.01 recebeu o primeiro estudo jogável. O modo base usa combate e repouso quando previstos pela ficha. As duas variações usam selos e limite de tempo. As demais fichas são estudos de exploração no mesmo motor, sem equivalência aos jogos de referência. A comparação de bordas usa o primeiro quadro, normalizado em 192 × 144, e depende do enquadramento. A aprovação visual segue pendente.
 
 Com o atlas extraído, Playwright e Edge disponíveis, execute `python PROGRAMA_V1/tests/cain_atlas_browser.py`. O teste verifica as 225 imagens, três rotas por ficha e as três travessias da primeira ficha. O navegador usa renderização por software durante esse teste.
+
+## Duas Margens · WEB-053
+
+[Abrir no PLAYER](PROGRAMA_V1/web/margens.html) · [Vídeo](evidencias/margens/personagens.mp4) · [Pesquisa](experiencias/estudo_margens.json)
+
+Lia e Caio decidem o futuro da rádio em três episódios originais. Use 1 ou 2 para responder e Voltar para experimentar outra decisão. As cinco primeiras respostas formam o vínculo e a sexta determina o rumo. O diário preserva os finais descobertos no navegador.
+
+O estudo prévio indexou 143 registros e reuniu 148 fontes. Aplicamos a duração da sequência de A Casa das Marés, a interpolação de Cais, o vínculo e as piscadas de O Último Ramal e os controles de Palco. Os retratos em SVG alternam voz visual e escuta. A articulação é estimada pela grafia, sem dublagem. O modelo é ilustrado em 2D.
+
+Para conferir os 192 percursos, rode `node PROGRAMA_V1/tests/drama.test.js`. Para comparar os supermotores, use `node PROGRAMA_V1/tests/margens_paridade.mjs` com MOTRIZ_SRC apontando para o repositório do MOTRIZ. O teste `python PROGRAMA_V1/tests/margens_browser.py` requer Playwright e Edge.

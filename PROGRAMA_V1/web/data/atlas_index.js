@@ -751,7 +751,11 @@ window.ATLAS_INDEX={
   "WEB-053": {
     "titulo": "Detroit: Become Human",
     "genero": "Drama ramificado",
-    "prototipos": [],
+    "prototipos": [
+      "Duas Margens · A sirene",
+      "Duas Margens · A fita azul",
+      "Duas Margens · Última onda"
+    ],
     "aprovados": []
   },
   "WEB-008": {

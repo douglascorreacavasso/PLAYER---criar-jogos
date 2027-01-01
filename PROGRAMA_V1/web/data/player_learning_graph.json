@@ -69,7 +69,8 @@
     "player_asa",
     "player_ilha",
     "player_mare",
-    "player_ramal"
+    "player_ramal",
+    "player_margens"
   ],
   "nodes": [
     {
@@ -1289,6 +1290,25 @@
         "sources": 20,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_margens",
+      "type": "experiment",
+      "label": "Duas Margens · Atuação e Contracena",
+      "status": "partial",
+      "detail": "Vincular a legenda ao retrato que fala. Estimar o formato da boca pela letra, fechar nos silêncios e atrasar a reação corporal de quem escuta. Verificar ramificações ao desfazer. Restam 142 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "stories": 3,
+        "actors": 2,
+        "paths": 192,
+        "endings": 12,
+        "parity_cases": 720,
+        "indexed": 143,
+        "sources": 29,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2260,6 +2280,11 @@
     {
       "source": "player_mare",
       "target": "player_ramal",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_ramal",
+      "target": "player_margens",
       "relation": "playtest"
     }
   ]

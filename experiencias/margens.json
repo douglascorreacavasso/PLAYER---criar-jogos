@@ -1,0 +1,32 @@
+[
+  {
+    "title": "A sirene",
+    "paths": 64,
+    "endings": [
+      "Duas vozes",
+      "Farol de bolso",
+      "Alarme solitário",
+      "Zona de sombra"
+    ]
+  },
+  {
+    "title": "A fita azul",
+    "paths": 64,
+    "endings": [
+      "Sala de escuta",
+      "Correio fluvial",
+      "Número 43",
+      "Pacote sem volta"
+    ]
+  },
+  {
+    "title": "Última onda",
+    "paths": 64,
+    "endings": [
+      "Rádio da rua",
+      "Herança",
+      "Porta aberta",
+      "O eco"
+    ]
+  }
+]

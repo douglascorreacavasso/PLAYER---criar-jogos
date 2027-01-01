@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duas Margens · PLAYER</title>
+<link rel="stylesheet" href="engines/palco.css">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:radial-gradient(ellipse at top,#263c46,#0c141e 80%);min-height:100vh;color:#fff1dc;font:16px/1.4 "Segoe UI",sans-serif;width:min(960px,96%)}
+header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}
+header strong{font:italic bold 28px Georgia;flex:1;color:#ffd397}
+a,button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;background:#192c37;color:#c4d8db;border:1px solid #40515e;border-radius:10px;padding:7px 13px;font:600 15px "Segoe UI";cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:hover,a:hover,button[aria-current=true]{color:#ffdaa2;background:#3c3433;border-color:#e8ac76}
+:focus-visible{outline:3px solid #ffd299}
+main{border-radius:19px;overflow:hidden;background:#182531;box-shadow:0 16px 42px #0004}
+#stage{height:min(44vh,35vw,344px);position:relative;min-height:min(185px,46vw)}
+#stage:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 50px #1c101e66;pointer-events:none}
+#air{position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#ff937d;background:#301e2a;border:1px solid #af5546;border-radius:6px;letter-spacing:3px;font:bold 13px monospace;padding:5px 12px}
+section{padding:18px 25px 22px}
+#who,#clock{font:bold 13px monospace;letter-spacing:1px;color:#ffbe86}
+#clock{color:#93dbcf;float:right}
+p{font:22px/1.32 Georgia;margin:11px 0 17px;min-height:2.64em}
+nav{margin:0;flex-wrap:nowrap}
+nav button{font-size:16px;flex:1;text-align:left;justify-content:start;background:#263d48;color:#ffefd9;border-color:#54727a;gap:11px;min-height:58px}
+nav b{color:#ffca93;border:1px solid #e6ae78;border-radius:50%;padding:4px;min-width:29px;text-align:center}
+footer span{margin-left:auto;color:#9edace}
+dialog{background:#182531;color:#fff1dc;border:1px solid #57737c;max-width:min(94vw,510px);border-radius:15px}
+dialog::backdrop{background:#05111bc9}
+.pl-large p{font-size:26px}.pl-large nav button{font-size:19px}
+@media(max-width:680px){header strong{font-size:21px}a,button{font-size:14px;padding:6px 8px}section{padding:16px}nav{flex-direction:column}nav button{width:100%}p{font-size:20px}#stage{height:47vw}#air{font-size:10px;top:4px;padding:3px 5px}footer span{margin:0}#clock,#who{font-size:12px}}
+@media(max-height:490px) and (min-width:681px){main{display:grid;grid-template-columns:43% 57%}#stage{height:100%;background:#172130}#stage svg{position:absolute;height:60%;top:20%}section{padding:10px}nav{flex-direction:column}nav button{min-height:44px;width:100%;font-size:14px}p{font-size:18px;margin:7px 0}header,footer{margin:4px 0}}
+</style>
+<header><a href="atlas_r7.html">‹ Acervo</a><strong>Duas Margens</strong><button id="chapters">Episódios</button></header>
+<main>
+<div id="stage" role="img" aria-label="Lia e Caio na rádio à beira do rio"></div>
+<section aria-live="polite"><span id="clock"></span><div id="who"></div><p id="line"></p><nav></nav></section>
+</main>
+<footer><button id="undo">Voltar</button><button id="log">Diário</button><button id="reset">Recomeçar</button><span id="trust"></span></footer>
+<dialog id="book"><div></div><form method="dialog"><button>Fechar</button></form></dialog>
+<script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<script src="data/memoria_margens.js"></script><script src="engines/cais.js"></script><script src="engines/ramal.js"></script>
+<script src="engines/margens.js"></script><script src="engines/drama.js"></script><script src="engines/duo.js"></script><script src="margens.js"></script></html>
