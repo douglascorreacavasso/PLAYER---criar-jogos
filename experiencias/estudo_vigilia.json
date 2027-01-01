@@ -1,0 +1,375 @@
+{
+  "ficha": "WEB-010",
+  "titulo": "Vigília Boreal",
+  "observacao": "Grupo numa arena, zonas de risco sinalizadas e habilidades. Projetar duelo cooperativo contra um guardião em três plataformas.",
+  "fontes": [
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/alphamap_fragment.glsl.js",
+      "tema": "Transparência e oclusão"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/alphatest_fragment.glsl.js",
+      "tema": "Transparência e oclusão"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/aomap_fragment.glsl.js",
+      "tema": "Transparência e oclusão"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/batching_pars_vertex.glsl.js",
+      "tema": "Superfície e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/begin_vertex.glsl.js",
+      "tema": "Superfície e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/beginnormal_vertex.glsl.js",
+      "tema": "Superfície e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/bsdfs.glsl.js",
+      "tema": "Superfície e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/bumpmap_pars_fragment.glsl.js",
+      "tema": "Superfície e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/clipping_planes_fragment.glsl.js",
+      "tema": "Superfície e relevo"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/color_fragment.glsl.js",
+      "tema": "Cor linear"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/color_vertex.glsl.js",
+      "tema": "Cor linear"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/colorspace_fragment.glsl.js",
+      "tema": "Cor linear"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/colorspace_pars_fragment.glsl.js",
+      "tema": "Cor linear"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/common.glsl.js",
+      "tema": "Cor linear"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/cube_uv_reflection_fragment.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/defaultnormal_vertex.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/displacementmap_vertex.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/dithering_fragment.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/emissivemap_fragment.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/envmap_fragment.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/envmap_physical_pars_fragment.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/fog_fragment.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/fog_vertex.glsl.js",
+      "tema": "Reflexos e profundidade"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/gradientmap_pars_fragment.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/iridescence_fragment.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/lights_fragment_begin.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/lights_fragment_maps.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/lights_phong_pars_fragment.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/lights_physical_fragment.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/map_fragment.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/metalnessmap_fragment.glsl.js",
+      "tema": "Luz e materiais físicos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/morphnormal_vertex.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/morphtarget_vertex.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/normal_fragment_begin.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/normal_fragment_maps.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/normal_vertex.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/normalmap_pars_fragment.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/opaque_fragment.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/packing.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/project_vertex.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/roughnessmap_fragment.glsl.js",
+      "tema": "Deformações e normais"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/shadowmap_pars_fragment.glsl.js",
+      "tema": "Sombras"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/shadowmap_vertex.glsl.js",
+      "tema": "Sombras"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/shadowmask_pars_fragment.glsl.js",
+      "tema": "Sombras"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/skinbase_vertex.glsl.js",
+      "tema": "Pele e ossos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/skinning_vertex.glsl.js",
+      "tema": "Pele e ossos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/skinning_pars_vertex.glsl.js",
+      "tema": "Pele e ossos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/skinnormal_vertex.glsl.js",
+      "tema": "Pele e ossos"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/specularmap_fragment.glsl.js",
+      "tema": "Exposição e projeção"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/tonemapping_fragment.glsl.js",
+      "tema": "Exposição e projeção"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js",
+      "tema": "Exposição e projeção"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/transmission_fragment.glsl.js",
+      "tema": "Exposição e projeção"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/uv_vertex.glsl.js",
+      "tema": "Exposição e projeção"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mrdoob/three.js/r160/src/renderers/shaders/ShaderChunk/worldpos_vertex.glsl.js",
+      "tema": "Exposição e projeção"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyelookoutright.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyelookinleft.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyewideleft.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/eyesquintleft.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/cheeksquintleft.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/jawleft.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthleft.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthright.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthpucker.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthfunnel.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/browinnerup.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/mouthclose.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation/cheekpuff.json",
+      "tema": "Olhar e expressão facial"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource",
+      "tema": "Eventos em rede"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource/close",
+      "tema": "Eventos em rede"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource/message_event",
+      "tema": "Eventos em rede"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource/error_event",
+      "tema": "Eventos em rede"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource/open_event",
+      "tema": "Eventos em rede"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "tema": "Eventos em rede"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events",
+      "tema": "Toque e ciclo do navegador"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture",
+      "tema": "Toque e ciclo do navegador"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/releasePointerCapture",
+      "tema": "Toque e ciclo do navegador"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/pointerId",
+      "tema": "Toque e ciclo do navegador"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event",
+      "tema": "Toque e ciclo do navegador"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "tema": "Toque e ciclo do navegador"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout",
+      "tema": "Toque e ciclo do navegador"
+    },
+    {
+      "url": "https://teachmeanatomy.info/head/muscles/facial-expression/",
+      "tema": "Muscles of Facial Expression - Orbital Group &amp; 3D Model"
+    },
+    {
+      "url": "https://teachmeanatomy.info/head/organs/eye/eyelids/",
+      "tema": "Eyelids - Conjunctiva, Muscles &amp; 3D Model"
+    },
+    {
+      "url": "https://teachmeanatomy.info/head/cranial-nerves/facial-nerve/",
+      "tema": "Facial Nerve (CN VII) - Course, Functions &amp; 3D Model"
+    }
+  ],
+  "termos": [
+    "olhar",
+    "face",
+    "ruga",
+    "animação",
+    "textura",
+    "pele",
+    "tecido",
+    "sombra",
+    "luz",
+    "malha",
+    "material",
+    "câmera",
+    "expressão",
+    "combate",
+    "cooperativo",
+    "equipe",
+    "postura",
+    "cura",
+    "alvo",
+    "toque",
+    "guarda",
+    "órbita",
+    "reação",
+    "movimento",
+    "cabelo",
+    "personagem"
+  ]
+}
