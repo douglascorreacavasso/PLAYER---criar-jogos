@@ -4,6 +4,12 @@
 
 Editor experimental de jogos, cenários e personagens.
 
+## Palco e Farol de Sal · WEB-003
+
+Abra [Farol de Sal](PROGRAMA_V1/web/farol.html) com WebGL. Proteja o sinal costeiro em Vigília, Tempestade e Precisão. Arraste ou use as setas para mirar, mova com WASD ou o disco, dispare com Espaço ou o botão e recarregue com R. [Captura da defesa](evidencias/palco/defesa.png).
+
+O botão de ajustes permite ampliar textos, desligar efeitos da interface e recuperar as cores anteriores nas 13 páginas da [verificação de largura](experiencias/palco.json). O Cais conserva os próprios ajustes. Os testes medem a página inicial de cada família em três tamanhos e exercitam as preferências. Para repetir, use `python PROGRAMA_V1/tests/palco_browser.py`, `node PROGRAMA_V1/tests/farol.test.js` e `node PROGRAMA_V1/tests/palco_paridade.mjs` com o MOTRIZ-R7 ao lado do PLAYER.
+
 ## Maré de Aço e Lona de Ouro · WEB-001 e WEB-002
 
 Abra [Cais](PROGRAMA_V1/web/cais.html) localmente. Maré de Aço tem três setores, deslocamento lateral e em profundidade, inimigos em pares e três variantes de travessia. Lona de Ouro usa uma faixa de combate com assaltos de 40 segundos e disputa até duas vitórias. O modo Pontos premia seis acertos limpos por assalto. Os dois protótipos compartilham animação, controles e simulação de golpes.
@@ -112,7 +118,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 230 entradas de protótipo em 77 fichas, incluindo os 27 modos de Nove Casas. As outras 148 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 233 entradas de protótipo em 78 fichas, incluindo os 27 modos de Nove Casas. As outras 147 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 

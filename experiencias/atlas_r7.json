@@ -701,7 +701,11 @@
   "WEB-003": {
     "titulo": "Xonotic",
     "genero": "FPS",
-    "prototipos": [],
+    "prototipos": [
+      "Farol de Sal · Vigília",
+      "Farol de Sal · Tempestade",
+      "Farol de Sal · Precisão"
+    ],
     "aprovados": []
   },
   "WEB-004": {

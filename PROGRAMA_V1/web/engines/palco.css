@@ -1,0 +1,61 @@
+.pl-options,#pl-settings button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex:0 0 auto;padding:8px;border:1px solid #566271;border-radius:12px;background:#222f3c;color:#f3f6fb;cursor:pointer}
+#pl-settings{color:#f6f5f2;background:#1c2631;border:1px solid #657480;border-radius:20px;padding:24px;width:min(410px,92vw);max-height:90dvh;box-sizing:border-box;font:16px/1.5 "Segoe UI",sans-serif}
+#pl-settings::backdrop{background:#0a111bd6}
+#pl-settings h2{font:700 25px "Segoe UI";margin:12px 0;color:var(--pl-accent)}
+#pl-settings p{color:#e1e6ed;font-size:16px}
+#pl-settings button{width:100%;font:600 16px "Segoe UI";margin-top:8px;justify-content:space-between;padding:11px 14px}
+#pl-settings [aria-pressed]::after{content:"Desligado";color:#cbd6df}
+#pl-settings [aria-pressed=true]::after{content:"Ativo ✓";color:var(--pl-accent)}
+#pl-settings #pl-done{background:var(--pl-accent);color:var(--pl-ink);justify-content:center}
+.pl-fx{position:fixed;z-index:2147483600;pointer-events:none;width:0;height:0}
+.pl-fx i{position:absolute;border-radius:50%;background:var(--pl-accent);width:5px;height:5px}
+.pl-fx i:nth-child(odd){background:#fff6da;width:3px;height:3px}
+html.pl-large :is(button,select,p,small,a,label):not(#board *,#field *,#map *,#labels *){font-size:max(17px,1.05em)!important}
+html[data-palco]:not([data-palco=classic]){
+ color-scheme:dark;
+ & body{font-family:"Segoe UI",system-ui,sans-serif;background-color:#151f2a}
+ & :is(header,footer,nav,.controls,.row){gap:var(--pl-gap);flex-wrap:wrap}
+ & header{align-items:center}
+ & header small,& aside small{color:var(--pl-accent);font-weight:700;letter-spacing:.09em}
+ & h1{letter-spacing:-.035em;text-wrap:balance}
+ & :is(header a,nav a,aside>a,#campaign){color:var(--pl-accent);display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+ & :is(button,select):not(#board *,#map *,#field *,#labels *,#scene canvas *,#pl-settings *,[hidden]){
+  border-radius:11px;min-height:var(--pl-size);min-width:44px;max-width:100%;font-family:inherit;font-weight:600;cursor:pointer;line-height:1.22;touch-action:manipulation;
+  box-shadow:inset 0 1px #ffffff14,0 3px 0 #080f1866;transition:background .16s,box-shadow .16s,translate .12s;
+ }
+ & :is(header,footer,.controls,.bar,.row,nav,#touch,#tools) :is(button,select):not(.on,.active,.selected,[aria-pressed=true]){
+  background-color:#253341;color:#f0f4fa;border:1px solid #526373
+ }
+ & :is(button#go,button#play,button#start,button#next,button#action,button#fire,button#hit,button#pulse,nav button.active,nav button.on,button#jump){
+  background:var(--pl-accent)!important;color:var(--pl-ink)!important;border-color:transparent!important;font-weight:750
+ }
+ & :is(#intro,#message,#end):not([hidden]){border-radius:18px;border:1px solid #ffffff35;box-shadow:0 12px 32px #0c131d45}
+ & :is(#note,#status,#info,#progress,#rule):not(:empty){line-height:1.45;border-radius:8px}
+ & [data-pl-icon]::before{content:attr(data-pl-icon);margin-right:.4em;font-weight:bold}
+ & button:enabled:hover{border-color:var(--pl-accent);box-shadow:inset 0 0 0 1px var(--pl-accent)}
+ & button:enabled:active,& button.down{translate:0 2px;box-shadow:inset 0 2px 5px #07111b77}
+ & button:disabled{cursor:default;opacity:.57}
+ & :focus-visible{outline:3px solid var(--pl-accent);outline-offset:3px}
+ & :is(#guard,#dash,#hit,#pad,#fire,#move,#walk){touch-action:none}
+}
+html.pl-still button{transition:none!important}
+html[data-palco=atlas_r7] main>nav a{background:#21323e;padding:10px 14px;border-radius:12px;border:1px solid #51626b;box-sizing:border-box}
+html[data-palco=atlas_r7] main>nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr))}
+html[data-palco=ferro] #intro{background:#131f2bf2;padding:12px}
+html[data-palco=ferro] #intro small{float:none}
+html[data-palco=ferro] #go{padding-inline:28px}
+html[data-palco=ferro] progress{accent-color:#92d8cb}
+html[data-palco=mares] aside .pl-options{align-self:start}
+@media(max-width:700px),(max-height:500px){
+ html[data-palco]:not([data-palco=classic]) [data-pl-icon]::before{display:none}
+ html[data-palco]:not([data-palco=classic]) :is(header,footer,nav,.controls) :is(button,select){padding:6px 9px}
+ html[data-palco=ferro] #intro{padding:5px}
+ html[data-palco=ferro] #intro small{display:none}
+}
+html[data-palco=casas] #inspect{flex:0 0 auto!important}
+html[data-palco=casas] .bar{flex-wrap:wrap}
+html[data-palco=enigmas] nav button{flex:1 0 auto;white-space:normal}
+@media(max-width:600px){
+ html[data-palco]:not([data-palco=classic]) header select{flex:1;min-width:115px}
+ html[data-palco]:not([data-palco=classic]) header small{letter-spacing:.04em}
+}

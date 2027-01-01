@@ -1,0 +1,25 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farol de Sal · PLAYER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#152638;color:#f9f6ed;font:16px system-ui;user-select:none;touch-action:none}
+#sea,canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#sea{background:linear-gradient(#414f70,#b98482 33%,#ffdfa5 55%,#536679)}
+header,footer,nav{display:flex;gap:10px;align-items:center}
+header,footer{position:absolute;width:100%;padding:14px 3%;background:linear-gradient(#111d2bf2,transparent);z-index:2}
+footer{bottom:0;background:linear-gradient(transparent,#111d2bf2)}
+header strong{margin-right:auto;letter-spacing:.09em}#hud{font-weight:bold;background:#122637eb;border-radius:10px;padding:10px}
+button,select{background:#22394a;color:inherit;border:1px solid #769098;border-radius:12px;font:inherit;padding:10px 16px}
+#move{width:80px;height:80px;border-radius:50%;font-size:30px;margin-right:auto;background:#182a3ed9}
+#fire{min-height:66px;min-width:100px}#aim{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;border:2px solid white;border-radius:50%;width:19px;height:19px;box-shadow:0 0 0 1px #123}
+#aim:after{content:"";position:absolute;inset:6px;background:white}
+#brief{position:absolute;inset:0;background:linear-gradient(90deg,#101e31f7,#112437bc 46%,#11243726);padding:12vh 7vw 3vh;display:flex;justify-content:center;flex-direction:column;overflow:auto;touch-action:pan-y}
+#brief[hidden],footer[hidden]{display:none}h1{font:italic 900 clamp(38px,6vw,98px)/1 "Segoe UI";margin:12px 0}p{max-width:490px;line-height:1.55}small,a{color:#b4eee2}#status{position:absolute;top:23%;width:100%;text-align:center;font-weight:700;text-shadow:0 2px 4px black}
+@media(max-width:740px),(max-height:500px){body{font-size:13px}header,footer{padding:5px}header strong{display:none}#move{width:62px;height:62px}#brief{padding:65px 5vw 8px}p{margin:6px 0}#hud{padding:5px}h1{font-size:34px}}
+</style>
+<main id="sea"><canvas aria-label="Estação costeira"></canvas><div id="aim"></div><div id="status"></div>
+<header><strong>FAROL DE SAL</strong><span id="hud"></span><select aria-label="Modo"></select><button id="pause">Pausa</button></header>
+<footer hidden><button id="move" aria-label="Mover">✥</button><button id="reload">Recarregar</button><button id="fire">Disparar</button></footer>
+<section id="brief"><small>WEB-003　 /　 DEFESA COSTEIRA</small><h1>Farol de Sal</h1><p></p><p>Arraste para mirar e use o botão de disparo ou Espaço. Mova com WASD ou arraste o disco. Use as setas para mirar e R para recarregar.</p><nav><button id="start">Iniciar</button><a href="atlas_r7.html">Biblioteca</a><a id="campaign">Campanha</a></nav></section></main>
+<script src="vendor/three.min.js"></script><script src="data/forja.js"></script><script src="engines/estandarte.js"></script><script src="engines/forja.js"></script>
+<link rel="stylesheet" href="engines/palco.css"><script src="engines/palco.js"></script><script src="engines/palco_ui.js"></script>
+<script src="engines/farol.js"></script><script src="farol.js"></script></html>

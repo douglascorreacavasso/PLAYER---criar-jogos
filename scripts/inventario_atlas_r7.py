@@ -39,6 +39,8 @@ for ref,names in blades:
 cais=json.loads(subprocess.check_output(['node','-e','const v=require(process.argv[1]);console.log(JSON.stringify(v.zones.map((r,i)=>[v.id(i),v.modes[i].map(m=>r[0]+" · "+m)])))',str(logic.with_name('quay.js'))]))
 for ref,names in cais:
     games[ref]=names
+modes=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes))',str(logic.with_name('farol.js'))]))
+games['WEB-003']=['Farol de Sal · '+mode for mode in modes]
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

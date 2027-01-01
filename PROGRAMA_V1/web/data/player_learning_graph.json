@@ -64,7 +64,8 @@
     "player_estandarte",
     "player_ferro",
     "player_estudo_cais",
-    "player_cais"
+    "player_cais",
+    "player_palco"
   ],
   "nodes": [
     {
@@ -1198,6 +1199,22 @@
         "texels_tested": 1024,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_palco",
+      "type": "experiment",
+      "label": "Palco · Painel, Resposta e Farol de Sal",
+      "status": "partial",
+      "detail": "Preservar a largura de Inspecionar em Nove Casas e permitir quebra dos nomes em Enigmas. Separar alvos de toque de peças de tabuleiro. Revalidar a largura após cada ajuste. As três modalidades do Farol tiveram vitória simulada e derrota por inatividade. Restam 147 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "pages": 13,
+        "viewports": 3,
+        "layout_checks": 39,
+        "parity_cases": 720,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2144,6 +2161,11 @@
     {
       "source": "player_estudo_cais",
       "target": "player_cais",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_cais",
+      "target": "player_palco",
       "relation": "playtest"
     }
   ]
