@@ -1,0 +1,111 @@
+{
+  "ficha": "WEB-007",
+  "titulo": "O Último Ramal",
+  "observacao": "Diálogo com retrato, opções e registro das consequências.",
+  "fontes": [
+    {
+      "url": "https://www.renpy.org/doc/html/menus.html",
+      "uso": "Escolhas condicionais conforme a conversa."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/dialogue.html",
+      "uso": "Distinguir personagem e narração."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/conditional.html",
+      "uso": "Aplicar condições antes de avançar."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/label.html",
+      "uso": "Identificar os pontos de destino da história."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/save_load_rollback.html",
+      "uso": "Reproduzir o percurso ao retomar e voltar."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/history.html",
+      "uso": "Guardar falas e escolhas no diário."
+    },
+    {
+      "url": "https://www.renpy.org/doc/html/style_properties.html",
+      "uso": "Manter espaçamento entre linhas."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+      "uso": "Calcular animação pelo relógio do quadro."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API",
+      "uso": "Pausar animação quando a aba estiver oculta."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/g",
+      "uso": "Agrupar cabeça, olhos e tronco em hierarquia."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path",
+      "uso": "Desenhar contornos faciais."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/linearGradient",
+      "uso": "Sombrear roupa e rosto com gradientes."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/clipPath",
+      "uso": "Limitar as pupilas ao contorno dos olhos."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/transform",
+      "uso": "Transformar partes articuladas em coordenadas locais."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+      "uso": "Persistir decisões locais e tolerar indisponibilidade."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+      "uso": "Respeitar preferência por movimento reduzido."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "uso": "Oferecer pausa da animação."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "uso": "Usar texto claro no painel escuro."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+      "uso": "Permitir quebra e expansão de texto."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html",
+      "uso": "Manter o foco ao trocar as alternativas."
+    }
+  ],
+  "termos": [
+    "história",
+    "rosto",
+    "diálogo",
+    "expressão",
+    "ramificação",
+    "decisão",
+    "narrativa",
+    "movimento",
+    "interpolação",
+    "contraste",
+    "interface",
+    "estado",
+    "desfecho",
+    "ações",
+    "escolha",
+    "gesto",
+    "animação",
+    "toque",
+    "fase",
+    "teclado",
+    "pista",
+    "ordem"
+  ]
+}
