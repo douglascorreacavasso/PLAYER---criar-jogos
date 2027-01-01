@@ -56,7 +56,7 @@ async function materials(files,receipt,renderer,epoch){
  return packs;
 }
 function buildScene(){
- const s=C.blank('Galeria de materiais · laboratório');s.area=18;s.genre='aventura';s.camera='first';s.environment={biome:'flat',sky:'#2c3740',ground:'#303837',light:.52,fog:0,sunDirection:[.4,.8,.35],atmosphere:{count:0,speed:0,size:1,opacity:0,color:'#a3b2bf',reflection:.38,haze:0,seed:1},lights:[{id:'player-lamp',name:'Luz transportada',position:[0,1.6,-3],color:'#ffd7a5',intensity:4.8,range:7,enabled:true}]};
+ const s=C.blank('Galeria de materiais · laboratório');s.area=18;s.genre='aventura';s.camera='first';s.environment={biome:'flat',sky:'#2c3740',ground:'#303837',light:.52,fog:0,sunDirection:[.4,.8,.35],atmosphere:{count:0,speed:0,size:1,opacity:0,color:'#a3b2bf',reflection:.38,haze:0,seed:1},lights:[{id:'player-lamp',name:'Luz transportada',position:[0,1.65,-3.95],color:'#ffd7a5',intensity:4.8,range:7,enabled:true,attachment:{entityId:'player',localOffset:[0,1.65,.55]}}]};
  s.render={style:'realistic',quality:'medium',level:6,settings:{tiling:1,normalStrength:1,microStrength:.18,shadowStrength:.65,exposure:1.15}};
  const surf=(role,kind,repeat)=>({kind,asset:name('base',role),roughness:.7,metallic:kind==='metal'?0:0,scale:1,finish:'natural',uvMode:'metric-planar',repeatMeters:repeat});
  const env=(id,pos,size,role,kind,repeat,extra={})=>C.entity(id,{role:'environment',position:pos,size,color:'#ffffff',surface:surf(role,kind,repeat),...extra});
@@ -76,13 +76,16 @@ function buildScene(){
  return C.validate(s);
 }
 function actor(){return state.game.p.entities.find(e=>e.id==='player');}
-function lamp(){const e=actor(),yaw=e.rotationY*Math.PI/180,l=state.game.p.environment.lights[0];l.position=[e.position[0]+Math.sin(yaw)*.55,e.position[1]+1.65,e.position[2]+Math.cos(yaw)*.55];l.enabled=el('lamp').checked;return l.position;}
+function lamp(){const l=state.game.p.environment.lights[0];l.enabled=el('lamp').checked;return R.lightWorldPosition(state.game.p,l);}
 const view={yaw:0,pitch:0,zoom:1,dynamic:true};
-function setMode(mode){if(!state.ready)return;if(!['base','factory'].includes(mode))throw Error('Modo inválido');state.mode=mode;for(const role of roles)for(const id of ids[role]){const e=state.game.p.entities.find(x=>x.id===id);e.surface.asset=name(mode,role);}C.validate(state.game.p);draw();}
-function draw(){if(!state.ready)return;lamp();state.renderer.draw(state.game.p,view);el('status').textContent=(state.mode==='base'?'PBR original':'PBR minifábrica')+' · '+state.renderer.mode+' · nível 6 prévia · posição '+actor().position.map(x=>x.toFixed(2)).join(', ')+' · '+(state.game.challenge?.status||'jogo');}
+function setMode(mode){if(!state.ready)return;if(!['base','factory'].includes(mode))throw Error('Modo inválido');state.mode=mode;view.advisorSceneKey=(state.receipt?.factory?.pack_sha256||'gallery')+':'+mode;for(const role of roles)for(const id of ids[role]){const e=state.game.p.entities.find(x=>x.id===id);e.surface.asset=name(mode,role);}C.validate(state.game.p);draw();}
+function draw(){if(!state.ready)return;lamp();view.pointShadowLightId=el('point-shadow').checked?'player-lamp':undefined;state.game.p.camera=el('camera').value;state.renderer.draw(state.game.p,view);const ps=state.renderer.pointShadowStatus(),ad=state.renderer.frameAdvice();
+ el('point-status').textContent=el('point-shadow').checked?(ps.active?'Sombra pontual ativa · '+ps.passes+' passes cumulativos · aproximação experimental.':'Sombra em fallback: '+ps.reason+' (não certificada)'):'Sombra pontual desativada.';
+ el('advisor-status').textContent=el('advisor').checked?(ad?.state==='advisory'?'Advisor: '+ad.geometry.triangles+' triângulos · '+ad.materials.length+' materiais no quadro · inventário sem certificação, sem alteração automática.':'Advisor HOLD: '+(ad?.reason||'não disponível')):'Advisor desativado.';
+ el('status').textContent=(state.mode==='base'?'PBR original':'PBR minifábrica')+' · '+state.renderer.mode+' · nível 6 prévia · posição '+actor().position.map(x=>x.toFixed(2)).join(', ')+' · '+(state.game.challenge?.status||'jogo');}
 function move(x,z,dt=.1){if(!state.ready)return;G.step(state.game,dt,{x,z});draw();}
 function reset(){if(!state.ready)return;state.game=G.create(W.create(state.scene));setMode(state.mode);}
-function controls(on){for(const id of ['base','factory','lamp','reset','forward','left','right','back'])el(id).disabled=!on;}
+function controls(on){for(const id of ['base','factory','lamp','reset','forward','left','right','back','point-shadow','advisor','camera'])el(id).disabled=!on;}
 async function build(){
  const epoch=++state.epoch;state.ready=false;controls(false);el('build').disabled=true;el('status').textContent='Verificando materiais…';
  try{
@@ -91,14 +94,14 @@ async function build(){
   const response=await fetch('/api/player/visual/factory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});const data=await response.json();if(!response.ok||!data.ok)throw Error(data.erro||'Minifábrica indisponível');
   const r=state.renderer||R.create(el('scene'));state.renderer=r;if(r.mode!=='WebGL')throw Error('WebGL indisponível: comparação PBR em HOLD');
   const packs=await materials(files,data.result,r,epoch);if(epoch!==state.epoch)return;
-  state.scene=buildScene();state.game=G.create(W.create(state.scene));state.manifest=manifest;state.receipt={factory:data.result,materials:packs};state.ready=true;controls(true);setMode('factory');el('scene').focus();
+  state.scene=buildScene();state.game=G.create(W.create(state.scene));state.manifest=manifest;state.receipt={factory:data.result,materials:packs};state.ready=true;state.renderer.enableFrameAdvisor(el('advisor').checked);controls(true);setMode('factory');el('scene').focus();
  }catch(e){if(epoch===state.epoch){state.ready=false;controls(false);el('status').textContent='HOLD: '+e.message;}}
  finally{if(epoch===state.epoch)el('build').disabled=false;}
 }
-el('build').onclick=build;el('base').onclick=()=>setMode('base');el('factory').onclick=()=>setMode('factory');el('lamp').onchange=draw;el('reset').onclick=reset;
+el('point-shadow').onchange=draw;el('camera').onchange=draw;el('advisor').onchange=()=>{if(state.renderer)state.renderer.enableFrameAdvisor(el('advisor').checked);draw();};el('build').onclick=build;el('base').onclick=()=>setMode('base');el('factory').onclick=()=>setMode('factory');el('lamp').onchange=draw;el('reset').onclick=reset;
 el('forward').onclick=()=>move(0,1,.25);el('back').onclick=()=>move(0,-1,.25);el('left').onclick=()=>move(-1,0,.25);el('right').onclick=()=>move(1,0,.25);
 const directions={w:[0,1],s:[0,-1],a:[-1,0],d:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
 el('scene').addEventListener('keydown',e=>{const d=directions[e.key];if(d){e.preventDefault();move(...d,.1);}});
-function frame(){if(!state.ready)throw Error('Sem prévia');draw();const c=state.renderer.canvas,gl=c.getContext('webgl');gl.finish();const pixels=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL');return {png:c.toDataURL('image/png'),pixels,pose:copy(actor().position),rotation:actor().rotationY,camera:R.camera(state.game.p,view,c.width,c.height),light:copy(state.game.p.environment.lights[0]),materialAudit:SGTexture.auditScene(state.game.p,id=>state.renderer.materialStatus(id,6),state.renderer.mode)};}
-window.FotrizSceneLab={ready:()=>state.ready,mode:setMode,move,reset,frame,receipt:()=>state.receipt,geometry:()=>state.game.p.entities.map(({surface,...e})=>e),setLamp:on=>{el('lamp').checked=on;draw();},renderer:()=>state.renderer.mode,shadow:()=>state.renderer.shadows};
+function frame(){if(!state.ready)throw Error('Sem prévia');draw();const c=state.renderer.canvas,gl=c.getContext('webgl');gl.finish();const pixels=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL');return {png:c.toDataURL('image/png'),pixels,pose:copy(actor().position),rotation:actor().rotationY,camera:R.camera(state.game.p,view,c.width,c.height),light:{...copy(state.game.p.environment.lights[0]),position:lamp()},pointShadow:state.renderer.pointShadowStatus(),advice:state.renderer.frameAdvice(),materialAudit:SGTexture.auditScene(state.game.p,id=>state.renderer.materialStatus(id,6),state.renderer.mode)};}
+window.FotrizSceneLab={ready:()=>state.ready,mode:setMode,move,reset,frame,receipt:()=>state.receipt,geometry:()=>state.game.p.entities.map(({surface,...e})=>e),setLamp:on=>{el('lamp').checked=on;draw();},setPointShadow:on=>{el('point-shadow').checked=on;draw();},setCamera:mode=>{if(!['first','third'].includes(mode))throw Error('Câmera inválida');el('camera').value=mode;draw();},setAdvisor:on=>{el('advisor').checked=on;state.renderer.enableFrameAdvisor(on);draw();},sceneSnapshot:()=>copy(state.game.p),renderer:()=>state.renderer.mode,shadow:()=>state.renderer.shadows};
 })();

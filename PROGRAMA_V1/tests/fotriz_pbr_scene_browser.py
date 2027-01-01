@@ -4,6 +4,17 @@ from playwright.sync_api import sync_playwright
 P=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(P))
 out=P.parent/"fotriz-scene-evidence";out.mkdir(exist_ok=True)
 manifest=json.loads((P/"web"/"data"/"fotriz-pbr-sources.json").read_text(encoding="utf8"))
+runtime=P/"web"/"studio-runtime"
+pins=json.loads((runtime/"socket-advisor-pins.json").read_text(encoding="utf8"))
+assert hashlib.sha256((runtime/"project.js").read_bytes()).hexdigest()==pins["socketR1Project"]
+assert hashlib.sha256((runtime/"frame_advisor.js").read_bytes()).hexdigest()==pins["frameAdvisor"]
+wrapper=(runtime/"view_policy_browser.js").read_bytes()
+prefix=b"(function(root){const module={exports:{}};\\n".replace(b"\\n",b"\n")
+suffix=b"\nroot.SGViewPolicy=module.exports;\n})(globalThis);\n"
+assert wrapper.startswith(prefix) and wrapper.endswith(suffix)
+assert hashlib.sha256(wrapper[len(prefix):-len(suffix)]).hexdigest()==pins["policyPayload"]
+for filename,blob in pins["dependencies"].items():
+ raw=(runtime/filename).read_bytes();assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==blob
 with tempfile.TemporaryDirectory(prefix="player_scene_qa_") as td:
  td=pathlib.Path(td);assets=td/"assets";assets.mkdir();os.environ["PLAYER_DATA_DIR"]=str(td/"data")
  def download(entry):
@@ -46,12 +57,65 @@ with tempfile.TemporaryDirectory(prefix="player_scene_qa_") as td:
     const movedDiff=delta(movedBase.pixels,movedFactory.pixels);if(movedDiff.changedPixels<1000)throw Error('No moved A/B effect');
     return {ab,light,movedDiff,distance,playerDelta,lampDelta,poseA:safe(a),poseB:safe(b),poseMoved:safe(moved),renderer:L.renderer(),directionalShadowSupported:L.shadow(),materialReceipt:packs,factorySHA:receipt.factory.pack_sha256,images:{base:a.png,factory:b.png,lightOff:off.png,lightOn:on.png,movedBase:movedBase.png,movedFactory:movedFactory.png}};
    }""")
+   # Same real PBR maps and scene; opt-in shadow and camera advisor.
+   shadow=frame.evaluate("""()=>{
+    const L=FotrizSceneLab,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),pos=f=>[f.pose,f.rotation,f.camera.eye,f.camera.f,f.light];
+    const diff=(a,b)=>{let dark=0,bright=0,changed=0;for(let i=0;i<a.length;i+=4){let d=0;for(let k=0;k<3;k++)d+=b[i+k]-a[i+k];if(d<0)dark++;if(d>0)bright++;if(d||a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])changed++;}return {dark,bright,changed};};
+    L.setPointShadow(false);const no=L.frame();L.setPointShadow(true);const yes=L.frame();
+    const delta=diff(no.pixels,yes.pixels);if(!yes.pointShadow.active||!eq(pos(no),pos(yes))||delta.dark<20||delta.bright>2)throw Error('PBR point shadow absent or uncontrolled: '+JSON.stringify({delta,status:yes.pointShadow}));
+    const repeat=L.frame();if(repeat.pointShadow.passes!==yes.pointShadow.passes||diff(yes.pixels,repeat.pixels).changed)throw Error('Repeated frame differs');
+    L.setCamera('third');const camera=L.frame();if(camera.pointShadow.passes!==yes.pointShadow.passes||eq(camera.camera.eye,yes.camera.eye))throw Error('Camera invalidated point shadow');
+    L.setCamera('first');const restored=L.frame();if(diff(yes.pixels,restored.pixels).changed)throw Error('Camera restore changed pixels');
+    L.setAdvisor(true);const adv=L.frame();if(diff(restored.pixels,adv.pixels).changed||adv.pointShadow.passes!==restored.pointShadow.passes||adv.advice?.state!=='advisory'||adv.advice.authorization!==false||adv.advice.automaticChanges!==false||adv.advice.shadowCastersUnchanged!==true||adv.advice.residency.completeObservedInventory!==false)throw Error('Advisor did not remain passive: '+JSON.stringify(adv.advice));
+    L.setAdvisor(false);const advisoryOff=L.frame();if(advisoryOff.advice!==null||diff(adv.pixels,advisoryOff.pixels).changed)throw Error('Advisor disabled not transparent');
+    L.move(0,1,.25);const moved=L.frame();if(!moved.pointShadow.active||moved.pointShadow.passes!==yes.pointShadow.passes+6||Math.abs((moved.light.position[2]-yes.light.position[2])-(moved.pose[2]-yes.pose[2]))>1e-6)throw Error('Actor/caster/light motion did not regenerate cubemap');
+    L.setLamp(false);const lampOff=L.frame();if(lampOff.pointShadow.active)throw Error('Disabled lamp leaked shadow');
+    L.setLamp(true);L.setPointShadow(false);const offAgain=L.frame();if(offAgain.pointShadow.active)throw Error('Point shadow opt-in off ignored');
+    return {delta,firstStatus:yes.pointShadow,repeatPasses:repeat.pointShadow.passes,cameraPasses:camera.pointShadow.passes,movedStatus:moved.pointShadow,advisor:adv.advice,images:{pbrShadowOff:no.png,pbrShadowOn:yes.png,pbrShadowMoved:moved.png,pbrThirdCamera:camera.png}};
+   }""")
+   # Independent fixture from earlier authorized R2, exact PR24 renderer as in-run baseline.
+   legacy=P.parent/"baseline-pr24"/"PROGRAMA_V1"/"web"/"studio-runtime"/"renderer.js"
+   assert hashlib.sha256(legacy.read_bytes()).hexdigest()=="9839733f587733cd4775bf61e157e5f1754273c6d0d20760e2c8933265e716c0"
+   frame.evaluate("window.SGRendererCandidate=window.SGRenderer")
+   frame.add_script_tag(content=legacy.read_text(encoding="utf8"))
+   frame.evaluate("window.SGRendererPR24=window.SGRenderer;window.SGRenderer=window.SGRendererCandidate")
+   frame.add_script_tag(content=(P/"tests"/"point-shadow-fixture.js").read_text(encoding="utf8"))
+   fixture=frame.evaluate("""async()=>{
+    const D=SGRenderer,O=SGRendererPR24,F=LampFixture,copy=x=>JSON.parse(JSON.stringify(x)),p=F.build(),view={...F.view,dynamic:false};
+    const make=()=>{const c=document.createElement('canvas');c.style.width='640px';c.style.height='360px';document.body.append(c);return c;};
+    const render=(r,p,v)=>{r.draw(p,v);const c=r.canvas,gl=c.getContext('webgl');gl.finish();const pixels=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);if(gl.getError()!==gl.NO_ERROR)throw Error('GL error');return {pixels,png:c.toDataURL('image/png'),status:r.pointShadowStatus?.()};};
+    const delta=(a,b)=>{let dark=0,bright=0,changed=0;for(let i=0;i<a.length;i+=4){let d=0;for(let k=0;k<3;k++)d+=b[i+k]-a[i+k];if(d<0)dark++;if(d>0)bright++;if(d||a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])changed++;}return {dark,bright,changed};};
+    const candidate=D.create(make()),legacy=O.create(make()),legacyP=copy(p),lamp=legacyP.environment.lights[0];lamp.position=D.lightWorldPosition(p,p.environment.lights[0]);delete lamp.attachment;
+    const legacyFrame=render(legacy,legacyP,view),legacyNew=render(candidate,legacyP,view),attachedOff=render(candidate,p,view);
+    const baseline=delta(legacyFrame.pixels,legacyNew.pixels),attachment=delta(legacyFrame.pixels,attachedOff.pixels);
+    if(baseline.changed||attachment.changed)throw Error('Legacy visual baseline changed: '+JSON.stringify({baseline,attachment}));
+    const active=render(candidate,p,{...view,pointShadowLightId:'lamp'}),dark=delta(attachedOff.pixels,active.pixels);if(!active.status.active||dark.dark<100||dark.bright>0)throw Error('Fixture shadow not proven: '+JSON.stringify({dark,status:active.status}));
+    const camera=render(candidate,p,{...view,yaw:view.yaw+.12,pointShadowLightId:'lamp'});if(camera.status.passes!==active.status.passes)throw Error('Camera rebuilt world cubemap');
+    p.entities.find(e=>e.id==='partition').position[0]+=.45;
+    const caster=render(candidate,p,{...view,pointShadowLightId:'lamp'});if(!caster.status.active||caster.status.passes!==active.status.passes+6||delta(active.pixels,caster.pixels).changed<100)throw Error('Moving caster not reflected');
+    // Real WebGL under an injected nine-unit capability ceiling; no fake image or GL draw.
+    const limitedCanvas=make(),originalGet=HTMLCanvasElement.prototype.getContext;
+    let limited;HTMLCanvasElement.prototype.getContext=function(kind,...args){const actual=originalGet.call(this,kind,...args);if(this!==limitedCanvas||kind!=='webgl'||!actual)return actual;return new Proxy(actual,{get(target,key){if(key==='getParameter')return enumId=>enumId===target.MAX_TEXTURE_IMAGE_UNITS?9:target.getParameter(enumId);const v=target[key];return typeof v==='function'?v.bind(target):v;}});};
+    try{limited=D.create(limitedCanvas);}finally{HTMLCanvasElement.prototype.getContext=originalGet;}
+    if(limited.mode!=='WebGL')throw Error('Limited real WebGL unavailable');
+    const limitedOff=render(limited,p,view),limitedOn=render(limited,p,{...view,pointShadowLightId:'lamp'});const fallback=delta(limitedOff.pixels,limitedOn.pixels);
+    if(limitedOn.status.available||limitedOn.status.active||fallback.changed)throw Error('Limited fallback changed visual');
+    const fallbackCanvas=make();let canvasRenderer;HTMLCanvasElement.prototype.getContext=function(kind,...args){if(this===fallbackCanvas&&kind==='webgl')return null;return originalGet.call(this,kind,...args);};
+    try{canvasRenderer=D.create(fallbackCanvas);}finally{HTMLCanvasElement.prototype.getContext=originalGet;}
+    canvasRenderer.draw(p,{...view,pointShadowLightId:'lamp'});if(canvasRenderer.mode!=='Canvas 3D'||canvasRenderer.pointShadowStatus().active)throw Error('Canvas fabricated point shadows');
+    return {legacyPixelDelta:baseline,attachmentPixelDelta:attachment,dark,activeStatus:active.status,cameraStatus:camera.status,casterStatus:caster.status,fallback,fallbackStatus:limitedOn.status,canvasStatus:canvasRenderer.pointShadowStatus(),images:{fixtureOff:attachedOff.png,fixtureOn:active.png,fixtureCasterMoved:caster.png}};
+   }""")
+   result["pointShadow"]=shadow;result["fixture"]=fixture
+   # Preserve raw framebuffer captures.
+   for name,image in {**shadow.pop("images"),**fixture.pop("images")}.items():
+    raw=base64.b64decode(image.split(",",1)[1]);assert raw[:8]==b"\x89PNG\r\n\x1a\n";(out/(name+".png")).write_bytes(raw)
    assert not errors,errors
    for name,image in result.pop("images").items():
     raw=base64.b64decode(image.split(",",1)[1]);assert raw[:8]==b"\x89PNG\r\n\x1a\n";(out/(name+".png")).write_bytes(raw)
    result.update({"status":"PASS","sourceMaps":len(files),"physicalMapsPreserved":True,"sameGeometryPoseCameraLight":True,"softwareWebGL":True,"gpuHardwareVerified":False,"photorealismCertified":False,"errors":errors})
    (out/"report.json").write_text(json.dumps(result,indent=2),encoding="utf8")
-   print(json.dumps({k:v for k,v in result.items() if k not in ("poseA","poseB","poseMoved","materialReceipt")},ensure_ascii=False))
+   print(json.dumps({k:v for k,v in result.items() if k not in ("poseA","poseB","poseMoved","materialReceipt","pointShadow","fixture")},ensure_ascii=False))
+   print(json.dumps({"pointShadow":{k:v for k,v in shadow.items() if k!="advisor"},"fixture":fixture,"advisor":{"state":shadow["advisor"]["state"],"triangles":shadow["advisor"]["geometry"]["triangles"],"materials":len(shadow["advisor"]["materials"]),"residency":shadow["advisor"]["residency"],"authorization":shadow["advisor"]["authorization"]}}))
    assert page.evaluate("JSON.stringify(App.p)")==before,"project altered"
    assert {str(p.relative_to(project_dir)):hashlib.sha256(p.read_bytes()).hexdigest() for p in project_dir.rglob("*.json")}==before_files,"project JSON altered"
    browser.close()
