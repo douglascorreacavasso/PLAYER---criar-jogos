@@ -4,6 +4,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 import functools,json,hashlib
 root=Path(__file__).resolve().parents[1]; evidence=root/'evidence';evidence.mkdir(exist_ok=True)
+expected_cards=json.loads((root/'experiencias/catalogo_jogos_cobertura_20270101.json').read_text())['counts']['effectiveAtlasCards']
 plans=json.loads((root/'tests/atlas_trilhas_r7_plans.json').read_text())
 class H(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -19,7 +20,7 @@ try:
   context.route('**/*',guard);page.on('pageerror',lambda e:errors.append(str(e)))
   def go(id):
    page.goto(origin+'/oficina.html')
-   assert '117 fichas' in page.locator('#summary').inner_text()
+   assert str(expected_cards)+' fichas' in page.locator('#summary').inner_text()
    links=page.locator(f'a[href="atlas_trilhas_r7.html#{id}"]')
    assert links.count()==1
    links.first.click();page.locator('#board[data-status]').wait_for()

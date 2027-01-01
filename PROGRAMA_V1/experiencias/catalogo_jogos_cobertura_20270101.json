@@ -7,13 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 27,
+    "candidateUniqueProven": 29,
     "pendingR7": 0,
-    "unimplemented": 108,
+    "unimplemented": 106,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 48,
-    "effectiveAtlasCards": 117
+    "totalUniqueCoveredCandidate": 50,
+    "effectiveAtlasCards": 119,
+    "faithfulCoreTripletsVerified": 1,
+    "faithfulCommercialParityVerified": 0,
+    "partialCoreTripletsWithTwoInspired": 2
   },
   "atlas": [
     {
@@ -27,6 +30,22 @@
         "lot": "PR27",
         "name": "Mosaico de Números",
         "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Soma 2048",
+          "status": "core_mechanics_verified",
+          "ci": 53173032882
+        },
+        "inspiredA": {
+          "name": "Mosaico de Números",
+          "ci": 53170003736
+        },
+        "inspiredB": {
+          "name": "Balança de Cristais",
+          "ci": 53173032882
+        },
+        "commercialParity": "not_certified"
       }
     },
     {
@@ -310,6 +329,21 @@
         "lot": "PR35",
         "name": "Oficina do Vale Cúbico",
         "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Oficina do Vale Cúbico",
+          "status": "partial_core_prototype",
+          "ci": 53171993776
+        },
+        "inspiredA": {
+          "name": "Refúgio de Âmbar",
+          "ci": 53173060303
+        },
+        "inspiredB": {
+          "name": "Arquitetura dos Terraços",
+          "ci": 53173060303
+        }
       }
     },
     {
@@ -385,7 +419,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR37",
+        "name": "Torre do Silêncio",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Silent Hill 2",
@@ -459,7 +497,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR37",
+        "name": "Cozinha das Marés",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Slay the Spire",
@@ -1092,6 +1134,21 @@
         "lot": "PR35",
         "name": "Abismo de Safira",
         "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Abismo de Safira",
+          "status": "partial_core_prototype",
+          "ci": 53171993776
+        },
+        "inspiredA": {
+          "name": "Fendas de Nácar",
+          "ci": 53173060303
+        },
+        "inspiredB": {
+          "name": "Habitat das Correntes",
+          "ci": 53173060303
+        }
       }
     },
     {

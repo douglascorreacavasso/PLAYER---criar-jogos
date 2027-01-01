@@ -5,6 +5,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 import json,hashlib,functools,base64
 root=Path(__file__).resolve().parents[1];evidence=root/'evidence';evidence.mkdir(exist_ok=True);plans=json.loads((root/'tests/atlas_rotas_3d_r9_plans.json').read_text())
+expected_cards=json.loads((root/'experiencias/catalogo_jogos_cobertura_20270101.json').read_text())['counts']['effectiveAtlasCards']
 class H(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=str(root/'web')));Thread(target=server.serve_forever,daemon=True).start()
@@ -18,7 +19,7 @@ try:
    else:external.append(r.request.url);r.abort()
   ctx.route('**/*',guard);page.on('pageerror',lambda e:errors.append(str(e)))
   for id,plan in plans.items():
-   page.goto(origin+'/oficina.html');assert '117 fichas' in page.locator('#summary').inner_text();link=page.locator(f'a[href="atlas_rotas_3d_r9.html#{id}"]');assert link.count()==1;link.click();page.locator('#status[data-status]').wait_for();assert page.evaluate('PlayerRotasQA.status().id')==id;page.locator('#reset').click()
+   page.goto(origin+'/oficina.html');assert str(expected_cards)+' fichas' in page.locator('#summary').inner_text();link=page.locator(f'a[href="atlas_rotas_3d_r9.html#{id}"]');assert link.count()==1;link.click();page.locator('#status[data-status]').wait_for();assert page.evaluate('PlayerRotasQA.status().id')==id;page.locator('#reset').click()
    assert page.evaluate('PlayerRotasQA.mode()')=='WebGL'
    # fixed scene, geometry, camera and pose: native shader readback, no DOM images
    result=page.evaluate("""()=>{const Q=PlayerRotasQA,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),set=(id,on)=>{let e=document.getElementById(id);e.checked=on;e.dispatchEvent(new Event('change'))},diff=(a,b)=>{let n=0,sum=0;for(let i=0;i<a.length;i+=4){let d=0;for(let k=0;k<3;k++)d+=Math.abs(a[i+k]-b[i+k]);if(d)n++;sum+=d}return {changed:n,mean:sum/(a.length/4*3)}};set('flat',true);let flat=Q.frame();set('flat',false);let rich=Q.frame();if(!eq(flat.geometry,rich.geometry)||!eq(flat.pose,rich.pose)||!eq(flat.camera,rich.camera))throw Error('A/B geometry/camera diferem');let material=diff(flat.pixels,rich.pixels);if(material.changed<100)throw Error('Material sem efeito');set('lamp',false);let off=Q.frame();set('lamp',true);let on=Q.frame(),light=diff(off.pixels,on.pixels);if(light.changed<100||!eq(off.pose,on.pose))throw Error('Luz sem efeito');const before=on;document.querySelector('[data-action=north]').click();const moved=Q.frame();if(moved.pose[2]-before.pose[2]<.8||Math.abs((moved.light[2]-before.light[2])-(moved.pose[2]-before.pose[2]))>.0001)throw Error('Luz nao segue jogador');return {material,light,poseBefore:before.pose,poseMoved:moved.pose,lightBefore:before.light,lightMoved:moved.light,audit:rich.audit,png:rich.png,flat:flat.png};}""")
