@@ -12,13 +12,13 @@ Thread(target=s.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{s.server_port}'
 ledger=json.loads((root/'experiencias/catalogo_jogos_cobertura_20270101.json').read_text())
 assert len(ledger['atlas'])==156
-assert sum(bool(x['current_main'] or x['candidate']) for x in ledger['atlas'])==44
-assert sum(not(x['current_main'] or x['candidate']) for x in ledger['atlas'])==112
+assert sum(bool(x['current_main'] or x['candidate']) for x in ledger['atlas'])==46
+assert sum(not(x['current_main'] or x['candidate']) for x in ledger['atlas'])==110
 assert ledger['counts']['artesao']==48 and ledger['counts']['artesaoCandidates']==1
 with sync_playwright() as p:
     b=p.chromium.launch();page=b.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url+'/oficina.html')
-    expect(page.locator('#summary')).to_contain_text('113 fichas')
+    expect(page.locator('#summary')).to_contain_text('115 fichas')
     assert page.evaluate('Object.keys(ATLAS_INDEX).length')==225
     assert page.evaluate('Object.values(ATLAS_INDEX).filter(x=>x.aprovados?.length).length')==0
     assert page.evaluate('Object.keys(ATLAS_LOTE_R8).sort()')==['CARD-023','CARD-029','GAP-001','WEB-013']
@@ -31,4 +31,4 @@ with sync_playwright() as p:
         page.goto(url+'/oficina.html');a=page.locator(f'a[href="atlas_lote_r8.html#{id}"]');expect(a).to_have_count(1);expect(a).to_have_text(title);a.click();expect(page.locator('#title')).to_have_text(title);expect(page.locator('#status')).to_have_attribute('data-state','playing')
     assert not errors,errors;b.close()
 s.shutdown();s.server_close()
-print('113 fichas, 225 preservadas, 44 títulos cobertos + 112 pendentes, 4 rotas R8, R5–R7 preservados.')
+print('115 fichas, 225 preservadas, 46 títulos cobertos + 110 pendentes, 4 rotas R8, R5–R7 preservados.')

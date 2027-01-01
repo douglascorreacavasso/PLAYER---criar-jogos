@@ -1,3 +1,6 @@
 # Cobertura consolidada dos candidatos
 
 Atlas 225 fichas / 156 títulos de referência únicos confirmados / 68 fichas de título não confirmado. 21 títulos conhecidos tinham protótipos no main, 23 títulos conhecidos ganham candidatos específicos validados (10 recuperados de PR17–20; 2 novos R5; 4 novos R6; 3 novos R7; 4 novos R8). Restam 112 títulos sem candidato específico, e 47 dos 48 do catálogo Artesão separado. A Oficina efetiva contém 113 fichas com jogos, 225 fichas preservadas e zero aprovações automáticas; o alias Baba utiliza uma única obra. PR5 descreve engines compartilhados, não é contado como jogos individuais. Os lotes R5–R8 adicionam 14 obras originais (13 de referências Atlas e 1 Artesão). Todos são protótipos, não lançamentos comerciais finalizados. Sem promoção do main ou instalação. Evidência CI anterior: PR26 53169509536, R5 53170003736, R6 53170094321, R7 53170454492, R8 53170879386, integração R5/R6/R7 53170789696. Teste consolidado adicional neste branch.
+
+
+R9: dois jogos 3D originais nativos. 115 fichas, 46 títulos únicos conhecidos com protótipo main/candidato, 110 pendentes. 16 obras novas R5–R9 (15 Atlas e 1 Artesão). A/B procedural e CC0 opt-in somente onde comprovado. N10 e aprovação visual não certificados.

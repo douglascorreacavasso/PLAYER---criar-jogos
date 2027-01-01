@@ -7,13 +7,13 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 23,
+    "candidateUniqueProven": 25,
     "pendingR7": 0,
-    "unimplemented": 112,
+    "unimplemented": 110,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 44,
-    "effectiveAtlasCards": 113
+    "totalUniqueCoveredCandidate": 46,
+    "effectiveAtlasCards": 115
   },
   "atlas": [
     {
@@ -442,7 +442,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR33",
+        "name": "Pista de Aurora",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Overcooked",
@@ -538,7 +542,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR33",
+        "name": "Farol de Névoa",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Her Story",
