@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 248 entradas de protótipo em 83 fichas, incluindo os 27 modos de Nove Casas. As outras 142 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 251 entradas de protótipo em 84 fichas, incluindo os 27 modos de Nove Casas. As outras 141 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -278,3 +278,13 @@ Lia e Caio decidem o futuro da rádio em três episódios originais. Use 1 ou 2 
 O estudo prévio indexou 143 registros e reuniu 148 fontes. Aplicamos a duração da sequência de A Casa das Marés, a interpolação de Cais, o vínculo e as piscadas de O Último Ramal e os controles de Palco. Os retratos em SVG alternam voz visual e escuta. A articulação é estimada pela grafia, sem dublagem. O modelo é ilustrado em 2D.
 
 Para conferir os 192 percursos, rode `node PROGRAMA_V1/tests/drama.test.js`. Para comparar os supermotores, use `node PROGRAMA_V1/tests/margens_paridade.mjs` com MOTRIZ_SRC apontando para o repositório do MOTRIZ. O teste `python PROGRAMA_V1/tests/margens_browser.py` requer Playwright e Edge.
+
+## Sal da Lua · WEB-008
+
+[Jogo](PROGRAMA_V1/web/sal.html) · [Vídeo](evidencias/sal/duelo.mp4) · [Pesquisa](experiencias/estudo_sal.json)
+
+Três missões de duelo em tempo real no mesmo cenário. Use 1 para corte, 2 para defesa, 3 para golpe forte e P para pausar. Defenda quando restarem menos de 0,7 s. Entre lacres escolha espada, armadura ou cura. A opção Ver rival troca a câmera de rosto. Requer WebGL. O equipamento e o progresso de combate duram uma partida.
+
+A pesquisa indexou 146 registros incluindo o estudo atual. O jogo aplica proporções e rugosidade de Ilha, transição de Cais, piscadas de Ramal e atuação de Duas Margens. A pele é deformada por vértices e os acessórios e olhos são malhas separadas. Os dois personagens compartilham a estrutura facial estilizada. Os ajustes são procedurais.
+
+Execute `node PROGRAMA_V1/tests/lunar.test.js`, `node PROGRAMA_V1/tests/sal_paridade.mjs` e `python PROGRAMA_V1/tests/sal_browser.py`. Para a paridade configure MOTRIZ_SRC com o caminho do MOTRIZ. O teste visual usa Playwright e Edge.

@@ -761,7 +761,11 @@ window.ATLAS_INDEX={
   "WEB-008": {
     "titulo": "Diablo II: Resurrected",
     "genero": "ARPG",
-    "prototipos": [],
+    "prototipos": [
+      "Sal da Lua · Porto de sal",
+      "Sal da Lua · Jardim de vidro",
+      "Sal da Lua · Torre da lua"
+    ],
     "aprovados": []
   },
   "WEB-009": {

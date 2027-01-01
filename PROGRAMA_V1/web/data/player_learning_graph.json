@@ -70,7 +70,8 @@
     "player_ilha",
     "player_mare",
     "player_ramal",
-    "player_margens"
+    "player_margens",
+    "player_sal"
   ],
   "nodes": [
     {
@@ -1309,6 +1310,24 @@
         "sources": 29,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_sal",
+      "type": "experiment",
+      "label": "Sal da Lua · Máscara 3D e Duelo",
+      "status": "partial",
+      "detail": "Testar se lábios e sobrancelhas ficam à frente da malha facial, inclusive no retrato ampliado. Separar recuo e recuperação da estocada. Restam 141 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "actors": 2,
+        "loadouts": 27,
+        "parity_cases": 1200,
+        "indexed": 146,
+        "sources": 39,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2285,6 +2304,11 @@
     {
       "source": "player_ramal",
       "target": "player_margens",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_margens",
+      "target": "player_sal",
       "relation": "playtest"
     }
   ]

@@ -13,6 +13,7 @@
   cronicas:['e8be95','Cartas de Véspera','Leia a cena e escolha uma resposta. Suas decisões mudam o desfecho.'],
   mares:['a7c9ff','Oito marés','Arraste para pilotar. Use Pulso quando os projéteis fecharem a passagem.'],
   inspirados:['eaca91','Sinos do poente','Alterne entre Rosácea das Marés e Vigília das Cinzas na barra superior.'],
+  sal:['ebbf86','Sal da Lua','1 corta, 2 defende e 3 aplica golpe forte. Use P para pausar. Defenda abaixo de 0,7 segundo.'],
   margens:['f1bc83','Duas Margens','Responda com 1 ou 2. Voltar desfaz a resposta. Desative efeitos para imobilizar os retratos.'],
   ramal:['f1c080','O Último Ramal','Escolha uma resposta ou pressione 1, 2 ou 3. Voltar refaz a última escolha. Desative os efeitos para manter os retratos imóveis.'],
   mare:['f3c380','A Casa das Marés','Investigue os pontos numerados. Selecione um objeto da bolsa e depois um ponto. Clique de novo no objeto para guardá-lo. A pista fica mais explícita a cada pedido.'],
