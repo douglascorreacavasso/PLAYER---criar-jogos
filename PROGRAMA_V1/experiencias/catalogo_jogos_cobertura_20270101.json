@@ -7,13 +7,13 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 25,
+    "candidateUniqueProven": 27,
     "pendingR7": 0,
-    "unimplemented": 110,
+    "unimplemented": 108,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 46,
-    "effectiveAtlasCards": 115
+    "totalUniqueCoveredCandidate": 48,
+    "effectiveAtlasCards": 117
   },
   "atlas": [
     {
@@ -306,7 +306,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR35",
+        "name": "Oficina do Vale Cúbico",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Terraria",
@@ -1084,7 +1088,11 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR35",
+        "name": "Abismo de Safira",
+        "status": "native_ci_pass"
+      }
     },
     {
       "reference": "Oxygen Not Included",
