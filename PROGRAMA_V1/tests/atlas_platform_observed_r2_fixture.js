@@ -1,0 +1,5 @@
+function runR2(A,profile){
+ function fixture(x,wall){let s=A.level("vale",1,profile);s.w=1408;s.solids=[{x:0,y:576,w:1408,h:64},{x:0,y:0,w:32,h:576},{x:1376,y:0,w:32,h:576}];if(wall!==null)s.solids.push({x:wall*32,y:0,w:32,h:576});s.items=[];s.power=[];s.foes=[];s.p.x=x;s.p.y=480;s.checkpoint=0;for(let i=0;i<60;i++)A.step(s,{});return s}function step(s,n,input){for(let i=0;i<n;i++)A.step(s,input)}function jump(s,held,release){let y=s.p.y,min=y;for(let j=0;j<held+release;j++){A.step(s,{jump:j<held});if((j+1)%6===0)min=Math.min(min,s.p.y)}return y-min}
+ let s=fixture(450,null);step(s,48,{right:true});step(s,30,{});let o={"hold2.release.stop":Math.abs(s.p.vx)};s=fixture(200,null);step(s,48,{right:true});step(s,24,{});o["hold2.release.keep"]=Math.abs(s.p.vx);s=fixture(950,null);let x=s.p.x;step(s,30,{left:true});o["hold2.left.dx"]=Math.abs(s.p.x-x);o["hold2.left.vx"]=Math.abs(s.p.vx);s=fixture(850,null);o["hold2.jump"]=jump(s,21,39);s=fixture(400,20);x=s.p.x;step(s,120,{right:true});o["hold2.wall.stop"]=Math.abs(s.p.vx);o["hold2.wall.x"]=Math.abs(s.p.x-x);return o
+}
+module.exports={runR2};

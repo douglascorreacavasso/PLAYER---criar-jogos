@@ -1,0 +1,29 @@
+{
+  "schema": "player.mechanics.selection/1",
+  "scope": "engine-native synthetic fixture round2, calibration only; R1 heldout not reused as R2 heldout",
+  "planCommit": "833f5831dd12d8a102941142a1f0b80b3fddddc6",
+  "baselineRuntime": "3b03773ebf64b67ce779323f070ff8db4f439039",
+  "training": {
+    "train.release.stop": {
+      "original": 0,
+      "baseline": 100,
+      "candidate": 0
+    },
+    "train.release.keep": {
+      "original": 119.5,
+      "baseline": 130,
+      "candidate": 130
+    }
+  },
+  "thresholdChoices": {
+    "90": "does not resolve observed stop",
+    "100": "smallest tested threshold resolving observed stop while preserving release keep",
+    "110": "also resolves prior, larger unnecessary threshold"
+  },
+  "selected": {
+    "profile": "observed063r2",
+    "stopThreshold": 100
+  },
+  "candidateIntegratedOptional": true,
+  "declaredNoHeldoutYet": true
+}

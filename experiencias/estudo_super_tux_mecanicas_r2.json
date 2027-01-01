@@ -1,0 +1,74 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB022-engine-fixture-r2",
+  "titulo": "SuperTux 0.6.3 — mecânica de movimento, salto, colisão e frenagem",
+  "termos": [
+    "movimento",
+    "frenagem",
+    "salto",
+    "colisão",
+    "supertux",
+    "checkpoint",
+    "coleta",
+    "aprendizado"
+  ],
+  "fontes": [
+    {
+      "url": "https://packages.debian.org/trixie/amd64/supertux/download",
+      "version": "0.6.3-3"
+    },
+    {
+      "url": "https://github.com/SuperTux/supertux/wiki/ScriptingPlayer",
+      "version": "API nativa; execução release 0.6.3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperTux/supertux/v0.6.3/src/scripting/player.hpp",
+      "version": "v0.6.3"
+    }
+  ],
+  "proved": {
+    "scope": "engine original em fixture sintética, sem conteúdo original musical",
+    "r1": {
+      "baselineMean": 0.5390261111111125,
+      "candidateMean": 0.47450223356009197,
+      "regression": "hold.release.vx",
+      "qualified": false,
+      "receipt": "docs/benchmark/WEB022-engine-fixture-heldout-r1.json"
+    },
+    "r2": {
+      "baselineMean": 0.5090216893424043,
+      "candidateMean": 0.10085842403628191,
+      "reduction": 0.8018582976953712,
+      "regressions": [],
+      "pairs": 7,
+      "partialGainQualified": true,
+      "overallQualified": false,
+      "receipt": "docs/benchmark/WEB022-engine-fixture-heldout-r2.json",
+      "ci": 53180616532,
+      "frozenRuntimeCommit": "97986e14d57ddea61b2fbe7f762b8eea84cbdc3a",
+      "gameReplay": {
+        "status": "won",
+        "ticks": 458,
+        "items": 5,
+        "attempts": 3
+      },
+      "recipe": {
+        "startSpeed": 100,
+        "accel": 350,
+        "brake": 450,
+        "max": 325,
+        "gravity": 1000,
+        "jump": 520,
+        "releaseGravity": 2800,
+        "stopThreshold": 100
+      },
+      "application": "profile observed063r2 opcional no PLAYER; baseline e R1 preservados; não instalado"
+    }
+  },
+  "gaps": [
+    "coleta e checkpoint do original não observados",
+    "física universal e gameplay completo não comprovados",
+    "pesos neurais não atualizados"
+  ],
+  "status": "candidate_partial_verified_gain"
+}

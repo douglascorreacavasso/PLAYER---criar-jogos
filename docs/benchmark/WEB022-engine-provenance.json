@@ -1,0 +1,66 @@
+{
+  "schema": "player.engine.fixture.provenance/1",
+  "scope": "cloud only, original engine executable unchanged, own synthetic level and generated placeholders, no original music/media data package",
+  "engine": {
+    "package": "supertux_0.6.3-3_amd64.deb",
+    "sha256": "9b0544cf5e5f211b9071f5e670f1d76e33153903fb9ba698c13b50c8dedd7cd9",
+    "binarySha256": "c0a5fdafb1ead3318615dd4e6ba54bb8517cdb3b591764cec3c1105c8f445be5",
+    "source": "https://packages.debian.org/trixie/amd64/supertux/download",
+    "version": "supertux2 v0.6.3"
+  },
+  "dependencies": [
+    {
+      "package": "libsdl2-image-2.0-0_2.8.8+dfsg-1+deb13u1_amd64.deb",
+      "sha256": "3df007d463b84c3dd1d82cd91adc10cbeab5a2531357cfd9af21b3d81b2ebdf5",
+      "source": "https://packages.debian.org/trixie/amd64/libsdl2-image-2.0-0/download"
+    },
+    {
+      "package": "libphysfs1_3.0.2-6+b2_amd64.deb",
+      "sha256": "f320750b84104715651f36bd2ff07fb811954e17c6107cf5cbf4511a285c5e07",
+      "source": "https://packages.debian.org/trixie/amd64/libphysfs1/download"
+    }
+  ],
+  "configOnlyOriginal": [
+    {
+      "url": "https://raw.githubusercontent.com/SuperTux/supertux/v0.6.3/data/images/creatures/tux/light.sprite",
+      "sha256": "4de1bdaff6de5614c0310efb1d26fffa035f245d23bcfd8987720b29fe36b11a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperTux/supertux/v0.6.3/data/images/creatures/tux/powerups.sprite",
+      "sha256": "ffec4c81402ffe756005b22053486b849d98abb28b450fa13c444a07ef462b4e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperTux/supertux/v0.6.3/data/images/creatures/tux/tux.sprite",
+      "sha256": "8f1e3a233f1359a6717548015b155f443c2e35c9c6ecf78dd05c3ee6523d486d"
+    }
+  ],
+  "generatedAssets": {
+    "font": "Local DejaVuSans.ttf (not original font); SHA57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e; aliases only for fixture",
+    "placeholder": "32x32 opaque teal RGBA 71,130,122",
+    "tile": "32x32 RGBA 54,112,98 with 1px border 150,215,190",
+    "cursor": "16x16 transparent shape polygon",
+    "icon": "256x256 own teal shape",
+    "tilemap": "defined in raw fixture files",
+    "noOriginalMusicFiles": true
+  },
+  "runtime": {
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy",
+    "ALSOFT_DRIVERS": "null",
+    "renderer": "sdl",
+    "arguments": [
+      "--disable-music",
+      "--disable-sound",
+      "--show-pos",
+      "--developer",
+      "--datadir fixture-own",
+      "--userdir isolated"
+    ],
+    "observation": "Native documented scripting controller input + x/y/vx/vy/coins observation; explicit requested waits sampled, no invisible state edits; relative coordinates; engine timing quantization within predeclared tolerance"
+  },
+  "unresolved": [
+    "collectible fixture coin metadata only, native engine attempted but no BENCH trace completed. Do not count collectible or checkpoint as measured.",
+    "No original level or commercial gameplay/visual/music equivalence."
+  ],
+  "cleanup": "No system installation or local PC writes. Temporary isolated cloud extraction removable after verified evidence; original engine package is separate."
+}
