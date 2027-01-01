@@ -1,0 +1,137 @@
+{
+  "ficha": "WEB-051",
+  "titulo": "A Guarda do Vale",
+  "observacao": "Alcance em grade com áreas de ameaça. Usar retrato em malha anatômica e uniforme de campanha. Medir contraste com VOTRA e preparar tecido com FOTON.",
+  "fontes": [
+    {
+      "url": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.1.0.zip",
+      "uso": "Base anatômica CC0 conforme README interno. Extrair somente cabeça e pescoço."
+    },
+    {
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "uso": "Busca em largura para deslocamento no tabuleiro."
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html",
+      "uso": "Separar rugosidade e cor entre pele, metal e tecido."
+    },
+    {
+      "url": "https://studio.blender.org/training/realistic-human-research/use-of-base-meshes/",
+      "uso": "Escala humana e topologia facial."
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/animation/shape_keys/introduction.html",
+      "uso": "Introduction - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/animation/shape_keys/workflow.html",
+      "uso": "Workflow - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/modeling/modifiers/generate/subdivision_surface.html",
+      "uso": "Subdivision Surface Modifier - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/modeling/modifiers/generate/solidify.html",
+      "uso": "Solidify Modifier - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/modeling/modifiers/generate/bevel.html",
+      "uso": "Bevel Modifier - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/modeling/modifiers/deform/shrinkwrap.html",
+      "uso": "Shrinkwrap Modifier - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/modeling/meshes/editing/mesh/normals.html",
+      "uso": "Normals - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/physics/cloth/introduction.html",
+      "uso": "Introduction - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/render/shader_nodes/shader/hair_principled.html",
+      "uso": "Principled Hair BSDF - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/render/shader_nodes/vector/bump.html",
+      "uso": "Bump Node - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/render/shader_nodes/textures/noise.html",
+      "uso": "Noise Texture Node - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/render/shader_nodes/shader/sss.html",
+      "uso": "Subsurface Scattering - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/4.3/modeling/modifiers/generate/multiresolution.html",
+      "uso": "Multiresolution Modifier - Blender 4.3 Manual"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.Mesh.html",
+      "uso": "Mesh(ID) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.Object.html",
+      "uso": "Object(ID) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.Depsgraph.html",
+      "uso": "Depsgraph(bpy_struct) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.MeshLoopTriangle.html",
+      "uso": "MeshLoopTriangle(bpy_struct) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.MeshVertex.html",
+      "uso": "MeshVertex(bpy_struct) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.Curve.html",
+      "uso": "Curve(ID) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.ShapeKey.html",
+      "uso": "ShapeKey(bpy_struct) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.Material.html",
+      "uso": "Material(ID) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.MultiresModifier.html",
+      "uso": "MultiresModifier(Modifier) - Blender Python API"
+    },
+    {
+      "url": "https://docs.blender.org/api/4.3/bpy.types.UVLoopLayers.html",
+      "uso": "UVLoopLayers(bpy_struct) - Blender Python API"
+    }
+  ],
+  "termos": [
+    "personagem",
+    "cabelo",
+    "tecido",
+    "rosto",
+    "pele",
+    "forma",
+    "armadura",
+    "malha",
+    "material",
+    "textura",
+    "humano",
+    "relevo",
+    "órbita",
+    "ameaça",
+    "turno",
+    "tático",
+    "grade",
+    "alcance",
+    "caminho",
+    "defesa"
+  ]
+}
