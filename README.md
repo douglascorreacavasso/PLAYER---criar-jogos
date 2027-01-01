@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 266 entradas de protótipo em 89 fichas, incluindo os 27 modos de Nove Casas. As outras 136 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 275 entradas de protótipo em 92 fichas, incluindo os 27 modos de Nove Casas. As outras 133 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -340,3 +340,13 @@ Os dez retratos listados no estudo forneceram estatísticas de iluminação por 
 Selecione um posto e construa uma balista, uma torre de gelo ou um morteiro. Defenda a luz nas três estradas. O clarão atrasa todos os invasores e recarrega em 14 segundos de simulação. Durante a pausa é possível comprar, vender e melhorar. Use Ampliar e desloque a vista para inspecionar o terreno. As medalhas ficam no armazenamento do navegador.
 
 Execute `node PROGRAMA_V1/tests/beacon.test.js` para simular 300 partidas e `python PROGRAMA_V1/tests/farol_browser.py` com Edge, Playwright e FFmpeg para jogar os três planos registrados. As porcentagens de vitória desses planos simulados não medem a dificuldade para jogadores reais. Os nomes de arquivos do jogo anterior Farol de Sal foram preservados.
+
+## Marés de Jade, Passo dos Grifos e Vila do Cobre
+
+Consulte a [fila do Atlas](FILA_ATLAS.md) ou atualize a lista com `python scripts/fila_atlas.py` após regenerar o catálogo. Cada ficha abaixo tem um protótipo com três missões. As versões inspiradas independentes e a avaliação visual são etapas distintas.
+
+- [Marés de Jade](PROGRAMA_V1/web/jade13.html) · WEB-013. Iara conduz a ofensiva contra a máquina. Escolha a rota, inicie a partida e acompanhe seus soldados. Quando cair a torre, selecione a rota novamente para avançar ao núcleo. Não há multijogador em rede.
+- [Passo dos Grifos](PROGRAMA_V1/web/grifos47.html) · WEB-047. Ruan apresenta o combate por turnos. Escolha um aliado e um destino livre. Um ataque automático encerra o movimento se houver alvo ao alcance. Clique diretamente no adversário para escolher o alvo. A arqueira alcança duas áreas.
+- [Vila do Cobre](PROGRAMA_V1/web/cobre50.html) · WEB-050. Bento coordena a colheita e a defesa final. Dalva assume na missão das fundições. Alterne entre trigo e madeira, recrute guardas, construa a torre e repare o portão. Toque na estrada para mudar o ponto de reunião.
+
+O elenco usa a malha CC0 descrita na seção de A Guarda do Vale. Cada personagem tem parâmetros de geometria, materiais e indumentária próprios. Consulte [pesquisa](experiencias/estudo_trinca.json), [simulações](experiencias/trinca.json) e [poses](experiencias/trinca_gola.json). Os testes de lógica usam cenários simulados e não medem a experiência de jogadores reais. Execute com Node os testes fronts.test.js, trinca_gola.cjs e trinca_paridade.mjs em PROGRAMA_V1/tests. Para as partidas gravadas, execute `python PROGRAMA_V1/tests/trinca_browser.py` com Playwright, Edge e FFmpeg.

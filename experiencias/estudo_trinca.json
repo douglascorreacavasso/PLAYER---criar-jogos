@@ -1,0 +1,55 @@
+{
+  "fichas": [
+    "WEB-013",
+    "WEB-047",
+    "WEB-050"
+  ],
+  "termos": [
+    "rota",
+    "movimento",
+    "terreno",
+    "defesa",
+    "combate",
+    "tática",
+    "alcance",
+    "estratégia",
+    "economia",
+    "animação",
+    "ataque"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.leagueoflegends.com/en-us/how-to-play/",
+      "uso": "Rotas, avanço com aliados, estruturas e base adversária."
+    },
+    {
+      "url": "https://www.redblobgames.com/grids/hexagons/",
+      "uso": "Vizinhança nas linhas alternadas do campo tático."
+    },
+    {
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "uso": "Busca em largura no terreno com obstáculos e custos uniformes."
+    },
+    {
+      "url": "https://www.ageofempires.com/learn-to-play/getting-started-aoe2/",
+      "uso": "Economia de aldeões, gestão de recursos e treino militar."
+    },
+    {
+      "url": "https://www.beardbrand.com/blogs/urbanbeardsman/mustache-styles",
+      "uso": "Comparar formatos do bigode e direção dos fios."
+    },
+    {
+      "url": "https://gillette.com/en-us/shaving-tips/facial-hair-styles/how-to-shave-chevron-mustache",
+      "uso": "Contorno do bigode abaixo do nariz e variação de densidade até os cantos."
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/5.4/modeling/geometry_nodes/hair/utility/attach_hair_curves_to_surface.html",
+      "uso": "Estudar ancoragem do pelo na superfície. No PLAYER os traços são gravados nas coordenadas UV da pele."
+    }
+  ],
+  "criterios": [
+    "Não repetir a identidade entre jogos. Verificar o rosto antes de escolher cabelo, óculos, roupa e acessórios.",
+    "Desenhar o bigode na superfície da pele. Evitar tubos flutuantes. Usar geometria parametrizada pela roupa para apoiar as ombreiras.",
+    "Inspecionar os retratos em tamanho normal e reduzido e guardar as evidências."
+  ]
+}

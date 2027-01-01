@@ -77,7 +77,8 @@
     "player_vale",
     "player_estuario",
     "player_revisao",
-    "player_farol"
+    "player_farol",
+    "player_trinca"
   ],
   "nodes": [
     {
@@ -1438,6 +1439,25 @@
         "simulations": 300,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_trinca",
+      "type": "experiment",
+      "label": "Marés de Jade, Passo dos Grifos e Vila do Cobre",
+      "status": "partial",
+      "detail": "Conservar luz, sombras, texturas, controles legíveis e animações. Criar uma pessoa diferente por jogo com geometria facial, penteado e roupa próprios. Ancorar os traços da barba na pele e moldar a armadura pelo corte da roupa. Testar aproximação, poses e ações. Separar missões de jogos independentes. Restam 133 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 9,
+        "parity_cases": 2400,
+        "indexed": 170,
+        "sources": 7,
+        "simulations": 540,
+        "actors": 4,
+        "poses": 1440,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2449,6 +2469,11 @@
     {
       "source": "player_revisao",
       "target": "player_farol",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_farol",
+      "target": "player_trinca",
       "relation": "playtest"
     }
   ]

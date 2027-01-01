@@ -63,6 +63,9 @@ titles=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringi
 games['WEB-011']=['Cartas do Estuário · '+title for title in titles]
 titles=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes.map(c=>c[0])))',str(logic.with_name('beacon.js'))]))
 games['WEB-012']=['Farol de Âmbar · '+title for title in titles]
+fronts=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).games))',str(logic.with_name('fronts.js'))]))
+for ref,title,missions in fronts:
+    games[ref]=[title+' · '+mission for mission in missions]
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

@@ -821,19 +821,31 @@ window.ATLAS_INDEX={
   "WEB-013": {
     "titulo": "Dota 2",
     "genero": "MOBA",
-    "prototipos": [],
+    "prototipos": [
+      "Marés de Jade · O canal",
+      "Marés de Jade · A contracorrente",
+      "Marés de Jade · Coração de coral"
+    ],
     "aprovados": []
   },
   "WEB-047": {
     "titulo": "Battle for Wesnoth",
     "genero": "Estratégia por turnos",
-    "prototipos": [],
+    "prototipos": [
+      "Passo dos Grifos · A travessia",
+      "Passo dos Grifos · O desfiladeiro",
+      "Passo dos Grifos · As ruínas"
+    ],
     "aprovados": []
   },
   "WEB-050": {
     "titulo": "0 A.D.",
     "genero": "RTS",
-    "prototipos": [],
+    "prototipos": [
+      "Vila do Cobre · A colheita",
+      "Vila do Cobre · As fundições",
+      "Vila do Cobre · O último sino"
+    ],
     "aprovados": []
   },
   "WEB-014": {

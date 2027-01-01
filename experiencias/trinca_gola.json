@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Iara",
+    "id": 0,
+    "poses": 360,
+    "chinToFrontMm": 48.2,
+    "radialMarginMm": 10.2,
+    "drift": false
+  },
+  {
+    "name": "Ruan",
+    "id": 1,
+    "poses": 360,
+    "chinToFrontMm": 23,
+    "radialMarginMm": 10.3,
+    "drift": false
+  },
+  {
+    "name": "Dalva",
+    "id": 0,
+    "poses": 360,
+    "chinToFrontMm": 68.8,
+    "radialMarginMm": 10.2,
+    "drift": false
+  },
+  {
+    "name": "Bento",
+    "id": 1,
+    "poses": 360,
+    "chinToFrontMm": 58,
+    "radialMarginMm": 10.3,
+    "drift": false
+  }
+]

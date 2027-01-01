@@ -1,11 +1,11 @@
 // Dimensions in local millimetres. Curved cross sections follow the projected muzzle.
-function makeLips(T,head,id){
+function makeLips(T,head,id,lip){
  const cols=64,rows=20,geo=new T.BufferGeometry(),idx=[],colors=[];
  const pos=new T.Float32BufferAttribute(new Float32Array(3*(cols+1)*(rows+1)),3);
  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
   const n=j*(cols+1)+i;
   if(i&&j)idx.push(n-cols-2,n-1,n,n-cols-2,n,n-cols-1);
-  const c=new T.Color(j===9?0xe6cbb4:j===12?0x812f39:j>=8&&j<=11?0x260f19:id?0x954d48:0xbf2947);
+  const c=new T.Color(j===9?0xe6cbb4:j===12?0x812f39:j>=8&&j<=11?0x260f19:lip??(id?0x954d48:0xbf2947));
   colors.push(...c.multiplyScalar((j===7||j===13?.51:j===8?.33:j===16?1.24:.93)+.04*Math.cos(i*2)).toArray());
  }
  geo.setIndex(idx);geo.setAttribute('position',pos);

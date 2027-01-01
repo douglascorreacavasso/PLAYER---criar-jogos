@@ -1,0 +1,551 @@
+[
+  {
+    "id": "WEB-013",
+    "title": "Marés de Jade",
+    "mission": "O canal",
+    "wins": 49,
+    "losses": 11,
+    "plan": [
+      [
+        0,
+        "move",
+        [
+          15,
+          4
+        ]
+      ],
+      [
+        120,
+        "pulse",
+        null
+      ],
+      [
+        240,
+        "heal",
+        null
+      ],
+      [
+        480,
+        "move",
+        [
+          21,
+          4
+        ]
+      ],
+      [
+        780,
+        "pulse",
+        null
+      ]
+    ],
+    "duration": 800
+  },
+  {
+    "id": "WEB-013",
+    "title": "Marés de Jade",
+    "mission": "A contracorrente",
+    "wins": 49,
+    "losses": 11,
+    "plan": [
+      [
+        0,
+        "move",
+        [
+          15,
+          4
+        ]
+      ],
+      [
+        120,
+        "pulse",
+        null
+      ],
+      [
+        300,
+        "heal",
+        null
+      ],
+      [
+        660,
+        "pulse",
+        null
+      ],
+      [
+        720,
+        "move",
+        [
+          21,
+          4
+        ]
+      ],
+      [
+        1380,
+        "move",
+        [
+          21,
+          4
+        ]
+      ],
+      [
+        1500,
+        "pulse",
+        null
+      ]
+    ],
+    "duration": 1676
+  },
+  {
+    "id": "WEB-013",
+    "title": "Marés de Jade",
+    "mission": "Coração de coral",
+    "wins": 37,
+    "losses": 23,
+    "plan": [
+      [
+        0,
+        "move",
+        [
+          15,
+          4
+        ]
+      ],
+      [
+        120,
+        "pulse",
+        null
+      ],
+      [
+        180,
+        "heal",
+        null
+      ],
+      [
+        540,
+        "pulse",
+        null
+      ],
+      [
+        1080,
+        "move",
+        [
+          15,
+          4
+        ]
+      ],
+      [
+        1200,
+        "pulse",
+        null
+      ],
+      [
+        1200,
+        "heal",
+        null
+      ],
+      [
+        1260,
+        "move",
+        [
+          21,
+          4
+        ]
+      ],
+      [
+        1620,
+        "pulse",
+        null
+      ]
+    ],
+    "duration": 1976
+  },
+  {
+    "id": "WEB-047",
+    "title": "Passo dos Grifos",
+    "mission": "A travessia",
+    "wins": 59,
+    "losses": 1,
+    "plan": [
+      [
+        0,
+        "go",
+        17
+      ],
+      [
+        0,
+        "go",
+        9
+      ],
+      [
+        0,
+        "go",
+        23
+      ],
+      [
+        0,
+        "go",
+        18
+      ],
+      [
+        0,
+        "go",
+        18
+      ],
+      [
+        0,
+        "go",
+        23
+      ],
+      [
+        0,
+        "go",
+        18
+      ],
+      [
+        0,
+        "go",
+        17
+      ],
+      [
+        0,
+        "go",
+        9
+      ],
+      [
+        0,
+        "go",
+        19
+      ],
+      [
+        0,
+        "go",
+        19
+      ]
+    ],
+    "duration": 11
+  },
+  {
+    "id": "WEB-047",
+    "title": "Passo dos Grifos",
+    "mission": "O desfiladeiro",
+    "wins": 48,
+    "losses": 12,
+    "plan": [
+      [
+        0,
+        "go",
+        9
+      ],
+      [
+        0,
+        "go",
+        3
+      ],
+      [
+        0,
+        "go",
+        31
+      ],
+      [
+        0,
+        "go",
+        24
+      ],
+      [
+        0,
+        "go",
+        5
+      ],
+      [
+        0,
+        "go",
+        32
+      ],
+      [
+        0,
+        "go",
+        18
+      ],
+      [
+        0,
+        "go",
+        4
+      ],
+      [
+        0,
+        "go",
+        19
+      ],
+      [
+        0,
+        "go",
+        18
+      ],
+      [
+        0,
+        "go",
+        11
+      ]
+    ],
+    "duration": 11
+  },
+  {
+    "id": "WEB-047",
+    "title": "Passo dos Grifos",
+    "mission": "As ruínas",
+    "wins": 24,
+    "losses": 36,
+    "plan": [
+      [
+        0,
+        "go",
+        9
+      ],
+      [
+        0,
+        "go",
+        8
+      ],
+      [
+        0,
+        "go",
+        23
+      ],
+      [
+        0,
+        "go",
+        4
+      ],
+      [
+        0,
+        "go",
+        3
+      ],
+      [
+        0,
+        "go",
+        10
+      ],
+      [
+        0,
+        "go",
+        5
+      ],
+      [
+        0,
+        "go",
+        5
+      ],
+      [
+        0,
+        "go",
+        10
+      ],
+      [
+        0,
+        "go",
+        5
+      ],
+      [
+        0,
+        "go",
+        5
+      ],
+      [
+        0,
+        "go",
+        10
+      ],
+      [
+        0,
+        "go",
+        12
+      ],
+      [
+        0,
+        "go",
+        4
+      ],
+      [
+        0,
+        "go",
+        3
+      ],
+      [
+        0,
+        "go",
+        13
+      ],
+      [
+        0,
+        "go",
+        12
+      ],
+      [
+        0,
+        "go",
+        19
+      ]
+    ],
+    "duration": 18
+  },
+  {
+    "id": "WEB-050",
+    "title": "Vila do Cobre",
+    "mission": "A colheita",
+    "wins": 57,
+    "losses": 3,
+    "plan": [
+      [
+        120,
+        "train",
+        null
+      ],
+      [
+        540,
+        "train",
+        null
+      ],
+      [
+        1080,
+        "train",
+        null
+      ],
+      [
+        1380,
+        "watch",
+        null
+      ],
+      [
+        1620,
+        "train",
+        null
+      ],
+      [
+        1920,
+        "train",
+        null
+      ],
+      [
+        2340,
+        "train",
+        null
+      ],
+      [
+        2880,
+        "train",
+        null
+      ]
+    ],
+    "duration": 3224
+  },
+  {
+    "id": "WEB-050",
+    "title": "Vila do Cobre",
+    "mission": "As fundições",
+    "wins": 56,
+    "losses": 4,
+    "plan": [
+      [
+        180,
+        "train",
+        null
+      ],
+      [
+        600,
+        "train",
+        null
+      ],
+      [
+        1380,
+        "watch",
+        null
+      ],
+      [
+        1380,
+        "train",
+        null
+      ],
+      [
+        2100,
+        "train",
+        null
+      ],
+      [
+        2700,
+        "train",
+        null
+      ],
+      [
+        2760,
+        "train",
+        null
+      ],
+      [
+        2940,
+        "train",
+        null
+      ],
+      [
+        3660,
+        "train",
+        null
+      ]
+    ],
+    "duration": 4236
+  },
+  {
+    "id": "WEB-050",
+    "title": "Vila do Cobre",
+    "mission": "O último sino",
+    "wins": 54,
+    "losses": 6,
+    "plan": [
+      [
+        120,
+        "train",
+        null
+      ],
+      [
+        600,
+        "train",
+        null
+      ],
+      [
+        1080,
+        "train",
+        null
+      ],
+      [
+        1440,
+        "watch",
+        null
+      ],
+      [
+        1860,
+        "train",
+        null
+      ],
+      [
+        2040,
+        "train",
+        null
+      ],
+      [
+        2340,
+        "train",
+        null
+      ],
+      [
+        3180,
+        "train",
+        null
+      ],
+      [
+        3240,
+        "train",
+        null
+      ]
+    ],
+    "duration": 5384
+  }
+]
