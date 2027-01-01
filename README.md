@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 263 entradas de protótipo em 88 fichas, incluindo os 27 modos de Nove Casas. As outras 137 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 266 entradas de protótipo em 89 fichas, incluindo os 27 modos de Nove Casas. As outras 136 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -332,3 +332,11 @@ Explore os hexágonos com névoa e funde portos em casas vizinhas. Selecione o t
 A Guarda do Vale e Cartas do Estuário compartilham a nova malha cervical do Blender Studio. O recorte passa a alcançar 222 mm abaixo dos olhos. O colar tem uma borda elíptica rebaixada na frente. O teste `node PROGRAMA_V1/tests/collar.test.cjs` percorre 360 poses por personagem, mede o afastamento vertical do queixo à frente da gola e uma margem radial conservadora abaixo da borda. São medidas de vértices amostrados na geometria do jogo. O teste também verifica a repetição da pose sem deformação cumulativa.
 
 Os dez retratos listados no estudo forneceram estatísticas de iluminação por região, sem distribuição das fotografias. Os materiais e as identidades são fictícios. VOTRA mede sinais ópticos e não avalia naturalidade. Para reproduzir a simulação de 1.200 partidas execute `node PROGRAMA_V1/tests/delta.test.js`. Use `python PROGRAMA_V1/tests/estuario_browser.py` com Edge e Playwright para repetir as vitórias.
+
+## Farol de Âmbar · WEB-012
+
+[Jogar](PROGRAMA_V1/web/facho.html) · [Partida](evidencias/farol/farol.mp4) · [Pesquisa](experiencias/estudo_farol.json)
+
+Selecione um posto e construa uma balista, uma torre de gelo ou um morteiro. Defenda a luz nas três estradas. O clarão atrasa todos os invasores e recarrega em 14 segundos de simulação. Durante a pausa é possível comprar, vender e melhorar. Use Ampliar e desloque a vista para inspecionar o terreno. As medalhas ficam no armazenamento do navegador.
+
+Execute `node PROGRAMA_V1/tests/beacon.test.js` para simular 300 partidas e `python PROGRAMA_V1/tests/farol_browser.py` com Edge, Playwright e FFmpeg para jogar os três planos registrados. As porcentagens de vitória desses planos simulados não medem a dificuldade para jogadores reais. Os nomes de arquivos do jogo anterior Farol de Sal foram preservados.

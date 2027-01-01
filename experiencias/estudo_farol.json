@@ -1,0 +1,35 @@
+{
+  "ficha": "WEB-012",
+  "termos": [
+    "torre",
+    "defesa",
+    "caminho",
+    "movimento",
+    "alcance",
+    "terreno",
+    "interface",
+    "textura",
+    "luz",
+    "ataque",
+    "onda",
+    "animação"
+  ],
+  "fontes": [
+    {
+      "url": "https://catlikecoding.com/unity/tutorials/tower-defense/towers/",
+      "uso": "Seleção e alcance. Priorizar a ameaça mais próxima da saída."
+    },
+    {
+      "url": "https://catlikecoding.com/unity/tutorials/tower-defense/ballistics/",
+      "uso": "Trajetória em arco com explosão na posição prevista."
+    },
+    {
+      "url": "https://www.redblobgames.com/pathfinding/tower-defense/",
+      "uso": "Destino comum. Usar distância restante na rota, não distância em linha reta."
+    },
+    {
+      "url": "https://gafferongames.com/post/fix_your_timestep/",
+      "uso": "Simulação fixa com limite de recuperação por quadro."
+    }
+  ]
+}

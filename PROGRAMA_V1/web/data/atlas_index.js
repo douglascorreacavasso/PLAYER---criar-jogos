@@ -811,7 +811,11 @@ window.ATLAS_INDEX={
   "WEB-012": {
     "titulo": "Kingdom Rush",
     "genero": "Tower defense",
-    "prototipos": [],
+    "prototipos": [
+      "Farol de Âmbar · Maré baixa",
+      "Farol de Âmbar · Vento norte",
+      "Farol de Âmbar · Última luz"
+    ],
     "aprovados": []
   },
   "WEB-013": {

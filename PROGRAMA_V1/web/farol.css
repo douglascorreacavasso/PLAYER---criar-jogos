@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+body{margin:auto;width:min(1180px,96%);background:radial-gradient(ellipse at top,#254450,#101b26 85%);min-height:100vh;color:#f6e8ca;font:18px/1.32 Georgia,serif}
+header,nav,footer,#tools{display:flex;gap:10px;align-items:center;margin:14px 0}
+h1{margin:0;flex:1;color:#ffda93;font-weight:normal;font-size:36px}
+button,a,select{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:bold 19px Georgia,serif;min-height:48px;color:#ffe9bd;text-decoration:none;border:1px solid #a99668;background:linear-gradient(#294955,#193441);border-radius:9px;padding:9px 16px;cursor:pointer;box-shadow:inset 0 0 0 3px #13293377}
+option{background:#1d3a45}
+select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 8L12 16L20 8' fill='none' stroke='%23ffedcc' stroke-width='3'/%3E%3C/svg%3E") right 12px center/24px no-repeat,#203d47;padding-right:45px}
+svg{width:26px;height:26px}
+button:hover:not(:disabled),a:hover,:focus-visible{outline:2px solid #ffda94}
+button:disabled{cursor:default;opacity:.66}
+main{display:grid;grid-template-columns:minmax(0,3.25fr) minmax(236px,1fr);background:#122735;border:1px solid #9c855f;border-radius:16px;overflow:hidden}
+section{padding:0 14px}
+nav{justify-content:space-between;font-size:21px}
+#gold,#site,#tools span{color:#ffcf73}
+#stage{position:relative;aspect-ratio:24/13;border-radius:9px;overflow:hidden;background:#31535b}
+canvas{width:100%;height:100%;display:block}
+#stage button{position:absolute;transform:translate(-50%,-50%);width:clamp(44px,5vw,62px);aspect-ratio:1;min-height:44px;border-radius:50%;font-size:24px;border:3px solid #ffedba;box-shadow:0 3px 6px #142a3266}
+#stage .built{background:transparent;border-color:transparent;box-shadow:none}
+#stage [aria-pressed=true]{border-color:white;outline:3px solid #ca7925}
+#stage [aria-pressed=true]:not(.built),#go{background:linear-gradient(#ffe6ac,#ebb35e);color:#392415}
+#tools{align-items:stretch}
+#site{align-self:center;max-width:130px}
+#tools button{display:grid;grid-template-columns:auto auto;gap:3px 8px;flex:1;padding:10px 6px;font-size:clamp(16px,1.52vw,20px)}
+#tools small{grid-column:1/-1;font-size:16px;font-weight:normal;color:#c7e6df}
+[hidden]{display:none!important}
+aside{display:flex;flex-direction:column;background:#1b3540}
+#captain{position:relative;flex:1;min-height:240px;background:radial-gradient(ellipse at 50% 36%,#c4ad81,#435f64 57%,#172e3b)}
+#face{position:absolute;inset:0}
+#captain span{position:absolute;bottom:0;left:0;right:0;text-align:center;background:linear-gradient(transparent,#10212bfd);padding:42px 0 13px;font-weight:bold;color:#ffda93;font-size:21px}
+#msg{margin:14px;min-height:7em}
+footer button{flex:1}#go{flex:2;font-size:23px}
+.help{text-align:center;color:#cfe0dc;margin:8px 0}
+@media(max-width:990px){
+main{display:flex;flex-direction:column}aside{flex-direction:row;align-items:center;order:-1}#captain{flex:0 0 145px;min-height:145px}#captain span{display:none}#msg{min-height:0}
+}
+@media(max-width:740px){
+header,footer,#tools{flex-wrap:wrap;gap:6px;margin:8px 0}h1{font-size:26px;text-align:center;order:-1;flex-basis:100%}header{justify-content:space-between}
+nav{font-size:16px;margin:8px 0}section{padding:0 5px}
+#captain{flex-basis:100px;min-height:128px}#msg{margin:7px;font-size:16px}
+#site{flex-basis:100%;max-width:100%}#tools button{display:flex;flex-direction:column;gap:2px;font-size:16px;padding:6px 3px}
+#tools small{font-size:14px}button,a,select{font-size:17px;padding:6px}select{padding-right:34px}
+#go{flex:1 0 52%;font-size:18px}#speed{flex:none;width:46px}#reset{flex-basis:100%}.help{font-size:16px}
+#stage{aspect-ratio:1.48}#stage button{font-size:18px;background:#193440e0;padding:0}
+}
+
+#viewport{overflow:auto;aspect-ratio:24/13;scrollbar-width:thin;scrollbar-color:#b99764 #1b3540}
+#viewport.zoom #stage{width:180%}
+@media(max-width:740px){
+ #viewport{aspect-ratio:1.48}
+ #viewport.zoom #stage{width:210%}
+ #reset{flex-basis:42%}
+ #go{flex-basis:51%}
+ select{padding-right:38px}
+}
+@media(max-width:380px){
+ #viewport:not(.zoom) .upper{margin-top:-6px}
+ #viewport:not(.zoom) .lower{margin-top:6px}
+}

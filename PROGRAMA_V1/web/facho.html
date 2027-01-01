@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farol de Âmbar · PLAYER</title>
+<link rel="stylesheet" href="farol.css">
+<body><header><a href="atlas_r7.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L3 12L11 20M3 12H22"/></svg>Acervo</a><h1>Farol de Âmbar</h1><select aria-label="Missão"></select></header>
+<main>
+<section>
+<nav><b id="wave"></b><b id="hp"></b><b id="gold"></b></nav>
+<div id="viewport"><div id="stage"><canvas id="sea" aria-label="Estrada até o farol"></canvas></div></div>
+<div id="tools"><b id="site"></b>
+<button id="build0"></button><button id="build1"></button><button id="build2"></button><button id="build3"></button><button id="build4"></button>
+</div>
+</section>
+<aside><div id="captain"><canvas id="face"></canvas><span>Comando da costa</span></div>
+<p id="msg" aria-live="polite"></p>
+</aside>
+</main>
+<footer><button id="go"></button><button id="pulse" title="Causa dano e reduz a velocidade de todos os invasores">Clarão</button><button id="zoom" aria-pressed="false">Ampliar</button><button id="speed" aria-label="Velocidade">1×</button>
+<button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3V10H11M4 10A8.4 8.4 0 1 1 5 17"/></svg>Reiniciar</button></footer>
+<p class="help">Escolha um posto numerado e construa uma torre. Toque nela para melhorar ou vender. O clarão fere e atrasa os invasores.</p>
+<script src="vendor/three.min.js"></script><script src="engines/player_rig.js"></script><script src="engines/revisao.js"></script><script src="engines/viseme.js"></script>
+<script src="data/memoria_vale.js"></script><script src="data/memoria_estuario.js"></script><script src="engines/estuario.js"></script><script src="data/vale_mesh.js?v=2"></script><script src="data/vale_cloth.js"></script>
+<script src="engines/ramal.js"></script><script src="engines/orla.js"></script><script src="engines/vale.js"></script><script src="data/memoria_farol.js"></script><script src="engines/vale_portrait.js?v=3"></script><script src="engines/aim12.js"></script><script src="engines/beacon.js"></script><script src="engines/shore12.js"></script><script src="facho.js"></script></html>

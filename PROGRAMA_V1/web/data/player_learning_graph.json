@@ -76,7 +76,8 @@
     "player_vigilia",
     "player_vale",
     "player_estuario",
-    "player_revisao"
+    "player_revisao",
+    "player_farol"
   ],
   "nodes": [
     {
@@ -1420,6 +1421,23 @@
         "poses": 720,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_farol",
+      "type": "experiment",
+      "label": "Farol de Âmbar · Defesa de torres",
+      "status": "partial",
+      "detail": "Usar a mesma estrada no desenho e no avanço. Medir folga entre postos e rota. Projetar alcance antes de construir e validar o impacto em movimento. Restam 136 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "parity_cases": 2400,
+        "indexed": 167,
+        "sources": 4,
+        "simulations": 300,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2426,6 +2444,11 @@
     {
       "source": "player_estuario",
       "target": "player_revisao",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_revisao",
+      "target": "player_farol",
       "relation": "playtest"
     }
   ]
