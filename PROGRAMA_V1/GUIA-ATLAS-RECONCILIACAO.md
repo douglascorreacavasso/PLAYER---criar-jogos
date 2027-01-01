@@ -1,0 +1,3 @@
+# Reconciliação de jogos próprios Atlas
+
+Base atual: 225 fichas; 89 com protótipos, 266 entradas de variantes; 156 títulos externos conhecidos únicos, 135 sem protótipo no main. Esta camada recupera fontes exatas dos lotes PR17–20 e não substitui nenhum jogo atual. Acrescenta 10 fichas com 30 variantes, não 30 jogos independentes: cidade, fazenda, automação, match-3, ritmo visual silencioso, baralho, incremental, investigação, programação e transporte. WEB-011 e WEB-012 preservam Estuário e Facho. Seus antigos lotes R4 permanecem como regressão direta, não contagem adicional. Requer aprovação humana. ARTESÃO 48 é catálogo separado, não jogos implementados. As 68 fichas de título não confirmado não são adivinhadas. Nenhum arquivo do computador foi alterado.

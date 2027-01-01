@@ -1,0 +1,31 @@
+name: Atlas native reconciliation
+on:
+  push:
+    branches: [candidate/player-atlas-reconciled-lotes]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_genre_rules_r*.test.js PROGRAMA_V1/tests/atlas_reconciled.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_genre_browser_r1_reconciled.py
+      - run: python PROGRAMA_V1/tests/atlas_genre_browser_r2.py
+      - run: python PROGRAMA_V1/tests/atlas_genre_browser_r3.py
+      - run: python PROGRAMA_V1/tests/atlas_genre_browser_r4.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-atlas-reconciled-browser
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
