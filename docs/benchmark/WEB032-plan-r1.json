@@ -1,0 +1,168 @@
+{
+  "schema": "player.mechanics.plan/1",
+  "game": "WEB032",
+  "mode": "comparison",
+  "epsilon": 0.1,
+  "cases": [
+    {
+      "id": "cal.prompt",
+      "mechanic": "turn",
+      "split": "train",
+      "unit": "boolean",
+      "tolerance": 1,
+      "context": "initial-threat-prompt-visible"
+    },
+    {
+      "id": "cal.no-confirm-turn",
+      "mechanic": "turn",
+      "split": "train",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "initial-threat-wait-without-confirm"
+    },
+    {
+      "id": "cal.rest-1",
+      "mechanic": "turn",
+      "split": "train",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "initial-normal-rest"
+    },
+    {
+      "id": "cal.east",
+      "mechanic": "exploration",
+      "split": "train",
+      "unit": "tiles",
+      "tolerance": 1,
+      "context": "initial-east-tile"
+    },
+    {
+      "id": "rn.prompt",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "boolean",
+      "tolerance": 1,
+      "context": "BenchThreat-first-hit-prompt"
+    },
+    {
+      "id": "rn.no-confirm-turn",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "BenchThreat-first-hit-no-confirm"
+    },
+    {
+      "id": "h2.prompt",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "boolean",
+      "tolerance": 1,
+      "context": "BenchThreat-second-hit-prompt"
+    },
+    {
+      "id": "h2.no-confirm-turn",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "BenchThreat-second-hit-no-confirm"
+    },
+    {
+      "id": "g.rest",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "G-forced-rest-one"
+    },
+    {
+      "id": "h.rest3",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "H-forced-rest-three"
+    },
+    {
+      "id": "g.north",
+      "mechanic": "exploration",
+      "split": "heldout",
+      "unit": "tiles",
+      "tolerance": 1,
+      "context": "G-north-cardinal"
+    },
+    {
+      "id": "g.sw",
+      "mechanic": "exploration",
+      "split": "heldout",
+      "unit": "tiles",
+      "tolerance": 1,
+      "context": "G-southwest-diagonal-axis"
+    },
+    {
+      "id": "h.east",
+      "mechanic": "exploration",
+      "split": "heldout",
+      "unit": "tiles",
+      "tolerance": 1,
+      "context": "H-east-cardinal"
+    },
+    {
+      "id": "h.ne",
+      "mechanic": "exploration",
+      "split": "heldout",
+      "unit": "tiles",
+      "tolerance": 1,
+      "context": "H-northeast-diagonal-axis"
+    },
+    {
+      "id": "g.wall",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "G-wall-blocked"
+    },
+    {
+      "id": "h.wall",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "H-wall-blocked"
+    },
+    {
+      "id": "g.invalid",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "G-invalid-tab"
+    },
+    {
+      "id": "h.invalid",
+      "mechanic": "turn",
+      "split": "heldout",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "H-invalid-tab"
+    },
+    {
+      "id": "cal.west",
+      "mechanic": "exploration",
+      "split": "train",
+      "unit": "tiles",
+      "tolerance": 1,
+      "context": "initial-west-horizontal"
+    },
+    {
+      "id": "cal.rest-2",
+      "mechanic": "turn",
+      "split": "train",
+      "unit": "turns",
+      "tolerance": 1,
+      "context": "initial-normal-rest-second"
+    }
+  ]
+}
