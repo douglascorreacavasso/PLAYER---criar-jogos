@@ -1,0 +1,30 @@
+name: Atlas R5 plus R6 integration
+on:
+  push:
+    branches: [candidate/player-atlas-r5-r6-integrated]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_oficios_r5.test.js PROGRAMA_V1/tests/atlas_lote_r6.test.js PROGRAMA_V1/tests/atlas_reconciled.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_oficios_r5_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_lote_r6_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_lote_r6_integrated.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-r5-r6-browser-evidence
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
