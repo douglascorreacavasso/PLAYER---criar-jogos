@@ -4,10 +4,10 @@
   "sourceMain": "3d461c371655726f2ec27193516fe82a21ddcd54",
   "referencePolicy": "Um título confirmado = três entregas distintas: reconstrução mecânica com expressão própria/licenciada, inspirado A, inspirado B. Fiel significa mecanismos alvo verificados, não marca, arte, música, níveis, narrativa ou código copiados. Cenários do mesmo motor não contam automaticamente como novas obras. Aprovação humana e pacote final separados.",
   "summary": {
-    "faithfulCoreTripletsVerified": 3,
+    "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
     "priorCandidatesArePrototypes": true,
-    "exactPrimaryMechanicalTargets": 27,
+    "exactPrimaryMechanicalTargets": 28,
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
@@ -3307,26 +3307,49 @@
         "NEW-030"
       ],
       "genre": "Go / território abstrato",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary logical rules checked; own game native test and browser fixture proved, not external engine parity",
+      "sources": [
+        "https://tromp.github.io/go.html"
       ],
-      "implemented": [],
+      "target": [
+        "19×19 alternância",
+        "liberdades, captura e retirada do próprio grupo",
+        "superko posicional",
+        "passe livre, dois passes consecutivos",
+        "área por regiões monocolores"
+      ],
+      "implemented": [
+        "19×19 local duas pessoas, grupos BFS ortogonais, remoções, histórico integral de posições, área e komi 6,5, replay, UI e 3D"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem partidas originais comparativas, SGF, servidor, relógio, handicap, IA competitiva ou emenda de retirada negociada de pedras mortas; sem paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Pedras do Silêncio",
+        "status": "core_mechanics_verified",
+        "ci": 53190433270,
+        "commit": "39ad3f58a68f8e22c1ac6f6bdc23442d9088aeb5",
+        "evidence": "Node 7 grupos; captura física no tabuleiro, regras, superko e auto-captura unitários, Chromium duas cores vencedoras por ações UI."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Jardim dos Recintos",
+        "status": "native_ci_pass",
+        "distinct": "3 pedras fecham 9 espaços em 9×9, derrota por esgotamento",
+        "ci": 53190433270
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Pontes de Jade",
+        "status": "native_ci_pass",
+        "distinct": "7×7 ligação ortogonal com obstáculos/custo por água, derrota por orçamento",
+        "ci": 53190433270
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR69",
+        "name": "Pedras do Silêncio",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Kingdom Two Crowns",

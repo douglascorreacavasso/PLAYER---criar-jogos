@@ -1,0 +1,93 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW030-logical-go-r30",
+  "titulo": "Go lógico — grupos, superko, área e dois objetivos próprios",
+  "termos": [
+    "go",
+    "superko",
+    "liberdades",
+    "território",
+    "conectividade",
+    "grupo",
+    "área",
+    "tabuleiro",
+    "captura",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://tromp.github.io/go.html"
+    }
+  ],
+  "proved": {
+    "commit": "39ad3f58a68f8e22c1ac6f6bdc23442d9088aeb5",
+    "ci": 53190433270,
+    "job": 164714308611,
+    "artifact": 18421562091,
+    "artifact_sha256": "76fc95ecc048a3d050c4356fb552d176b8ea0ec8d9efd4989d0927d86789d43c",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "primary logical rules; no original external engine observed",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "orthogonal group traversal & liberties",
+      "capture opponent then own group clearing",
+      "position-only superko with pass exemption",
+      "monochrome empty-region scoring",
+      "finite budget enclosure and weighted connection",
+      "native 3D rendering and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "pedras",
+      "sha256": "420fda615ecc391b1261bdc169e6ff23f72df4422f17d7f70b1bf1a918e0b0f8",
+      "winner": 2,
+      "captures": [
+        1,
+        0
+      ],
+      "alternateWinner": 1,
+      "areaWithKomi": [
+        6,
+        8.5
+      ],
+      "triangles": 8448,
+      "materialPixels": 114690,
+      "lightPixels": 192695,
+      "softwareDrawReadbackMedianMs": 521.9
+    },
+    {
+      "id": "jardim",
+      "sha256": "99d2b5db6ba03555613249c45ef16326ab73dcf801e7719da9d284d22969638a",
+      "won": true,
+      "inside": 9,
+      "steps": 3,
+      "otherEnding": "lost",
+      "triangles": 13768,
+      "materialPixels": 61653,
+      "lightPixels": 188378,
+      "softwareDrawReadbackMedianMs": 383.2
+    },
+    {
+      "id": "pontes",
+      "sha256": "648e16e4cde14ca3306e1928e909115571a8225ca612caf9f7681f4759cb7838",
+      "won": true,
+      "steps": 7,
+      "remainingEnergy": 1,
+      "otherEnding": "lost",
+      "triangles": 9288,
+      "materialPixels": 51033,
+      "lightPixels": 186717,
+      "softwareDrawReadbackMedianMs": 315
+    }
+  ],
+  "limits": [
+    "No competitive/original external engine benchmark",
+    "No human approval or commercial parity",
+    "No neural weight update",
+    "Software WebGL readback is not GPU FPS",
+    "No original media or sound"
+  ]
+}

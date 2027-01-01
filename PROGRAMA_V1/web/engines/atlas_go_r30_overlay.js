@@ -1,0 +1,2 @@
+/* NEW-030 additive overlay; no replacement of existing games or approvals. */
+(function(G){"use strict";const id="NEW-030",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Pedras do Silêncio","Jardim dos Recintos","Pontes de Jade"],tripletesR30:true}};routes[id]=Object.freeze(["atlas_go_r30.html#pedras","atlas_go_r30.html#jardim","atlas_go_r30.html#pontes"])}G.ATLAS_GO_R30=Object.freeze(routes)})(globalThis);

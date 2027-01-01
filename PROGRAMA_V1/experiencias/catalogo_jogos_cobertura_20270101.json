@@ -7,14 +7,14 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 36,
+    "candidateUniqueProven": 37,
     "pendingR7": 0,
-    "unimplemented": 99,
+    "unimplemented": 98,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 57,
-    "effectiveAtlasCards": 126,
-    "faithfulCoreTripletsVerified": 3,
+    "totalUniqueCoveredCandidate": 58,
+    "effectiveAtlasCards": 127,
+    "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
     "partialCoreTripletsWithTwoInspired": 10,
     "coreTripletsWithDeclaredGap": 1
@@ -1249,7 +1249,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR69",
+        "name": "Pedras do Silêncio",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Pedras do Silêncio",
+          "status": "core_mechanics_verified",
+          "ci": 53190433270
+        },
+        "inspiredA": {
+          "name": "Jardim dos Recintos",
+          "ci": 53190433270
+        },
+        "inspiredB": {
+          "name": "Pontes de Jade",
+          "ci": 53190433270
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Kingdom Two Crowns",

@@ -53,6 +53,11 @@ with sync_playwright() as p:
   before=state();page.reload();assert state()==before
   page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1');page.set_viewport_size({'width':1180,'height':850})
   out.append({'id':id,'win':win,'otherEnding':before['status'],'otherWinner':before['winner'],**metrics})
+ page.goto(origin+'/oficina.html');assert '127 fichas têm jogos próprios' in page.locator('#summary').inner_text()
+ page.locator('input').first.fill('NEW-030'); expect(page.locator('main article')).to_have_count(1)
+ for name,route in [('Pedras do Silêncio','pedras'),('Jardim dos Recintos','jardim'),('Pontes de Jade','pontes')]:
+  expect(page.get_by_role('link',name=name,exact=True)).to_have_attribute('href','atlas_go_r30.html#'+route)
+ page.locator('input').first.fill('WEB-022');expect(page.locator('main article')).to_have_count(1);assert page.locator('main a[href*="atlas_plataformas_r19"]').count()==3
  assert not errors and not external,(errors,external);b.close()
 s.shutdown();s.server_close()
 (proof/'atlas-r30.json').write_text(json.dumps(out,indent=2));print(json.dumps([{k:v for k,v in q.items() if k!='win'} for q in out]))
