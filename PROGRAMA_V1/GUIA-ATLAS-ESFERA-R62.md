@@ -1,0 +1,3 @@
+# PLAYER Atlas R62 — Esfera
+NEW-026: Going Balls, descrição oficial Supersonic Studios na App Store https://apps.apple.com/br/app/going-balls/id1499081620 .
+Recriação independente parcial de equilíbrio, aceleração, obstáculos e moedas. Esfera do Horizonte: pista de 12 segmentos, integração de impulso em dez subpassos, limites e coleta de três moedas. Reflexo de Cristal: caminho de luz discretizado com espelhos e paredes. Mesa das Marés: inclinação simultânea de duas esferas com paredes, buracos e posições-alvo. Não é física rígida realista, jogo contínuo comercial, níveis, arte, marca, código ou áudio original. Candidato silencioso não instalado. CI pendente.
