@@ -85,7 +85,8 @@
     "player_bruma",
     "player_barcas",
     "player_neblina",
-    "player_lavra"
+    "player_lavra",
+    "player_nascentes"
   ],
   "nodes": [
     {
@@ -1582,6 +1583,24 @@
         "simulations": 3000,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_nascentes",
+      "type": "experiment",
+      "label": "Vila das Nascentes · Construção livre",
+      "status": "partial",
+      "detail": "Recalcular abastecimento a partir da fonte, seguindo apenas as laterais em nível ou descida. Testar a interrupção da rede e a restauração da vila salva. Restam 126 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "sandbox": 1,
+        "parity_cases": 2400,
+        "random_actions": 6000,
+        "indexed": 195,
+        "sources": 2,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2633,6 +2652,11 @@
     {
       "source": "player_neblina",
       "target": "player_lavra",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_lavra",
+      "target": "player_nascentes",
       "relation": "playtest"
     }
   ]

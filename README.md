@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 295 entradas de protótipo em 98 fichas, incluindo os 27 modos de Nove Casas. As outras 127 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 299 entradas de protótipo em 99 fichas, incluindo os 27 modos de Nove Casas. As outras 126 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -412,3 +412,13 @@ A casa exige base, paredes e telhado. Proteja a fogueira da chuva e cuide da ene
 [Rotas de teste](experiencias/lavra.json) · [Fábrica de comparação FOTRIZ](experiencias/fabrica_lavra.json)
 
 Execute `node PROGRAMA_V1/tests/trilha18.test.js`, `node PROGRAMA_V1/tests/neblina_paridade.mjs`, `node PROGRAMA_V1/tests/lavra_paridade.mjs` e `python PROGRAMA_V1/tests/neblina_browser.py`. O último usa Edge, Playwright e FFmpeg. Com FOTRIZ R2 instalado, execute `python scripts/fabrica_lavra.py` para comparar cenários sintéticos com a versão b34d3bc0. A verificação geométrica mede a folga da antiga trilha entre campo e pedreira. Os cenários sintéticos não estimam resultados de jogadores reais.
+
+## Vila das Nascentes · WEB-019
+
+[Jogar](PROGRAMA_V1/web/nascentes.html) · [Partida](evidencias/nascentes/nascentes.mp4) · [Estudo](experiencias/estudo_nascentes.json) · [Comparação FOTRIZ](experiencias/fabrica_nascentes.json)
+
+Selecione um lote no mapa ou na lista, escolha uma ferramenta e confirme. Na tela 3D também é possível usar as setas e Enter. O navegador salva cada cenário separadamente quando o armazenamento local está disponível. A opção Reiniciar afeta só o cenário atual e pode ser desfeita antes de sair dele. O modo livre tem materiais ilimitados.
+
+Colete madeira e pedra. Escave ou eleve lotes vazios para conduzir água em nível ou em descida. Cada canal precisa compartilhar um lado com a rede ativa. O moinho substitui um canal que recebe água de um nível superior. Plante o pomar ao lado da rede e construa uma casa vizinha ao pomar irrigado com até um nível de diferença. Use Casa três vezes no mesmo lote para completar fundação, paredes e telhado. Os caminhos e mirantes são decorativos.
+
+Execute `node PROGRAMA_V1/tests/vila19.test.js`, `node PROGRAMA_V1/tests/nascentes_paridade.mjs` e `python PROGRAMA_V1/tests/nascentes_browser.py`. O último usa Edge, Playwright e FFmpeg. Com FOTRIZ R2 instalado, `python scripts/fabrica_nascentes.py` compara a regra simplificada de conexão sem alturas com o modelo de gravidade em 512 casos sintéticos de quatro lotes.

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vila das Nascentes · PLAYER</title><link rel="stylesheet" href="nascentes.css?v=1">
+<body><header><a href="atlas_r7.html">← Acervo</a><h1>Vila das Nascentes</h1><button id="audio" aria-pressed="true">Som ligado</button><button id="text" aria-label="Texto maior">A+</button><select aria-label="Cenário"></select></header>
+<main><section>
+<div class="row"><strong id="bag"></strong><button id="rotate">↻ Girar</button><button id="zoom">Ampliar</button></div>
+<div id="map"><canvas tabindex="0" aria-label="Terreno 3D. Use as setas para escolher um lote e Enter para aplicar a ferramenta."></canvas><div id="pins"></div></div>
+<div class="row"><select id="plot" aria-label="Lote"></select><span id="info"></span></div>
+</section><aside>
+<h2></h2><p id="story"></p><div id="goals"></div>
+<strong>Terreno e materiais</strong><div class="tools" id="land"></div>
+<strong>Construir</strong><div class="tools" id="works"></div>
+<div id="detail"></div><button id="apply"></button><button id="next" hidden>Próximo cenário →</button>
+</aside></main><footer><span id="report" role="status">Preparando a vila…</span><button id="undo">↶ Desfazer</button><button id="reset">Reiniciar</button></footer>
+<script src="vendor/three.min.js"></script><script src="data/memoria_nascentes.js"></script><script src="engines/nascentes.js"></script><script src="engines/efeitos19.js"></script><script src="engines/vila19.js"></script><script src="engines/terracos19.js"></script><script src="nascentes.js?v=1"></script></body></html>

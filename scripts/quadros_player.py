@@ -12,7 +12,8 @@ with sync_playwright() as p:
     page.set_default_timeout(8000)
     for ref,item in json.loads((root/'experiencias/atlas_r7.json').read_bytes()).items():
         for i,game in enumerate(item['prototipos']):
-            if ref=='WEB-018':url='neblina.html#'+ref+'/'+str(i);selector='#map'
+            if ref=='WEB-019':url='nascentes.html#'+ref+'/'+str(i);selector='#map'
+            elif ref=='WEB-018':url='neblina.html#'+ref+'/'+str(i);selector='#map'
             elif ref=='WEB-048':url='barcas.html#'+ref+'/'+str(i);selector='#map'
             elif ref=='WEB-017':url='bruma.html#'+ref+'/'+str(i);selector='#stage'
             elif ref=='WEB-016':url='oficina16.html#'+ref+'/'+str(i);selector='#sea'

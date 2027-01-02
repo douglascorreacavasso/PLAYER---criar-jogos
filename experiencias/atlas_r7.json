@@ -913,7 +913,12 @@
   "WEB-019": {
     "titulo": "Terraria",
     "genero": "Sandbox / construção",
-    "prototipos": [],
+    "prototipos": [
+      "Vila das Nascentes · Vale das peras",
+      "Vila das Nascentes · Encosta de âmbar",
+      "Vila das Nascentes · Serra das neves",
+      "Vila das Nascentes · Construção livre"
+    ],
     "aprovados": []
   },
   "WEB-020": {

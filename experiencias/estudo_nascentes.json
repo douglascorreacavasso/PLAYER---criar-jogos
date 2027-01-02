@@ -1,0 +1,28 @@
+{
+  "ficha": "WEB-019",
+  "termos": [
+    "terraço",
+    "canal",
+    "água",
+    "mineração",
+    "movimento",
+    "textura",
+    "luz",
+    "sombra",
+    "interface",
+    "toque",
+    "câmera",
+    "trilha"
+  ],
+  "fontes": [
+    {
+      "url": "https://whc.unesco.org/en/list/1111",
+      "uso": "Combinar terraços em diferentes alturas com pomares e casas."
+    },
+    {
+      "url": "https://www.fao.org/4/ai585e/ai585e00.pdf#page=14",
+      "uso": "Distribuir água a partir de uma fonte por ramificações ligadas."
+    }
+  ],
+  "altura": 3
+}
