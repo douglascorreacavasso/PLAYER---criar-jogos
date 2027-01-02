@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 17,
+    "partialCoreTripletsWithTwoInspired": 18,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2945,26 +2945,46 @@
         "NEW-025"
       ],
       "genre": "Endless runner",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary SYBO runner generic mechanics checked; independent native browser verified; original media not copied",
+      "sources": [
+        "https://sybogames.com/",
+        "https://subwaysurfers.com/"
       ],
-      "implemented": [],
+      "target": [
+        "runner em três faixas, evitar obstáculos e recolher fichas"
+      ],
+      "implemented": [
+        "corrida por segmentos, salto/deslize/desvio, tipos de obstáculo, 12 segmentos de treino e modo contínuo alternadamente espelhado, timer opcional, teclado, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem física contínua validada, animações, personagens, moedas comerciais, poderes, ranking, serviço ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Pista dos Faróis",
+        "status": "partial_core_prototype",
+        "ci": 53311506094,
+        "commit": "495d10bbd840e54627b906f22107c01cae95a8fb",
+        "evidence": "6 grupos Node; Chromium real 12/12 fichas, 48 m, colisão em corrida automática."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Central dos Desvios",
+        "status": "native_ci_pass",
+        "distinct": "três desvios permutam faixas, encaminhar três carros em dois mapas",
+        "ci": 53311506094
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Saltos da Maré",
+        "status": "native_ci_pass",
+        "distinct": "alcance discreto de cinco saltos em plataformas",
+        "ci": 53311506094
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR77",
+        "name": "Pista dos Faróis",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Going Balls",

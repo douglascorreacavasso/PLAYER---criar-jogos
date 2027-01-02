@@ -1,0 +1,175 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW025-pista-r38",
+  "titulo": "Pista 3D — corredor, desvios e alcance",
+  "termos": [
+    "runner",
+    "três faixas",
+    "obstáculo",
+    "salto",
+    "deslize",
+    "fichas",
+    "permutação",
+    "desvios",
+    "alcance",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://sybogames.com/"
+    },
+    {
+      "url": "https://subwaysurfers.com/"
+    }
+  ],
+  "proved": {
+    "commit": "495d10bbd840e54627b906f22107c01cae95a8fb",
+    "ci": 53311506094,
+    "job": 165099484978,
+    "artifact": 18470971983,
+    "artifact_sha256": "d404765d0ac79d483d9a2dc4010cf29b830b40144c172b08a6e1c0cf713b06f5",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "SYBO generic runner mechanics; original procedural assets",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "lane-based obstacle classification and action gating",
+      "discrete runner segment advance and collection",
+      "automatic step timer and deterministic mirrored loop",
+      "ordered adjacent swaps yield permutation mapping",
+      "finite reach landing window and arc visualization",
+      "native keyboard/button input and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "pista",
+      "win": {
+        "status": "won",
+        "actions": 12,
+        "lane": -1,
+        "distance": 48,
+        "tokens": 12,
+        "segment": 12,
+        "round": 0,
+        "errors": 0,
+        "lastRoute": [],
+        "island": 0,
+        "x": -8,
+        "lastJump": null
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "lane": 0,
+        "distance": 4,
+        "tokens": 0,
+        "segment": 1,
+        "round": 0,
+        "errors": 0,
+        "lastRoute": [],
+        "island": 0,
+        "x": -8,
+        "lastJump": null
+      },
+      "material": 165860,
+      "light": 311694,
+      "triangles": 7240,
+      "sha256": "3a2f32b9c0dd8832d09e1078ad62944e8cb83743401f54c21333610100eccd40"
+    },
+    {
+      "id": "central",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "lane": 0,
+        "distance": 0,
+        "tokens": 0,
+        "segment": 0,
+        "round": 2,
+        "errors": 0,
+        "lastRoute": [
+          1,
+          2,
+          0
+        ],
+        "island": 0,
+        "x": -8,
+        "lastJump": null
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "lane": 0,
+        "distance": 0,
+        "tokens": 0,
+        "segment": 0,
+        "round": 0,
+        "errors": 3,
+        "lastRoute": [
+          0,
+          1,
+          2
+        ],
+        "island": 0,
+        "x": -8,
+        "lastJump": null
+      },
+      "material": 162812,
+      "light": 311694,
+      "triangles": 41256,
+      "sha256": "c3c04f74f2779a31e23ac31c9866325205e6ca31ad70f2e3bfb550eb91b0315e"
+    },
+    {
+      "id": "salto",
+      "win": {
+        "status": "won",
+        "actions": 5,
+        "lane": 0,
+        "distance": 0,
+        "tokens": 0,
+        "segment": 0,
+        "round": 0,
+        "errors": 0,
+        "lastRoute": [],
+        "island": 5,
+        "x": 6,
+        "lastJump": {
+          "from": 4,
+          "to": 6,
+          "len": 2
+        }
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "lane": 0,
+        "distance": 0,
+        "tokens": 0,
+        "segment": 0,
+        "round": 0,
+        "errors": 0,
+        "lastRoute": [],
+        "island": 0,
+        "x": -5,
+        "lastJump": {
+          "from": -8,
+          "to": -5,
+          "len": 3
+        }
+      },
+      "material": 173474,
+      "light": 311348,
+      "triangles": 10888,
+      "sha256": "441113ada929038ceba990681e659f608a7316a3dec693e17ca2790c86213982"
+    }
+  ],
+  "limits": [
+    "No original scene, art, characters, sound or code",
+    "No full real-time physics, powers, progression, ranking or networking",
+    "No commercial parity or human approval",
+    "No neural weight update",
+    "Screens from initial CI prior to successor visual surface contrast"
+  ]
+}
