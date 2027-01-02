@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 42,
+    "partialCoreTripletsWithTwoInspired": 43,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -5743,26 +5743,45 @@
         "HYB-013"
       ],
       "genre": "Criaturas + fazenda + exploração + simulação",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Monomi Park Steam description verifies exploration, collection, feeding creatures, harvesting resources and trade; independent deterministic challenge",
+      "sources": [
+        "https://store.steampowered.com/app/433340/"
       ],
-      "implemented": [],
+      "target": [
+        "exploração, coleta de recursos, acolhimento, alimentação e produção"
+      ],
+      "implemented": [
+        "grade 5x5, dois autômatos autorais, duas sementes exclusivas, alimentação correspondente, dois cristais, encomenda e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem mundo aberto, primeira pessoa, coleta contínua, cultivo temporal, híbridos, tecnologia comercial, arte, marca, música ou paridade"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Reserva dos Autômatos Verdes",
+        "status": "partial_core_prototype",
+        "ci": 53340728277,
+        "commit": "8bbf9948b379df5fb0c0e05585e378fac7b33515",
+        "evidence": "7 grupos Node; Chromium 2 acolhidos, 2 sementes, 2 cristais, 21 ações; derrota por encomenda incompleta."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Viveiro das Asas de Vidro",
+        "status": "native_ci_pass",
+        "distinct": "recintos com clima adequado e traços diferentes por vizinhança",
+        "ci": 53340728277
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Mercado dos Três Sinais",
+        "status": "native_ci_pass",
+        "distinct": "preços diários e limite de venda por ciclo",
+        "ci": 53340728277
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR102",
+        "name": "Reserva dos Autômatos Verdes",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Satisfactory",
