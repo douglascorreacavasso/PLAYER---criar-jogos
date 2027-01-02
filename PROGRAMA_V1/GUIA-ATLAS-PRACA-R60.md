@@ -1,0 +1,3 @@
+# PLAYER Atlas R60 — Praça
+NEW-005: Crowd City, descrição oficial Voodoo na App Store https://apps.apple.com/us/app/crowd-city/id1444062497 .
+Recriação independente parcial de crescimento de grupos e competição em mapa próprio por turnos. Praça das Multidões: recrutamento de visitantes neutros, rival determinístico, obstáculos, oito rodadas. Comboio das Lanternas: rota e restrições de capacidade. Rede dos Vagalumes: propagação de alcance limitado e orçamento de energia. Sem multiplayer online, movimento contínuo, mapas comerciais, marca, código, arte ou música original. Candidato silencioso, não instalado. CI pendente.
