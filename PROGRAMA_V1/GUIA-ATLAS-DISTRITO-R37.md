@@ -4,3 +4,5 @@ Fonte primária Hyper Hippo https://hyperhippo.com/games/adventure-capitalist/ e
 - Estaleiro das Horas: agendar três encomendas não interrompíveis em estação única, cumprir seus prazos.
 - Bairro em Equilíbrio: seis permissões, nove lotes; construir três casas atendidas por água e energia ortogonalmente adjacentes.
 SGCore, SGWorkspace, SGGame e SGRenderer, geometria procedural e materiais existentes; botão/Enter, relógio de simulação, desfazer e replay. Sem mídia original ou música, sem benchmark comercial ou instalação.
+
+CI inicial 53310236238: 7 grupos Node e três jogos Chromium, gestor/relógio e pausa, 184 receitas em 40s/2 gestores, derrota desafio; três entregas em 7s e bairro de três casas. Recibo experiencias/estudo_distrito_r37.json. Sucessor integra Atlas/memória.

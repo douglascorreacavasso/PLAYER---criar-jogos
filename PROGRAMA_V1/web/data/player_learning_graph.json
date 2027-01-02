@@ -1673,6 +1673,31 @@
         "external_engine_observed": false,
         "neural_weights_updated": false
       }
+    },
+    {
+      "id": "new041_distrito_r37",
+      "type": "experiment",
+      "label": "NEW041 · Produção incremental, prazo e vizinhança",
+      "status": "partial",
+      "detail": "Ciclos e gestores automáticos, custo progressivo, receita fixada por ciclo; agenda de estação única e zoneamento espacial. Recibo experiencias/estudo_distrito_r37.json, CI53310236238. Sem benchmark direto, paridade comercial, aprovação humana ou pesos neurais.",
+      "metrics": {
+        "native_test_groups": 7,
+        "interactive_games": 3,
+        "challenge_revenue": 184,
+        "challenge_time": 40,
+        "material_ab_pixels": [
+          134762,
+          103265,
+          129334
+        ],
+        "light_ab_pixels": [
+          309272,
+          309370,
+          309370
+        ],
+        "external_engine_observed": false,
+        "neural_weights_updated": false
+      }
     }
   ],
   "edges": [
@@ -2784,6 +2809,16 @@
     {
       "source": "project",
       "target": "new002_orbita_r36",
+      "relation": "render_nativo_e_recibo"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "new041_distrito_r37",
+      "relation": "expansão_jogo_próprio_e_mecânicas_verificadas"
+    },
+    {
+      "source": "project",
+      "target": "new041_distrito_r37",
       "relation": "render_nativo_e_recibo"
     }
   ]
