@@ -17,9 +17,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test PROGRAMA_V1/tests/atlas_acervo_r74.test.js
+      - run: node --test PROGRAMA_V1/tests/atlas_acervo_r74.test.js PROGRAMA_V1/tests/development_graph.test.js
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python PROGRAMA_V1/tests/atlas_acervo_r74_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_acervo_r74_catalog.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

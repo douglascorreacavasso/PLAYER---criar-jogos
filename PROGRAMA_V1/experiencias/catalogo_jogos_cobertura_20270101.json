@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 80,
+    "candidateUniqueProven": 81,
     "pendingR7": 0,
-    "unimplemented": 55,
+    "unimplemented": 54,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 101,
-    "effectiveAtlasCards": 170,
+    "totalUniqueCoveredCandidate": 102,
+    "effectiveAtlasCards": 171,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 53,
+    "partialCoreTripletsWithTwoInspired": 54,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2292,7 +2292,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR113",
+        "name": "Biblioteca dos Ofícios",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Biblioteca dos Ofícios",
+          "status": "partial_core_prototype",
+          "ci": 53356436065
+        },
+        "inspiredA": {
+          "name": "Sequência dos Artífices",
+          "ci": 53356436065
+        },
+        "inspiredB": {
+          "name": "Triagem do Arquivo Vivo",
+          "ci": 53356436065
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "7 Wonders",

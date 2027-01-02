@@ -1,0 +1,702 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "CARD013-acervo-r74",
+  "titulo": "Baralho, operações e triagem",
+  "termos": [
+    "baralho",
+    "compra",
+    "descarte",
+    "reciclagem",
+    "ação",
+    "recursos",
+    "pontuação",
+    "sequência",
+    "triagem",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.riograndegames.com/games/dominion/"
+    }
+  ],
+  "proved": {
+    "commit": "24c33fedbb51db695d531bdc9455ffeac0453b25",
+    "ci": 53356436065,
+    "job": 165242744453,
+    "artifact": 18489108354,
+    "artifact_sha256": "42454b2ea6a53dee111dbf3bdb7f921b552c49bc343ef6bc27563ed644f20c48",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Rio Grande Games official Dominion describes deck-building resources, victory points and actions",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "conservação de cartas ao comprar, jogar e descartar",
+      "reciclagem determinística",
+      "um limite de compra por rodada e ação técnica",
+      "pontuação por conjunto no baralho",
+      "execução ordenada de operações",
+      "amostragem e remoção de ruído",
+      "controles nativos e replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "biblioteca",
+      "win": {
+        "status": "won",
+        "actions": 16,
+        "deck": [
+          0,
+          3,
+          0,
+          0,
+          4,
+          2,
+          0,
+          1,
+          0,
+          3
+        ],
+        "discard": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "hand": [],
+        "played": [],
+        "all": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          1,
+          2,
+          4,
+          3,
+          3,
+          4
+        ],
+        "market": [
+          0,
+          3,
+          3,
+          2,
+          2
+        ],
+        "round": 8,
+        "bought": false,
+        "tech": false,
+        "bonus": 0,
+        "balance": 0,
+        "victory": 10,
+        "history": [
+          {
+            "round": 1,
+            "hand": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bought": true,
+            "victory": 2
+          },
+          {
+            "round": 2,
+            "hand": [
+              0,
+              0,
+              4,
+              4
+            ],
+            "bought": true,
+            "victory": 2
+          },
+          {
+            "round": 3,
+            "hand": [
+              4,
+              4,
+              0,
+              0
+            ],
+            "bought": true,
+            "victory": 3
+          },
+          {
+            "round": 4,
+            "hand": [
+              0,
+              0,
+              0
+            ],
+            "bought": true,
+            "victory": 6
+          },
+          {
+            "round": 5,
+            "hand": [
+              0,
+              1,
+              0
+            ],
+            "bought": true,
+            "victory": 9
+          },
+          {
+            "round": 6,
+            "hand": [
+              0,
+              0,
+              3,
+              0
+            ],
+            "bought": true,
+            "victory": 10
+          },
+          {
+            "round": 7,
+            "hand": [
+              0,
+              4,
+              4,
+              4
+            ],
+            "bought": false,
+            "victory": 10
+          },
+          {
+            "round": 8,
+            "hand": [
+              4,
+              4,
+              4,
+              0
+            ],
+            "bought": false,
+            "victory": 10
+          }
+        ],
+        "sequence": [],
+        "raw": 0,
+        "refined": 0,
+        "boost": 0,
+        "works": 0,
+        "points": 0,
+        "archive": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        "budget": 3,
+        "samples": [],
+        "turn": 16
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 8,
+        "deck": [],
+        "discard": [
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [],
+        "played": [],
+        "all": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4
+        ],
+        "market": [
+          0,
+          4,
+          4,
+          4,
+          4
+        ],
+        "round": 8,
+        "bought": false,
+        "tech": false,
+        "bonus": 0,
+        "balance": 0,
+        "victory": 2,
+        "history": [
+          {
+            "round": 1,
+            "hand": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bought": false,
+            "victory": 2
+          },
+          {
+            "round": 2,
+            "hand": [
+              0,
+              0,
+              4,
+              4
+            ],
+            "bought": false,
+            "victory": 2
+          },
+          {
+            "round": 3,
+            "hand": [
+              4,
+              4,
+              0,
+              0
+            ],
+            "bought": false,
+            "victory": 2
+          },
+          {
+            "round": 4,
+            "hand": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bought": false,
+            "victory": 2
+          },
+          {
+            "round": 5,
+            "hand": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bought": false,
+            "victory": 2
+          },
+          {
+            "round": 6,
+            "hand": [
+              0,
+              0,
+              4,
+              4
+            ],
+            "bought": false,
+            "victory": 2
+          },
+          {
+            "round": 7,
+            "hand": [
+              4,
+              4,
+              0,
+              0
+            ],
+            "bought": false,
+            "victory": 2
+          },
+          {
+            "round": 8,
+            "hand": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "bought": false,
+            "victory": 2
+          }
+        ],
+        "sequence": [],
+        "raw": 0,
+        "refined": 0,
+        "boost": 0,
+        "works": 0,
+        "points": 0,
+        "archive": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        "budget": 3,
+        "samples": [],
+        "turn": 8
+      },
+      "material": 42021,
+      "light": 352336,
+      "triangles": 6224,
+      "sha256": "7c8b106e111bca900902ee63b551cd54a76dec6bfd9230ba3ea702ab10c0dfd7"
+    },
+    {
+      "id": "sequencia",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "deck": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "discard": [],
+        "hand": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "played": [],
+        "all": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4
+        ],
+        "market": [
+          0,
+          4,
+          4,
+          4,
+          4
+        ],
+        "round": 1,
+        "bought": false,
+        "tech": false,
+        "bonus": 0,
+        "balance": 4,
+        "victory": 2,
+        "history": [],
+        "sequence": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "raw": 0,
+        "refined": 0,
+        "boost": 0,
+        "works": 3,
+        "points": 6,
+        "archive": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        "budget": 3,
+        "samples": [],
+        "turn": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 6,
+        "deck": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "discard": [],
+        "hand": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "played": [],
+        "all": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4
+        ],
+        "market": [
+          0,
+          4,
+          4,
+          4,
+          4
+        ],
+        "round": 1,
+        "bought": false,
+        "tech": false,
+        "bonus": 0,
+        "balance": 4,
+        "victory": 2,
+        "history": [],
+        "sequence": [
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "raw": 3,
+        "refined": 0,
+        "boost": 0,
+        "works": 0,
+        "points": 0,
+        "archive": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        "budget": 3,
+        "samples": [],
+        "turn": 6
+      },
+      "material": 42021,
+      "light": 352336,
+      "triangles": 5572,
+      "sha256": "7d53eb5339f7ccaecaceab62ee3331b62b5394946447af81fe368e6abbc62ef4"
+    },
+    {
+      "id": "triagem",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "deck": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "discard": [],
+        "hand": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "played": [],
+        "all": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4
+        ],
+        "market": [
+          0,
+          4,
+          4,
+          4,
+          4
+        ],
+        "round": 1,
+        "bought": false,
+        "tech": false,
+        "bonus": 0,
+        "balance": 4,
+        "victory": 2,
+        "history": [],
+        "sequence": [],
+        "raw": 0,
+        "refined": 0,
+        "boost": 0,
+        "works": 0,
+        "points": 0,
+        "archive": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "budget": 0,
+        "samples": [
+          {
+            "offset": 0,
+            "block": [
+              0,
+              1,
+              0
+            ],
+            "quality": 3
+          },
+          {
+            "offset": 3,
+            "block": [
+              1,
+              0,
+              1
+            ],
+            "quality": 3
+          },
+          {
+            "offset": 6,
+            "block": [
+              0,
+              0,
+              1
+            ],
+            "quality": 3
+          }
+        ],
+        "turn": 7
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "deck": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "discard": [],
+        "hand": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "played": [],
+        "all": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4
+        ],
+        "market": [
+          0,
+          4,
+          4,
+          4,
+          4
+        ],
+        "round": 1,
+        "bought": false,
+        "tech": false,
+        "bonus": 0,
+        "balance": 4,
+        "victory": 2,
+        "history": [],
+        "sequence": [],
+        "raw": 0,
+        "refined": 0,
+        "boost": 0,
+        "works": 0,
+        "points": 0,
+        "archive": [
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0
+        ],
+        "budget": 3,
+        "samples": [
+          {
+            "offset": 0,
+            "block": [
+              0,
+              2,
+              1
+            ],
+            "quality": 2
+          },
+          {
+            "offset": 3,
+            "block": [
+              0,
+              2,
+              1
+            ],
+            "quality": 2
+          },
+          {
+            "offset": 6,
+            "block": [
+              0,
+              2,
+              1
+            ],
+            "quality": 2
+          }
+        ],
+        "turn": 4
+      },
+      "material": 42021,
+      "light": 352336,
+      "triangles": 7052,
+      "sha256": "20b63ab485321e7ac8ac5e4b658c3ebe02e4cf4bc3919c541a5483dae03bc46a"
+    }
+  ],
+  "limits": [
+    "No commercial art, code, branding or music",
+    "No commercial deck, exact rules, multiplayer, expansions or commercial parity",
+    "Initial native captures; final integration enhances card stack visuals and camera scale",
+    "No human acceptance, production or weight updates"
+  ]
+}

@@ -1,2 +1,4 @@
 # Atlas Acervo R74 — CARD-013
 Fonte oficial de mecânicas gerais: [Dominion — Rio Grande Games](https://www.riograndegames.com/games/dominion/). Construção de baralho com recursos e cartas de pontuação, compra, descarte e reuso. Biblioteca dos Ofícios é um desafio solo de oito rodadas com baralho autoral sem reproduzir cartas, quantidade, tema ou regras específicas do original. Sequência dos Artífices: programação de operações; Triagem do Arquivo Vivo: remoção de ruído e qualidade de amostras. Sem multiplayer, baralho original, marca, código, arte, música ou paridade comercial. Jogos silenciosos, candidato.
+
+Recibo inicial CI 53356436065, commit 24c33fedbb51db695d531bdc9455ffeac0453b25, três partidas Chromium: vitória/derrota, persistência, undo, A/B materiais/luz e 7 grupos Node. Recibo em experiencias/estudo_acervo_r74.json. Catálogo cumulativo candidato 171/102/54. Sem paridade comercial, instalação ou promoção.
