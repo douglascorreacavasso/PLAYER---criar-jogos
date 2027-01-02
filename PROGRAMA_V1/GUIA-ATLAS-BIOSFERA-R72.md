@@ -1,0 +1,2 @@
+# Atlas Biosfera R72 — WEB-044
+Fonte de mecânicas gerais: [The Universim — Crytivo](https://crytivo.com/en/the-universim/); [diário de espaço](https://www.crytivo.com/en/the-universim-news/the-universim-space-age-devlog-part-1). Gestão de civilização através de eras e efeitos de recursos sobre ecossistemas. Eras da Biosfera, Semeadura de Atmosferas, Entre Sóis de Índigo são jogos autorais, discretos e silenciosos. Sem simulação contínua de habitantes, geração procedural, campanha, física orbital real, arte, código, música ou marca comercial. Candidato.
