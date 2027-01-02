@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 30,
+    "partialCoreTripletsWithTwoInspired": 31,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -1014,26 +1014,45 @@
         "WEB-019"
       ],
       "genre": "Sandbox / construção",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Re-Logic publisher Steam description identifies mining, exploration, crafting, and building; independent bounded turn-based implementation",
+      "sources": [
+        "https://store.steampowered.com/app/105600/Terraria/"
       ],
-      "implemented": [],
+      "target": [
+        "exploração, escavação, coleta, fabricação e construção"
+      ],
+      "implemented": [
+        "30 células de terreno, quatro materiais, escavação adjacente, inventário, fabricação desbloqueia minério, abrigo de superfície e limite energético com replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem universo procedural, combate, multiplayer, escala sandbox ampla, arte e código original, paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Cavernas de Lúmen",
+        "status": "partial_core_prototype",
+        "ci": 53327726775,
+        "commit": "544ffc90c02c30559cb29d36459cabff11f98520",
+        "evidence": "7 grupos Node; Chromium real com 9 blocos escavados, ferramenta e abrigo em 16 ações, derrota por energia zero."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Atlas dos Estratos",
+        "status": "native_ci_pass",
+        "distinct": "amostragem geológica limitada para três fósseis",
+        "ci": 53327726775
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Pavilhão de Cristal",
+        "status": "native_ci_pass",
+        "distinct": "montagem de quatro pilares e dois arcos com dependências",
+        "ci": 53327726775
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR90",
+        "name": "Cavernas de Lúmen",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Baba Is You",

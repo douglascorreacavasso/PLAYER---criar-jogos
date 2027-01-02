@@ -1,0 +1,213 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB019-lumen-r51",
+  "titulo": "Escavação, coleta e construção",
+  "termos": [
+    "escavação",
+    "exploração",
+    "inventário",
+    "receitas",
+    "fabricação",
+    "abrigo",
+    "amostras",
+    "fósseis",
+    "pilares",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://store.steampowered.com/app/105600/Terraria/"
+    }
+  ],
+  "proved": {
+    "commit": "544ffc90c02c30559cb29d36459cabff11f98520",
+    "ci": 53327726775,
+    "job": 165150867372,
+    "artifact": 18477023739,
+    "artifact_sha256": "bade03fd6c854e7dc3ceaf936113969ab28d9656e5f905bd0d93f99348d95708",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Re-Logic Steam store describes digging, mining, exploring, crafting and building; original deterministic terrain",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "adjacency grid and mutable tile mining",
+      "inventory conservation and recipe gating",
+      "tool progression and finite energy objective",
+      "finite sampling with geological clues",
+      "assembly dependency ordering",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "caverna",
+      "win": {
+        "status": "won",
+        "actions": 16,
+        "pos": 4,
+        "energy": 6,
+        "stock": {
+          "w": 0,
+          "s": 2,
+          "c": 0,
+          "o": 0
+        },
+        "upgrade": true,
+        "shelter": true,
+        "mined": 9,
+        "samples": [],
+        "sampleBudget": 6,
+        "found": [],
+        "blocks": [],
+        "budget": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 22,
+        "pos": 2,
+        "energy": 0,
+        "stock": {
+          "w": 0,
+          "s": 0,
+          "c": 0,
+          "o": 0
+        },
+        "upgrade": false,
+        "shelter": false,
+        "mined": 0,
+        "samples": [],
+        "sampleBudget": 6,
+        "found": [],
+        "blocks": [],
+        "budget": 6
+      },
+      "material": 129787,
+      "light": 348167,
+      "triangles": 5692,
+      "sha256": "349931f9c42208fab886bdf3df1ba0aa51ddc4de05527e907fd3515ac5f28773"
+    },
+    {
+      "id": "estratos",
+      "win": {
+        "status": "won",
+        "actions": 3,
+        "pos": 2,
+        "energy": 22,
+        "stock": {
+          "w": 0,
+          "s": 0,
+          "c": 0,
+          "o": 0
+        },
+        "upgrade": false,
+        "shelter": false,
+        "mined": 0,
+        "samples": [
+          1,
+          7,
+          12
+        ],
+        "sampleBudget": 3,
+        "found": [
+          1,
+          7,
+          12
+        ],
+        "blocks": [],
+        "budget": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 6,
+        "pos": 2,
+        "energy": 22,
+        "stock": {
+          "w": 0,
+          "s": 0,
+          "c": 0,
+          "o": 0
+        },
+        "upgrade": false,
+        "shelter": false,
+        "mined": 0,
+        "samples": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sampleBudget": 0,
+        "found": [],
+        "blocks": [],
+        "budget": 6
+      },
+      "material": 155966,
+      "light": 348167,
+      "triangles": 5692,
+      "sha256": "cdd5c6af9c9ff5ce70a40922387a0b59761ec8251fd55df4ba00ab063d3ae9bc"
+    },
+    {
+      "id": "pavilhao",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "pos": 2,
+        "energy": 22,
+        "stock": {
+          "w": 0,
+          "s": 0,
+          "c": 0,
+          "o": 0
+        },
+        "upgrade": false,
+        "shelter": false,
+        "mined": 0,
+        "samples": [],
+        "sampleBudget": 6,
+        "found": [],
+        "blocks": [
+          0,
+          1,
+          4,
+          2,
+          3,
+          5
+        ],
+        "budget": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "pos": 2,
+        "energy": 22,
+        "stock": {
+          "w": 0,
+          "s": 0,
+          "c": 0,
+          "o": 0
+        },
+        "upgrade": false,
+        "shelter": false,
+        "mined": 0,
+        "samples": [],
+        "sampleBudget": 6,
+        "found": [],
+        "blocks": [],
+        "budget": 5
+      },
+      "material": 207934,
+      "light": 348167,
+      "triangles": 4920,
+      "sha256": "9cb4ee875a8120d2308698377d4adbe4060a21212947914b7b9a21c0d58e85de"
+    }
+  ],
+  "limits": [
+    "No original code, art, brand, worlds, music or commercial parity",
+    "Local solo fixed terrain and turn-based mechanics, no procedural/combat/multiplayer",
+    "Initial native CI before cell-number legend refinement; integration revalidates all games",
+    "No human approval or neural weight update"
+  ]
+}
