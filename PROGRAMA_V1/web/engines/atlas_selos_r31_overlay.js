@@ -1,0 +1,2 @@
+/* NEW-037 additive overlay; no replacement of existing games or approvals. */
+(function(G){"use strict";const id="NEW-037",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Salão dos 144 Selos", "Caminho de Âmbar", "Memória do Observatório"],tripletesR31:true}};routes[id]=Object.freeze(["atlas_selos_r31.html#salao","atlas_selos_r31.html#ambar","atlas_selos_r31.html#memoria"])}G.ATLAS_SELOS_R31=Object.freeze(routes)})(globalThis);

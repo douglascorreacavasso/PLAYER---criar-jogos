@@ -1,0 +1,126 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW037-selos-r31",
+  "titulo": "Selos 3D — pares livres, conexão e memória",
+  "termos": [
+    "mahjong solitaire",
+    "pares",
+    "liberdade lateral",
+    "empilhamento",
+    "semente",
+    "conectividade",
+    "grupos",
+    "memória",
+    "replay",
+    "tabuleiro"
+  ],
+  "fontes": [
+    {
+      "url": "https://apps.gnome.org/Mahjongg/"
+    },
+    {
+      "url": "https://docs.kde.org/stable5/en/kmahjongg/kmahjongg/kmahjongg.pdf"
+    }
+  ],
+  "proved": {
+    "commit": "742ccf5f3b5639696e362952c17af960310d9f69",
+    "ci": 53191716962,
+    "job": 164718400229,
+    "artifact": 18421539616,
+    "artifact_sha256": "61df4e3a091ddddc0904c147288357fd8dd14fc63e8d008014963d2ea5357c61",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "generic primary open game rules; commercial original not observed",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "seeded solvable removal ordering",
+      "layer occupancy and exposed-side gate",
+      "regular/bonus-family pair matching",
+      "orthogonal cluster removal and portal connectivity",
+      "hidden-state pair matching under attempt budget",
+      "native 3D rendering and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "salao",
+      "win": {
+        "removed": 144,
+        "remaining": 0,
+        "attempts": 0,
+        "energy": null,
+        "actions": 144,
+        "status": "won"
+      },
+      "loss": {
+        "removed": 92,
+        "remaining": 52,
+        "attempts": 0,
+        "energy": null,
+        "actions": 92,
+        "status": "lost"
+      },
+      "material": 36034,
+      "light": 307511,
+      "triangles": 7704,
+      "medianDrawReadbackMs": 761.5999999999985,
+      "sha256": "5e126ca9d374c1fdfcefe27cda7166ba1ffaf360651ae669541e0176a00b0675"
+    },
+    {
+      "id": "ambar",
+      "win": {
+        "removed": 5,
+        "remaining": 42,
+        "attempts": 0,
+        "energy": 1,
+        "actions": 2,
+        "status": "won"
+      },
+      "loss": {
+        "removed": 6,
+        "remaining": 41,
+        "attempts": 0,
+        "energy": 0,
+        "actions": 3,
+        "status": "lost"
+      },
+      "material": 106472,
+      "light": 408027,
+      "triangles": 5332,
+      "medianDrawReadbackMs": 581.3999999999942,
+      "sha256": "1264ec0daeff17725dae17de2d1099308f0ba4515fe1efb902ef1c23a2516b41"
+    },
+    {
+      "id": "memoria",
+      "win": {
+        "removed": 16,
+        "remaining": 0,
+        "attempts": 8,
+        "energy": 4,
+        "actions": 16,
+        "status": "won"
+      },
+      "loss": {
+        "removed": 0,
+        "remaining": 16,
+        "attempts": 12,
+        "energy": 0,
+        "actions": 24,
+        "status": "lost"
+      },
+      "material": 72072,
+      "light": 426732,
+      "triangles": 4920,
+      "medianDrawReadbackMs": 557.5,
+      "sha256": "4ea1554ea3f9c0383a95a71c74a945503e8573efdf3cb111072380c27d91887e"
+    }
+  ],
+  "limits": [
+    "No commercial original or engine benchmark",
+    "No commercial parity or human approval",
+    "No neural weight update",
+    "Software WebGL readback is not GPU FPS",
+    "No protected original media or sound"
+  ]
+}

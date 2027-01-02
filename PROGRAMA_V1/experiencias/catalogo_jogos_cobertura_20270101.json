@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 37,
+    "candidateUniqueProven": 38,
     "pendingR7": 0,
-    "unimplemented": 98,
+    "unimplemented": 97,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 58,
-    "effectiveAtlasCards": 127,
+    "totalUniqueCoveredCandidate": 59,
+    "effectiveAtlasCards": 128,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 10,
+    "partialCoreTripletsWithTwoInspired": 11,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1218,7 +1218,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR70",
+        "name": "Salão dos 144 Selos",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Salão dos 144 Selos",
+          "status": "partial_core_prototype",
+          "ci": 53191716962
+        },
+        "inspiredA": {
+          "name": "Caminho de Âmbar",
+          "ci": 53191716962
+        },
+        "inspiredB": {
+          "name": "Memória do Observatório",
+          "ci": 53191716962
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Bridge Constructor Portal",

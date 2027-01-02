@@ -50,6 +50,11 @@ with sync_playwright() as p:
    page.locator('#new').click();assert state()['seed']==plans['seed']+1 and state()['actions']==0
   page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1');page.set_viewport_size({'width':1180,'height':930})
   out.append({'id':id,'win':wins,'loss':failure,**got})
+ page.goto(origin+'/oficina.html');assert '128 fichas têm jogos próprios' in page.locator('#summary').inner_text()
+ for card,expected in [('NEW-037',[('Salão dos 144 Selos','atlas_selos_r31.html#salao'),('Caminho de Âmbar','atlas_selos_r31.html#ambar'),('Memória do Observatório','atlas_selos_r31.html#memoria')]),('NEW-030',[('Pedras do Silêncio','atlas_go_r30.html#pedras'),('Jardim dos Recintos','atlas_go_r30.html#jardim'),('Pontes de Jade','atlas_go_r30.html#pontes')])]:
+  page.locator('input').first.fill(card);expect(page.locator('main article')).to_have_count(1)
+  for name,href in expected:expect(page.get_by_role('link',name=name,exact=True)).to_have_attribute('href',href)
+ page.locator('input').first.fill('WEB-022');expect(page.locator('main article')).to_have_count(1);assert page.locator('main a[href*="atlas_plataformas_r19"]').count()==3
  assert not errors and not external,(errors,external);b.close()
 s.shutdown();s.server_close()
 (proof/'atlas-r31.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))
