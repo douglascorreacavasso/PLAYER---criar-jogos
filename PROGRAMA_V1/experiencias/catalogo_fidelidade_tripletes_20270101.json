@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 38,
+    "partialCoreTripletsWithTwoInspired": 39,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -5404,26 +5404,45 @@
         "HYB-007"
       ],
       "genre": "Cartas + sobrevivência + crafting + vila",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher Sokpop describes stack cards, production, food each moon; independent deterministic challenge",
+      "sources": [
+        "https://sokpop.itch.io/stacklands"
       ],
-      "implemented": [],
+      "target": [
+        "empilhar cartas, produzir recursos, construir abrigo, alimentar por ciclos"
+      ],
+      "implemented": [
+        "receitas ordenadas, cartas selecionadas exclusivamente, consumo de alimento por três ciclos, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem drag-and-drop livre, campanha, combate, amplo baralho, aleatoriedade, mídia ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Aldeia das Pilhas",
+        "status": "partial_core_prototype",
+        "ci": 53336510678,
+        "commit": "19999c1889f80a55fa05ed07ca20d544a60fcd06",
+        "evidence": "7 grupos Node; Chromium 3 ciclos, abrigo construído, derrota por falta de alimento."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Ofício do Mosaico",
+        "status": "native_ci_pass",
+        "distinct": "ordenação de pigmento e molde, duas receitas e estoque finito",
+        "ci": 53336510678
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Horta das Estações",
+        "status": "native_ci_pass",
+        "distinct": "três colheitas, terra reutilizável e prazo",
+        "ci": 53336510678
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR98",
+        "name": "Aldeia das Pilhas",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Griftlands",

@@ -1,0 +1,3 @@
+# PLAYER Atlas R59 — Pilhas
+HYB-007: Stacklands, fonte oficial Sokpop Collective https://sokpop.itch.io/stacklands .
+Recriação independente parcial de empilhamento, produção e consumo periódico. Aldeia das Pilhas: trabalhador e receitas, abrigo e três ciclos. Ofício do Mosaico: duas receitas ordenadas com insumos finitos. Horta das Estações: três colheitas, terra reutilizável e prazo. Sem campanha, combate, cartas comerciais, marca, código, arte ou música original. Candidato silencioso, não instalado. CI inicial 53336510678, commit 19999c1889f80a55fa05ed07ca20d544a60fcd06; 7 grupos Node, três partidas Chromium (vitória/derrota, persistência/undo, A/B materiais/luz). Recibo em experiencias/estudo_pilhas_r59.json. Candidato sem paridade comercial.
