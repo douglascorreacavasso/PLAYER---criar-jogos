@@ -1,0 +1,387 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW020-restauro-r76",
+  "titulo": "Restauro, mudas e vitrais",
+  "termos": [
+    "fusão",
+    "cultivo",
+    "rotação",
+    "restauro",
+    "NEW-020"
+  ],
+  "fontes": [
+    {
+      "url": "https://support.metacoregames.com/hc/en/merge-mansion/articles/welcome-to-merge-mansion-76"
+    }
+  ],
+  "proved": {
+    "commit": "be7b288e9718df4c9abd7fd62b25bdd2c8796362",
+    "ci": 53358877600,
+    "job": 165250654905,
+    "artifact": 18489844418,
+    "artifact_sha256": "83a6123c091b0f50aa3855a567723961a733033c2bb9bb81481ce2e5b79fbe92",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Merge Mansion — descrição oficial geral",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "Fusão em tabuleiro limitado preserva níveis e consome os materiais entregues",
+      "Crescimento depende de recursos e dias, com regressão seca",
+      "Rotações discretas alinham marcadores e oferecem orçamento verificável"
+    ]
+  },
+  "screens": [
+    {
+      "id": "pavilhao",
+      "win": {
+        "status": "won",
+        "actions": 15,
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        "spawn": 2,
+        "restored": [
+          0,
+          1,
+          2
+        ],
+        "selected": -1,
+        "seedbed": [
+          -1,
+          -1,
+          -1
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "waterStock": 7,
+        "harvested": [],
+        "day": 0,
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched": 2,
+        "moves": 0,
+        "turn": 15
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "board": [
+          2,
+          0,
+          11,
+          11,
+          1,
+          1,
+          11,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        "spawn": 0,
+        "restored": [],
+        "selected": 0,
+        "seedbed": [
+          -1,
+          -1,
+          -1
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "waterStock": 7,
+        "harvested": [],
+        "day": 0,
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched": 2,
+        "moves": 0,
+        "turn": 3
+      },
+      "material": 118683,
+      "light": 351617,
+      "triangles": 8000,
+      "sha256": "11aa751008330ea27c5365ad58c453ee9ecb0f224e6c56e3e003c3f20e8d3186"
+    },
+    {
+      "id": "estufa",
+      "win": {
+        "status": "won",
+        "actions": 17,
+        "board": [
+          1,
+          1,
+          11,
+          11,
+          1,
+          1,
+          11,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        "spawn": 0,
+        "restored": [],
+        "selected": -1,
+        "seedbed": [
+          1,
+          1,
+          1
+        ],
+        "growth": [
+          2,
+          3,
+          2
+        ],
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "waterStock": 0,
+        "harvested": [
+          0,
+          2,
+          1
+        ],
+        "day": 3,
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched": 2,
+        "moves": 0,
+        "turn": 17
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "board": [
+          1,
+          1,
+          11,
+          11,
+          1,
+          1,
+          11,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        "spawn": 0,
+        "restored": [],
+        "selected": -1,
+        "seedbed": [
+          1,
+          -1,
+          -1
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "waterStock": 7,
+        "harvested": [],
+        "day": 1,
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched": 2,
+        "moves": 0,
+        "turn": 3
+      },
+      "material": 86402,
+      "light": 352333,
+      "triangles": 9456,
+      "sha256": "d5a163a4ef89c09089cb81ae99516e04d1ae5383a85d84670b26648fc084ab37"
+    },
+    {
+      "id": "vitrais",
+      "win": {
+        "status": "won",
+        "actions": 14,
+        "board": [
+          1,
+          1,
+          11,
+          11,
+          1,
+          1,
+          11,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        "spawn": 0,
+        "restored": [],
+        "selected": -1,
+        "seedbed": [
+          -1,
+          -1,
+          -1
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "waterStock": 7,
+        "harvested": [],
+        "day": 0,
+        "rot": [
+          1,
+          2,
+          0,
+          3,
+          1,
+          2,
+          0,
+          3,
+          1
+        ],
+        "matched": 9,
+        "moves": 13,
+        "turn": 14
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "board": [
+          1,
+          1,
+          11,
+          11,
+          1,
+          1,
+          11,
+          11,
+          0,
+          0,
+          0,
+          0
+        ],
+        "spawn": 0,
+        "restored": [],
+        "selected": -1,
+        "seedbed": [
+          -1,
+          -1,
+          -1
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "waterStock": 7,
+        "harvested": [],
+        "day": 0,
+        "rot": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched": 3,
+        "moves": 1,
+        "turn": 2
+      },
+      "material": 196073,
+      "light": 352336,
+      "triangles": 9240,
+      "sha256": "a39129b4322ada2416d0a5adfba7afbd94b19253e91d4c7a6d8c180811bfa5e0"
+    }
+  ],
+  "limits": [
+    "Sem campanha comercial, personagens, mídia, música, eventos, monetização ou paridade integral",
+    "Sem mudança de pesos neurais ou instalação"
+  ]
+}
