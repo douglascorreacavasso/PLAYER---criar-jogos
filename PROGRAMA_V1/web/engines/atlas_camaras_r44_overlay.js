@@ -1,0 +1,2 @@
+/* CARD-003 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-003",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Paciência das Quatro Câmaras","Docas de Cristal","Arquivo das Torres"],tripletesR44:true}};routes[id]=Object.freeze(["atlas_camaras_r44.html#camaras","atlas_camaras_r44.html#docas","atlas_camaras_r44.html#torres"])}G.ATLAS_CAMARAS_R44=Object.freeze(routes)})(globalThis);
