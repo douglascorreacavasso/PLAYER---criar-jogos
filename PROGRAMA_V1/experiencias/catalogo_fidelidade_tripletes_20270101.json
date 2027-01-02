@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 41,
+    "partialCoreTripletsWithTwoInspired": 42,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3185,26 +3185,45 @@
         "NEW-026"
       ],
       "genre": "Percurso físico de bola",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Supersonic App Store describes steer rolling ball, speed/balance, narrow tracks, obstacles and coins; independent deterministic challenge",
+      "sources": [
+        "https://apps.apple.com/br/app/going-balls/id1499081620"
       ],
-      "implemented": [],
+      "target": [
+        "controle lateral e velocidade de esfera, pista estreita, obstáculos, moedas e chegada"
+      ],
+      "implemented": [
+        "12 segmentos, impulso e velocidade, dez subpassos de integração, limite lateral e colisão simplificada, três moedas, portal e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem física rígida, rotação superficial, controle contínuo, toque, muitos níveis, arte, marca, áudio ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Esfera do Horizonte",
+        "status": "partial_core_prototype",
+        "ci": 53339655044,
+        "commit": "65dbbbdfa4d7278b61a01f43e2d2de8321352e6e",
+        "evidence": "7 grupos Node; Chromium real chegada z=11 com três moedas, derrota por saída/colisão em z=2.2."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Reflexo de Cristal",
+        "status": "native_ci_pass",
+        "distinct": "traçado discreto de raio com espelhos, paredes e receptor",
+        "ci": 53339655044
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Mesa das Marés",
+        "status": "native_ci_pass",
+        "distinct": "inclinação simultânea de duas esferas com obstáculos e vazios",
+        "ci": 53339655044
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR101",
+        "name": "Esfera do Horizonte",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Water Sort Puzzle",

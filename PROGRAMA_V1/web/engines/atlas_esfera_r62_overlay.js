@@ -1,0 +1,2 @@
+/* NEW-026 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-026",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Esfera do Horizonte","Reflexo de Cristal","Mesa das Marés"],tripletesR62:true}};routes[id]=Object.freeze(["atlas_esfera_r62.html#esfera","atlas_esfera_r62.html#reflexo","atlas_esfera_r62.html#inclinacao"])}G.ATLAS_ESFERA_R62=Object.freeze(routes)})(globalThis);
