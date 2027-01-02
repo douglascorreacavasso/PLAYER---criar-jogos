@@ -1,0 +1,2 @@
+/* CARD-030 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-030",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Feira das Estações","Mosaico dos Aromas","Despensa das Receitas"],tripletesR69:true}};routes[id]=Object.freeze(["atlas_feira_r69.html#feira","atlas_feira_r69.html#mosaico","atlas_feira_r69.html#despensa"])}G.ATLAS_FEIRA_R69=Object.freeze(routes)})(globalThis);
