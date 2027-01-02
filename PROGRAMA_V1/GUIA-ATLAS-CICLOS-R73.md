@@ -1,0 +1,4 @@
+# Atlas Ciclos R73 — HYB-017
+Fonte oficial de mecânicas gerais: [Loop Hero — Four Quarters/Devolver Digital](https://www.devolverdigital.com/games/loop-hero). Colocação de cartas em circuito, encontros automáticos, recursos e evolução de equipamento. Circuito das Estações Perdidas: percurso autoral em etapas e três voltas. Bioma dos Quatro Ciclos: habitats adjacentes. Revezamento da Oficina Solar: manutenção periódica. Sem geração procedural, campanha/chefes, combate complexo, tema, arte, código, música ou marca protegidos. Candidatos silenciosos.
+
+Recibo inicial corrigido CI 53355074562, commit 1a66c9a0353ae2a01a123d5862bbbe0dc88d5233, três partidas Chromium: vitória/derrota, persistência, undo, A/B materiais/luz e 7 grupos Node. Validação nativa identificou ID duplicado de entidade; corrigido sem afrouxar o teste. Recibo em experiencias/estudo_ciclos_r73.json. Catálogo cumulativo candidato 170/101/55. Sem paridade comercial, instalação ou promoção.

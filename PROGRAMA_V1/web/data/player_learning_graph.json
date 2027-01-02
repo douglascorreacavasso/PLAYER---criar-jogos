@@ -2946,6 +2946,41 @@
         "external_engine_observed": false,
         "neural_weights_updated": false
       }
+    },
+    {
+      "id": "hyb017_ciclos_r73",
+      "type": "experiment",
+      "label": "HYB017 · Circuitos, terrenos e manutenção",
+      "status": "partial",
+      "detail": "Terrenos em loop, encontros automáticos por passo, equipamentos, adjacência, desgaste. Recibo experiencias/estudo_ciclos_r73.json, CI53355074562. Sem benchmark, pesos neurais ou paridade comercial.",
+      "metrics": {
+        "native_test_groups": 7,
+        "interactive_games": 3,
+        "expedition_steps": 24,
+        "expedition_loops": 3,
+        "habitat_edges": 12,
+        "maintenance_modules": 3,
+        "material_ab_pixels_1": 69345,
+        "material_ab_pixels_2": 111792,
+        "material_ab_pixels_3": 87428,
+        "light_ab_pixels_1": 352336,
+        "light_ab_pixels_2": 352336,
+        "light_ab_pixels_3": 352336
+      },
+      "evidence_metrics": {
+        "material_ab_pixels": [
+          69345,
+          111792,
+          87428
+        ],
+        "light_ab_pixels": [
+          352336,
+          352336,
+          352336
+        ],
+        "external_engine_observed": false,
+        "neural_weights_updated": false
+      }
     }
   ],
   "edges": [
@@ -4417,6 +4452,16 @@
     {
       "source": "project",
       "target": "web044_biosfera_r72",
+      "relation": "render_nativo_e_recibo"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "hyb017_ciclos_r73",
+      "relation": "expansão_jogo_próprio_e_mecânicas_verificadas"
+    },
+    {
+      "source": "project",
+      "target": "hyb017_ciclos_r73",
       "relation": "render_nativo_e_recibo"
     }
   ]
