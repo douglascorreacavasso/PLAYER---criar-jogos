@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 29,
+    "partialCoreTripletsWithTwoInspired": 30,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -1707,26 +1707,45 @@
         "WEB-031"
       ],
       "genre": "Dedução social",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Innersloth developer describes tasks, group deduction and voting; original solo turn-based implementation",
+      "sources": [
+        "https://www.innersloth.com/games/among-us/"
       ],
-      "implemented": [],
+      "target": [
+        "tarefas, reunião, dedução e votação para identificar operador de interferência"
+      ],
+      "implemented": [
+        "quatro compartimentos, três tarefas de calibração, registros persistentes, votação, dois caminhos para vitória, prazo de 12 ações e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem multiplayer, interações sociais humanas, papéis aleatórios, mapas e arte do original, paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Estação Aurora",
+        "status": "partial_core_prototype",
+        "ci": 53326795355,
+        "commit": "f6122510f4d158b1655e116e52c9159f2c796403",
+        "evidence": "7 grupos Node; Chromium real com vitória por voto ou três tarefas; derrota por voto incorreto."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Rede de Sinais",
+        "status": "native_ci_pass",
+        "distinct": "quatro frequências com limite energético",
+        "ci": 53326795355
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Arquivo das Testemunhas",
+        "status": "native_ci_pass",
+        "distinct": "dedução bijetiva de três pesquisadores e locais por declarações",
+        "ci": 53326795355
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR89",
+        "name": "Estação Aurora",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "NetHack",

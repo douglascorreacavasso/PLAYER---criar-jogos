@@ -1,0 +1,2 @@
+/* WEB-031 additive overlay, no replacement. */
+(function(G){"use strict";const id="WEB-031",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Estação Aurora","Rede de Sinais","Arquivo das Testemunhas"],tripletesR50:true}};routes[id]=Object.freeze(["atlas_aurora_r50.html#estacao","atlas_aurora_r50.html#sinais","atlas_aurora_r50.html#arquivo"])}G.ATLAS_AURORA_R50=Object.freeze(routes)})(globalThis);
