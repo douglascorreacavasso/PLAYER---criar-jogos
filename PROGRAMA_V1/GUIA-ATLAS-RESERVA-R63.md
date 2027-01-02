@@ -1,0 +1,3 @@
+# PLAYER Atlas R63 — Reserva
+HYB-013: Slime Rancher, descrição oficial Monomi Park na Steam https://store.steampowered.com/app/433340/ .
+Recriação parcial independente de exploração, coleta, acolhimento, alimentação e produção. Reserva dos Autômatos Verdes: cenário 5×5, criaturas robóticas autorais, sementes específicas, cristais e encomenda. Viveiro das Asas de Vidro: recintos climáticos com pares de traços distintos. Mercado dos Três Sinais: preços programados por dia, estoques e meta econômica. Sem exploração em primeira pessoa, vacpack, mundo aberto, híbridos, personagens, arte, marca, código ou áudio comercial. Candidato silencioso não instalado. CI pendente.
