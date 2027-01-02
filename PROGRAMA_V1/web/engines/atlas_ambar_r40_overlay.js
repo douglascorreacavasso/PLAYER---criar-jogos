@@ -1,0 +1,2 @@
+/* NEW-022 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-022",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Pomar de Âmbar", "Esteira das Gemas", "Constelação de Néctar"],tripletesR40:true}};routes[id]=Object.freeze(["atlas_ambar_r40.html#pomar","atlas_ambar_r40.html#esteira","atlas_ambar_r40.html#constela"])}G.ATLAS_AMBAR_R40=Object.freeze(routes)})(globalThis);

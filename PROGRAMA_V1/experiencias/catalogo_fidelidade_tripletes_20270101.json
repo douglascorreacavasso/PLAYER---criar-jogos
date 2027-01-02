@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 19,
+    "partialCoreTripletsWithTwoInspired": 20,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2844,26 +2844,45 @@
         "NEW-022"
       ],
       "genre": "Fusão física por queda",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher generic fusion / overflow mechanics checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://www.nintendo.com/pt-br/store/products/suika-game-switch/"
       ],
-      "implemented": [],
+      "target": [
+        "soltar, contato de elementos iguais, fusão e transbordamento"
+      ],
+      "implemented": [
+        "nove posições, quatro níveis de esferas próprias, contato geométrico discreto e fusão em cadeia, sequência mista determinística, prévia, objetivo N4, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem física contínua/rolamento, frutas ou mídia original, escala original completa, placar online ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Pomar de Âmbar",
+        "status": "partial_core_prototype",
+        "ci": 53314083815,
+        "commit": "49161d9101621fea09b3fcd3d7e4ae4cde379648",
+        "evidence": "6 grupos Node; Chromium real 120 pontos, sete fusões e nível 4; derrota por transbordamento."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Esteira das Gemas",
+        "status": "native_ci_pass",
+        "distinct": "triagem de seis lotes, rotas bloqueadas e capacidade de caixas",
+        "ci": 53314083815
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Constelação de Néctar",
+        "status": "native_ci_pass",
+        "distinct": "pares adjacentes e quatro faróis em orçamento de seis movimentos",
+        "ci": 53314083815
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR79",
+        "name": "Pomar de Âmbar",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Little Alchemy 2",

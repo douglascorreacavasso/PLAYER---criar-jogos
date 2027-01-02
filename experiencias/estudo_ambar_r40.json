@@ -1,0 +1,482 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW022-ambar-r40",
+  "titulo": "Contato, triagem e conservação",
+  "termos": [
+    "fusão",
+    "contato",
+    "círculos",
+    "limite",
+    "triagem",
+    "capacidade",
+    "pares",
+    "faróis",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.nintendo.com/pt-br/store/products/suika-game-switch/"
+    }
+  ],
+  "proved": {
+    "commit": "49161d9101621fea09b3fcd3d7e4ae4cde379648",
+    "ci": 53314083815,
+    "job": 165107606525,
+    "artifact": 18472046575,
+    "artifact_sha256": "bbfafcc9334b6bd491caa2933f8ffe17a951285b47884965efc7df5e0af1c355",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "publisher generic drop and merge mechanics; own procedural minerals",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "deterministic circle first contact and merge cascade",
+      "stationary geometric placement with overflow",
+      "constrained routing with capacity",
+      "adjacent pair conservation in finite move budget",
+      "native keyboard/button input and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "pomar",
+      "win": {
+        "status": "won",
+        "actions": 25,
+        "balls": [
+          {
+            "x": -2.5,
+            "z": 4.28,
+            "level": 1
+          },
+          {
+            "x": 0,
+            "z": 4,
+            "level": 2
+          },
+          {
+            "x": 2.5,
+            "z": 4.28,
+            "level": 1
+          },
+          {
+            "x": 1.25,
+            "z": 3.135188,
+            "level": 1
+          },
+          {
+            "x": -5,
+            "z": 4,
+            "level": 2
+          },
+          {
+            "x": -1.25,
+            "z": 3.135188,
+            "level": 1
+          },
+          {
+            "x": 1.25,
+            "z": 1.615188,
+            "level": 2
+          },
+          {
+            "x": 3.75,
+            "z": 3.135188,
+            "level": 1
+          },
+          {
+            "x": 2.5,
+            "z": 0.750376,
+            "level": 1
+          },
+          {
+            "x": 4.76,
+            "z": 1.573298,
+            "level": 3
+          },
+          {
+            "x": 3.75,
+            "z": 0.011408,
+            "level": 1
+          },
+          {
+            "x": -3.75,
+            "z": 3.135188,
+            "level": 1
+          },
+          {
+            "x": -5,
+            "z": 2.48,
+            "level": 1
+          },
+          {
+            "x": 5,
+            "z": -0.271153,
+            "level": 1
+          },
+          {
+            "x": 0,
+            "z": -0.102165,
+            "level": 1
+          },
+          {
+            "x": 3.75,
+            "z": -1.508592,
+            "level": 2
+          },
+          {
+            "x": 1.25,
+            "z": -0.966977,
+            "level": 2
+          },
+          {
+            "x": -1.5625,
+            "z": -1.789943,
+            "level": 4
+          }
+        ],
+        "dropN": 25,
+        "score": 120,
+        "highest": 4,
+        "merges": 7,
+        "parcel": 0,
+        "boxes": [
+          0,
+          0,
+          0
+        ],
+        "delivered": 0,
+        "grid": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "lit": [],
+        "moves": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 25,
+        "balls": [
+          {
+            "x": -5,
+            "z": 4.28,
+            "level": 1
+          },
+          {
+            "x": 5,
+            "z": 4.28,
+            "level": 1
+          },
+          {
+            "x": -3.75,
+            "z": 4.28,
+            "level": 1
+          },
+          {
+            "x": -3.75,
+            "z": 2.76,
+            "level": 2
+          },
+          {
+            "x": 0,
+            "z": 4.28,
+            "level": 1
+          },
+          {
+            "x": -1.25,
+            "z": 4.28,
+            "level": 1
+          },
+          {
+            "x": 1.25,
+            "z": 3.135188,
+            "level": 1
+          },
+          {
+            "x": 2.5,
+            "z": 1.757835,
+            "level": 3
+          },
+          {
+            "x": 3.75,
+            "z": 0.380482,
+            "level": 1
+          },
+          {
+            "x": -2.5,
+            "z": 1.895188,
+            "level": 1
+          },
+          {
+            "x": -2.5,
+            "z": 0.165564,
+            "level": 1
+          },
+          {
+            "x": -0.625,
+            "z": 2.528151,
+            "level": 3
+          },
+          {
+            "x": -5,
+            "z": 1.895188,
+            "level": 1
+          },
+          {
+            "x": -3.75,
+            "z": -0.699248,
+            "level": 2
+          },
+          {
+            "x": 2.5,
+            "z": -0.102165,
+            "level": 1
+          },
+          {
+            "x": 1.25,
+            "z": -0.966977,
+            "level": 2
+          },
+          {
+            "x": -0.625,
+            "z": -1.998469,
+            "level": 3
+          },
+          {
+            "x": -3.75,
+            "z": -2.219248,
+            "level": 1
+          },
+          {
+            "x": 1.25,
+            "z": -2.486977,
+            "level": 1
+          },
+          {
+            "x": 0,
+            "z": -4.045168,
+            "level": 2
+          }
+        ],
+        "dropN": 25,
+        "score": 80,
+        "highest": 3,
+        "merges": 5,
+        "parcel": 0,
+        "boxes": [
+          0,
+          0,
+          0
+        ],
+        "delivered": 0,
+        "grid": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "lit": [],
+        "moves": 6
+      },
+      "material": 79988,
+      "light": 321408,
+      "triangles": 10840,
+      "sha256": "c26fa8b9a545d39a6e429da81a2dec35f23c75e21d272f32a3f652fbca58fb9c"
+    },
+    {
+      "id": "esteira",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "balls": [],
+        "dropN": 0,
+        "score": 0,
+        "highest": 0,
+        "merges": 0,
+        "parcel": 6,
+        "boxes": [
+          2,
+          2,
+          2
+        ],
+        "delivered": 6,
+        "grid": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "lit": [],
+        "moves": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "balls": [],
+        "dropN": 0,
+        "score": 0,
+        "highest": 0,
+        "merges": 0,
+        "parcel": 1,
+        "boxes": [
+          0,
+          0,
+          0
+        ],
+        "delivered": 0,
+        "grid": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "lit": [],
+        "moves": 6
+      },
+      "material": 134204,
+      "light": 321408,
+      "triangles": 4776,
+      "sha256": "9a1d076d1e3352ec84d0ab85b9db433b7e8522cb659ced0b4d649b2f04cdaada"
+    },
+    {
+      "id": "constela",
+      "win": {
+        "status": "won",
+        "actions": 4,
+        "balls": [],
+        "dropN": 0,
+        "score": 0,
+        "highest": 0,
+        "merges": 0,
+        "parcel": 0,
+        "boxes": [
+          0,
+          0,
+          0
+        ],
+        "delivered": 0,
+        "grid": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lit": [
+          0,
+          3,
+          12,
+          15
+        ],
+        "moves": 2
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 6,
+        "balls": [],
+        "dropN": 0,
+        "score": 0,
+        "highest": 0,
+        "merges": 0,
+        "parcel": 0,
+        "boxes": [
+          0,
+          0,
+          0
+        ],
+        "delivered": 0,
+        "grid": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "lit": [],
+        "moves": 0
+      },
+      "material": 113548,
+      "light": 321408,
+      "triangles": 6572,
+      "sha256": "c81cd0bda2e94bfa61c6c54ec7e0fcf9f7335d8432db4d07ebe1277706277b76"
+    }
+  ],
+  "limits": [
+    "No original code, art, characters, scene or sound",
+    "No continuous physics or rolling, multiplayer or ranking",
+    "No full commercial parity, human approval or neural weight update",
+    "Screens from initial native CI; catalogue successor does not alter engine/render"
+  ]
+}

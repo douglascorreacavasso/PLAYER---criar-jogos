@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 46,
+    "candidateUniqueProven": 47,
     "pendingR7": 0,
-    "unimplemented": 89,
+    "unimplemented": 88,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 67,
-    "effectiveAtlasCards": 136,
+    "totalUniqueCoveredCandidate": 68,
+    "effectiveAtlasCards": 137,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 19,
+    "partialCoreTripletsWithTwoInspired": 20,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1086,7 +1086,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR79",
+        "name": "Pomar de Âmbar",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Pomar de Âmbar",
+          "status": "partial_core_prototype",
+          "ci": 53314083815
+        },
+        "inspiredA": {
+          "name": "Esteira das Gemas",
+          "ci": 53314083815
+        },
+        "inspiredB": {
+          "name": "Constelação de Néctar",
+          "ci": 53314083815
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Little Alchemy 2",
