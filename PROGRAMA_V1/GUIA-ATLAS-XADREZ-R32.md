@@ -1,0 +1,9 @@
+# NEW-029 · Xadrez clássico — núcleo independente e duas obras próprias
+
+Referência de mecânica: [FIDE, regras oficiais do xadrez](https://handbook.fide.com/chapter/E012023), arts. 1–3, 5 e 9. A ficha do catálogo identifica Chess.com; o produto comercial não foi reproduzido ou executado. Mecânica clássica independente; sem arte, código, nomes, interface, áudio ou conteúdos do fornecedor.
+
+- **Duelo do Meridiano:** tabuleiro 8×8, posição inicial padrão, dois jogadores locais em turnos; gera jogadas legais e impede xeque próprio; captura, roque com direitos e travessia segura, en passant imediato, quatro promoções, xeque-mate, afogamento, empate automático por cinco repetições/75 lances e casos básicos de material insuficiente. Reivindicação de três repetições/50 lances quando já atingidos; não implementa reivindicação antes da próxima jogada, detector completo de todas as posições mortas possíveis, relógio, acordo de empate, rede, IA competitiva, PGN, repertório ou treinamento externo. Mecânicas nucleares testáveis; paridade comercial não certificada.
+- **Rota dos Faróis:** um cavalo, três faróis e um portal em até cinco saltos em L; rochas impedem pouso. Jogo de percurso com orçamento, não xadrez competitivo.
+- **Coroas do Solstício:** colocar oito coroas não atacantes; a escolha que esgota casas permitidas antes das oito encerra a tentativa. Jogo de restrições combinatórias, sem adversário.
+
+Recursos próprios de SGCore, SGWorkspace, SGGame e SGRenderer, peças procedurais e tabuleiro 3D, câmera e materiais existentes. Entrada por dois cliques, seletores e Enter. Replay, desfazer auxiliar e reiniciar. Testes verificados no Node e prova real Chromium solicitada. Sem equivalência comercial, aprovação humana, treinamento de pesos ou instalação. Catálogo/memória só serão integrados após CI.

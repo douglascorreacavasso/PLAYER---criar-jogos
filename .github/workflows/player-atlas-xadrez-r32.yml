@@ -1,0 +1,28 @@
+name: Atlas native Xadrez triplet R32
+on:
+  push:
+    branches: [candidate/player-atlas-xadrez-r32]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_xadrez_r32.test.js
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_xadrez_r32_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-atlas-xadrez-r32
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
