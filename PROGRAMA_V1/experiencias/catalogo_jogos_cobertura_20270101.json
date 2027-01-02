@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 68,
+    "candidateUniqueProven": 69,
     "pendingR7": 0,
-    "unimplemented": 67,
+    "unimplemented": 66,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 89,
-    "effectiveAtlasCards": 158,
+    "totalUniqueCoveredCandidate": 90,
+    "effectiveAtlasCards": 159,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 41,
+    "partialCoreTripletsWithTwoInspired": 42,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1362,7 +1362,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR101",
+        "name": "Esfera do Horizonte",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Esfera do Horizonte",
+          "status": "partial_core_prototype",
+          "ci": 53339655044
+        },
+        "inspiredA": {
+          "name": "Reflexo de Cristal",
+          "ci": 53339655044
+        },
+        "inspiredB": {
+          "name": "Mesa das Marés",
+          "ci": 53339655044
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Water Sort Puzzle",

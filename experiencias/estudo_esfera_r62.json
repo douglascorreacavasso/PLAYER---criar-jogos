@@ -1,0 +1,252 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW026-esfera-r62",
+  "titulo": "Esfera, reflexão e inclinação",
+  "termos": [
+    "inércia",
+    "velocidade",
+    "pista",
+    "colisão",
+    "moedas",
+    "reflexão",
+    "espelhos",
+    "inclinação",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://apps.apple.com/br/app/going-balls/id1499081620"
+    }
+  ],
+  "proved": {
+    "commit": "65dbbbdfa4d7278b61a01f43e2d2de8321352e6e",
+    "ci": 53339655044,
+    "job": 165188939012,
+    "artifact": 18481558698,
+    "artifact_sha256": "b50c5ca1e9c5daf06ad41040fe5c66f7725aec72eba93754d7d3abca7ad1ec6f",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Supersonic official description: rolling ball, speed/direction, narrow tracks, obstacles and coins",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "bounded speed, impulse damping and ten discrete substeps",
+      "track width and block collision",
+      "coin collection and terminal state",
+      "mirror orientation and path loop termination",
+      "simultaneous tilt with walls, holes and target cells",
+      "native interaction and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "esfera",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "x": -1.31,
+        "z": 11,
+        "vx": -1.14,
+        "speed": 2,
+        "tick": 6,
+        "got": [
+          0,
+          1,
+          2
+        ],
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "beam": {
+          "path": [
+            10,
+            11,
+            6
+          ],
+          "hit": false
+        },
+        "balls": [
+          0,
+          20
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "x": -1.84,
+        "z": 2.2,
+        "vx": -1.2,
+        "speed": 1,
+        "tick": 3,
+        "got": [],
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "beam": {
+          "path": [
+            10,
+            11,
+            6
+          ],
+          "hit": false
+        },
+        "balls": [
+          0,
+          20
+        ]
+      },
+      "material": 184277,
+      "light": 374923,
+      "triangles": 5596,
+      "sha256": "f1492f286349148b2955ceb970d57b52325e009ff34cbb62f95b138d9882268c"
+    },
+    {
+      "id": "reflexo",
+      "win": {
+        "status": "won",
+        "actions": 3,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "speed": 1,
+        "tick": 3,
+        "got": [],
+        "rot": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "beam": {
+          "path": [
+            10,
+            11,
+            16,
+            21,
+            22,
+            23,
+            24
+          ],
+          "hit": true
+        },
+        "balls": [
+          0,
+          20
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "speed": 1,
+        "tick": 1,
+        "got": [],
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "beam": {
+          "path": [
+            10,
+            11,
+            6
+          ],
+          "hit": false
+        },
+        "balls": [
+          0,
+          20
+        ]
+      },
+      "material": 129070,
+      "light": 374923,
+      "triangles": 8336,
+      "sha256": "45db402eeff4bfc70f4b774704da3f3076c390b1091810fe332cd0fef53eeaf7"
+    },
+    {
+      "id": "inclinacao",
+      "win": {
+        "status": "won",
+        "actions": 10,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "speed": 1,
+        "tick": 10,
+        "got": [],
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "beam": {
+          "path": [
+            10,
+            11,
+            6
+          ],
+          "hit": false
+        },
+        "balls": [
+          8,
+          14
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "speed": 1,
+        "tick": 2,
+        "got": [],
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "beam": {
+          "path": [
+            10,
+            11,
+            6
+          ],
+          "hit": false
+        },
+        "balls": [
+          6,
+          21
+        ]
+      },
+      "material": 130162,
+      "light": 374923,
+      "triangles": 5824,
+      "sha256": "4ddee9a67d9059f4062a97930ac0602553c3766770129401d9e7b3fc8423fefc"
+    }
+  ],
+  "limits": [
+    "No commercial art code branding or music",
+    "Discrete challenge, no rigid-body physics/continuous motion or commercial parity",
+    "Initial native screenshots; integration revalidates raised geometry, arrows and direct mirrors",
+    "No human acceptance, production or weight updates"
+  ]
+}
