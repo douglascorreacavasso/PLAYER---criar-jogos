@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 69,
+    "candidateUniqueProven": 70,
     "pendingR7": 0,
-    "unimplemented": 66,
+    "unimplemented": 65,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 90,
-    "effectiveAtlasCards": 159,
+    "totalUniqueCoveredCandidate": 91,
+    "effectiveAtlasCards": 160,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 42,
+    "partialCoreTripletsWithTwoInspired": 43,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2576,7 +2576,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR102",
+        "name": "Reserva dos Autômatos Verdes",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Reserva dos Autômatos Verdes",
+          "status": "partial_core_prototype",
+          "ci": 53340728277
+        },
+        "inspiredA": {
+          "name": "Viveiro das Asas de Vidro",
+          "ci": 53340728277
+        },
+        "inspiredB": {
+          "name": "Mercado dos Três Sinais",
+          "ci": 53340728277
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Satisfactory",

@@ -2324,6 +2324,31 @@
         "external_engine_observed": false,
         "neural_weights_updated": false
       }
+    },
+    {
+      "id": "hyb013_reserva_r63",
+      "type": "experiment",
+      "label": "HYB013 · Reserva, viveiro e mercado",
+      "status": "partial",
+      "detail": "Exploração, recursos e alimentação, ambiente de recintos e venda temporal. Recibo experiencias/estudo_reserva_r63.json, CI53340728277. Sem benchmark, pesos neurais ou paridade comercial.",
+      "metrics": {
+        "native_test_groups": 7,
+        "interactive_games": 3,
+        "creature_types": 2,
+        "habitat_slots": 4,
+        "material_ab_pixels": [
+          130177,
+          168088,
+          179778
+        ],
+        "light_ab_pixels": [
+          374890,
+          374923,
+          374923
+        ],
+        "external_engine_observed": false,
+        "neural_weights_updated": false
+      }
     }
   ],
   "edges": [
@@ -3695,6 +3720,16 @@
     {
       "source": "project",
       "target": "new026_esfera_r62",
+      "relation": "render_nativo_e_recibo"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "hyb013_reserva_r63",
+      "relation": "expansão_jogo_próprio_e_mecânicas_verificadas"
+    },
+    {
+      "source": "project",
+      "target": "hyb013_reserva_r63",
       "relation": "render_nativo_e_recibo"
     }
   ]

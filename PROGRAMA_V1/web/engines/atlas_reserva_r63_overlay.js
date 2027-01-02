@@ -1,0 +1,2 @@
+/* HYB-013 additive overlay, no replacement. */
+(function(G){"use strict";const id="HYB-013",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Reserva dos Autômatos Verdes","Viveiro das Asas de Vidro","Mercado dos Três Sinais"],tripletesR63:true}};routes[id]=Object.freeze(["atlas_reserva_r63.html#reserva","atlas_reserva_r63.html#habitat","atlas_reserva_r63.html#mercado"])}G.ATLAS_RESERVA_R63=Object.freeze(routes)})(globalThis);
