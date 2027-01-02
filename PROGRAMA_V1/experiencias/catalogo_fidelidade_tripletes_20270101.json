@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 22,
+    "partialCoreTripletsWithTwoInspired": 23,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2358,26 +2358,45 @@
         "NEW-003"
       ],
       "genre": "Cobra competitiva",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher generic segmented growth/collision mechanics checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://apps.apple.com/us/app/slither-io/id1091944550"
       ],
-      "implemented": [],
+      "target": [
+        "crescimento segmentado por coleta, colisão cabeça/rival e liberação de motes"
+      ],
+      "implemented": [
+        "malha 11×9, quatro direções, corpo acompanhante, crescimento, rival determinístico e colisão recíproca, objetivo oito segmentos, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem curvas contínuas, impulso, rede online, skins, ranking ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Filamento de Aurora",
+        "status": "partial_core_prototype",
+        "ci": 53317887612,
+        "commit": "5de49a9bef8a75d5a86b09a8a80feceeb997fe7c",
+        "evidence": "6 grupos Node; Chromium real cinco motes, oito segmentos e derrota por contato; rival toca corpo e libera motes."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Trama das Fibras",
+        "status": "native_ci_pass",
+        "distinct": "quatro condutores orientáveis e continuidade",
+        "ci": 53317887612
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Moinho de Elos",
+        "status": "native_ci_pass",
+        "distinct": "fila de seis elementos, rotação e troca adjacente",
+        "ci": 53317887612
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR82",
+        "name": "Filamento de Aurora",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Paper.io 2",

@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 49,
+    "candidateUniqueProven": 50,
     "pendingR7": 0,
-    "unimplemented": 86,
+    "unimplemented": 85,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 70,
-    "effectiveAtlasCards": 139,
+    "totalUniqueCoveredCandidate": 71,
+    "effectiveAtlasCards": 140,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 22,
+    "partialCoreTripletsWithTwoInspired": 23,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -924,7 +924,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR82",
+        "name": "Filamento de Aurora",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Filamento de Aurora",
+          "status": "partial_core_prototype",
+          "ci": 53317887612
+        },
+        "inspiredA": {
+          "name": "Trama das Fibras",
+          "ci": 53317887612
+        },
+        "inspiredB": {
+          "name": "Moinho de Elos",
+          "ci": 53317887612
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Paper.io 2",

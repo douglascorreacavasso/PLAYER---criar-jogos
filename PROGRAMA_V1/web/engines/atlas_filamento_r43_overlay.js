@@ -1,0 +1,2 @@
+/* NEW-003 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-003",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Filamento de Aurora", "Trama das Fibras", "Moinho de Elos"],tripletesR43:true}};routes[id]=Object.freeze(["atlas_filamento_r43.html#filamento","atlas_filamento_r43.html#trama","atlas_filamento_r43.html#moinho"])}G.ATLAS_FILAMENTO_R43=Object.freeze(routes)})(globalThis);
