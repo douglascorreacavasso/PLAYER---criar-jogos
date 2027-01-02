@@ -1525,6 +1525,29 @@
         "external_engine_observed": false,
         "neural_weights_updated": false
       }
+    },
+    {
+      "id": "new037_selos_r31",
+      "type": "experiment",
+      "label": "NEW037 · Selos 3D, grupos e memória",
+      "status": "partial",
+      "detail": "Núcleo próprio de Mahjong solitaire verificado: liberdades laterais/superiores, 144 peças, 72 pares, perda sem movimentos, variações de grupos/conectividade e memória com tentativas. Recibo experiencias/estudo_selos_r31.json, CI53191716962. Sem benchmark direto, paridade comercial, aprovação humana ou pesos neurais.",
+      "metrics": {
+        "native_test_groups": 6,
+        "interactive_games": 3,
+        "material_ab_pixels": [
+          36034,
+          106472,
+          72072
+        ],
+        "light_ab_pixels": [
+          307511,
+          408027,
+          426732
+        ],
+        "external_engine_observed": false,
+        "neural_weights_updated": false
+      }
     }
   ],
   "edges": [
@@ -2576,6 +2599,16 @@
     {
       "source": "project",
       "target": "new030_logical_go_r30",
+      "relation": "render_nativo_e_recibo"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "new037_selos_r31",
+      "relation": "expansão_jogo_próprio_e_mecânicas_verificadas"
+    },
+    {
+      "source": "project",
+      "target": "new037_selos_r31",
       "relation": "render_nativo_e_recibo"
     }
   ]

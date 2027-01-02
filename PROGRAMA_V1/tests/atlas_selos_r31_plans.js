@@ -1,0 +1,4 @@
+const A=require('../web/engines/atlas_selos_r31.js');
+function wrong(seed){let start=A.layout(seed).tiles,found=null;for(let n=0;n<300&&!found;n++){let tiles=start.slice(),out=[],s=(n+1)*917;const random=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};while(tiles.length){let p=A.legalPairs(tiles);if(!p.length){found=out;break;}let pair=p[Math.floor(random()*p.length)];out.push(pair);tiles=tiles.filter(t=>!pair.includes(t.id));}}if(!found)throw Error("Não foi achado final bloqueado");return found;}
+function plans(seed=371){const tiles=A.memoryLayout(seed),groups={};for(let q of tiles)(groups[q.match]??=[]).push(q.id);let mem=Object.values(groups),diff=[tiles[0].id,tiles.find(t=>t.match!==tiles[0].match).id];return {seed,salao:{win:A.layout(seed).solution,loss:wrong(seed)},ambar:{win:[22,24],loss:[1,4,15]},memoria:{win:mem,loss:Array.from({length:12},()=>diff)}};}
+if(require.main===module)console.log(JSON.stringify(plans()));module.exports=plans;

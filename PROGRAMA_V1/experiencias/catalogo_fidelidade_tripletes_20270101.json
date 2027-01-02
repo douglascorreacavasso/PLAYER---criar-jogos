@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 10,
+    "partialCoreTripletsWithTwoInspired": 11,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3211,26 +3211,48 @@
         "NEW-037"
       ],
       "genre": "Mahjong solitaire",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary generic solitaire rule sources checked; own native game and Chromium verified; commercial original not observed",
+      "sources": [
+        "https://apps.gnome.org/Mahjongg/",
+        "https://docs.kde.org/stable5/en/kmahjongg/kmahjongg/kmahjongg.pdf"
       ],
-      "implemented": [],
+      "target": [
+        "144 peças e pares de classes regulares e famílias especiais",
+        "peças livres sem peça superior e com ao menos um lado lateral livre",
+        "remoção sequencial e encerramento sem movimentos"
+      ],
+      "implemented": [
+        "144 peças em quatro camadas de disposição própria, 34 classes regulares e 2 famílias especiais; seleção livre, pares, semente solucionável, vitória/derrota, replay, UI WebGL"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "produto Shanghai comercial não executado; sem disposição, símbolos, animações, mapa, relógio, placar, competição ou layouts deslocados originais; sem paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Salão dos 144 Selos",
+        "status": "partial_core_prototype",
+        "ci": 53191716962,
+        "commit": "742ccf5f3b5639696e362952c17af960310d9f69",
+        "evidence": "Node 6 grupos; 72 pares completos e derrota real por ausência de pares no Chromium."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Caminho de Âmbar",
+        "status": "native_ci_pass",
+        "distinct": "grupos ortogonais de cor conectam portais com máximo 3 ações; rochas fixas",
+        "ci": 53191716962
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Memória do Observatório",
+        "status": "native_ci_pass",
+        "distinct": "8 pares em 16 placas ocultas; 12 tentativas; identidade oculta",
+        "ci": 53191716962
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR70",
+        "name": "Salão dos 144 Selos",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Bridge Constructor Portal",
