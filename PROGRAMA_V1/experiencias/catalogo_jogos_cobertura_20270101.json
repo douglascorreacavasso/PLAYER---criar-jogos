@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 56,
+    "candidateUniqueProven": 57,
     "pendingR7": 0,
-    "unimplemented": 79,
+    "unimplemented": 78,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 77,
-    "effectiveAtlasCards": 146,
+    "totalUniqueCoveredCandidate": 78,
+    "effectiveAtlasCards": 147,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 29,
+    "partialCoreTripletsWithTwoInspired": 30,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -706,7 +706,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR89",
+        "name": "Estação Aurora",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Estação Aurora",
+          "status": "partial_core_prototype",
+          "ci": 53326795355
+        },
+        "inspiredA": {
+          "name": "Rede de Sinais",
+          "ci": 53326795355
+        },
+        "inspiredB": {
+          "name": "Arquivo das Testemunhas",
+          "ci": 53326795355
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "NetHack",
