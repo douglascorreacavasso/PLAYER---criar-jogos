@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 37,
+    "partialCoreTripletsWithTwoInspired": 38,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -5358,26 +5358,45 @@
         "HYB-006"
       ],
       "genre": "Cartas + city builder",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Stratera Games/publisher Steam description verifies card-driven city building, resource balance and disasters; original deterministic challenge",
+      "sources": [
+        "https://store.steampowered.com/app/2198070/Cardboard_Town/"
       ],
-      "implemented": [],
+      "target": [
+        "cartas de construção, economia e recursos, planejamento urbano e eventos"
+      ],
+      "implemented": [
+        "baralho de oito cartas e compras, 12 terrenos exclusivos, seis rodadas, água/energia/segurança, população, dois eventos definidos, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem campanhas roguelite, eventos aleatórios, baralho amplo, arte/código/música originais ou paridade integral"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Cidade de Cartas",
+        "status": "partial_core_prototype",
+        "ci": 53335420718,
+        "commit": "bfaa480244c603ba1b7d71250f447c379f72f7c7",
+        "evidence": "7 grupos Node; Chromium real 6 construções, 4 moradores, recursos [1,2,3] e 2 eventos; derrota por água/energia negativas."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Linhas de Sereno",
+        "status": "native_ci_pass",
+        "distinct": "rede de transporte com custos, quatro linhas e cinco pontos",
+        "ci": 53335420718
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Reserva da Praça",
+        "status": "native_ci_pass",
+        "distinct": "alocação exata de três reservas por três incidentes",
+        "ci": 53335420718
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR97",
+        "name": "Cidade de Cartas",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Stacklands",

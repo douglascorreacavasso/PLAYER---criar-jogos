@@ -1,0 +1,2 @@
+/* HYB-006 additive overlay, no replacement. */
+(function(G){"use strict";const id="HYB-006",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Cidade de Cartas","Linhas de Sereno","Reserva da Praça"],tripletesR58:true}};routes[id]=Object.freeze(["atlas_cidade_r58.html#cidade","atlas_cidade_r58.html#linhas","atlas_cidade_r58.html#abrigo"])}G.ATLAS_CIDADE_R58=Object.freeze(routes)})(globalThis);

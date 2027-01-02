@@ -2202,6 +2202,31 @@
         "external_engine_observed": false,
         "neural_weights_updated": false
       }
+    },
+    {
+      "id": "hyb006_cidade_r58",
+      "type": "experiment",
+      "label": "HYB006 · Cidade, transporte e reservas",
+      "status": "partial",
+      "detail": "Cartas, terrenos exclusivos, recursos e eventos, grafo de transporte, reservas. Recibo experiencias/estudo_cidade_r58.json, CI53335420718. Sem benchmark, pesos neurais ou paridade comercial.",
+      "metrics": {
+        "native_test_groups": 7,
+        "interactive_games": 3,
+        "building_lots": 12,
+        "city_events": 2,
+        "material_ab_pixels": [
+          149531,
+          206763,
+          176593
+        ],
+        "light_ab_pixels": [
+          374923,
+          374923,
+          374923
+        ],
+        "external_engine_observed": false,
+        "neural_weights_updated": false
+      }
     }
   ],
   "edges": [
@@ -3523,6 +3548,16 @@
     {
       "source": "project",
       "target": "web039_farol_r57",
+      "relation": "render_nativo_e_recibo"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "hyb006_cidade_r58",
+      "relation": "expansão_jogo_próprio_e_mecânicas_verificadas"
+    },
+    {
+      "source": "project",
+      "target": "hyb006_cidade_r58",
       "relation": "render_nativo_e_recibo"
     }
   ]

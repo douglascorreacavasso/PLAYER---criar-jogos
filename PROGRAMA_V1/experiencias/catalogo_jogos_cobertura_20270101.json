@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 64,
+    "candidateUniqueProven": 65,
     "pendingR7": 0,
-    "unimplemented": 71,
+    "unimplemented": 70,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 85,
-    "effectiveAtlasCards": 154,
+    "totalUniqueCoveredCandidate": 86,
+    "effectiveAtlasCards": 155,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 37,
+    "partialCoreTripletsWithTwoInspired": 38,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2366,7 +2366,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR97",
+        "name": "Cidade de Cartas",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Cidade de Cartas",
+          "status": "partial_core_prototype",
+          "ci": 53335420718
+        },
+        "inspiredA": {
+          "name": "Linhas de Sereno",
+          "ci": 53335420718
+        },
+        "inspiredB": {
+          "name": "Reserva da Praça",
+          "ci": 53335420718
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Stacklands",

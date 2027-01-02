@@ -1,0 +1,367 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "HYB006-cidade-r58",
+  "titulo": "Cidade, transporte e reservas",
+  "termos": [
+    "cartas",
+    "cidade",
+    "terrenos",
+    "recursos",
+    "eventos",
+    "grafo",
+    "transporte",
+    "reservas",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://store.steampowered.com/app/2198070/Cardboard_Town/"
+    }
+  ],
+  "proved": {
+    "commit": "bfaa480244c603ba1b7d71250f447c379f72f7c7",
+    "ci": 53335420718,
+    "job": 165175436013,
+    "artifact": 18480053079,
+    "artifact_sha256": "3fb2b98de236c8daecd4b8afbfb368c8c24d3ad600fda20a39042636b034931d",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Stratera Games/publisher Steam describes card-based city building, resource management and events; original bounded deterministic challenge",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "hand and deck conservation plus exclusive placement",
+      "multi-resource deltas and scheduled events",
+      "weighted network reachability and budget",
+      "exact reserve consumption by incident",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "cidade",
+      "win": {
+        "status": "won",
+        "actions": 12,
+        "hand": [
+          6,
+          7
+        ],
+        "deck": [],
+        "selected": null,
+        "buildings": [
+          {
+            "lot": 0,
+            "card": 1
+          },
+          {
+            "lot": 1,
+            "card": 2
+          },
+          {
+            "lot": 4,
+            "card": 0
+          },
+          {
+            "lot": 5,
+            "card": 3
+          },
+          {
+            "lot": 8,
+            "card": 4
+          },
+          {
+            "lot": 9,
+            "card": 5
+          }
+        ],
+        "money": 1,
+        "stats": [
+          1,
+          2,
+          3
+        ],
+        "population": 4,
+        "round": 6,
+        "events": [
+          "seca",
+          "temporal"
+        ],
+        "links": [],
+        "budget": 5,
+        "reached": [
+          0
+        ],
+        "stock": [
+          3,
+          3,
+          3
+        ],
+        "allocated": [
+          0,
+          0,
+          0
+        ],
+        "incident": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "hand": [
+          1,
+          2,
+          4
+        ],
+        "deck": [
+          5,
+          6,
+          7
+        ],
+        "selected": null,
+        "buildings": [
+          {
+            "lot": 0,
+            "card": 0
+          },
+          {
+            "lot": 1,
+            "card": 3
+          }
+        ],
+        "money": 8,
+        "stats": [
+          -1,
+          -1,
+          1
+        ],
+        "population": 4,
+        "round": 2,
+        "events": [],
+        "links": [],
+        "budget": 5,
+        "reached": [
+          0
+        ],
+        "stock": [
+          3,
+          3,
+          3
+        ],
+        "allocated": [
+          0,
+          0,
+          0
+        ],
+        "incident": 0
+      },
+      "material": 149531,
+      "light": 374923,
+      "triangles": 4988,
+      "sha256": "87b5eed530007594d04209a00c9053d270bcd7c6d6249a6f3b8d439e0ff6791a"
+    },
+    {
+      "id": "linhas",
+      "win": {
+        "status": "won",
+        "actions": 5,
+        "hand": [
+          0,
+          1,
+          2
+        ],
+        "deck": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "selected": null,
+        "buildings": [],
+        "money": 12,
+        "stats": [
+          1,
+          1,
+          1
+        ],
+        "population": 0,
+        "round": 0,
+        "events": [],
+        "links": [
+          0,
+          4,
+          5,
+          6
+        ],
+        "budget": 1,
+        "reached": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "stock": [
+          3,
+          3,
+          3
+        ],
+        "allocated": [
+          0,
+          0,
+          0
+        ],
+        "incident": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "hand": [
+          0,
+          1,
+          2
+        ],
+        "deck": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "selected": null,
+        "buildings": [],
+        "money": 12,
+        "stats": [
+          1,
+          1,
+          1
+        ],
+        "population": 0,
+        "round": 0,
+        "events": [],
+        "links": [
+          1
+        ],
+        "budget": 2,
+        "reached": [
+          0,
+          2
+        ],
+        "stock": [
+          3,
+          3,
+          3
+        ],
+        "allocated": [
+          0,
+          0,
+          0
+        ],
+        "incident": 0
+      },
+      "material": 206763,
+      "light": 374923,
+      "triangles": 29720,
+      "sha256": "a3442333da0e5b28b634507f59b97c2061ab15d5c09e49bb43562e284db0bc33"
+    },
+    {
+      "id": "abrigo",
+      "win": {
+        "status": "won",
+        "actions": 12,
+        "hand": [
+          0,
+          1,
+          2
+        ],
+        "deck": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "selected": null,
+        "buildings": [],
+        "money": 12,
+        "stats": [
+          1,
+          1,
+          1
+        ],
+        "population": 0,
+        "round": 0,
+        "events": [],
+        "links": [],
+        "budget": 5,
+        "reached": [
+          0
+        ],
+        "stock": [
+          0,
+          0,
+          0
+        ],
+        "allocated": [
+          0,
+          0,
+          0
+        ],
+        "incident": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "hand": [
+          0,
+          1,
+          2
+        ],
+        "deck": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "selected": null,
+        "buildings": [],
+        "money": 12,
+        "stats": [
+          1,
+          1,
+          1
+        ],
+        "population": 0,
+        "round": 0,
+        "events": [],
+        "links": [],
+        "budget": 5,
+        "reached": [
+          0
+        ],
+        "stock": [
+          2,
+          3,
+          3
+        ],
+        "allocated": [
+          1,
+          0,
+          0
+        ],
+        "incident": 0
+      },
+      "material": 176593,
+      "light": 374923,
+      "triangles": 4932,
+      "sha256": "21753f18c27aa89ba4035ee952657ed845ae7fdf4f53fb83189434afc8c6b3fc"
+    }
+  ],
+  "limits": [
+    "No original code, assets, branding, music or commercial parity",
+    "Fixed six-round game, no procedural events, large deck or persistent roguelite unlocks",
+    "Initial native CI captures before numbered compact building labels; integration revalidates games",
+    "No human approval, production integration or neural weight update"
+  ]
+}
