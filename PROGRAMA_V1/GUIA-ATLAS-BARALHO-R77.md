@@ -7,3 +7,5 @@ Referência CARD-007: [Bicycle Gin Rummy](https://bicyclecards.com/how-to-play/g
 - Relógios da Oficina: quatro eixos, pulsos acoplados, alinhamento em seis ações.
 
 Recursos nativos PLAYER/WebGL, comandos de teclado/visuais, persistência/replay, materiais e iluminação. Candidato, sem instalação ou promoção.
+
+Recibo inicial CI 53360138011, commit 1d0b7c1e971e7bd59177525a730ae9830b38f367, três partidas Chromium: vitória/derrota, persistência, undo, A/B materiais/luz e 7 grupos Node. Recibo em experiencias/estudo_baralho_r77.json. Catálogo cumulativo candidato 174/105/51. Sem paridade comercial, instalação ou promoção.

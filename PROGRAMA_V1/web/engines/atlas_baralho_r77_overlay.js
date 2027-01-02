@@ -1,0 +1,2 @@
+/* CARD-007 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-007",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Sala do Baralho Azul","Pontes das Três Margens","Relógios da Oficina"],tripletesR77:true}};routes[id]=Object.freeze(["atlas_baralho_r77.html#sala","atlas_baralho_r77.html#pontes","atlas_baralho_r77.html#relogios"])}G.ATLAS_BARALHO_R77=Object.freeze(routes)})(globalThis);

@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 83,
+    "candidateUniqueProven": 84,
     "pendingR7": 0,
-    "unimplemented": 52,
+    "unimplemented": 51,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 104,
-    "effectiveAtlasCards": 173,
+    "totalUniqueCoveredCandidate": 105,
+    "effectiveAtlasCards": 174,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 56,
+    "partialCoreTripletsWithTwoInspired": 57,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2196,7 +2196,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR116",
+        "name": "Sala do Baralho Azul",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Sala do Baralho Azul",
+          "status": "partial_core_prototype",
+          "ci": 53360138011
+        },
+        "inspiredA": {
+          "name": "Pontes das Três Margens",
+          "ci": 53360138011
+        },
+        "inspiredB": {
+          "name": "Relógios da Oficina",
+          "ci": 53360138011
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "UNO",
