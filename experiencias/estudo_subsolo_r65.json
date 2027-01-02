@@ -1,0 +1,343 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "GAP007-subsolo-r65",
+  "titulo": "Subsolo, calor e canais",
+  "termos": [
+    "colônia",
+    "recursos",
+    "energia",
+    "produção",
+    "consumo",
+    "vedação",
+    "calor",
+    "conservação",
+    "fluxo",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.klei.com/games/oxygen-not-included"
+    }
+  ],
+  "proved": {
+    "commit": "2bb0e4086e1c1c9e29bd33681a9114f61cdb2eae",
+    "ci": 53343457658,
+    "job": 165201133977,
+    "artifact": 18483782065,
+    "artifact_sha256": "959fd92b6abcc8069d3361582e382ca9f519fb1f446cadddfd9582bc105f3a26",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Klei official description: oxygen, warmth and nourishment as colony constraints",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "persistent module production and energy cost",
+      "scheduled event mitigation",
+      "multi-stock terminal validation",
+      "conservative thermal units through adjacent connections",
+      "directed flow segments with conservation and leaks",
+      "native interaction and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "colonia",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "reserve": [
+          11,
+          7,
+          6
+        ],
+        "energy": 6,
+        "installed": [
+          true,
+          true,
+          true
+        ],
+        "sealed": true,
+        "cycle": 6,
+        "events": [
+          "vedado"
+        ],
+        "heat": [
+          5,
+          1,
+          3,
+          1,
+          1,
+          1
+        ],
+        "rot": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "route": {
+          "path": [
+            9
+          ],
+          "delivered": [
+            0,
+            0
+          ],
+          "leaks": 4
+        },
+        "turn": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "reserve": [
+          -1,
+          0,
+          1
+        ],
+        "energy": 14,
+        "installed": [
+          false,
+          false,
+          false
+        ],
+        "sealed": false,
+        "cycle": 3,
+        "events": [],
+        "heat": [
+          5,
+          1,
+          3,
+          1,
+          1,
+          1
+        ],
+        "rot": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "route": {
+          "path": [
+            9
+          ],
+          "delivered": [
+            0,
+            0
+          ],
+          "leaks": 4
+        },
+        "turn": 3
+      },
+      "material": 137449,
+      "light": 380418,
+      "triangles": 6216,
+      "sha256": "0924f9059908c77becba8bc3094ecaae0bfc5331ad1249a01bbb5bdc4d68a12e"
+    },
+    {
+      "id": "calor",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "reserve": [
+          5,
+          3,
+          4
+        ],
+        "energy": 14,
+        "installed": [
+          false,
+          false,
+          false
+        ],
+        "sealed": false,
+        "cycle": 0,
+        "events": [],
+        "heat": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "rot": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "route": {
+          "path": [
+            9
+          ],
+          "delivered": [
+            0,
+            0
+          ],
+          "leaks": 4
+        },
+        "turn": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "reserve": [
+          5,
+          3,
+          4
+        ],
+        "energy": 14,
+        "installed": [
+          false,
+          false,
+          false
+        ],
+        "sealed": false,
+        "cycle": 0,
+        "events": [],
+        "heat": [
+          5,
+          1,
+          3,
+          1,
+          1,
+          1
+        ],
+        "rot": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "route": {
+          "path": [
+            9
+          ],
+          "delivered": [
+            0,
+            0
+          ],
+          "leaks": 4
+        },
+        "turn": 1
+      },
+      "material": 195916,
+      "light": 380418,
+      "triangles": 13052,
+      "sha256": "5610177db7e94e161c19ddfacf945c7453a7473ded67907f2071d3eab9390549"
+    },
+    {
+      "id": "canais",
+      "win": {
+        "status": "won",
+        "actions": 11,
+        "reserve": [
+          5,
+          3,
+          4
+        ],
+        "energy": 14,
+        "installed": [
+          false,
+          false,
+          false
+        ],
+        "sealed": false,
+        "cycle": 0,
+        "events": [],
+        "heat": [
+          5,
+          1,
+          3,
+          1,
+          1,
+          1
+        ],
+        "rot": [
+          2,
+          0,
+          0,
+          2,
+          0
+        ],
+        "route": {
+          "path": [
+            6,
+            7,
+            2,
+            3,
+            4,
+            9,
+            14
+          ],
+          "delivered": [
+            2,
+            2
+          ],
+          "leaks": 0
+        },
+        "turn": 11
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "reserve": [
+          5,
+          3,
+          4
+        ],
+        "energy": 14,
+        "installed": [
+          false,
+          false,
+          false
+        ],
+        "sealed": false,
+        "cycle": 0,
+        "events": [],
+        "heat": [
+          5,
+          1,
+          3,
+          1,
+          1,
+          1
+        ],
+        "rot": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "route": {
+          "path": [
+            9
+          ],
+          "delivered": [
+            0,
+            0
+          ],
+          "leaks": 4
+        },
+        "turn": 1
+      },
+      "material": 162860,
+      "light": 380418,
+      "triangles": 5720,
+      "sha256": "db4c86f9eb8aa19d07e554a71d6b98d052df31ae47ce526fde3e5d5ccd70f5a9"
+    }
+  ],
+  "limits": [
+    "No commercial art code branding or music",
+    "No real engineering model, pressure, thermal physics, autonomous colony or commercial parity",
+    "Initial native screenshots; final integration revalidates direct module/pipe clicks",
+    "No human acceptance, production or weight updates"
+  ]
+}
