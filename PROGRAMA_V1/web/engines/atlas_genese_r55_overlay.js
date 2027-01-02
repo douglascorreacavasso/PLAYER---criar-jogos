@@ -1,0 +1,2 @@
+/* NEW-018 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-018",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Gênese de Âmbar","Jardim das Alianças","Sementes de Prometeia"],tripletesR55:true}};routes[id]=Object.freeze(["atlas_genese_r55.html#evolucao","atlas_genese_r55.html#simbiose","atlas_genese_r55.html#semente"])}G.ATLAS_GENESE_R55=Object.freeze(routes)})(globalThis);

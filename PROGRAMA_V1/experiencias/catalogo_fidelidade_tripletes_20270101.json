@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 34,
+    "partialCoreTripletsWithTwoInspired": 35,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2878,26 +2878,46 @@
         "NEW-018"
       ],
       "genre": "Evolução biológica e construção de espécie",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary EA description verifies evolving/customizing creatures and progression; original abstract arcade mechanics",
+      "sources": [
+        "https://www.ea.com/games/spore/spore",
+        "https://www.ea.com/en-ca/games/spore"
       ],
-      "implemented": [],
+      "target": [
+        "personalização de criatura e adaptação progressiva"
+      ],
+      "implemented": [
+        "três traços com efeitos geométricos, energia, coleta, três ambientes com requisitos de adaptação, formação de colônia, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem editor completo, ecossistema procedural, campanha comercial, evolução biológica científica, arte/código/música originais ou paridade integral"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Gênese de Âmbar",
+        "status": "partial_core_prototype",
+        "ci": 53332103375,
+        "commit": "3379d21569491997d023e2d76c6731f25841f476",
+        "evidence": "7 grupos Node; Chromium real 3 traços, 3 ambientes e colônia em 10 ações, derrota por ausência de adaptação."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Jardim das Alianças",
+        "status": "native_ci_pass",
+        "distinct": "três pares complementares sem repetir parceiros",
+        "ci": 53332103375
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Sementes de Prometeia",
+        "status": "native_ci_pass",
+        "distinct": "reserva de água/luz e metas de crescimento em três estações",
+        "ci": 53332103375
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR94",
+        "name": "Gênese de Âmbar",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Merge Dragons!",

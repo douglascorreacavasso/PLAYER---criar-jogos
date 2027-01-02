@@ -1,0 +1,319 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW018-genese-r55",
+  "titulo": "Evolução, simbiose e crescimento",
+  "termos": [
+    "evolução",
+    "traços",
+    "criatura",
+    "adaptação",
+    "energia",
+    "habitat",
+    "simbiose",
+    "crescimento",
+    "estação",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.ea.com/games/spore/spore"
+    },
+    {
+      "url": "https://www.ea.com/en-ca/games/spore"
+    }
+  ],
+  "proved": {
+    "commit": "3379d21569491997d023e2d76c6731f25841f476",
+    "ci": 53332103375,
+    "job": 165164833609,
+    "artifact": 18479677174,
+    "artifact_sha256": "841081339bf41e648ddcc78bd1ffe85dace98f69bce52df2ca9624a21da0ee1f",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "EA publisher describes creature evolution/customization and worlds; original symbolic resource/adaptation game",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "persistent trait state and geometry changes",
+      "resource costs and habitat prerequisite gates",
+      "pair matching without reuse",
+      "growth targets and seasonal deadlines",
+      "resource conservation across allocation",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "evolucao",
+      "win": {
+        "status": "won",
+        "actions": 10,
+        "stage": 3,
+        "energy": 3,
+        "food": 0,
+        "genes": [
+          0,
+          1,
+          2
+        ],
+        "turns": 10,
+        "visited": [
+          0,
+          1,
+          2
+        ],
+        "colony": true,
+        "picked": [],
+        "pairs": [],
+        "available": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "water": 4,
+        "light": 4,
+        "growth": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "season": 1
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "stage": 0,
+        "energy": 1,
+        "food": 3,
+        "genes": [],
+        "turns": 1,
+        "visited": [],
+        "colony": false,
+        "picked": [],
+        "pairs": [],
+        "available": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "water": 4,
+        "light": 4,
+        "growth": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "season": 1
+      },
+      "material": 167419,
+      "light": 374923,
+      "triangles": 12092,
+      "sha256": "5f362cc6ad149cedc5c6c70d97545e3822b7c1965bac8670d991711a0848e902"
+    },
+    {
+      "id": "simbiose",
+      "win": {
+        "status": "won",
+        "actions": 9,
+        "stage": 0,
+        "energy": 1,
+        "food": 3,
+        "genes": [],
+        "turns": 0,
+        "visited": [],
+        "colony": false,
+        "picked": [],
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "available": [],
+        "water": 4,
+        "light": 4,
+        "growth": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "season": 1
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "stage": 0,
+        "energy": 1,
+        "food": 3,
+        "genes": [],
+        "turns": 0,
+        "visited": [],
+        "colony": false,
+        "picked": [
+          0,
+          2
+        ],
+        "pairs": [],
+        "available": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "water": 4,
+        "light": 4,
+        "growth": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "season": 1
+      },
+      "material": 165483,
+      "light": 374923,
+      "triangles": 6252,
+      "sha256": "79c89ce7c041de0312554ff67d828cda8d4f9faaf6d2f344ba1122f76c2419fd"
+    },
+    {
+      "id": "semente",
+      "win": {
+        "status": "won",
+        "actions": 11,
+        "stage": 0,
+        "energy": 1,
+        "food": 3,
+        "genes": [],
+        "turns": 0,
+        "visited": [],
+        "colony": false,
+        "picked": [],
+        "pairs": [],
+        "available": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "water": 0,
+        "light": 0,
+        "growth": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "season": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "stage": 0,
+        "energy": 1,
+        "food": 3,
+        "genes": [],
+        "turns": 0,
+        "visited": [],
+        "colony": false,
+        "picked": [],
+        "pairs": [],
+        "available": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "water": 4,
+        "light": 4,
+        "growth": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "season": 1
+      },
+      "material": 205063,
+      "light": 374923,
+      "triangles": 8620,
+      "sha256": "a10dae87693547919b085375bee18014df5d7f926a95bfc476d8e9edd02dd31f"
+    }
+  ],
+  "limits": [
+    "No original code, assets, branding, music or commercial parity",
+    "Fictional mechanics, not actual evolution, ecology or robot engineering",
+    "Initial native CI before creature geometry scale/label improvement; integration revalidates all games",
+    "No human approval, production integration or neural weight update"
+  ]
+}
