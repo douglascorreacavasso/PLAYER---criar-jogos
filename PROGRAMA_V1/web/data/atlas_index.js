@@ -871,7 +871,11 @@ window.ATLAS_INDEX={
   "WEB-016": {
     "titulo": "Factorio",
     "genero": "Automação",
-    "prototipos": [],
+    "prototipos": [
+      "Oficina das Marés · Farol da barra",
+      "Oficina das Marés · Guincho sul",
+      "Oficina das Marés · Dique da ilha"
+    ],
     "aprovados": []
   },
   "WEB-017": {

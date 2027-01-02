@@ -1,0 +1,26 @@
+{
+  "ficha": "WEB-016",
+  "termos": [
+    "tempo",
+    "produção",
+    "fluxo",
+    "transporte",
+    "movimento",
+    "textura",
+    "luz",
+    "sombra",
+    "interface",
+    "toque"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.lean.org/lexicon-terms/takt-time/",
+      "uso": "Tempo disponível dividido pela demanda define o intervalo desejado entre entregas."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas",
+      "uso": "Desenhar a doca estática uma vez em tela auxiliar."
+    }
+  ],
+  "periodo": 0.48
+}

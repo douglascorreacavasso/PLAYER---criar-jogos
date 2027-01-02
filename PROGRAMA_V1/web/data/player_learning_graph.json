@@ -80,7 +80,8 @@
     "player_farol",
     "player_trinca",
     "player_alameda",
-    "player_safra"
+    "player_safra",
+    "player_oficina16"
   ],
   "nodes": [
     {
@@ -1494,6 +1495,23 @@
         "simulations": 600,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_oficina16",
+      "type": "experiment",
+      "label": "Oficina das Marés · Automação",
+      "status": "partial",
+      "detail": "Gerar trajetos completos antes de fixar os prazos. Marcar a fila diretamente no mapa e contabilizar a espera por peça. Testar o deslocamento do gargalo entre máquinas. Restam 130 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "parity_cases": 2400,
+        "indexed": 180,
+        "sources": 2,
+        "simulations": 58,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2520,6 +2538,11 @@
     {
       "source": "player_alameda",
       "target": "player_safra",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_safra",
+      "target": "player_oficina16",
       "relation": "playtest"
     }
   ]

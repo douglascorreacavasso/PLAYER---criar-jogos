@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 281 entradas de protótipo em 94 fichas, incluindo os 27 modos de Nove Casas. As outras 131 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 284 entradas de protótipo em 95 fichas, incluindo os 27 modos de Nove Casas. As outras 130 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -370,3 +370,13 @@ Colha o primeiro rabanete, escolha sementes e toque em um canteiro vazio. Confir
 As três missões do mesmo jogo duram 6, 8 e 10 dias. Na Feira da vila, entregue três rabanetes e duas cenouras. No Verão seco, entregue três cenouras e três tomates com 20 moedas em reserva. Na Festa da colheita, entregue quatro de cada cultura e acumule 42 moedas.
 
 Execute `node PROGRAMA_V1/tests/garden15.test.js`, `node PROGRAMA_V1/tests/safra_paridade.mjs` e `python PROGRAMA_V1/tests/safra_browser.py`. O último usa Edge, Playwright e FFmpeg.
+
+## Oficina das Marés · WEB-016
+
+[Jogar](PROGRAMA_V1/web/oficina16.html) · [Partida](evidencias/oficina16/doca.mp4) · [Estudo](experiencias/estudo_oficina16.json)
+
+Construa uma linha de produção na doca. Toque nas setas verdes para ligar as estações em ordem. Toque em um trecho anterior para voltar até ele. O navegador guarda a rota e a aceleração por missão quando o armazenamento local está disponível. A partida recomeça ao recarregar.
+
+Em Farol da barra, entregue quatro placas de cobre. Em Guincho sul e Dique da ilha, acrescente a etapa do torno e entregue cinco e sete engrenagens respectivamente. O tempo mostrado em cada máquina é a espera adicional antes do transporte. Uma máquina pode ser acelerada por vez. Use Um pulso para acompanhar as filas e Editar rota para interromper a produção e testar outra solução. A meta média divide o prazo pelo pedido e inclui o tempo de percurso. As esperas são contadas por peça bloqueada a cada pulso.
+
+Execute `node PROGRAMA_V1/tests/doca16.test.js`, `node PROGRAMA_V1/tests/oficina16_paridade.mjs` e `python PROGRAMA_V1/tests/oficina16_browser.py`. O último usa Edge, Playwright e FFmpeg.

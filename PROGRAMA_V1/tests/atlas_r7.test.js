@@ -3,14 +3,15 @@ const assert=require('node:assert/strict');
 const {deck,city,fits}=require('../web/atlas_r7.js');
 const catalog=require('../../experiencias/atlas_r7.json');
 assert.equal(Object.keys(catalog).length,225);
-assert.equal(Object.entries(catalog).filter(([id])=>id==='01.01'||!/^0[1234567]\./.test(id)).flatMap(([,r])=>r.prototipos).length,80);
+assert.equal(Object.entries(catalog).filter(([id])=>id==='01.01'||!/^0[1234567]\./.test(id)).flatMap(([,r])=>r.prototipos).length,83);
 const {chapters}=require('../web/engines/tide.js');
 assert.equal(chapters.length,8);
 chapters.forEach((c,i)=>assert.deepEqual(catalog['03.0'+(i+1)].prototipos,c.slice(0,3)));
-assert.equal(Object.values(catalog).filter(r=>!r.prototipos.length).length,131);
+assert.equal(Object.values(catalog).filter(r=>!r.prototipos.length).length,130);
 const C=require('../web/engines/quay');
 C.zones.forEach((r,i)=>assert.deepEqual(catalog[C.id(i)].prototipos,C.modes[i].map(m=>r[0]+' · '+m)));
-assert.equal(Object.values(catalog).flatMap(r=>r.prototipos).length,281);
+assert.equal(Object.values(catalog).flatMap(r=>r.prototipos).length,284);
+assert.deepEqual(catalog['WEB-016'].prototipos,require('../web/engines/doca16').levels.map(c=>'Oficina das Marés · '+c[0]));
 assert.deepEqual(catalog['WEB-015'].prototipos,require('../web/engines/garden15').modes.map(c=>'Sítio das Andorinhas · '+c[0]));
 assert.deepEqual(catalog['WEB-014'].prototipos,require('../web/engines/bay14').modes.map(c=>'Baía das Acácias · '+c[0]));
 for(const [id,title,missions] of require('../web/engines/fronts').games)
