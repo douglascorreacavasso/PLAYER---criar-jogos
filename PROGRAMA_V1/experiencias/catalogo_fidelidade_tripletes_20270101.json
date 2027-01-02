@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 35,
+    "partialCoreTripletsWithTwoInspired": 36,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3956,26 +3956,46 @@
         "GAP-004"
       ],
       "genre": "Simulação de vida doméstica",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary EA publisher verifies life, relationships, careers and home design; independent bounded day simulation",
+      "sources": [
+        "https://www.ea.com/games/the-sims/the-sims-4/features",
+        "https://www.ea.com/games/the-sims/the-sims-4/buy"
       ],
-      "implemented": [],
+      "target": [
+        "controle de vida, necessidades, trabalho, relacionamento, casa"
+      ],
+      "implemented": [
+        "três necessidades dinâmicas, quatro espaços, renda e decoração, rotina de dez ações, metas e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem CAS completo, mundo aberto, autonomia, histórias ou campanhas do original, paridade integral"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Um Dia na Vila",
+        "status": "partial_core_prototype",
+        "ci": 53333331004,
+        "commit": "0dae2fd2ca6774bcb03c23b147e97fc7485a2b48",
+        "evidence": "7 grupos Node; Chromium real 2 trabalhos, 2 conversas, decoração e necessidades 5/5/5; derrota descanso zero."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Apartamento dos Caminhos",
+        "status": "native_ci_pass",
+        "distinct": "planta 5×5, rotação e ocupação de quatro móveis; busca de caminho entre portas",
+        "ci": 53333331004
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Agenda dos Três Ofícios",
+        "status": "native_ci_pass",
+        "distinct": "seis tarefas, duração, pré-requisitos e prazos",
+        "ci": 53333331004
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR95",
+        "name": "Um Dia na Vila",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "RollerCoaster Tycoon 2",
