@@ -1,0 +1,163 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW002-orbita-r36",
+  "titulo": "Órbita 3D — massa, trajetória e escudo",
+  "termos": [
+    "massa",
+    "absorção",
+    "arena",
+    "colisão",
+    "divisão",
+    "ejeção",
+    "trajetória",
+    "logística",
+    "escudo",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://support.miniclip.com/hc/en-us/articles/4404685562641-How-to-start-playing-Agar-io"
+    }
+  ],
+  "proved": {
+    "commit": "b95e4bec009bdf7474b5cd71174b34d1f14211cd",
+    "ci": 53308946949,
+    "job": 165091509860,
+    "artifact": 18470311130,
+    "artifact_sha256": "941a9bc9517f1e2f3204baf2c773dca363118edd3f071c0852bb8ba1169aefe8",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Miniclip public generic mass arena mechanics, independent local prototype",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "radius proportional to square root mass",
+      "overlap and relative mass consumption threshold",
+      "conserved splitting, ejection, absorption and merge",
+      "fixed-step bounded destination movement and simple deterministic bot chase",
+      "matched cargo delivery and collision damage",
+      "circular directional shield sector and wave budget",
+      "native pointer input and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "micelio",
+      "win": {
+        "status": "won",
+        "actions": 3,
+        "mass": 34,
+        "eatenFood": 7,
+        "eatenBots": 1,
+        "lostMass": 0,
+        "ticks": 46,
+        "energy": 30,
+        "damage": 3,
+        "delivered": 0,
+        "wave": 0,
+        "blocks": 0,
+        "integrity": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "mass": 0,
+        "eatenFood": 0,
+        "eatenBots": 0,
+        "lostMass": 9,
+        "ticks": 10,
+        "energy": 30,
+        "damage": 3,
+        "delivered": 0,
+        "wave": 0,
+        "blocks": 0,
+        "integrity": 3
+      },
+      "material": 131101,
+      "light": 181618,
+      "triangles": 14124,
+      "sha256": "356cbbd1babfd7a462138ab863c85840293a5450eb49ccc55ca4b8d8671f37de"
+    },
+    {
+      "id": "mares",
+      "win": {
+        "status": "won",
+        "actions": 8,
+        "mass": 9,
+        "eatenFood": 0,
+        "eatenBots": 0,
+        "lostMass": 0,
+        "ticks": 0,
+        "energy": 22,
+        "damage": 3,
+        "delivered": 3,
+        "wave": 0,
+        "blocks": 0,
+        "integrity": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "mass": 9,
+        "eatenFood": 0,
+        "eatenBots": 0,
+        "lostMass": 0,
+        "ticks": 0,
+        "energy": 27,
+        "damage": 0,
+        "delivered": 0,
+        "wave": 0,
+        "blocks": 0,
+        "integrity": 3
+      },
+      "material": 137438,
+      "light": 181618,
+      "triangles": 6204,
+      "sha256": "e66ab9889a1136fbf1bf111266d73cfdf358c97f756546b76f71ea5f1cc2f77a"
+    },
+    {
+      "id": "iris",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "mass": 9,
+        "eatenFood": 0,
+        "eatenBots": 0,
+        "lostMass": 0,
+        "ticks": 0,
+        "energy": 30,
+        "damage": 3,
+        "delivered": 0,
+        "wave": 6,
+        "blocks": 6,
+        "integrity": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "mass": 9,
+        "eatenFood": 0,
+        "eatenBots": 0,
+        "lostMass": 0,
+        "ticks": 0,
+        "energy": 30,
+        "damage": 3,
+        "delivered": 0,
+        "wave": 3,
+        "blocks": 0,
+        "integrity": 0
+      },
+      "material": 96293,
+      "light": 181618,
+      "triangles": 6924,
+      "sha256": "7ff345c7000be08982b3d4a1fccfe0059aa91f581659ceb7c34cb8bdafc45107"
+    }
+  ],
+  "limits": [
+    "No online multiplayer or original assets/music",
+    "No commercial parity or human approval",
+    "No virus, skins, matchmaking, competitive physics or modes",
+    "Movement simulated in fixed batches; not continuous competitive real-time comparison",
+    "No neural weight update"
+  ]
+}
