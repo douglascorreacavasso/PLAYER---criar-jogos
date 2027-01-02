@@ -4,3 +4,6 @@ Referência mecânica primária: [PlayMonster, regra oficial](https://www.playmo
 - Matriz dos Sinais: completar matriz latina 3×3; conflitos em linha/coluna perdem após dois erros.
 - Três Fases da Estrela: três discos em aritmética modular; alvo único em 27 combinações.
 Recursos SGCore, SGGame, SGWorkspace, SGRenderer; materiais existentes e formas procedurais. Sem marca, código, arte ou áudio comercial. Candidato privado, sem promoção/instalação.
+
+## Recibo de execução
+CI native 53316584990 job 165115436324, artefato 18473032339, commit a11fa9879a8b38fac56f3fd9446361aea7666be6. Vitória e derrota reais nos três jogos, persistência, replay e captura WebGL. Windows installer 53316584851: success. Aprendizado cumulativo sem alteração de pesos; candidato não promovido.

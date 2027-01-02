@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 48,
+    "candidateUniqueProven": 49,
     "pendingR7": 0,
-    "unimplemented": 87,
+    "unimplemented": 86,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 69,
-    "effectiveAtlasCards": 138,
+    "totalUniqueCoveredCandidate": 70,
+    "effectiveAtlasCards": 139,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 21,
+    "partialCoreTripletsWithTwoInspired": 22,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1783,7 +1783,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR81",
+        "name": "Prismas do Equinócio",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Prismas do Equinócio",
+          "status": "partial_core_prototype",
+          "ci": 53316584990
+        },
+        "inspiredA": {
+          "name": "Matriz dos Sinais",
+          "ci": 53316584990
+        },
+        "inspiredB": {
+          "name": "Três Fases da Estrela",
+          "ci": 53316584990
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Dominion",

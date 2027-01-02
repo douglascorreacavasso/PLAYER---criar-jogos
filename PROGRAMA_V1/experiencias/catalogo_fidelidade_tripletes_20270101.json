@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 21,
+    "partialCoreTripletsWithTwoInspired": 22,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4326,26 +4326,45 @@
         "CARD-031"
       ],
       "genre": "Identificação de padrões / SET",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher generic ternary attributes rules checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://www.playmonster.com/wp-content/uploads/2020/01/SETRules.pdf"
       ],
-      "implemented": [],
+      "target": [
+        "trios: cada atributo é igual em todos ou distinto em todos"
+      ],
+      "implemented": [
+        "81 amostras próprias, quatro atributos ternários, seleção visual e teclado, reposição, adição quando não houver trio, objetivo próprio de quatro e limite três erros, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem competição simultânea, contagem comercial completa, mídia ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Prismas do Equinócio",
+        "status": "partial_core_prototype",
+        "ci": 53316584990,
+        "commit": "a11fa9879a8b38fac56f3fd9446361aea7666be6",
+        "evidence": "6 grupos Node, 1080 trios validados; Chromium real 4 trios e 3 erros para derrota."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Matriz dos Sinais",
+        "status": "native_ci_pass",
+        "distinct": "matriz latina 3×3 com validação linha/coluna",
+        "ci": 53316584990
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Três Fases da Estrela",
+        "status": "native_ci_pass",
+        "distinct": "três discos de fase e equações modulares, alvo único",
+        "ci": 53316584990
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR81",
+        "name": "Prismas do Equinócio",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Dominion",
