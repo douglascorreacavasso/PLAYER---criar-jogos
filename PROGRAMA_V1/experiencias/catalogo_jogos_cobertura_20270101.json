@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 61,
+    "candidateUniqueProven": 62,
     "pendingR7": 0,
-    "unimplemented": 74,
+    "unimplemented": 73,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 82,
-    "effectiveAtlasCards": 151,
+    "totalUniqueCoveredCandidate": 83,
+    "effectiveAtlasCards": 152,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 34,
+    "partialCoreTripletsWithTwoInspired": 35,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1179,7 +1179,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR94",
+        "name": "Gênese de Âmbar",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Gênese de Âmbar",
+          "status": "partial_core_prototype",
+          "ci": 53332103375
+        },
+        "inspiredA": {
+          "name": "Jardim das Alianças",
+          "ci": 53332103375
+        },
+        "inspiredB": {
+          "name": "Sementes de Prometeia",
+          "ci": 53332103375
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Merge Dragons!",
