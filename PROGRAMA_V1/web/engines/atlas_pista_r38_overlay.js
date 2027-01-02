@@ -1,0 +1,2 @@
+/* NEW-025 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-025",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Pista dos Faróis","Central dos Desvios","Saltos da Maré"],tripletesR38:true}};routes[id]=Object.freeze(["atlas_pista_r38.html#pista","atlas_pista_r38.html#central","atlas_pista_r38.html#salto"])}G.ATLAS_PISTA_R38=Object.freeze(routes)})(globalThis);
