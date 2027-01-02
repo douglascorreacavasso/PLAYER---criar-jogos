@@ -1,0 +1,307 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW036-vale-r46",
+  "titulo": "Recortes, deslizamento e arestas",
+  "termos": [
+    "imagem",
+    "vetor",
+    "recorte",
+    "encaixe",
+    "rotação",
+    "deslizante",
+    "adjacência",
+    "arestas",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://learn.microsoft.com/en-us/xandr/invest/buying-microsoft-casual-games-windows-o-o-apps"
+    }
+  ],
+  "proved": {
+    "commit": "a8fcf543bf63e3507c00ea7f126c3b8c28bf6a9c",
+    "ci": 53321615009,
+    "job": 165131451061,
+    "artifact": 18474932493,
+    "artifact_sha256": "b66a0654691d287de94adda126743dda1448df75cd571725e66dcea8e733bb3a",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "Microsoft generic jigsaw puzzle description; own vector illustration",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "complementary signed edge shapes and SVG clip path of original shared art",
+      "rotational state and slot validation, actual direct click",
+      "adjacent-only slide state and deterministic solution",
+      "colored edge constraint exhaustive 256 states",
+      "native WebGL state and SVG interface, keyboard, persistence replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "paisagem",
+      "win": {
+        "status": "won",
+        "actions": 30,
+        "placed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "selected": null,
+        "rot": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "errors": 0,
+        "slide": [
+          4,
+          1,
+          3,
+          7,
+          2,
+          5,
+          8,
+          6,
+          0
+        ],
+        "moves": 0,
+        "panels": [
+          1,
+          3,
+          2,
+          1
+        ],
+        "turns": 0,
+        "matched": false
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "placed": [],
+        "selected": 0,
+        "rot": [
+          1,
+          0,
+          2,
+          0,
+          3,
+          1,
+          2,
+          0,
+          3
+        ],
+        "errors": 3,
+        "slide": [
+          4,
+          1,
+          3,
+          7,
+          2,
+          5,
+          8,
+          6,
+          0
+        ],
+        "moves": 0,
+        "panels": [
+          1,
+          3,
+          2,
+          1
+        ],
+        "turns": 0,
+        "matched": false
+      },
+      "material": 61370,
+      "light": 157399,
+      "triangles": 4788,
+      "sha256": "c09659e0a5a2e92c60413667846fae0f02ceea666af52ca921a4836eb2288442"
+    },
+    {
+      "id": "mosaico",
+      "win": {
+        "status": "won",
+        "actions": 8,
+        "placed": [],
+        "selected": null,
+        "rot": [
+          1,
+          0,
+          2,
+          0,
+          3,
+          1,
+          2,
+          0,
+          3
+        ],
+        "errors": 0,
+        "slide": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          0
+        ],
+        "moves": 8,
+        "panels": [
+          1,
+          3,
+          2,
+          1
+        ],
+        "turns": 0,
+        "matched": false
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 12,
+        "placed": [],
+        "selected": null,
+        "rot": [
+          1,
+          0,
+          2,
+          0,
+          3,
+          1,
+          2,
+          0,
+          3
+        ],
+        "errors": 0,
+        "slide": [
+          4,
+          1,
+          3,
+          7,
+          2,
+          5,
+          8,
+          6,
+          0
+        ],
+        "moves": 12,
+        "panels": [
+          1,
+          3,
+          2,
+          1
+        ],
+        "turns": 0,
+        "matched": false
+      },
+      "material": 121689,
+      "light": 321408,
+      "triangles": 4824,
+      "sha256": "c706305096d06d7bdcbcd58bb7f9aa9100b1c3aef744a3a28f6090f34e2bdcd0"
+    },
+    {
+      "id": "vitrais",
+      "win": {
+        "status": "won",
+        "actions": 10,
+        "placed": [],
+        "selected": null,
+        "rot": [
+          1,
+          0,
+          2,
+          0,
+          3,
+          1,
+          2,
+          0,
+          3
+        ],
+        "errors": 0,
+        "slide": [
+          4,
+          1,
+          3,
+          7,
+          2,
+          5,
+          8,
+          6,
+          0
+        ],
+        "moves": 0,
+        "panels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "turns": 9,
+        "matched": true
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "placed": [],
+        "selected": null,
+        "rot": [
+          1,
+          0,
+          2,
+          0,
+          3,
+          1,
+          2,
+          0,
+          3
+        ],
+        "errors": 0,
+        "slide": [
+          4,
+          1,
+          3,
+          7,
+          2,
+          5,
+          8,
+          6,
+          0
+        ],
+        "moves": 0,
+        "panels": [
+          1,
+          3,
+          2,
+          1
+        ],
+        "turns": 0,
+        "matched": false
+      },
+      "material": 125527,
+      "light": 321408,
+      "triangles": 6620,
+      "sha256": "e0c9fbdd473ce9ba1c831fb5eca7814a6bdc0cadc20a152d8a1a7e61651d11bb"
+    }
+  ],
+  "limits": [
+    "No original code, art, characters, scene or sound",
+    "No continuous drag physics, photo import or commercial pack content",
+    "No commercial parity, human approval or neural weight update",
+    "Screens from initial native CI; catalogue successor does not alter engine/render"
+  ]
+}

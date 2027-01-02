@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 52,
+    "candidateUniqueProven": 53,
     "pendingR7": 0,
-    "unimplemented": 83,
+    "unimplemented": 82,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 73,
-    "effectiveAtlasCards": 142,
+    "totalUniqueCoveredCandidate": 74,
+    "effectiveAtlasCards": 143,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 25,
+    "partialCoreTripletsWithTwoInspired": 26,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1369,7 +1369,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR85",
+        "name": "Vale das Nove Peças",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Vale das Nove Peças",
+          "status": "partial_core_prototype",
+          "ci": 53321615009
+        },
+        "inspiredA": {
+          "name": "Mosaico do Vento",
+          "ci": 53321615009
+        },
+        "inspiredB": {
+          "name": "Vitrais de Aurora",
+          "ci": 53321615009
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Shanghai Mahjong",

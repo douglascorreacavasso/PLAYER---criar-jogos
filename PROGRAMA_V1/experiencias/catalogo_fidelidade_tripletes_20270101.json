@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 25,
+    "partialCoreTripletsWithTwoInspired": 26,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3338,26 +3338,45 @@
         "NEW-036"
       ],
       "genre": "Quebra-cabeça de peças",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Microsoft publisher generic classic jigsaw checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://learn.microsoft.com/en-us/xandr/invest/buying-microsoft-casual-games-windows-o-o-apps"
       ],
-      "implemented": [],
+      "target": [
+        "montagem de imagem por fragmentos, controle por mouse/teclado"
+      ],
+      "implemented": [
+        "paisagem vetorial original, nove recortes complementares, rotação, encaixe discreto, seleção e clique no tabuleiro, vista WebGL do estado e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem arraste físico contínuo, importação de fotos, pacotes, desafios comerciais ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Vale das Nove Peças",
+        "status": "partial_core_prototype",
+        "ci": 53321615009,
+        "commit": "a8fcf543bf63e3507c00ea7f126c3b8c28bf6a9c",
+        "evidence": "6 grupos Node; Chromium real nove peças encaixadas com orientação correta, derrota por três encaixes errados."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Mosaico do Vento",
+        "status": "native_ci_pass",
+        "distinct": "deslizante 3×3, oito blocos e limite de 12 movimentos",
+        "ci": 53321615009
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Vitrais de Aurora",
+        "status": "native_ci_pass",
+        "distinct": "quatro painéis com arestas coloridas em 256 estados e solução única",
+        "ci": 53321615009
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR85",
+        "name": "Vale das Nove Peças",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Shanghai Mahjong",
