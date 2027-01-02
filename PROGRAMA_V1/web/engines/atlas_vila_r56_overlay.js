@@ -1,0 +1,2 @@
+/* GAP-004 additive overlay, no replacement. */
+(function(G){"use strict";const id="GAP-004",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Um Dia na Vila","Apartamento dos Caminhos","Agenda dos Três Ofícios"],tripletesR56:true}};routes[id]=Object.freeze(["atlas_vila_r56.html#vida","atlas_vila_r56.html#casa","atlas_vila_r56.html#agenda"])}G.ATLAS_VILA_R56=Object.freeze(routes)})(globalThis);

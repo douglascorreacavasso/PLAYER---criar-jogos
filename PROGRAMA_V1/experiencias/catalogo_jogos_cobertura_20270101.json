@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 62,
+    "candidateUniqueProven": 63,
     "pendingR7": 0,
-    "unimplemented": 73,
+    "unimplemented": 72,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 83,
-    "effectiveAtlasCards": 152,
+    "totalUniqueCoveredCandidate": 84,
+    "effectiveAtlasCards": 153,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 35,
+    "partialCoreTripletsWithTwoInspired": 36,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1734,7 +1734,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR95",
+        "name": "Um Dia na Vila",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Um Dia na Vila",
+          "status": "partial_core_prototype",
+          "ci": 53333331004
+        },
+        "inspiredA": {
+          "name": "Apartamento dos Caminhos",
+          "ci": 53333331004
+        },
+        "inspiredB": {
+          "name": "Agenda dos Três Ofícios",
+          "ci": 53333331004
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "RollerCoaster Tycoon 2",

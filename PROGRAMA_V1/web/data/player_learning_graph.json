@@ -2152,6 +2152,31 @@
         "external_engine_observed": false,
         "neural_weights_updated": false
       }
+    },
+    {
+      "id": "gap004_vila_r56",
+      "type": "experiment",
+      "label": "GAP004 · Vida, interiores e agenda",
+      "status": "partial",
+      "detail": "Necessidades, rota em planta, dependências e prazo. Recibo experiencias/estudo_vila_r56.json, CI53333331004. Sem benchmark, pesos neurais ou paridade comercial.",
+      "metrics": {
+        "native_test_groups": 7,
+        "interactive_games": 3,
+        "needs": 3,
+        "layout_cells": 25,
+        "material_ab_pixels": [
+          147018,
+          154474,
+          162544
+        ],
+        "light_ab_pixels": [
+          374923,
+          374923,
+          374923
+        ],
+        "external_engine_observed": false,
+        "neural_weights_updated": false
+      }
     }
   ],
   "edges": [
@@ -3453,6 +3478,16 @@
     {
       "source": "project",
       "target": "new018_genese_r55",
+      "relation": "render_nativo_e_recibo"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "gap004_vila_r56",
+      "relation": "expansão_jogo_próprio_e_mecânicas_verificadas"
+    },
+    {
+      "source": "project",
+      "target": "gap004_vila_r56",
       "relation": "render_nativo_e_recibo"
     }
   ]

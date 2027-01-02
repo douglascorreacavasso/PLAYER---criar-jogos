@@ -1,0 +1,272 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "GAP004-vila-r56",
+  "titulo": "Vida, interiores e agenda",
+  "termos": [
+    "vida",
+    "necessidades",
+    "trabalho",
+    "convívio",
+    "decoração",
+    "planta",
+    "ocupação",
+    "BFS",
+    "dependências",
+    "prazos",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.ea.com/games/the-sims/the-sims-4/features"
+    },
+    {
+      "url": "https://www.ea.com/games/the-sims/the-sims-4/buy"
+    }
+  ],
+  "proved": {
+    "commit": "0dae2fd2ca6774bcb03c23b147e97fc7485a2b48",
+    "ci": 53333331004,
+    "job": 165168757359,
+    "artifact": 18479647338,
+    "artifact_sha256": "f764670b9b2a02985f2133376e1fe653cd336622a4719d160018e1e60ef8143f",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "EA publisher describes life controls, relationships, career and house design; original bounded discrete day",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "dynamic resource decay/recovery across activities",
+      "work/reward and home purchase condition",
+      "grid rotation and exclusive furniture footprint",
+      "BFS reachability under occupancy",
+      "task topological dependency and deadline checks",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "vida",
+      "win": {
+        "status": "won",
+        "actions": 10,
+        "needs": [
+          5,
+          5,
+          5
+        ],
+        "money": 4,
+        "clock": 9,
+        "job": 2,
+        "friend": 2,
+        "decorate": true,
+        "room": 2,
+        "placed": [],
+        "selected": 0,
+        "rotation": false,
+        "path": true,
+        "taskTime": 0,
+        "done": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "needs": [
+          3,
+          0,
+          3
+        ],
+        "money": 11,
+        "clock": 3,
+        "job": 3,
+        "friend": 0,
+        "decorate": false,
+        "room": 3,
+        "placed": [],
+        "selected": 0,
+        "rotation": false,
+        "path": true,
+        "taskTime": 0,
+        "done": []
+      },
+      "material": 147018,
+      "light": 374923,
+      "triangles": 5728,
+      "sha256": "0f50f9ea722546a1a07e16fcd356747d6089a97b539061a2751d122991795077"
+    },
+    {
+      "id": "casa",
+      "win": {
+        "status": "won",
+        "actions": 8,
+        "needs": [
+          6,
+          6,
+          6
+        ],
+        "money": 2,
+        "clock": 0,
+        "job": 0,
+        "friend": 0,
+        "decorate": false,
+        "room": 0,
+        "placed": [
+          {
+            "item": 0,
+            "cells": [
+              0,
+              1
+            ],
+            "vertical": false
+          },
+          {
+            "item": 1,
+            "cells": [
+              4
+            ],
+            "vertical": false
+          },
+          {
+            "item": 2,
+            "cells": [
+              15,
+              16
+            ],
+            "vertical": false
+          },
+          {
+            "item": 3,
+            "cells": [
+              21,
+              22
+            ],
+            "vertical": false
+          }
+        ],
+        "selected": 3,
+        "rotation": false,
+        "path": true,
+        "taskTime": 0,
+        "done": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 9,
+        "needs": [
+          6,
+          6,
+          6
+        ],
+        "money": 2,
+        "clock": 0,
+        "job": 0,
+        "friend": 0,
+        "decorate": false,
+        "room": 0,
+        "placed": [
+          {
+            "item": 0,
+            "cells": [
+              1,
+              6
+            ],
+            "vertical": true
+          },
+          {
+            "item": 1,
+            "cells": [
+              11
+            ],
+            "vertical": true
+          },
+          {
+            "item": 2,
+            "cells": [
+              16,
+              21
+            ],
+            "vertical": true
+          },
+          {
+            "item": 3,
+            "cells": [
+              3,
+              8
+            ],
+            "vertical": true
+          }
+        ],
+        "selected": 3,
+        "rotation": true,
+        "path": false,
+        "taskTime": 0,
+        "done": []
+      },
+      "material": 154474,
+      "light": 374923,
+      "triangles": 5004,
+      "sha256": "c8db1c1d7abed4d9a7eae514cedb1ead8cca4b702a29882026ffd77690019a67"
+    },
+    {
+      "id": "agenda",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "needs": [
+          6,
+          6,
+          6
+        ],
+        "money": 2,
+        "clock": 0,
+        "job": 0,
+        "friend": 0,
+        "decorate": false,
+        "room": 0,
+        "placed": [],
+        "selected": 0,
+        "rotation": false,
+        "path": true,
+        "taskTime": 7,
+        "done": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "needs": [
+          6,
+          6,
+          6
+        ],
+        "money": 2,
+        "clock": 0,
+        "job": 0,
+        "friend": 0,
+        "decorate": false,
+        "room": 0,
+        "placed": [],
+        "selected": 0,
+        "rotation": false,
+        "path": true,
+        "taskTime": 3,
+        "done": []
+      },
+      "material": 162544,
+      "light": 374923,
+      "triangles": 4692,
+      "sha256": "8bffbcf6b33c0423d6054044330eae60ce3030119020ee84503947d735937264"
+    }
+  ],
+  "limits": [
+    "No original code, assets, branding, music or commercial parity",
+    "Bounded symbolic routine, no human autonomy/CAS/wider simulation",
+    "Initial native CI captures before highlighting explicit BFS route and separating character positions; integration revalidates actual route",
+    "No human approval, production integration or neural weight update"
+  ]
+}
