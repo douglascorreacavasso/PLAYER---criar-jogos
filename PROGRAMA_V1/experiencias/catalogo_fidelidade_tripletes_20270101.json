@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 51,
+    "partialCoreTripletsWithTwoInspired": 52,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2283,26 +2283,46 @@
         "WEB-044"
       ],
       "genre": "God Game",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Crytivo official description and development diary verify progression through ages, planetary resources and ecological effects; independent discrete civilization challenge",
+      "sources": [
+        "https://crytivo.com/en/the-universim/",
+        "https://www.crytivo.com/en/the-universim-news/the-universim-space-age-devlog-part-1"
       ],
-      "implemented": [],
+      "target": [
+        "progressão por eras, recursos da civilização e preservação ecológica"
+      ],
+      "implemented": [
+        "três eras, população e consumo, hortas, geradores e escolas, avanço por conhecimento, extração e restauração"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem simulação contínua de habitantes, geração procedural, grandes árvores de pesquisa, campanha, colonização contínua, expressão, código, marca, música ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Eras da Biosfera",
+        "status": "partial_core_prototype",
+        "ci": 53353306684,
+        "commit": "12afebf333a5038471c70292b89bbd1709e5cfca",
+        "evidence": "7 grupos Node; Chromium era estelar, eco 6/6 e recursos positivos; derrota por falta de alimento."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Semeadura de Atmosferas",
+        "status": "native_ci_pass",
+        "distinct": "três mundos com alvos ambientais próprios e orçamento exato de 15 intervenções",
+        "ci": 53353306684
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Entre Sóis de Índigo",
+        "status": "native_ci_pass",
+        "distinct": "grafo de cinco destinos, custo de transferências e três entregas",
+        "ci": 53353306684
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR111",
+        "name": "Eras da Biosfera",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Human Resource Machine",

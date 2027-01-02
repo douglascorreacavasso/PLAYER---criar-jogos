@@ -1,0 +1,300 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB044-biosfera-r72",
+  "titulo": "Eras, biomas e órbitas",
+  "termos": [
+    "civilização",
+    "era",
+    "população",
+    "recursos",
+    "ecossistema",
+    "terraformação",
+    "orçamento",
+    "órbita",
+    "logística",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://crytivo.com/en/the-universim/"
+    },
+    {
+      "url": "https://www.crytivo.com/en/the-universim-news/the-universim-space-age-devlog-part-1"
+    }
+  ],
+  "proved": {
+    "commit": "12afebf333a5038471c70292b89bbd1709e5cfca",
+    "ci": 53353306684,
+    "job": 165232650042,
+    "artifact": 18488501325,
+    "artifact_sha256": "f5e8028e080f4b2f589b7e585b8705dd9ed7af7e6ec20f3e2968fed6de9d3c6b",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Crytivo official description describes civilization ages and ecosystem/resource effects; space devlog discusses planet types and terraforming",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "produção, consumo e população por ciclo",
+      "progressão de eras condicionada a recursos",
+      "extração versus restauração ecológica",
+      "alocação de orçamento e excesso de intervenções",
+      "rede de destinos, custo e entregas",
+      "controles nativos e replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "biosfera",
+      "win": {
+        "status": "won",
+        "actions": 20,
+        "age": 2,
+        "food": 10,
+        "energy": 3,
+        "knowledge": 4,
+        "eco": 6,
+        "pop": 4,
+        "farms": 3,
+        "plants": 2,
+        "schools": 2,
+        "cycle": 6,
+        "reserve": 15,
+        "worlds": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "fuel": 12,
+        "pos": 0,
+        "cargo": 3,
+        "delivered": [],
+        "turn": 20
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "age": 0,
+        "food": -1,
+        "energy": 1,
+        "knowledge": 0,
+        "eco": 6,
+        "pop": 2,
+        "farms": 0,
+        "plants": 0,
+        "schools": 0,
+        "cycle": 3,
+        "reserve": 15,
+        "worlds": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "fuel": 12,
+        "pos": 0,
+        "cargo": 3,
+        "delivered": [],
+        "turn": 3
+      },
+      "material": 16488,
+      "light": 228990,
+      "triangles": 18036,
+      "sha256": "eff7bc3e9b1e174b9b1ac3af0ca1421da2703397812ade3e57490047db58d249"
+    },
+    {
+      "id": "atmosfera",
+      "win": {
+        "status": "won",
+        "actions": 16,
+        "age": 0,
+        "food": 5,
+        "energy": 4,
+        "knowledge": 0,
+        "eco": 6,
+        "pop": 2,
+        "farms": 0,
+        "plants": 0,
+        "schools": 0,
+        "cycle": 0,
+        "reserve": 0,
+        "worlds": [
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ],
+        "fuel": 12,
+        "pos": 0,
+        "cargo": 3,
+        "delivered": [],
+        "turn": 16
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 15,
+        "age": 0,
+        "food": 5,
+        "energy": 4,
+        "knowledge": 0,
+        "eco": 6,
+        "pop": 2,
+        "farms": 0,
+        "plants": 0,
+        "schools": 0,
+        "cycle": 0,
+        "reserve": 0,
+        "worlds": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "fuel": 12,
+        "pos": 0,
+        "cargo": 3,
+        "delivered": [],
+        "turn": 15
+      },
+      "material": 17946,
+      "light": 272598,
+      "triangles": 20652,
+      "sha256": "b2f022e97ed813e670364b0f03461131cec14326d1ad037da79246ad88c8019b"
+    },
+    {
+      "id": "orbita",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "age": 0,
+        "food": 5,
+        "energy": 4,
+        "knowledge": 0,
+        "eco": 6,
+        "pop": 2,
+        "farms": 0,
+        "plants": 0,
+        "schools": 0,
+        "cycle": 0,
+        "reserve": 15,
+        "worlds": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "fuel": 5,
+        "pos": 3,
+        "cargo": 0,
+        "delivered": [
+          1,
+          2,
+          3
+        ],
+        "turn": 7
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "age": 0,
+        "food": 5,
+        "energy": 4,
+        "knowledge": 0,
+        "eco": 6,
+        "pop": 2,
+        "farms": 0,
+        "plants": 0,
+        "schools": 0,
+        "cycle": 0,
+        "reserve": 15,
+        "worlds": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "fuel": 7,
+        "pos": 3,
+        "cargo": 3,
+        "delivered": [],
+        "turn": 3
+      },
+      "material": 18557,
+      "light": 272598,
+      "triangles": 34136,
+      "sha256": "0915cffb9d94c3049f52adb6fed86c145a91bc569a2a6b71e9b0078d3a5b51fa"
+    }
+  ],
+  "limits": [
+    "No commercial art, code, branding or music",
+    "No realtime inhabitants, procedural generation, campaign, real orbital physics or commercial parity",
+    "Initial native captures; final integration improves civilization stations around planet diorama",
+    "No human acceptance, production or weight updates"
+  ]
+}
