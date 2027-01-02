@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 27,
+    "partialCoreTripletsWithTwoInspired": 28,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3737,26 +3737,45 @@
         "NEW-043"
       ],
       "genre": "Deckbuilding de combinações / roguelike",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Playstack publisher generic card scoring synergy checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://www.playstack.com/games/balatro/"
       ],
-      "implemented": [],
+      "target": [
+        "combinações de cartas, metas e modificadores de pontuação fictícia"
+      ],
+      "implemented": [
+        "nove categorias tradicionais de cinco cartas, três rodadas autorais determinísticas, duas mãos e um descarte limitado, módulos de pontos, replay, sem apostas"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem campanha procedural, baralhos e modificadores comerciais, economia comercial, mídia ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Salão das Constelações",
+        "status": "partial_core_prototype",
+        "ci": 53324647606,
+        "commit": "3071180f4447fc23bc9351c94863f0518ad8baca",
+        "evidence": "6 grupos Node; Chromium real 40/140/170 pontos, total 350 e derrota por 20 insuficientes."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Oficina de Constelações",
+        "status": "native_ci_pass",
+        "distinct": "três módulos, orçamento de capacidade e sinergia de potência",
+        "ci": 53324647606
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Paleta das Quatro Estações",
+        "status": "native_ci_pass",
+        "distinct": "três contratos de cor e soma exata, consumo de pigmentos",
+        "ci": 53324647606
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR87",
+        "name": "Salão das Constelações",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Gears of War 3",
