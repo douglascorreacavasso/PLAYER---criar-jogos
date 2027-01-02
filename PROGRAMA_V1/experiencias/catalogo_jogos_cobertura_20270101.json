@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 47,
+    "candidateUniqueProven": 48,
     "pendingR7": 0,
-    "unimplemented": 88,
+    "unimplemented": 87,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 68,
-    "effectiveAtlasCards": 137,
+    "totalUniqueCoveredCandidate": 69,
+    "effectiveAtlasCards": 138,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 20,
+    "partialCoreTripletsWithTwoInspired": 21,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -933,7 +933,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR80",
+        "name": "Arquipélago de Tinta",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Arquipélago de Tinta",
+          "status": "partial_core_prototype",
+          "ci": 53315437796
+        },
+        "inspiredA": {
+          "name": "Irrigação de Safira",
+          "ci": 53315437796
+        },
+        "inspiredB": {
+          "name": "Cartógrafo de Vidro",
+          "ci": 53315437796
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Crowd City",
