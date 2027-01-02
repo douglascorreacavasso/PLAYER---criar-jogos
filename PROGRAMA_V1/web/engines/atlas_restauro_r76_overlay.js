@@ -1,0 +1,2 @@
+/* NEW-020 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-020",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Atelier do Pavilhão","Estufa das Mudas","Restauro dos Vitrais"],tripletesR76:true}};routes[id]=Object.freeze(["atlas_restauro_r76.html#pavilhao","atlas_restauro_r76.html#estufa","atlas_restauro_r76.html#vitrais"])}G.ATLAS_RESTAURO_R76=Object.freeze(routes)})(globalThis);

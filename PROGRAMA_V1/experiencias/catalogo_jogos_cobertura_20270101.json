@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 82,
+    "candidateUniqueProven": 83,
     "pendingR7": 0,
-    "unimplemented": 53,
+    "unimplemented": 52,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 103,
-    "effectiveAtlasCards": 172,
+    "totalUniqueCoveredCandidate": 104,
+    "effectiveAtlasCards": 173,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 55,
+    "partialCoreTripletsWithTwoInspired": 56,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1377,7 +1377,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR115",
+        "name": "Atelier do Pavilhão",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Atelier do Pavilhão",
+          "status": "partial_core_prototype",
+          "ci": 53358877600
+        },
+        "inspiredA": {
+          "name": "Estufa das Mudas",
+          "ci": 53358877600
+        },
+        "inspiredB": {
+          "name": "Restauro dos Vitrais",
+          "ci": 53358877600
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Suika Game",

@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 55,
+    "partialCoreTripletsWithTwoInspired": 56,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3106,26 +3106,49 @@
         "NEW-020"
       ],
       "genre": "Merge com missões",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "official_general_mechanics",
+      "sources": [
+        "https://support.metacoregames.com/hc/en/merge-mansion/articles/welcome-to-merge-mansion-76"
       ],
-      "implemented": [],
+      "target": [
+        "combinar itens iguais",
+        "restaurar áreas"
+      ],
+      "implemented": [
+        "tabuleiro 12 células",
+        "fusão de materiais em níveis",
+        "gerador limitado",
+        "restauração ordenada de três seções"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem campanha comercial, personagens, mídia, eventos ou monetização"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Atelier do Pavilhão",
+        "status": "partial_core_prototype",
+        "ci": 53358877600,
+        "commit": "be7b288e9718df4c9abd7fd62b25bdd2c8796362",
+        "evidence": "Chromium vitória 15 ações, derrota, persistência e replay"
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Estufa das Mudas",
+        "status": "native_ci_pass",
+        "distinct": "Cultivo por dias, crescimento e reserva de água",
+        "ci": 53358877600
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Restauro dos Vitrais",
+        "status": "native_ci_pass",
+        "distinct": "Rotação de nove peças em matriz de vitrais",
+        "ci": 53358877600
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR115",
+        "name": "Atelier do Pavilhão",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Suika Game",

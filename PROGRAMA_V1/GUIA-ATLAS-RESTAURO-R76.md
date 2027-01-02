@@ -1,2 +1,4 @@
 # Atlas Restauro R76 — NEW-020
 Fonte oficial de mecânicas gerais: [Merge Mansion — Metacore](https://support.metacoregames.com/hc/en/merge-mansion/articles/welcome-to-merge-mansion-76). Fusão de materiais para níveis superiores e entrega a tarefas de restauração. Atelier do Pavilhão: tabuleiro 12 casas, pedras/madeiras, gerador limitado, três partes arquitetônicas. Estufa das Mudas: rega/crescimento/colheita. Restauro dos Vitrais: rotação e alinhamento de cores. Sem narrativa, personagens, arte, código, marca, música, eventos, progressão comercial ou equivalência integral. Jogos silenciosos e candidatos próprios.
+
+Recibo inicial CI 53358877600, commit be7b288e9718df4c9abd7fd62b25bdd2c8796362, três partidas Chromium: vitória/derrota, persistência, undo, A/B materiais/luz e 7 grupos Node. Recibo em experiencias/estudo_restauro_r76.json. Catálogo cumulativo candidato 173/104/52. Sem paridade comercial, instalação ou promoção.
