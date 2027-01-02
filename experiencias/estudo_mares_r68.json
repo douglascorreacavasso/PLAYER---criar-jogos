@@ -1,0 +1,260 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW039-mares-r68",
+  "titulo": "Vila, comportas e faróis",
+  "termos": [
+    "gestão de recursos",
+    "coleta",
+    "recrutamento",
+    "defesa",
+    "maré",
+    "comporta",
+    "irrigação",
+    "rota",
+    "logística",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://kingdomthegame.com/kingdom-two-crowns/"
+    }
+  ],
+  "proved": {
+    "commit": "c6e9de2037de3c097e5e6c597504e385a123c9fc",
+    "ci": 53348329291,
+    "job": 165216717121,
+    "artifact": 18485457731,
+    "artifact_sha256": "c23a31ae81672082d40e021b842588247541885e69464ca634870b4e0c3ac012",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Official Kingdom Two Crowns describes side-scrolling strategy, recruiting, construction and protection",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "orçamento e coleta limitada por dia",
+      "alocação da defesa em dois lados",
+      "reserva e fluxo limitado de água",
+      "roteamento de suprimento e prazo",
+      "replay determinístico e controles nativos"
+    ]
+  },
+  "screens": [
+    {
+      "id": "vila",
+      "win": {
+        "status": "won",
+        "actions": 18,
+        "pos": 3,
+        "coins": 8,
+        "day": 4,
+        "workers": [
+          1,
+          1
+        ],
+        "walls": [
+          2,
+          2
+        ],
+        "health": 4,
+        "harvest": [],
+        "turn": 18,
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "tank": 0,
+        "oil": 0,
+        "lit": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "pos": 2,
+        "coins": 10,
+        "day": 3,
+        "workers": [
+          0,
+          0
+        ],
+        "walls": [
+          0,
+          0
+        ],
+        "health": 0,
+        "harvest": [],
+        "turn": 2,
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "tank": 0,
+        "oil": 0,
+        "lit": []
+      },
+      "material": 202384,
+      "light": 389502,
+      "triangles": 9132,
+      "sha256": "c3492a07a7199c21bbb622f9c55cea0498eaf299e87ceeea732a284d671700e6"
+    },
+    {
+      "id": "estuario",
+      "win": {
+        "status": "won",
+        "actions": 11,
+        "pos": 2,
+        "coins": 6,
+        "day": 7,
+        "workers": [
+          0,
+          0
+        ],
+        "walls": [
+          0,
+          0
+        ],
+        "health": 5,
+        "harvest": [],
+        "turn": 11,
+        "water": [
+          3,
+          3,
+          3
+        ],
+        "valves": [
+          false,
+          false,
+          true
+        ],
+        "tank": 3,
+        "oil": 0,
+        "lit": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "pos": 2,
+        "coins": 6,
+        "day": 4,
+        "workers": [
+          0,
+          0
+        ],
+        "walls": [
+          0,
+          0
+        ],
+        "health": 5,
+        "harvest": [],
+        "turn": 3,
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "tank": 6,
+        "oil": 0,
+        "lit": []
+      },
+      "material": 225442,
+      "light": 389525,
+      "triangles": 5232,
+      "sha256": "a9c6de1e01de5dd367d2af48b14afdf23eb06878227171e2fc23d399cc73cddb"
+    },
+    {
+      "id": "farol",
+      "win": {
+        "status": "won",
+        "actions": 9,
+        "pos": 3,
+        "coins": 6,
+        "day": 1,
+        "workers": [
+          0,
+          0
+        ],
+        "walls": [
+          0,
+          0
+        ],
+        "health": 5,
+        "harvest": [],
+        "turn": 9,
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "tank": 0,
+        "oil": 0,
+        "lit": [
+          1,
+          2,
+          3
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 13,
+        "pos": 1,
+        "coins": 6,
+        "day": 1,
+        "workers": [
+          0,
+          0
+        ],
+        "walls": [
+          0,
+          0
+        ],
+        "health": 5,
+        "harvest": [],
+        "turn": 13,
+        "water": [
+          0,
+          0,
+          0
+        ],
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "tank": 0,
+        "oil": 0,
+        "lit": []
+      },
+      "material": 29679,
+      "light": 389525,
+      "triangles": 17560,
+      "sha256": "22eea3c109664dab287a0de659fa9dae200c1047e12946fac957667c11d23717"
+    }
+  ],
+  "limits": [
+    "No commercial art, code, branding or music",
+    "No continuous side scrolling, real-time combat, mounts, procedural campaign or multiplayer",
+    "Initial native captures; final integration improves labels, direct controls and geometry",
+    "No human acceptance, production or weight updates"
+  ]
+}
