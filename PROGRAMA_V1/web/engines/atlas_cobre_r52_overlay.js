@@ -1,0 +1,2 @@
+/* HYB-014 additive overlay, no replacement. */
+(function(G){"use strict";const id="HYB-014",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Linha de Cobre e Vidro","Docas do Horizonte","Central de Luz Boreal"],tripletesR52:true}};routes[id]=Object.freeze(["atlas_cobre_r52.html#linha","atlas_cobre_r52.html#docas","atlas_cobre_r52.html#energia"])}G.ATLAS_COBRE_R52=Object.freeze(routes)})(globalThis);
