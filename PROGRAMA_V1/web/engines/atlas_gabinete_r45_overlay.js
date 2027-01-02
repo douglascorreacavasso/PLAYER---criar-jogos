@@ -1,0 +1,2 @@
+/* NEW-034 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-034",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Gabinete de Âmbar","Relógio das Marés","Arquivo de Luz"],tripletesR45:true}};routes[id]=Object.freeze(["atlas_gabinete_r45.html#cofre","atlas_gabinete_r45.html#relogio","atlas_gabinete_r45.html#luz"])}G.ATLAS_GABINETE_R45=Object.freeze(routes)})(globalThis);
