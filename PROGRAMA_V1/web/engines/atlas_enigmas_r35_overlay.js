@@ -1,0 +1,2 @@
+/* NEW-035 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-035",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["O Arquivo de Âmbar","Espelhos da Antiquária","Crônica do Relógio"],tripletesR35:true}};routes[id]=Object.freeze(["atlas_enigmas_r35.html#acervo","atlas_enigmas_r35.html#espelho","atlas_enigmas_r35.html#cronica"])}G.ATLAS_ENIGMAS_R35=Object.freeze(routes)})(globalThis);

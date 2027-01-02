@@ -1,0 +1,188 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW035-enigmas-r35",
+  "titulo": "Enigmas 3D — busca, diferenças e cronologia",
+  "termos": [
+    "objetos escondidos",
+    "pistas",
+    "picking",
+    "ambiente",
+    "diferenças",
+    "cor",
+    "forma",
+    "cronologia",
+    "dedução",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.bigfishgames.com/mystery-case-files-detective-training-f2179t1l1.html"
+    }
+  ],
+  "proved": {
+    "commit": "056a3c1cefd77b96aa47a4647ac8de061e65379a",
+    "ci": 53307244646,
+    "job": 165086205297,
+    "artifact": 18469289091,
+    "artifact_sha256": "c1e150ee4e662edc5260bfdf8bb1d92ce6d3ea9bcae3c2632ee6060f6e067257",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "Publisher generic hidden-object and puzzle mechanics, own procedural scenes and story",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "geometry grouped object picking",
+      "seeded position permutation preserving object identities",
+      "target removal and no duplicate scoring",
+      "hint and error budget, staged unlock and final clue order",
+      "paired visual object correspondence",
+      "deductive sequence validation and attempt budget",
+      "native 3D render and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "acervo",
+      "win": {
+        "status": "won",
+        "actions": 11,
+        "stage": 2,
+        "found": [
+          [
+            1,
+            3,
+            7,
+            11,
+            14
+          ],
+          [
+            0,
+            4,
+            8,
+            12,
+            15
+          ]
+        ],
+        "runes": [
+          "◇",
+          "○",
+          "△"
+        ],
+        "marks": [],
+        "order": [],
+        "errors": 0,
+        "hints": 2,
+        "attempts": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "stage": 0,
+        "found": [
+          [],
+          []
+        ],
+        "runes": [],
+        "marks": [],
+        "order": [],
+        "errors": 4,
+        "hints": 2,
+        "attempts": 3
+      },
+      "material": 120406,
+      "light": 317587,
+      "triangles": 8324,
+      "sha256": "7a38f5b832ed3b74b068a1ef793b73181a4ad8caf0cc29ceefb9e6072f09bef9"
+    },
+    {
+      "id": "espelho",
+      "win": {
+        "status": "won",
+        "actions": 3,
+        "stage": 0,
+        "found": [
+          [],
+          []
+        ],
+        "runes": [],
+        "marks": [
+          2,
+          4,
+          7
+        ],
+        "order": [],
+        "errors": 0,
+        "hints": 2,
+        "attempts": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "stage": 0,
+        "found": [
+          [],
+          []
+        ],
+        "runes": [],
+        "marks": [],
+        "order": [],
+        "errors": 3,
+        "hints": 2,
+        "attempts": 3
+      },
+      "material": 117381,
+      "light": 317586,
+      "triangles": 10476,
+      "sha256": "fff77a58380dbd27499b7a6fb9e21dcb6a157b01dfb744949968dd7e37e827f8"
+    },
+    {
+      "id": "cronica",
+      "win": {
+        "status": "won",
+        "actions": 5,
+        "stage": 0,
+        "found": [
+          [],
+          []
+        ],
+        "runes": [],
+        "marks": [],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "errors": 0,
+        "hints": 2,
+        "attempts": 2
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 15,
+        "stage": 0,
+        "found": [
+          [],
+          []
+        ],
+        "runes": [],
+        "marks": [],
+        "order": [],
+        "errors": 0,
+        "hints": 2,
+        "attempts": 0
+      },
+      "material": 115313,
+      "light": 317587,
+      "triangles": 5256,
+      "sha256": "79bf405035f0856daa5f6dd6c4e364b7d68c3cff71e0330016a304d83b0dd216"
+    }
+  ],
+  "limits": [
+    "No original scene, story, art or sound",
+    "No commercial parity or human approval",
+    "No full Huntsville locations/items/cases",
+    "No neural weight update",
+    "Initial screenshots before successor visual arrangement refinement"
+  ]
+}
