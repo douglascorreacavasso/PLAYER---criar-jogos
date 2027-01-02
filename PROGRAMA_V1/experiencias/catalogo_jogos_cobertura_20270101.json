@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 59,
+    "candidateUniqueProven": 60,
     "pendingR7": 0,
-    "unimplemented": 76,
+    "unimplemented": 75,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 80,
-    "effectiveAtlasCards": 149,
+    "totalUniqueCoveredCandidate": 81,
+    "effectiveAtlasCards": 150,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 32,
+    "partialCoreTripletsWithTwoInspired": 33,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1914,7 +1914,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR92",
+        "name": "Mesa das Quatro Folhas",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Mesa das Quatro Folhas",
+          "status": "partial_core_prototype",
+          "ci": 53329972796
+        },
+        "inspiredA": {
+          "name": "Correio das Quatro Casas",
+          "ci": 53329972796
+        },
+        "inspiredB": {
+          "name": "Balança do Equinócio",
+          "ci": 53329972796
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Bridge Base Online",
