@@ -1,0 +1,2 @@
+/* CARD-002 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-002",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Paciência das Oito Teias","Oficina das Cargas","Arquivo dos Dobradores"],tripletesR64:true}};routes[id]=Object.freeze(["atlas_teia_r64.html#teia","atlas_teia_r64.html#oficina","atlas_teia_r64.html#arquivo"])}G.ATLAS_TEIA_R64=Object.freeze(routes)})(globalThis);

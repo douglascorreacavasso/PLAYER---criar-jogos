@@ -1,0 +1,673 @@
+{
+  "schema": "player.recovery/1",
+  "source_commit": "f91fd74f785f7190ff2717c9b253cc0f3bd62e73",
+  "previous_graph_commit": "fe5c624d6e5d18ba69785c7bb047a03ff4e3d213",
+  "restored_blobs": [
+    {
+      "path": "docs/benchmark/WEB022-engine-fixture-selection-r1.json",
+      "sha": "41ec3e6d2c87175cbdeeffbd0b2e7565de65a8c2"
+    },
+    {
+      "path": "docs/benchmark/WEB022-engine-fixture-heldout-r1.json",
+      "sha": "0c11752d6636300f97bd28a6e60e7bd3ececa13e"
+    },
+    {
+      "path": "docs/benchmark/WEB022-engine-fixture-heldout-r2.json",
+      "sha": "db600a3eb5e98630c967bb32e552a55dbd9b1258"
+    },
+    {
+      "path": "docs/benchmark/WEB022-engine-fixture-selection-r3.json",
+      "sha": "63962a332ae5914777577f4f122780fdf4c9ea08"
+    },
+    {
+      "path": "docs/benchmark/WEB022-engine-fixture-heldout-r3.json",
+      "sha": "b4559020100a0e31a9a23f8f5c5681c58df17c60"
+    },
+    {
+      "path": "docs/benchmark/WEB022-engine-fixture-heldout-r4.json",
+      "sha": "7c07d5b331af69387aa8fabe481dbcb709b3e8dd"
+    }
+  ],
+  "graph_migration": {
+    "description": "Preserve original arrays/booleans in evidence_metrics; numeric arrays decomposed into scalar metrics with 1-based suffix. No validator or proof weakened.",
+    "nodes": [
+      {
+        "id": "web022_engine_fixture_r1",
+        "original": {
+          "qualified": false
+        }
+      },
+      {
+        "id": "web022_engine_fixture_r2",
+        "original": {
+          "partial_gain": true,
+          "full_coverage": false
+        }
+      },
+      {
+        "id": "web022_engine_fixture_r3",
+        "original": {
+          "partial_gain": true,
+          "full_coverage": false
+        }
+      },
+      {
+        "id": "web022_engine_fixture_r4",
+        "original": {
+          "partial_gain": true,
+          "full_coverage": false
+        }
+      },
+      {
+        "id": "new030_logical_go_r30",
+        "original": {
+          "material_ab_pixels": [
+            114690,
+            61653,
+            51033
+          ],
+          "light_ab_pixels": [
+            192695,
+            188378,
+            186717
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new037_selos_r31",
+        "original": {
+          "material_ab_pixels": [
+            36034,
+            106472,
+            72072
+          ],
+          "light_ab_pixels": [
+            307511,
+            408027,
+            426732
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new029_xadrez_r32",
+        "original": {
+          "perft": [
+            20,
+            400,
+            8902
+          ],
+          "material_ab_pixels": [
+            78949,
+            94079,
+            89868
+          ],
+          "light_ab_pixels": [
+            299770,
+            299585,
+            299770
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "card001_cartas_r33",
+        "original": {
+          "material_ab_pixels": [
+            83080,
+            81155,
+            96488
+          ],
+          "light_ab_pixels": [
+            288831,
+            288831,
+            288831
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new023_elementos_r34",
+        "original": {
+          "material_ab_pixels": [
+            107779,
+            113178,
+            81544
+          ],
+          "light_ab_pixels": [
+            300964,
+            301005,
+            301005
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new035_enigmas_r35",
+        "original": {
+          "material_ab_pixels": [
+            120406,
+            117381,
+            115313
+          ],
+          "light_ab_pixels": [
+            317587,
+            317586,
+            317587
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new002_orbita_r36",
+        "original": {
+          "material_ab_pixels": [
+            131101,
+            137438,
+            96293
+          ],
+          "light_ab_pixels": [
+            181618,
+            181618,
+            181618
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new041_distrito_r37",
+        "original": {
+          "material_ab_pixels": [
+            134762,
+            103265,
+            129334
+          ],
+          "light_ab_pixels": [
+            309272,
+            309370,
+            309370
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new025_pista_r38",
+        "original": {
+          "material_ab_pixels": [
+            165860,
+            162812,
+            173474
+          ],
+          "light_ab_pixels": [
+            311694,
+            311694,
+            311348
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new040_orvalho_r39",
+        "original": {
+          "material_ab_pixels": [
+            133927,
+            113379,
+            167511
+          ],
+          "light_ab_pixels": [
+            321408,
+            321408,
+            321332
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new022_ambar_r40",
+        "original": {
+          "material_ab_pixels": [
+            79988,
+            134204,
+            113548
+          ],
+          "light_ab_pixels": [
+            321408,
+            321408,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new004_tinta_r41",
+        "original": {
+          "material_ab_pixels": [
+            93011,
+            145057,
+            103057
+          ],
+          "light_ab_pixels": [
+            321408,
+            321408,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "card031_prismas_r42",
+        "original": {
+          "material_ab_pixels": [
+            131918,
+            124988,
+            143852
+          ],
+          "light_ab_pixels": [
+            321408,
+            321408,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new003_filamento_r43",
+        "original": {
+          "material_ab_pixels": [
+            52442,
+            147672,
+            151510
+          ],
+          "light_ab_pixels": [
+            321403,
+            321408,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "card003_camaras_r44",
+        "original": {
+          "material_ab_pixels": [
+            129550,
+            160341,
+            158774
+          ],
+          "light_ab_pixels": [
+            321408,
+            321408,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new034_gabinete_r45",
+        "original": {
+          "material_ab_pixels": [
+            156139,
+            142603,
+            99361
+          ],
+          "light_ab_pixels": [
+            299815,
+            321408,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new036_vale_r46",
+        "original": {
+          "material_ab_pixels": [
+            61370,
+            121689,
+            125527
+          ],
+          "light_ab_pixels": [
+            157399,
+            321408,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "web034_ipes_r47",
+        "original": {
+          "growth": [
+            3,
+            4,
+            3
+          ],
+          "material_ab_pixels": [
+            80141,
+            173570,
+            102907
+          ],
+          "light_ab_pixels": [
+            300619,
+            321223,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new043_constelacoes_r48",
+        "original": {
+          "material_ab_pixels": [
+            130523,
+            121359,
+            140713
+          ],
+          "light_ab_pixels": [
+            321408,
+            321408,
+            321408
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new006_mares_r49",
+        "original": {
+          "material_ab_pixels": [
+            149347,
+            158154,
+            208118
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "web031_aurora_r50",
+        "original": {
+          "material_ab_pixels": [
+            184373,
+            175602,
+            176171
+          ],
+          "light_ab_pixels": [
+            348167,
+            348167,
+            348167
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "web019_lumen_r51",
+        "original": {
+          "material_ab_pixels": [
+            129787,
+            155966,
+            207934
+          ],
+          "light_ab_pixels": [
+            348167,
+            348167,
+            348167
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "hyb014_cobre_r52",
+        "original": {
+          "material_ab_pixels": [
+            172823,
+            174768,
+            182234
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "card009_folhas_r53",
+        "original": {
+          "material_ab_pixels": [
+            110708,
+            196906,
+            194971
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "hyb012_mercado_r54",
+        "original": {
+          "material_ab_pixels": [
+            199024,
+            177711,
+            191329
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new018_genese_r55",
+        "original": {
+          "material_ab_pixels": [
+            167419,
+            165483,
+            205063
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "gap004_vila_r56",
+        "original": {
+          "material_ab_pixels": [
+            147018,
+            154474,
+            162544
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "web039_farol_r57",
+        "original": {
+          "material_ab_pixels": [
+            146626,
+            176876,
+            167198
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "hyb006_cidade_r58",
+        "original": {
+          "material_ab_pixels": [
+            149531,
+            206763,
+            176593
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "hyb007_pilhas_r59",
+        "original": {
+          "material_ab_pixels": [
+            204009,
+            208625,
+            204701
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new005_praca_r60",
+        "original": {
+          "material_ab_pixels": [
+            129666,
+            129712,
+            129712
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "card008_cores_r61",
+        "original": {
+          "material_ab_pixels": [
+            196520,
+            185356,
+            180802
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "new026_esfera_r62",
+        "original": {
+          "material_ab_pixels": [
+            184277,
+            129070,
+            130162
+          ],
+          "light_ab_pixels": [
+            374923,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "hyb013_reserva_r63",
+        "original": {
+          "material_ab_pixels": [
+            130177,
+            168088,
+            179778
+          ],
+          "light_ab_pixels": [
+            374890,
+            374923,
+            374923
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      },
+      {
+        "id": "card002_teia_r64",
+        "original": {
+          "material_ab_pixels": [
+            144065,
+            225279,
+            237307
+          ],
+          "light_ab_pixels": [
+            366864,
+            425437,
+            425437
+          ],
+          "external_engine_observed": false,
+          "neural_weights_updated": false
+        }
+      }
+    ]
+  },
+  "limits": [
+    "No regenerated benchmark results",
+    "No neural weights changed"
+  ],
+  "checkout_cause": "The six original fixtures already exist byte-identical in candidate HEAD and PR67; sparse checkout omitted docs/benchmark. Add only that directory to the quality gate. No fixture content changes."
+}

@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 43,
+    "partialCoreTripletsWithTwoInspired": 44,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4245,26 +4245,45 @@
         "CARD-002"
       ],
       "genre": "Paciência Spider",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "Bicycle published rules: descending same-suit sequences, eligible transfers, empty columns, stock deal and removal of full sequences; independent one-suit challenge",
+      "sources": [
+        "https://lb.bicyclecards.com/how-to-play/spider-solitaire"
       ],
-      "implemented": [],
+      "target": [
+        "sequências decrescentes de 13 cartas, transferência, estoque e retirada de séries"
+      ],
+      "implemented": [
+        "104 cartas distintas de um naipe, treino fim de jogo com oito séries, distribuição clássica 54/50, cartas fechadas, virar, estoque e regras de transferência"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem outros naipes, solvabilidade da distribuição clássica não certificada, sem marca, arte, áudio ou equivalência comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Paciência das Oito Teias",
+        "status": "partial_core_prototype",
+        "ci": 53341850658,
+        "commit": "434437bf435e543c7cf2795a93b6d3d098d40543",
+        "evidence": "7 grupos Node; Chromium treino 104 cartas em 8 séries completas e 8 transferências; derrota por repetição tripla."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Oficina das Cargas",
+        "status": "native_ci_pass",
+        "distinct": "transferência de caixas entre bases com capacidade de peso e ordem",
+        "ci": 53341850658
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Arquivo dos Dobradores",
+        "status": "native_ci_pass",
+        "distinct": "ordenação de placas por inversão de segmento com limite",
+        "ci": 53341850658
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR103",
+        "name": "Paciência das Oito Teias",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "FreeCell",

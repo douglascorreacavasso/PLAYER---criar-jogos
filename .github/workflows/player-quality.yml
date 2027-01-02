@@ -23,6 +23,7 @@ jobs:
           sparse-checkout: |
             PROGRAMA_V1
             exemplos
+            docs/benchmark
           sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:

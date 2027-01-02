@@ -1,0 +1,30 @@
+name: Atlas native Teia triplet R64
+on:
+  push:
+    branches: [candidate/player-atlas-teia-r64]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test PROGRAMA_V1/tests/atlas_teia_r64.test.js PROGRAMA_V1/tests/development_graph.test.js
+      - run: git grep -l -E 'DevelopmentGraph|player_learning_graph\\.json|material_ab_pixels|evidence_metrics' -- '*.js' '*.py' '*.html'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python PROGRAMA_V1/tests/atlas_teia_r64_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_teia_r64_catalog.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: player-atlas-teia-r64
+          path: PROGRAMA_V1/evidence/
+          retention-days: 7
