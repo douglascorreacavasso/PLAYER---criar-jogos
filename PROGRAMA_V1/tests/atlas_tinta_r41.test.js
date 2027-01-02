@@ -1,0 +1,9 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),A=require('../web/engines/atlas_tinta_r41.js');
+const run=(id,actions)=>{let g=A.create(id);for(let a of actions)assert(g.act(a),a);return g};
+const win=['right','right','right','down','down','left','left','left','up'];
+test('closed loop fills enclosed territory not outside',()=>{let s=A.fill([24,25,32,33],[26,27,28,36,44,43,42,41],8);assert.equal(s.length,14);assert(s.includes(35));assert(!s.includes(63))});
+test('actual territory loop yields victory and replay',()=>{let g=run('arquipelago',win),s=g.view();assert.equal(s.status,'won');assert.equal(s.owned.length,14);assert.equal(s.captures,10);assert.deepEqual(A.create('arquipelago',g.save()).view(),s)});
+test('rival cuts trail; self crossing and boundary lose',()=>{assert.equal(run('arquipelago',['up']).view().status,'lost');assert.equal(run('arquipelago',['right','down','up']).view().status,'lost');assert.equal(run('arquipelago',['left','left']).view().status,'lost')});
+test('irrigation flow and drain constraint',()=>{assert.deepEqual(A.flow([true,true,true]),{gardens:[true,true,true],drain:false});assert.equal(run('irrigacao',['valve0','valve1','valve2','send']).view().status,'won');assert.equal(run('irrigacao',['valve1','send']).view().status,'lost')});
+test('rectangles no overrun, lake or overlap; win/loss',()=>{assert.deepEqual(A.rectCells(4,[2,1]),[]);let g=A.create('cartografo');assert(!g.act('plate5'));g.act('plate0');assert(!g.act('plate0'));assert.equal(run('cartografo',['plate0','plate12','plate18','submit']).view().status,'won');assert.equal(run('cartografo',['plate2','plate10','plate18','submit']).view().status,'lost')});
+test('native geometry and invalid replay rejected',()=>{for(let id of A.ids){let g=A.create(id);assert(g.native.p.entities.length>5);assert.throws(()=>A.create(id,{schema:'player.tinta.r41/1',id,actions:['fake']}))}});
