@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 70,
+    "candidateUniqueProven": 71,
     "pendingR7": 0,
-    "unimplemented": 65,
+    "unimplemented": 64,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 91,
-    "effectiveAtlasCards": 160,
+    "totalUniqueCoveredCandidate": 92,
+    "effectiveAtlasCards": 161,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 43,
+    "partialCoreTripletsWithTwoInspired": 44,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1927,7 +1927,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR103",
+        "name": "Paciência das Oito Teias",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Paciência das Oito Teias",
+          "status": "partial_core_prototype",
+          "ci": 53341850658
+        },
+        "inspiredA": {
+          "name": "Oficina das Cargas",
+          "ci": 53341850658
+        },
+        "inspiredB": {
+          "name": "Arquivo dos Dobradores",
+          "ci": 53341850658
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "FreeCell",

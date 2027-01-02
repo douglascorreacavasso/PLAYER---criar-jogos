@@ -1448,7 +1448,9 @@
       "metrics": {
         "calibration": 7,
         "heldout": 7,
-        "regressions": 1,
+        "regressions": 1
+      },
+      "evidence_metrics": {
         "qualified": false
       }
     },
@@ -1464,10 +1466,12 @@
         "normalized_mean_after": 0.10085842403628191,
         "reduction": 0.8018582976953712,
         "regressions": 0,
-        "partial_gain": true,
-        "full_coverage": false,
         "game_ticks": 458,
         "visual_approvals": 0
+      },
+      "evidence_metrics": {
+        "partial_gain": true,
+        "full_coverage": false
       }
     },
     {
@@ -1482,10 +1486,12 @@
         "normalized_mean_before": 5.526785714285714,
         "normalized_mean_after": 0,
         "regressions": 0,
-        "partial_gain": true,
-        "full_coverage": false,
         "game_ticks": 458,
         "checkpoint_fee": 25
+      },
+      "evidence_metrics": {
+        "partial_gain": true,
+        "full_coverage": false
       }
     },
     {
@@ -1498,7 +1504,9 @@
         "heldout_pairs": 6,
         "normalized_mean_before": 1.285225308641975,
         "normalized_mean_after": 0.525966049382717,
-        "regressions": 0,
+        "regressions": 0
+      },
+      "evidence_metrics": {
         "partial_gain": true,
         "full_coverage": false
       }
@@ -1512,6 +1520,14 @@
       "metrics": {
         "native_test_groups": 7,
         "interactive_games": 3,
+        "material_ab_pixels_1": 114690,
+        "material_ab_pixels_2": 61653,
+        "material_ab_pixels_3": 51033,
+        "light_ab_pixels_1": 192695,
+        "light_ab_pixels_2": 188378,
+        "light_ab_pixels_3": 186717
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           114690,
           61653,
@@ -1535,6 +1551,14 @@
       "metrics": {
         "native_test_groups": 6,
         "interactive_games": 3,
+        "material_ab_pixels_1": 36034,
+        "material_ab_pixels_2": 106472,
+        "material_ab_pixels_3": 72072,
+        "light_ab_pixels_1": 307511,
+        "light_ab_pixels_2": 408027,
+        "light_ab_pixels_3": 426732
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           36034,
           106472,
@@ -1558,6 +1582,17 @@
       "metrics": {
         "native_test_groups": 9,
         "interactive_games": 3,
+        "perft_1": 20,
+        "perft_2": 400,
+        "perft_3": 8902,
+        "material_ab_pixels_1": 78949,
+        "material_ab_pixels_2": 94079,
+        "material_ab_pixels_3": 89868,
+        "light_ab_pixels_1": 299770,
+        "light_ab_pixels_2": 299585,
+        "light_ab_pixels_3": 299770
+      },
+      "evidence_metrics": {
         "perft": [
           20,
           400,
@@ -1587,6 +1622,14 @@
         "native_test_groups": 7,
         "interactive_games": 3,
         "deck_invariant": 52,
+        "material_ab_pixels_1": 83080,
+        "material_ab_pixels_2": 81155,
+        "material_ab_pixels_3": 96488,
+        "light_ab_pixels_1": 288831,
+        "light_ab_pixels_2": 288831,
+        "light_ab_pixels_3": 288831
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           83080,
           81155,
@@ -1611,6 +1654,14 @@
         "native_test_groups": 7,
         "interactive_games": 3,
         "discovery_entries": 20,
+        "material_ab_pixels_1": 107779,
+        "material_ab_pixels_2": 113178,
+        "material_ab_pixels_3": 81544,
+        "light_ab_pixels_1": 300964,
+        "light_ab_pixels_2": 301005,
+        "light_ab_pixels_3": 301005
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           107779,
           113178,
@@ -1635,6 +1686,14 @@
         "native_test_groups": 6,
         "interactive_games": 3,
         "findable_objects": 10,
+        "material_ab_pixels_1": 120406,
+        "material_ab_pixels_2": 117381,
+        "material_ab_pixels_3": 115313,
+        "light_ab_pixels_1": 317587,
+        "light_ab_pixels_2": 317586,
+        "light_ab_pixels_3": 317587
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           120406,
           117381,
@@ -1660,6 +1719,14 @@
         "interactive_games": 3,
         "arena_win_mass": 34,
         "arena_win_ticks": 46,
+        "material_ab_pixels_1": 131101,
+        "material_ab_pixels_2": 137438,
+        "material_ab_pixels_3": 96293,
+        "light_ab_pixels_1": 181618,
+        "light_ab_pixels_2": 181618,
+        "light_ab_pixels_3": 181618
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           131101,
           137438,
@@ -1685,6 +1752,14 @@
         "interactive_games": 3,
         "challenge_revenue": 184,
         "challenge_time": 40,
+        "material_ab_pixels_1": 134762,
+        "material_ab_pixels_2": 103265,
+        "material_ab_pixels_3": 129334,
+        "light_ab_pixels_1": 309272,
+        "light_ab_pixels_2": 309370,
+        "light_ab_pixels_3": 309370
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           134762,
           103265,
@@ -1710,6 +1785,14 @@
         "interactive_games": 3,
         "runner_win_tokens": 12,
         "runner_distance": 48,
+        "material_ab_pixels_1": 165860,
+        "material_ab_pixels_2": 162812,
+        "material_ab_pixels_3": 173474,
+        "light_ab_pixels_1": 311694,
+        "light_ab_pixels_2": 311694,
+        "light_ab_pixels_3": 311348
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           165860,
           162812,
@@ -1734,6 +1817,14 @@
         "native_test_groups": 6,
         "interactive_games": 3,
         "pops": 12,
+        "material_ab_pixels_1": 133927,
+        "material_ab_pixels_2": 113379,
+        "material_ab_pixels_3": 167511,
+        "light_ab_pixels_1": 321408,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321332
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           133927,
           113379,
@@ -1759,6 +1850,14 @@
         "interactive_games": 3,
         "score": 120,
         "merges": 7,
+        "material_ab_pixels_1": 79988,
+        "material_ab_pixels_2": 134204,
+        "material_ab_pixels_3": 113548,
+        "light_ab_pixels_1": 321408,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           79988,
           134204,
@@ -1784,6 +1883,14 @@
         "interactive_games": 3,
         "territory_cells": 14,
         "captured_cells": 10,
+        "material_ab_pixels_1": 93011,
+        "material_ab_pixels_2": 145057,
+        "material_ab_pixels_3": 103057,
+        "light_ab_pixels_1": 321408,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           93011,
           145057,
@@ -1809,6 +1916,14 @@
         "interactive_games": 3,
         "valid_triples": 1080,
         "deck_size": 81,
+        "material_ab_pixels_1": 131918,
+        "material_ab_pixels_2": 124988,
+        "material_ab_pixels_3": 143852,
+        "light_ab_pixels_1": 321408,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           131918,
           124988,
@@ -1834,6 +1949,14 @@
         "interactive_games": 3,
         "segments": 8,
         "motes": 5,
+        "material_ab_pixels_1": 52442,
+        "material_ab_pixels_2": 147672,
+        "material_ab_pixels_3": 151510,
+        "light_ab_pixels_1": 321403,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           52442,
           147672,
@@ -1859,6 +1982,14 @@
         "interactive_games": 3,
         "foundation_cards": 52,
         "foundation_moves": 54,
+        "material_ab_pixels_1": 129550,
+        "material_ab_pixels_2": 160341,
+        "material_ab_pixels_3": 158774,
+        "light_ab_pixels_1": 321408,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           129550,
           160341,
@@ -1884,6 +2015,14 @@
         "interactive_games": 3,
         "mirror_states": 8,
         "mirror_unique": 1,
+        "material_ab_pixels_1": 156139,
+        "material_ab_pixels_2": 142603,
+        "material_ab_pixels_3": 99361,
+        "light_ab_pixels_1": 299815,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           156139,
           142603,
@@ -1910,6 +2049,14 @@
         "jigsaw_pieces": 9,
         "panel_states": 256,
         "panel_unique": 1,
+        "material_ab_pixels_1": 61370,
+        "material_ab_pixels_2": 121689,
+        "material_ab_pixels_3": 125527,
+        "light_ab_pixels_1": 157399,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           61370,
           121689,
@@ -1934,6 +2081,17 @@
         "native_test_groups": 6,
         "interactive_games": 3,
         "island_time": 18,
+        "growth_1": 3,
+        "growth_2": 4,
+        "growth_3": 3,
+        "material_ab_pixels_1": 80141,
+        "material_ab_pixels_2": 173570,
+        "material_ab_pixels_3": 102907,
+        "light_ab_pixels_1": 300619,
+        "light_ab_pixels_2": 321223,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "growth": [
           3,
           4,
@@ -1964,6 +2122,14 @@
         "interactive_games": 3,
         "hand_categories": 9,
         "fictional_total": 350,
+        "material_ab_pixels_1": 130523,
+        "material_ab_pixels_2": 121359,
+        "material_ab_pixels_3": 140713,
+        "light_ab_pixels_1": 321408,
+        "light_ab_pixels_2": 321408,
+        "light_ab_pixels_3": 321408
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           130523,
           121359,
@@ -1989,6 +2155,14 @@
         "interactive_games": 3,
         "segments": 12,
         "jumps": 3,
+        "material_ab_pixels_1": 149347,
+        "material_ab_pixels_2": 158154,
+        "material_ab_pixels_3": 208118,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           149347,
           158154,
@@ -2013,6 +2187,14 @@
         "native_test_groups": 7,
         "interactive_games": 3,
         "alternative_wins": 2,
+        "material_ab_pixels_1": 184373,
+        "material_ab_pixels_2": 175602,
+        "material_ab_pixels_3": 176171,
+        "light_ab_pixels_1": 348167,
+        "light_ab_pixels_2": 348167,
+        "light_ab_pixels_3": 348167
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           184373,
           175602,
@@ -2038,6 +2220,14 @@
         "interactive_games": 3,
         "terrain_cells": 30,
         "mined": 9,
+        "material_ab_pixels_1": 129787,
+        "material_ab_pixels_2": 155966,
+        "material_ab_pixels_3": 207934,
+        "light_ab_pixels_1": 348167,
+        "light_ab_pixels_2": 348167,
+        "light_ab_pixels_3": 348167
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           129787,
           155966,
@@ -2063,6 +2253,14 @@
         "interactive_games": 3,
         "good_throughput": 5,
         "limited_throughput": 2,
+        "material_ab_pixels_1": 172823,
+        "material_ab_pixels_2": 174768,
+        "material_ab_pixels_3": 182234,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           172823,
           174768,
@@ -2089,6 +2287,14 @@
         "deck_cards": 52,
         "tricks": 13,
         "penalties": 26,
+        "material_ab_pixels_1": 110708,
+        "material_ab_pixels_2": 196906,
+        "material_ab_pixels_3": 194971,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           110708,
           196906,
@@ -2114,6 +2320,14 @@
         "interactive_games": 3,
         "day_night_phases": 2,
         "screenshots": 4,
+        "material_ab_pixels_1": 199024,
+        "material_ab_pixels_2": 177711,
+        "material_ab_pixels_3": 191329,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           199024,
           177711,
@@ -2139,6 +2353,14 @@
         "interactive_games": 3,
         "traits": 3,
         "habitats": 3,
+        "material_ab_pixels_1": 167419,
+        "material_ab_pixels_2": 165483,
+        "material_ab_pixels_3": 205063,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           167419,
           165483,
@@ -2164,6 +2386,14 @@
         "interactive_games": 3,
         "needs": 3,
         "layout_cells": 25,
+        "material_ab_pixels_1": 147018,
+        "material_ab_pixels_2": 154474,
+        "material_ab_pixels_3": 162544,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           147018,
           154474,
@@ -2189,6 +2419,14 @@
         "interactive_games": 3,
         "transcripts": 8,
         "evidence_opened": 3,
+        "material_ab_pixels_1": 146626,
+        "material_ab_pixels_2": 176876,
+        "material_ab_pixels_3": 167198,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           146626,
           176876,
@@ -2214,6 +2452,14 @@
         "interactive_games": 3,
         "building_lots": 12,
         "city_events": 2,
+        "material_ab_pixels_1": 149531,
+        "material_ab_pixels_2": 206763,
+        "material_ab_pixels_3": 176593,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           149531,
           206763,
@@ -2238,6 +2484,14 @@
         "native_test_groups": 7,
         "interactive_games": 3,
         "cycles": 3,
+        "material_ab_pixels_1": 204009,
+        "material_ab_pixels_2": 208625,
+        "material_ab_pixels_3": 204701,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           204009,
           208625,
@@ -2262,6 +2516,14 @@
         "native_test_groups": 7,
         "interactive_games": 3,
         "grid_cells": 25,
+        "material_ab_pixels_1": 129666,
+        "material_ab_pixels_2": 129712,
+        "material_ab_pixels_3": 129712,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           129666,
           129712,
@@ -2286,6 +2548,14 @@
         "native_test_groups": 7,
         "interactive_games": 3,
         "card_count": 18,
+        "material_ab_pixels_1": 196520,
+        "material_ab_pixels_2": 185356,
+        "material_ab_pixels_3": 180802,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           196520,
           185356,
@@ -2311,6 +2581,14 @@
         "interactive_games": 3,
         "track_segments": 12,
         "integration_substeps": 10,
+        "material_ab_pixels_1": 184277,
+        "material_ab_pixels_2": 129070,
+        "material_ab_pixels_3": 130162,
+        "light_ab_pixels_1": 374923,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           184277,
           129070,
@@ -2336,6 +2614,14 @@
         "interactive_games": 3,
         "creature_types": 2,
         "habitat_slots": 4,
+        "material_ab_pixels_1": 130177,
+        "material_ab_pixels_2": 168088,
+        "material_ab_pixels_3": 179778,
+        "light_ab_pixels_1": 374890,
+        "light_ab_pixels_2": 374923,
+        "light_ab_pixels_3": 374923
+      },
+      "evidence_metrics": {
         "material_ab_pixels": [
           130177,
           168088,
@@ -2345,6 +2631,39 @@
           374890,
           374923,
           374923
+        ],
+        "external_engine_observed": false,
+        "neural_weights_updated": false
+      }
+    },
+    {
+      "id": "card002_teia_r64",
+      "type": "experiment",
+      "label": "CARD002 · Teias, cargas e inversões",
+      "status": "partial",
+      "detail": "104 cartas, retirada de séries, estoque, transferência e ordenação por inversão. Recibo experiencias/estudo_teia_r64.json, CI53341850658. Sem benchmark, pesos neurais ou paridade comercial.",
+      "metrics": {
+        "native_test_groups": 7,
+        "interactive_games": 3,
+        "deck_size": 104,
+        "series": 8,
+        "material_ab_pixels_1": 144065,
+        "material_ab_pixels_2": 225279,
+        "material_ab_pixels_3": 237307,
+        "light_ab_pixels_1": 366864,
+        "light_ab_pixels_2": 425437,
+        "light_ab_pixels_3": 425437
+      },
+      "evidence_metrics": {
+        "material_ab_pixels": [
+          144065,
+          225279,
+          237307
+        ],
+        "light_ab_pixels": [
+          366864,
+          425437,
+          425437
         ],
         "external_engine_observed": false,
         "neural_weights_updated": false
@@ -3730,6 +4049,16 @@
     {
       "source": "project",
       "target": "hyb013_reserva_r63",
+      "relation": "render_nativo_e_recibo"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "card002_teia_r64",
+      "relation": "expansão_jogo_próprio_e_mecânicas_verificadas"
+    },
+    {
+      "source": "project",
+      "target": "card002_teia_r64",
       "relation": "render_nativo_e_recibo"
     }
   ]
