@@ -1,0 +1,3 @@
+# PLAYER Atlas R67 — Prisma
+NEW-015: Monster Sanctuary, descrição oficial Team17 https://www.team17.com/games/monster-sanctuary .
+Recriação independente parcial de combate tático 3×3, ordem de ação, afinidades, proteção, cura e combo. Arena dos Guardiões Prismáticos: seis criaturas geométricas autorais, rivais determinísticos. Constelação das Aptidões: árvore de sete escolhas com custo, pré-requisitos e sinergia. Travessia dos Três Ecos: três portões de habilidades e três relicários. Sem coleta/treino de criaturas persistentes, mundo metroidvania, campanha/PvP, personagens, marca, arte, código, áudio ou paridade comercial. Candidato silencioso não instalado, CI pendente.
