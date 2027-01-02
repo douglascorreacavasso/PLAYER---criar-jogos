@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 20,
+    "partialCoreTripletsWithTwoInspired": 21,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2385,26 +2385,45 @@
         "NEW-004"
       ],
       "genre": "Conquista de território",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher generic territory trail capture mechanics checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://apps.apple.com/us/app/paper-io-2/id1423046460"
       ],
-      "implemented": [],
+      "target": [
+        "movimento, trilha, captura e corte pelo rival"
+      ],
+      "implemented": [
+        "malha 8×8, quatro direções, captura pela busca da região exterior, rival patrulha determinística, derrota por corte/autocruzamento/limite, objetivo 13 células, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem arena contínua, multiplayer, bots inteligentes, skins, mídia ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Arquipélago de Tinta",
+        "status": "partial_core_prototype",
+        "ci": 53315437796,
+        "commit": "954be41517f8375ee6409da6e2a01961ca17a902",
+        "evidence": "6 grupos Node; Chromium real 14 células, 10 anexadas; derrota por corte."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Irrigação de Safira",
+        "status": "native_ci_pass",
+        "distinct": "três válvulas, hortas e dreno isolado",
+        "ci": 53315437796
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Cartógrafo de Vidro",
+        "status": "native_ci_pass",
+        "distinct": "três placas sem sobreposição e cobertura de marcos",
+        "ci": 53315437796
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR80",
+        "name": "Arquipélago de Tinta",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Crowd City",

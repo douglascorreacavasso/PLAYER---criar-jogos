@@ -1,0 +1,321 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW004-tinta-r41",
+  "titulo": "Território, rede e cobertura",
+  "termos": [
+    "trilha",
+    "território",
+    "flood-fill",
+    "patrulha",
+    "válvulas",
+    "dreno",
+    "colisão",
+    "cobertura",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://apps.apple.com/us/app/paper-io-2/id1423046460"
+    }
+  ],
+  "proved": {
+    "commit": "954be41517f8375ee6409da6e2a01961ca17a902",
+    "ci": 53315437796,
+    "job": 165111825025,
+    "artifact": 18473500730,
+    "artifact_sha256": "94b6e37eec0414896d20d25556b863c8cc82304ea57282285d3dc0bd6ba0ccbd",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "publisher generic territory trail capture mechanics; own procedural assets",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "exterior flood-fill determines capture",
+      "discrete exposed trail and deterministic rival collision",
+      "valve dependency and drain interlock",
+      "orthogonal rectangle coverage and collision rejection",
+      "native keyboard/button input and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "arquipelago",
+      "win": {
+        "status": "won",
+        "actions": 9,
+        "owned": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          32,
+          33,
+          34,
+          35,
+          36,
+          41,
+          42,
+          43,
+          44
+        ],
+        "trail": [],
+        "pos": 33,
+        "rival": 21,
+        "round": 9,
+        "captures": 10,
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "moves": 0,
+        "water": {
+          "gardens": [
+            false,
+            false,
+            false
+          ],
+          "drain": false
+        },
+        "placements": [],
+        "covered": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "owned": [
+          24,
+          25,
+          32,
+          33
+        ],
+        "trail": [
+          17
+        ],
+        "pos": 17,
+        "rival": 17,
+        "round": 1,
+        "captures": 0,
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "moves": 0,
+        "water": {
+          "gardens": [
+            false,
+            false,
+            false
+          ],
+          "drain": false
+        },
+        "placements": [],
+        "covered": []
+      },
+      "material": 93011,
+      "light": 321408,
+      "triangles": 6268,
+      "sha256": "2151f45c91219bee8099ad6877e736c73397d9ec8f4783a6f0d68ec0aa91caf4"
+    },
+    {
+      "id": "irrigacao",
+      "win": {
+        "status": "won",
+        "actions": 4,
+        "owned": [
+          24,
+          25,
+          32,
+          33
+        ],
+        "trail": [],
+        "pos": 25,
+        "rival": 16,
+        "round": 0,
+        "captures": 0,
+        "valves": [
+          true,
+          true,
+          true
+        ],
+        "moves": 3,
+        "water": {
+          "gardens": [
+            true,
+            true,
+            true
+          ],
+          "drain": false
+        },
+        "placements": [],
+        "covered": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "owned": [
+          24,
+          25,
+          32,
+          33
+        ],
+        "trail": [],
+        "pos": 25,
+        "rival": 16,
+        "round": 0,
+        "captures": 0,
+        "valves": [
+          false,
+          true,
+          false
+        ],
+        "moves": 1,
+        "water": {
+          "gardens": [
+            false,
+            true,
+            false
+          ],
+          "drain": true
+        },
+        "placements": [],
+        "covered": []
+      },
+      "material": 145057,
+      "light": 321408,
+      "triangles": 5132,
+      "sha256": "b9abdda5876e7e0f36ab8dce6f676210cc743d622c90279c1fc918b7c37773da"
+    },
+    {
+      "id": "cartografo",
+      "win": {
+        "status": "won",
+        "actions": 4,
+        "owned": [
+          24,
+          25,
+          32,
+          33
+        ],
+        "trail": [],
+        "pos": 25,
+        "rival": 16,
+        "round": 0,
+        "captures": 0,
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "moves": 0,
+        "water": {
+          "gardens": [
+            false,
+            false,
+            false
+          ],
+          "drain": false
+        },
+        "placements": [
+          {
+            "start": 0,
+            "cells": [
+              0,
+              1
+            ]
+          },
+          {
+            "start": 12,
+            "cells": [
+              12,
+              17
+            ]
+          },
+          {
+            "start": 18,
+            "cells": [
+              18,
+              19,
+              23,
+              24
+            ]
+          }
+        ],
+        "covered": [
+          0,
+          12,
+          24
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "owned": [
+          24,
+          25,
+          32,
+          33
+        ],
+        "trail": [],
+        "pos": 25,
+        "rival": 16,
+        "round": 0,
+        "captures": 0,
+        "valves": [
+          false,
+          false,
+          false
+        ],
+        "moves": 0,
+        "water": {
+          "gardens": [
+            false,
+            false,
+            false
+          ],
+          "drain": false
+        },
+        "placements": [
+          {
+            "start": 2,
+            "cells": [
+              2,
+              3
+            ]
+          },
+          {
+            "start": 10,
+            "cells": [
+              10,
+              15
+            ]
+          },
+          {
+            "start": 18,
+            "cells": [
+              18,
+              19,
+              23,
+              24
+            ]
+          }
+        ],
+        "covered": [
+          24
+        ]
+      },
+      "material": 103057,
+      "light": 321408,
+      "triangles": 6240,
+      "sha256": "5d32125fd333b828edf28ac461978223fa1787a159aefacc8693e51360e496ac"
+    }
+  ],
+  "limits": [
+    "No original code, art, characters, scene or sound",
+    "No continuous arena, multiplayer, bots with intelligent strategy or ranking",
+    "No full commercial parity, human approval or neural weight update",
+    "Screens from initial native CI; catalogue successor does not alter engine/render"
+  ]
+}

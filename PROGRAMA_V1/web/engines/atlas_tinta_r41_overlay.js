@@ -1,0 +1,2 @@
+/* NEW-004 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-004",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Arquipélago de Tinta", "Irrigação de Safira", "Cartógrafo de Vidro"],tripletesR41:true}};routes[id]=Object.freeze(["atlas_tinta_r41.html#arquipelago","atlas_tinta_r41.html#irrigacao","atlas_tinta_r41.html#cartografo"])}G.ATLAS_TINTA_R41=Object.freeze(routes)})(globalThis);
