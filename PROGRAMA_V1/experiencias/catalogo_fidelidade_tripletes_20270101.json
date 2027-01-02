@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 47,
+    "partialCoreTripletsWithTwoInspired": 48,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3764,26 +3764,45 @@
         "NEW-039"
       ],
       "genre": "Gestão lateral + defesa + exploração",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary official Kingdom developers/publisher describes side-scrolling management, recruiting, kingdom construction and defense; independent deterministic turn challenge",
+      "sources": [
+        "https://kingdomthegame.com/kingdom-two-crowns/"
       ],
-      "implemented": [],
+      "target": [
+        "exploração, coleta e alocação de recursos, recrutamento e defesa territorial"
+      ],
+      "implemented": [
+        "cinco locais, coleta, orçamento, contratação, construção, três ameaças, integridade e vitória/derrota"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem rolagem contínua, montarias, combate em tempo real, campanha procedural, coop, marca, arte, código, música ou equivalência comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Vila dos Ventos",
+        "status": "partial_core_prototype",
+        "ci": 53348329291,
+        "commit": "c6e9de2037de3c097e5e6c597504e385a123c9fc",
+        "evidence": "7 grupos Node; Chromium sobrevive a três tempestades com integridade 4, perde por falta de defesa."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Canais do Estuário",
+        "status": "native_ci_pass",
+        "distinct": "alocação de fluxo de maré por três comportas e limite de reserva",
+        "ci": 53348329291
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Peregrinos do Farol",
+        "status": "native_ci_pass",
+        "distinct": "rotas de transporte entre quatro ilhas, óleo e prazo de acendimento",
+        "ci": 53348329291
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR107",
+        "name": "Vila dos Ventos",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Bloons TD 6",

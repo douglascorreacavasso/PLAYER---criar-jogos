@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 74,
+    "candidateUniqueProven": 75,
     "pendingR7": 0,
-    "unimplemented": 61,
+    "unimplemented": 60,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 95,
-    "effectiveAtlasCards": 164,
+    "totalUniqueCoveredCandidate": 96,
+    "effectiveAtlasCards": 165,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 47,
+    "partialCoreTripletsWithTwoInspired": 48,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1698,7 +1698,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR107",
+        "name": "Vila dos Ventos",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Vila dos Ventos",
+          "status": "partial_core_prototype",
+          "ci": 53348329291
+        },
+        "inspiredA": {
+          "name": "Canais do Estuário",
+          "ci": 53348329291
+        },
+        "inspiredB": {
+          "name": "Peregrinos do Farol",
+          "ci": 53348329291
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Bloons TD 6",

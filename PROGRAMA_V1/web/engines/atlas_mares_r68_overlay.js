@@ -1,0 +1,2 @@
+/* NEW-039 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-039",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Vila dos Ventos","Canais do Estuário","Peregrinos do Farol"],tripletesR68:true}};routes[id]=Object.freeze(["atlas_mares_r68.html#vila","atlas_mares_r68.html#estuario","atlas_mares_r68.html#farol"])}G.ATLAS_MARES_R68=Object.freeze(routes)})(globalThis);
