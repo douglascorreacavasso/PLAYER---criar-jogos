@@ -1,0 +1,224 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB039-farol-r57",
+  "titulo": "Busca, narrativa e arquivo",
+  "termos": [
+    "busca livre",
+    "normalização",
+    "texto",
+    "transcrição",
+    "evidência",
+    "dedução",
+    "cronologia",
+    "classificação",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.herstorygame.com/about/"
+    },
+    {
+      "url": "https://playism.com/en/game/her-story/"
+    }
+  ],
+  "proved": {
+    "commit": "fa2687bcd51c9aff73aaf9458a4f697e0c3b24ce",
+    "ci": 53334374636,
+    "job": 165172076335,
+    "artifact": 18480637213,
+    "artifact_sha256": "0efba24b687ffd40fbeadf076a16d96c15737dd3b2bb8dc67819761bbe118c1a",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Sam Barlow and PLAYISM describe search across interview footage; original text-only fictional non-criminal narrative",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "diacritic insensitive multi-term local search, result cap and empty handling",
+      "safe free-text action parsing and explicit user text input",
+      "evidence gating of final conclusion",
+      "ordering events by chronology/dependency",
+      "deterministic document category classification and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "farol",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "query": "etiqueta",
+        "queries": 3,
+        "results": [
+          3,
+          4
+        ],
+        "opened": [
+          2,
+          3,
+          4
+        ],
+        "current": 4,
+        "currentText": "Joana confirmou que o arquivo devolveu a lente. A troca de etiquetas foi acidental, sem furto.",
+        "answer": 1,
+        "order": [],
+        "classified": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 6,
+        "query": "etiqueta",
+        "queries": 2,
+        "results": [
+          3,
+          4
+        ],
+        "opened": [
+          2,
+          3,
+          4
+        ],
+        "current": 4,
+        "currentText": "Joana confirmou que o arquivo devolveu a lente. A troca de etiquetas foi acidental, sem furto.",
+        "answer": 0,
+        "order": [],
+        "classified": []
+      },
+      "material": 146626,
+      "light": 374923,
+      "triangles": 4680,
+      "sha256": "b78cd6f86f08f4a54d719e34a2612539b0954961b7847d396a1c284ae45a556e"
+    },
+    {
+      "id": "cronologia",
+      "win": {
+        "status": "won",
+        "actions": 5,
+        "query": "",
+        "queries": 0,
+        "results": [],
+        "opened": [],
+        "current": null,
+        "currentText": "",
+        "answer": null,
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "classified": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 5,
+        "query": "",
+        "queries": 0,
+        "results": [],
+        "opened": [],
+        "current": null,
+        "currentText": "",
+        "answer": null,
+        "order": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "classified": []
+      },
+      "material": 176876,
+      "light": 374923,
+      "triangles": 4716,
+      "sha256": "2d6a4e5d566885fa2d04ec7e79d784b1f1b252ccfc008708c611519d7f69696a"
+    },
+    {
+      "id": "rotulos",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "query": "",
+        "queries": 0,
+        "results": [],
+        "opened": [],
+        "current": null,
+        "currentText": "",
+        "answer": null,
+        "order": [],
+        "classified": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 7,
+        "query": "",
+        "queries": 0,
+        "results": [],
+        "opened": [],
+        "current": null,
+        "currentText": "",
+        "answer": null,
+        "order": [],
+        "classified": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      "material": 167198,
+      "light": 374923,
+      "triangles": 4728,
+      "sha256": "dd54f1a81375d5227e7e03f3842b5d3ca04c5e04b17c6f19ba670cb3645ef14e"
+    }
+  ],
+  "limits": [
+    "No original story, code, actors, footage, branding, music, real case or commercial parity",
+    "Eight fictional text records; no FMV, audio or commercial scale",
+    "Initial native CI capture before reopen-known-records usability and shorter labels; integration revalidates actual reopening",
+    "No human approval, production integration or neural weight update"
+  ]
+}

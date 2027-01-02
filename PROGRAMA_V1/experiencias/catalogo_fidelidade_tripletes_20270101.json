@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 36,
+    "partialCoreTripletsWithTwoInspired": 37,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2058,26 +2058,46 @@
         "WEB-039"
       ],
       "genre": "FMV",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary developer Sam Barlow and publisher PLAYISM verify search terms through interview clips; original fictional transcript-based scenario",
+      "sources": [
+        "https://www.herstorygame.com/about/",
+        "https://playism.com/en/game/her-story/"
       ],
-      "implemented": [],
+      "target": [
+        "busca livre em depoimentos não lineares, recuperação de trechos e conclusão por evidências"
+      ],
+      "implemented": [
+        "oito transcrições originais, busca normalizada com termos múltiplos e limite cinco, resultado vazio, abertura e conclusão condicionada a evidências, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem FMV, vídeos, história, arte, marca, áudio ou código do original; escala e paridade comercial não certificadas"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "O Arquivo do Farol",
+        "status": "partial_core_prototype",
+        "ci": 53334374636,
+        "commit": "fa2687bcd51c9aff73aaf9458a4f697e0c3b24ce",
+        "evidence": "7 grupos Node; Chromium digitou busca, incluindo sem resultados, abriu 3 registros, conclusão correta e incorreta; replay."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Relógio de Papel",
+        "status": "native_ci_pass",
+        "distinct": "ordenação de quatro eventos por cronologia e dependência",
+        "ci": 53334374636
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Museu dos Ecos",
+        "status": "native_ci_pass",
+        "distinct": "classificação de seis documentos por três categorias",
+        "ci": 53334374636
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR96",
+        "name": "O Arquivo do Farol",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Return of the Obra Dinn",

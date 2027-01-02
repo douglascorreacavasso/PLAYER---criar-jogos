@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 63,
+    "candidateUniqueProven": 64,
     "pendingR7": 0,
-    "unimplemented": 72,
+    "unimplemented": 71,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 84,
-    "effectiveAtlasCards": 153,
+    "totalUniqueCoveredCandidate": 85,
+    "effectiveAtlasCards": 154,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 36,
+    "partialCoreTripletsWithTwoInspired": 37,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -864,7 +864,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR96",
+        "name": "O Arquivo do Farol",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "O Arquivo do Farol",
+          "status": "partial_core_prototype",
+          "ci": 53334374636
+        },
+        "inspiredA": {
+          "name": "Relógio de Papel",
+          "ci": 53334374636
+        },
+        "inspiredB": {
+          "name": "Museu dos Ecos",
+          "ci": 53334374636
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Return of the Obra Dinn",
