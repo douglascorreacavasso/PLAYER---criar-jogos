@@ -1,0 +1,2 @@
+/* WEB-027 additive overlay, no replacement. */
+(function(G){"use strict";const id="WEB-027",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Circuito Boreal","Estafeta de Íons","Boxes do Circuito"],tripletesR66:true}};routes[id]=Object.freeze(["atlas_boreal_r66.html#circuito","atlas_boreal_r66.html#estafeta","atlas_boreal_r66.html#boxes"])}G.ATLAS_BOREAL_R66=Object.freeze(routes)})(globalThis);

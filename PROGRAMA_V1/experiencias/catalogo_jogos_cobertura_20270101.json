@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 72,
+    "candidateUniqueProven": 73,
     "pendingR7": 0,
-    "unimplemented": 63,
+    "unimplemented": 62,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 93,
-    "effectiveAtlasCards": 162,
+    "totalUniqueCoveredCandidate": 94,
+    "effectiveAtlasCards": 163,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 45,
+    "partialCoreTripletsWithTwoInspired": 46,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -639,7 +639,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR105",
+        "name": "Circuito Boreal",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Circuito Boreal",
+          "status": "partial_core_prototype",
+          "ci": 53344687463
+        },
+        "inspiredA": {
+          "name": "Estafeta de Íons",
+          "ci": 53344687463
+        },
+        "inspiredB": {
+          "name": "Boxes do Circuito",
+          "ci": 53344687463
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "StepMania",

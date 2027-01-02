@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 45,
+    "partialCoreTripletsWithTwoInspired": 46,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -1446,26 +1446,45 @@
         "WEB-027"
       ],
       "genre": "Corrida simulada",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Kunos official description verifies track, tyre/grip model and telemetry; independent deterministic sector challenge",
+      "sources": [
+        "https://assettocorsa.gg/assetto-corsa/"
       ],
-      "implemented": [],
+      "target": [
+        "circuito, aceleração/freio, aderência e telemetria"
+      ],
+      "implemented": [
+        "volta oval própria 16 setores, velocidade/linha, limite fictício, desgaste e penalidades, tempo e histórico de telemetria"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem condução contínua, física de pneus/veículos realista, pistas/veículos reais, multiplayer, marca, código, áudio ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Circuito Boreal",
+        "status": "partial_core_prototype",
+        "ci": 53344687463,
+        "commit": "4dc5dfc77f89a7e17d0fb91f7f299b0d2575c361",
+        "evidence": "7 grupos Node; Chromium rodada 16 setores, 29 unidades, desgaste zero; derrota por desgaste 5."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Estafeta de Íons",
+        "status": "native_ci_pass",
+        "distinct": "seis trechos, perfis de energia/tempo e recuperação",
+        "ci": 53344687463
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Boxes do Circuito",
+        "status": "native_ci_pass",
+        "distinct": "agenda de serviços, dois recursos de execução, dependências e prazos",
+        "ci": 53344687463
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR105",
+        "name": "Circuito Boreal",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "StepMania",
