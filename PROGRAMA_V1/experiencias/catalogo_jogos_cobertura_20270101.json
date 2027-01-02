@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 60,
+    "candidateUniqueProven": 61,
     "pendingR7": 0,
-    "unimplemented": 75,
+    "unimplemented": 74,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 81,
-    "effectiveAtlasCards": 150,
+    "totalUniqueCoveredCandidate": 82,
+    "effectiveAtlasCards": 151,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 33,
+    "partialCoreTripletsWithTwoInspired": 34,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2387,7 +2387,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR93",
+        "name": "Maré e Mercado",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Maré e Mercado",
+          "status": "partial_core_prototype",
+          "ci": 53330975996
+        },
+        "inspiredA": {
+          "name": "Caderno do Recife",
+          "ci": 53330975996
+        },
+        "inspiredB": {
+          "name": "Bistrô das Ondas",
+          "ci": 53330975996
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Slime Rancher",

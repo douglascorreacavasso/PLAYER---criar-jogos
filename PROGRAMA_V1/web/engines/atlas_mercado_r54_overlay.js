@@ -1,0 +1,2 @@
+/* HYB-012 additive overlay, no replacement. */
+(function(G){"use strict";const id="HYB-012",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Maré e Mercado","Caderno do Recife","Bistrô das Ondas"],tripletesR54:true}};routes[id]=Object.freeze(["atlas_mercado_r54.html#mare","atlas_mercado_r54.html#recife","atlas_mercado_r54.html#bistro"])}G.ATLAS_MERCADO_R54=Object.freeze(routes)})(globalThis);

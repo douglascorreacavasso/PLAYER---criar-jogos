@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 33,
+    "partialCoreTripletsWithTwoInspired": 34,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -5541,26 +5541,46 @@
         "HYB-012"
       ],
       "genre": "Exploração submarina + restaurante + gestão",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary MINTROCKET publisher descriptions verify underwater gathering and night restaurant; original discrete fictional resource loop",
+      "sources": [
+        "https://store.steampowered.com/app/1868140/DAVETHEDIVER/",
+        "https://play.google.com/store/apps/details?id=com.mintrocket.drmobile"
       ],
-      "implemented": [],
+      "target": [
+        "exploração e coleta marinha diurna, reserva limitada, ingredientes e restaurante noturno"
+      ],
+      "implemented": [
+        "cinco setores conectados, três ingredientes em estoque finito, medidor de ar fictício, retorno ao cais, mudança dia/noite e três receitas que consomem inventário, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem combate, física ou instrução real de mergulho, mundo procedural, campanha comercial, arte/código/música originais, paridade integral"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Maré e Mercado",
+        "status": "partial_core_prototype",
+        "ci": 53330975996,
+        "commit": "0ea15d52f2937dc90060c8a3c0cf908cc578e8f2",
+        "evidence": "7 grupos Node; Chromium real coleta/retorno/3 pratos em 14 ações, derrota por medidor de ar zero; capturas dia/noite."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Caderno do Recife",
+        "status": "native_ci_pass",
+        "distinct": "observar quatro espécies, foco de jogo e seis exposições",
+        "ci": 53330975996
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Bistrô das Ondas",
+        "status": "native_ci_pass",
+        "distinct": "preparar e entregar três pedidos com prazos e recursos finitos",
+        "ci": 53330975996
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR93",
+        "name": "Maré e Mercado",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Slime Rancher",

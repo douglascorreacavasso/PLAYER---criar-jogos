@@ -1,0 +1,267 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "HYB012-mercado-r54",
+  "titulo": "Exploração, observação e mercado",
+  "termos": [
+    "exploração",
+    "coleta",
+    "inventário",
+    "dia/noite",
+    "receitas",
+    "observação",
+    "exposições",
+    "prazo",
+    "restaurante",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://store.steampowered.com/app/1868140/DAVETHEDIVER/"
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.mintrocket.drmobile"
+    }
+  ],
+  "proved": {
+    "commit": "0ea15d52f2937dc90060c8a3c0cf908cc578e8f2",
+    "ci": 53330975996,
+    "job": 165161222569,
+    "artifact": 18478917380,
+    "artifact_sha256": "62d620b0b855ae245109128228f0d9c9bd2a8fe9925035388dc8dfad48ff9898",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "MINTROCKET publisher describes day gathering / night restaurant; original fictional resource loop and game-air meter",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "navigation graph and collection conservation",
+      "state phase transition with persistent inventory",
+      "recipe consumption of gathered resources",
+      "categorical focus and exposure budget",
+      "meal operations with prerequisites and due dates",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "mare",
+      "win": {
+        "status": "won",
+        "actions": 14,
+        "zone": 0,
+        "air": 8,
+        "bag": [
+          0,
+          0,
+          0
+        ],
+        "source": [
+          0,
+          0,
+          0
+        ],
+        "night": true,
+        "served": [
+          0,
+          1,
+          2
+        ],
+        "photoZone": 0,
+        "shots": 6,
+        "album": [],
+        "food": [
+          3,
+          3,
+          2
+        ],
+        "day": 0,
+        "cooked": [],
+        "sent": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 18,
+        "zone": 0,
+        "air": 0,
+        "bag": [
+          0,
+          0,
+          0
+        ],
+        "source": [
+          2,
+          2,
+          2
+        ],
+        "night": false,
+        "served": [],
+        "photoZone": 0,
+        "shots": 6,
+        "album": [],
+        "food": [
+          3,
+          3,
+          2
+        ],
+        "day": 0,
+        "cooked": [],
+        "sent": []
+      },
+      "material": 199024,
+      "light": 374923,
+      "triangles": 25004,
+      "sha256": "78729c43518ce3a7e0c3de78f478218cd7d3fab86b30a5da8a092dd7e36120de",
+      "evening": {
+        "material": 191564,
+        "light": 374923,
+        "triangles": 7536,
+        "sha256": "4e8639f25bd41f1d6d4d664d0aaaa25318789b265089a978a44c90fda76db1ee"
+      }
+    },
+    {
+      "id": "recife",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "zone": 0,
+        "air": 18,
+        "bag": [
+          0,
+          0,
+          0
+        ],
+        "source": [
+          2,
+          2,
+          2
+        ],
+        "night": false,
+        "served": [],
+        "photoZone": 3,
+        "shots": 2,
+        "album": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "food": [
+          3,
+          3,
+          2
+        ],
+        "day": 0,
+        "cooked": [],
+        "sent": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 6,
+        "zone": 0,
+        "air": 18,
+        "bag": [
+          0,
+          0,
+          0
+        ],
+        "source": [
+          2,
+          2,
+          2
+        ],
+        "night": false,
+        "served": [],
+        "photoZone": 0,
+        "shots": 0,
+        "album": [],
+        "food": [
+          3,
+          3,
+          2
+        ],
+        "day": 0,
+        "cooked": [],
+        "sent": []
+      },
+      "material": 177711,
+      "light": 374923,
+      "triangles": 9468,
+      "sha256": "5dd56ad46729e2c0df23bf8e3bc7b4d70ec37d2ce254df3f951d58bfe2feffa5"
+    },
+    {
+      "id": "bistro",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "zone": 0,
+        "air": 18,
+        "bag": [
+          0,
+          0,
+          0
+        ],
+        "source": [
+          2,
+          2,
+          2
+        ],
+        "night": false,
+        "served": [],
+        "photoZone": 0,
+        "shots": 6,
+        "album": [],
+        "food": [
+          0,
+          0,
+          0
+        ],
+        "day": 6,
+        "cooked": [],
+        "sent": [
+          0,
+          1,
+          2
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "zone": 0,
+        "air": 18,
+        "bag": [
+          0,
+          0,
+          0
+        ],
+        "source": [
+          2,
+          2,
+          2
+        ],
+        "night": false,
+        "served": [],
+        "photoZone": 0,
+        "shots": 6,
+        "album": [],
+        "food": [
+          3,
+          3,
+          2
+        ],
+        "day": 3,
+        "cooked": [],
+        "sent": []
+      },
+      "material": 191329,
+      "light": 374923,
+      "triangles": 4896,
+      "sha256": "d6819a988780be4b338e887d9117804cd9661652f5d2647fc5cc561f3ac4aeed"
+    }
+  ],
+  "limits": [
+    "No original code, assets, branding, music, combat, real diving instruction or commercial parity",
+    "Discrete original five-sector scenario rather than procedural open world",
+    "Initial native CI captures before differentiated original aquatic creature geometry; integration CI revalidates all games",
+    "No human approval, production integration or neural weight update"
+  ]
+}
