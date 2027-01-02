@@ -1,0 +1,710 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "CARD003-camaras-r44",
+  "titulo": "Câmaras, logística e torres",
+  "termos": [
+    "cartas",
+    "bases",
+    "câmaras",
+    "transferências",
+    "repetição",
+    "pilhas",
+    "reservas",
+    "torres",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://solitaired.com/freecell"
+    }
+  ],
+  "proved": {
+    "commit": "1b5f1e0048670f78ac25812b309abd7fe5900d3b",
+    "ci": 53319461230,
+    "job": 165124621982,
+    "artifact": 18475240478,
+    "artifact_sha256": "f1931fcbc2e9cb45f5b3e23128861f689c0e514405f01c5df7cfd332b60beb5a",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "publisher generic FreeCell rules; own deterministic training deal and procedural assets",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "52-card conservation and legality by rank/suit/color",
+      "single-card transfers and temporary cell capacity",
+      "repeated-state training guard",
+      "ordered stack logistics with temporary buffers",
+      "size-compatible tower disk transfer",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "camaras",
+      "win": {
+        "status": "won",
+        "actions": 54,
+        "columns": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ],
+        "cells": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "found": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "repeats": 1,
+        "stacks": [
+          [
+            4,
+            0,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "buffers": [
+          null,
+          null
+        ],
+        "delivered": [],
+        "towers": [
+          [
+            4,
+            3,
+            2,
+            1
+          ],
+          [],
+          []
+        ],
+        "moves": 54
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 5,
+        "columns": [
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            2,
+            1,
+            13
+          ],
+          [
+            25,
+            23,
+            21,
+            19,
+            17,
+            15
+          ],
+          [
+            38,
+            36,
+            34,
+            32,
+            30,
+            28,
+            26
+          ],
+          [
+            51,
+            49,
+            47,
+            45,
+            43,
+            41,
+            39
+          ],
+          [
+            11,
+            9,
+            7,
+            5,
+            3,
+            0
+          ],
+          [
+            24,
+            22,
+            20,
+            18,
+            16,
+            14
+          ],
+          [
+            37,
+            35,
+            33,
+            31,
+            29,
+            27
+          ],
+          [
+            50,
+            48,
+            46,
+            44,
+            42,
+            40
+          ]
+        ],
+        "cells": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "repeats": 3,
+        "stacks": [
+          [
+            4,
+            0,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "buffers": [
+          null,
+          null
+        ],
+        "delivered": [],
+        "towers": [
+          [
+            4,
+            3,
+            2,
+            1
+          ],
+          [],
+          []
+        ],
+        "moves": 5
+      },
+      "material": 129550,
+      "light": 321408,
+      "triangles": 5340,
+      "sha256": "fb85e5852be7aa7e4e317a65e73b0fee72bd6124586a47a1cda9762801a33bc2"
+    },
+    {
+      "id": "docas",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "columns": [
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            2,
+            1
+          ],
+          [
+            25,
+            23,
+            21,
+            19,
+            17,
+            15,
+            13
+          ],
+          [
+            38,
+            36,
+            34,
+            32,
+            30,
+            28,
+            26
+          ],
+          [
+            51,
+            49,
+            47,
+            45,
+            43,
+            41,
+            39
+          ],
+          [
+            11,
+            9,
+            7,
+            5,
+            3,
+            0
+          ],
+          [
+            24,
+            22,
+            20,
+            18,
+            16,
+            14
+          ],
+          [
+            37,
+            35,
+            33,
+            31,
+            29,
+            27
+          ],
+          [
+            50,
+            48,
+            46,
+            44,
+            42,
+            40
+          ]
+        ],
+        "cells": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "repeats": 0,
+        "stacks": [
+          [],
+          [],
+          []
+        ],
+        "buffers": [
+          null,
+          null
+        ],
+        "delivered": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "towers": [
+          [
+            4,
+            3,
+            2,
+            1
+          ],
+          [],
+          []
+        ],
+        "moves": 7
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "columns": [
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            2,
+            1
+          ],
+          [
+            25,
+            23,
+            21,
+            19,
+            17,
+            15,
+            13
+          ],
+          [
+            38,
+            36,
+            34,
+            32,
+            30,
+            28,
+            26
+          ],
+          [
+            51,
+            49,
+            47,
+            45,
+            43,
+            41,
+            39
+          ],
+          [
+            11,
+            9,
+            7,
+            5,
+            3,
+            0
+          ],
+          [
+            24,
+            22,
+            20,
+            18,
+            16,
+            14
+          ],
+          [
+            37,
+            35,
+            33,
+            31,
+            29,
+            27
+          ],
+          [
+            50,
+            48,
+            46,
+            44,
+            42,
+            40
+          ]
+        ],
+        "cells": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "repeats": 0,
+        "stacks": [
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "buffers": [
+          null,
+          null
+        ],
+        "delivered": [],
+        "towers": [
+          [
+            4,
+            3,
+            2,
+            1
+          ],
+          [],
+          []
+        ],
+        "moves": 1
+      },
+      "material": 160341,
+      "light": 321408,
+      "triangles": 4728,
+      "sha256": "75c64d82229376b8cdad78e328d2260e40ccc3c3278139e942ef3778f3ae5b2c"
+    },
+    {
+      "id": "torres",
+      "win": {
+        "status": "won",
+        "actions": 15,
+        "columns": [
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            2,
+            1
+          ],
+          [
+            25,
+            23,
+            21,
+            19,
+            17,
+            15,
+            13
+          ],
+          [
+            38,
+            36,
+            34,
+            32,
+            30,
+            28,
+            26
+          ],
+          [
+            51,
+            49,
+            47,
+            45,
+            43,
+            41,
+            39
+          ],
+          [
+            11,
+            9,
+            7,
+            5,
+            3,
+            0
+          ],
+          [
+            24,
+            22,
+            20,
+            18,
+            16,
+            14
+          ],
+          [
+            37,
+            35,
+            33,
+            31,
+            29,
+            27
+          ],
+          [
+            50,
+            48,
+            46,
+            44,
+            42,
+            40
+          ]
+        ],
+        "cells": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "repeats": 0,
+        "stacks": [
+          [
+            4,
+            0,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "buffers": [
+          null,
+          null
+        ],
+        "delivered": [],
+        "towers": [
+          [],
+          [],
+          [
+            4,
+            3,
+            2,
+            1
+          ]
+        ],
+        "moves": 15
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 15,
+        "columns": [
+          [
+            12,
+            10,
+            8,
+            6,
+            4,
+            2,
+            1
+          ],
+          [
+            25,
+            23,
+            21,
+            19,
+            17,
+            15,
+            13
+          ],
+          [
+            38,
+            36,
+            34,
+            32,
+            30,
+            28,
+            26
+          ],
+          [
+            51,
+            49,
+            47,
+            45,
+            43,
+            41,
+            39
+          ],
+          [
+            11,
+            9,
+            7,
+            5,
+            3,
+            0
+          ],
+          [
+            24,
+            22,
+            20,
+            18,
+            16,
+            14
+          ],
+          [
+            37,
+            35,
+            33,
+            31,
+            29,
+            27
+          ],
+          [
+            50,
+            48,
+            46,
+            44,
+            42,
+            40
+          ]
+        ],
+        "cells": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "repeats": 0,
+        "stacks": [
+          [
+            4,
+            0,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "buffers": [
+          null,
+          null
+        ],
+        "delivered": [],
+        "towers": [
+          [
+            4,
+            3,
+            2
+          ],
+          [
+            1
+          ],
+          []
+        ],
+        "moves": 15
+      },
+      "material": 158774,
+      "light": 321408,
+      "triangles": 5216,
+      "sha256": "d1b2eac973a3b38b00bea2c39a3e2764ef9559858c831035b090a4dc0d819d43"
+    }
+  ],
+  "limits": [
+    "No original code, art, characters, scene or sound",
+    "No random deal, multi-card movement or commercial scoring",
+    "No commercial parity, human approval or neural weight update",
+    "Screens from initial native CI; catalogue successor does not change game engine/render"
+  ]
+}

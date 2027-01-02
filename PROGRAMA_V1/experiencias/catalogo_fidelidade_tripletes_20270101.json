@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 23,
+    "partialCoreTripletsWithTwoInspired": 24,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4040,26 +4040,45 @@
         "CARD-003"
       ],
       "genre": "FreeCell",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary implementation publisher generic FreeCell rules checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://solitaired.com/freecell"
       ],
-      "implemented": [],
+      "target": [
+        "52 cartas abertas, quatro câmaras, oito colunas, bases por naipe"
+      ],
+      "implemented": [
+        "distribuição fixa própria, 52 cartas, quatro câmaras, oito colunas, transferência unitária por rank/cor, fundações crescentes, treino repetição de estado, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem distribuição aleatória, movimentos múltiplos, pontuação comercial ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Paciência das Quatro Câmaras",
+        "status": "partial_core_prototype",
+        "ci": 53319461230,
+        "commit": "1b5f1e0048670f78ac25812b309abd7fe5900d3b",
+        "evidence": "6 grupos Node; Chromium real 54 movimentos, quatro bases 13/13/13/13, repetição de estado para derrota do treino."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Docas de Cristal",
+        "status": "native_ci_pass",
+        "distinct": "seis cargas em ordem crescente com duas reservas",
+        "ci": 53319461230
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Arquivo das Torres",
+        "status": "native_ci_pass",
+        "distinct": "quatro discos e três suportes, regra de tamanho e 15 movimentos",
+        "ci": 53319461230
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR83",
+        "name": "Paciência das Quatro Câmaras",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Pyramid Solitaire",

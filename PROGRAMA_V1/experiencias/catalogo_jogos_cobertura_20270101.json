@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 50,
+    "candidateUniqueProven": 51,
     "pendingR7": 0,
-    "unimplemented": 85,
+    "unimplemented": 84,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 71,
-    "effectiveAtlasCards": 140,
+    "totalUniqueCoveredCandidate": 72,
+    "effectiveAtlasCards": 141,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 23,
+    "partialCoreTripletsWithTwoInspired": 24,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1696,7 +1696,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR83",
+        "name": "Paciência das Quatro Câmaras",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Paciência das Quatro Câmaras",
+          "status": "partial_core_prototype",
+          "ci": 53319461230
+        },
+        "inspiredA": {
+          "name": "Docas de Cristal",
+          "ci": 53319461230
+        },
+        "inspiredB": {
+          "name": "Arquivo das Torres",
+          "ci": 53319461230
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Pyramid Solitaire",

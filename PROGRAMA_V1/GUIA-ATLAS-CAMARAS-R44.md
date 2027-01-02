@@ -4,3 +4,6 @@ Referência mecânica primária de implementação: [Solitaired, regras do próp
 - Docas de Cristal: organizar seis cargas na ordem crescente com duas reservas; entrega incorreta perde.
 - Arquivo das Torres: quatro discos, três suportes e limite de 15 movimentos, regra de tamanho.
 SGCore, SGGame, SGWorkspace e SGRenderer, formas próprias e superfícies existentes. Sem marca, código, arte ou áudio comercial. Candidato privado, sem instalação/promoção.
+
+## Recibo de execução
+CI native 53319461230 job 165124621982, artefato 18475240478, commit 1b5f1e0048670f78ac25812b309abd7fe5900d3b. Vitória e derrota reais nos três jogos, persistência, replay e captura WebGL. Windows installer 53319461179: success. Aprendizado cumulativo sem alteração de pesos; candidato não promovido.
