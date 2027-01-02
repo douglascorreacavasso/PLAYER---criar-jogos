@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 38,
+    "candidateUniqueProven": 39,
     "pendingR7": 0,
-    "unimplemented": 97,
+    "unimplemented": 96,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 59,
-    "effectiveAtlasCards": 128,
+    "totalUniqueCoveredCandidate": 60,
+    "effectiveAtlasCards": 129,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 11,
+    "partialCoreTripletsWithTwoInspired": 12,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1260,7 +1260,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR71",
+        "name": "Duelo do Meridiano",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Duelo do Meridiano",
+          "status": "partial_core_prototype",
+          "ci": 53302896239
+        },
+        "inspiredA": {
+          "name": "Rota dos Faróis",
+          "ci": 53302896239
+        },
+        "inspiredB": {
+          "name": "Coroas do Solstício",
+          "ci": 53302896239
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Go",

@@ -1,0 +1,152 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW029-xadrez-r32",
+  "titulo": "Xadrez 3D — legalidade, percurso e restrições",
+  "termos": [
+    "xadrez",
+    "mobilidade",
+    "perft",
+    "xeque-mate",
+    "roque",
+    "en passant",
+    "promoção",
+    "rainhas",
+    "cavalo",
+    "replay",
+    "tabuleiro"
+  ],
+  "fontes": [
+    {
+      "url": "https://handbook.fide.com/chapter/E012023"
+    }
+  ],
+  "proved": {
+    "commit": "3df29c7b36c9e45399ce2b6cbe001b07e943581a",
+    "ci": 53302896239,
+    "job": 165072525978,
+    "artifact": 18467632509,
+    "artifact_sha256": "edd6334c862f038e82774866a21441b76d8ad5cc8b2d273614deca18ffe667f0",
+    "native_test_groups": 9,
+    "interactive_games": 3,
+    "perft": [
+      20,
+      400,
+      8902
+    ],
+    "source_reference": "FIDE generic rules; commercial original not observed",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "legal move filtering by own king safety",
+      "position repetition identity and state persistence",
+      "castling rights and traversed attacks",
+      "en passant and promotion",
+      "knight traversal with resource budget",
+      "nonattacking queen constraint exhaustion",
+      "native 3D rendering and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "duelo",
+      "win": {
+        "status": "mate",
+        "winner": "w",
+        "actions": 7,
+        "energy": null,
+        "visited": [],
+        "queens": []
+      },
+      "loss": {
+        "status": "mate",
+        "winner": "b",
+        "actions": 4,
+        "energy": null,
+        "visited": [],
+        "queens": []
+      },
+      "material": 78949,
+      "light": 299770,
+      "triangles": 12412,
+      "medianDrawReadbackMs": 839.5,
+      "sha256": "4b0015703101d07b16d3a1c1022a317516f7ba374bf2355e7517c94914366c6c"
+    },
+    {
+      "id": "rota",
+      "win": {
+        "status": "won",
+        "winner": "w",
+        "actions": 4,
+        "energy": 1,
+        "visited": [
+          41,
+          35,
+          29
+        ],
+        "queens": []
+      },
+      "loss": {
+        "status": "lost",
+        "winner": null,
+        "actions": 5,
+        "energy": 0,
+        "visited": [
+          41
+        ],
+        "queens": []
+      },
+      "material": 94079,
+      "light": 299585,
+      "triangles": 5928,
+      "medianDrawReadbackMs": 534.0999999999913,
+      "sha256": "0606e052dd71532e2a954fb4a11e67b7241b11af0682a95c5970e588abf2778f"
+    },
+    {
+      "id": "coroas",
+      "win": {
+        "status": "won",
+        "winner": "w",
+        "actions": 8,
+        "energy": null,
+        "visited": [],
+        "queens": [
+          0,
+          12,
+          23,
+          29,
+          34,
+          46,
+          49,
+          59
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "winner": null,
+        "actions": 5,
+        "energy": null,
+        "visited": [],
+        "queens": [
+          0,
+          10,
+          20,
+          25,
+          35
+        ]
+      },
+      "material": 89868,
+      "light": 299770,
+      "triangles": 6588,
+      "medianDrawReadbackMs": 553.5,
+      "sha256": "d1a2d1fe750d17befade6b3816e65a936b408ee228be90e2033e1ed0567179be"
+    }
+  ],
+  "limits": [
+    "No commercial original or engine benchmark",
+    "No commercial parity or human approval",
+    "No prospective draw claims, exhaustive dead-position detector, clock, network, AI or PGN",
+    "No neural weight update",
+    "Software WebGL readback is not GPU FPS",
+    "No protected original media or sound"
+  ]
+}

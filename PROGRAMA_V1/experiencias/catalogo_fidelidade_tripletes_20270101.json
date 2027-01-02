@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 11,
+    "partialCoreTripletsWithTwoInspired": 12,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3302,26 +3302,45 @@
         "NEW-029"
       ],
       "genre": "Xadrez",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary FIDE generic rules checked; own native game and Chromium verified; commercial original not observed",
+      "sources": [
+        "https://handbook.fide.com/chapter/E012023"
       ],
-      "implemented": [],
+      "target": [
+        "tabuleiro clássico 8×8, legalidade, segurança do rei, finais e regras especiais"
+      ],
+      "implemented": [
+        "jogadas legais, xeque-mate de ambas as cores, afogamento, roque, en passant, quatro promoções, cinco repetições/75 lances automáticos, reivindicações já atingidas e material insuficiente básico; replay e interface WebGL"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem equivalência Chess.com, rede, IA, relógio, PGN, acordo de empate, reivindicação prospectiva ou detector exaustivo de posições mortas"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Duelo do Meridiano",
+        "status": "partial_core_prototype",
+        "ci": 53302896239,
+        "commit": "3df29c7b36c9e45399ce2b6cbe001b07e943581a",
+        "evidence": "Node 9 grupos; perft 20/400/8902; mate de ambas as cores no Chromium."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Rota dos Faróis",
+        "status": "native_ci_pass",
+        "distinct": "cavalo coleta três faróis e chega ao portal em até cinco saltos evitando rochas",
+        "ci": 53302896239
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Coroas do Solstício",
+        "status": "native_ci_pass",
+        "distinct": "oito rainhas não atacantes; falha por ausência de casas legais",
+        "ci": 53302896239
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR71",
+        "name": "Duelo do Meridiano",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Go",

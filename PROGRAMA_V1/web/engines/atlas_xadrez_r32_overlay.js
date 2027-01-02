@@ -1,0 +1,2 @@
+/* NEW-029 additive overlay; no replacement of existing games or approvals. */
+(function(G){"use strict";const id="NEW-029",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Duelo do Meridiano","Rota dos Faróis","Coroas do Solstício"],tripletesR32:true}};routes[id]=Object.freeze(["atlas_xadrez_r32.html#duelo","atlas_xadrez_r32.html#rota","atlas_xadrez_r32.html#coroas"])}G.ATLAS_XADREZ_R32=Object.freeze(routes)})(globalThis);
