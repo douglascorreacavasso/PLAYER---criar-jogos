@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 73,
+    "candidateUniqueProven": 74,
     "pendingR7": 0,
-    "unimplemented": 62,
+    "unimplemented": 61,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 94,
-    "effectiveAtlasCards": 163,
+    "totalUniqueCoveredCandidate": 95,
+    "effectiveAtlasCards": 164,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 46,
+    "partialCoreTripletsWithTwoInspired": 47,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1212,7 +1212,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR106",
+        "name": "Arena dos Guardiões Prismáticos",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Arena dos Guardiões Prismáticos",
+          "status": "partial_core_prototype",
+          "ci": 53345863023
+        },
+        "inspiredA": {
+          "name": "Constelação das Aptidões",
+          "ci": 53345863023
+        },
+        "inspiredB": {
+          "name": "Travessia dos Três Ecos",
+          "ci": 53345863023
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Digimon World: Next Order",
