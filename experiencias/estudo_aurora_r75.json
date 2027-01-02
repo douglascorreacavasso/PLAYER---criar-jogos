@@ -1,0 +1,270 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB041-aurora-r75",
+  "titulo": "Estação, evacuação e sinais",
+  "termos": [
+    "estação",
+    "reparo",
+    "baliza",
+    "saída",
+    "integridade",
+    "abrigo",
+    "evacuação",
+    "pulse",
+    "canais",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://deadbydaylight.com/game/?category=survivor"
+    }
+  ],
+  "proved": {
+    "commit": "8eb51127afcb0fc4d4568eb232b014444580127b",
+    "ci": 53357615322,
+    "job": 165246573134,
+    "artifact": 18490385139,
+    "artifact_sha256": "43bfe2b04d382788fc532d885084a7f2722d23dbd37b4b7e457f097bd86b7ba9",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Behaviour Interactive official survivor description verifies repair, escape, cooperative objectives; no commercial characters or violence replicated",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "reparo acumulativo de dispositivo e saída condicionada",
+      "bloqueio fictício em mapa discreto e integridade",
+      "seleção de grupos em grade e capacidade",
+      "orçamento de pulsações e canais",
+      "controles nativos e replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "vigia",
+      "win": {
+        "status": "won",
+        "actions": 23,
+        "pos": 35,
+        "guard": 3,
+        "guardPos": 18,
+        "charge": [
+          2,
+          2,
+          2
+        ],
+        "integrity": 2,
+        "hidden": false,
+        "blocked": 1,
+        "groups": [
+          0,
+          18,
+          31
+        ],
+        "active": 0,
+        "safe": [],
+        "alarm": 0,
+        "pulse": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reserve": 9,
+        "channels": [],
+        "turn": 23
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 11,
+        "pos": 35,
+        "guard": 11,
+        "guardPos": 5,
+        "charge": [
+          0,
+          0,
+          0
+        ],
+        "integrity": 3,
+        "hidden": false,
+        "blocked": 0,
+        "groups": [
+          0,
+          18,
+          31
+        ],
+        "active": 0,
+        "safe": [],
+        "alarm": 0,
+        "pulse": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reserve": 9,
+        "channels": [],
+        "turn": 11
+      },
+      "material": 83384,
+      "light": 352336,
+      "triangles": 7928,
+      "sha256": "64d858f906118f3ffc5dd3e389b08ca26632d967e5012b18a1ebf184f659b7d9"
+    },
+    {
+      "id": "evacuacao",
+      "win": {
+        "status": "won",
+        "actions": 15,
+        "pos": 0,
+        "guard": 0,
+        "guardPos": 31,
+        "charge": [
+          0,
+          0,
+          0
+        ],
+        "integrity": 3,
+        "hidden": false,
+        "blocked": 0,
+        "groups": [
+          5,
+          30,
+          35
+        ],
+        "active": 2,
+        "safe": [
+          0,
+          1,
+          2
+        ],
+        "alarm": 0,
+        "pulse": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reserve": 9,
+        "channels": [],
+        "turn": 15
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "pos": 0,
+        "guard": 0,
+        "guardPos": 31,
+        "charge": [
+          0,
+          0,
+          0
+        ],
+        "integrity": 3,
+        "hidden": false,
+        "blocked": 0,
+        "groups": [
+          1,
+          18,
+          31
+        ],
+        "active": 0,
+        "safe": [],
+        "alarm": 0,
+        "pulse": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reserve": 9,
+        "channels": [],
+        "turn": 2
+      },
+      "material": 83073,
+      "light": 352336,
+      "triangles": 6356,
+      "sha256": "99d85050e83b0e179f4d4636346e13470c15f76c58a015ac05c4d56bef958cf7"
+    },
+    {
+      "id": "sinais",
+      "win": {
+        "status": "won",
+        "actions": 11,
+        "pos": 0,
+        "guard": 0,
+        "guardPos": 31,
+        "charge": [
+          0,
+          0,
+          0
+        ],
+        "integrity": 3,
+        "hidden": false,
+        "blocked": 0,
+        "groups": [
+          0,
+          18,
+          31
+        ],
+        "active": 0,
+        "safe": [],
+        "alarm": 0,
+        "pulse": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "reserve": 2,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "turn": 11
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 9,
+        "pos": 0,
+        "guard": 0,
+        "guardPos": 31,
+        "charge": [
+          0,
+          0,
+          0
+        ],
+        "integrity": 3,
+        "hidden": false,
+        "blocked": 0,
+        "groups": [
+          0,
+          18,
+          31
+        ],
+        "active": 0,
+        "safe": [],
+        "alarm": 3,
+        "pulse": [
+          3,
+          3,
+          3,
+          0
+        ],
+        "reserve": 0,
+        "channels": [],
+        "turn": 9
+      },
+      "material": 112475,
+      "light": 352336,
+      "triangles": 18760,
+      "sha256": "ffad6959b7d00c73ca0fe246b594bd0c6a8830ce2d5f24c2edcce5dc2d59cbb9"
+    }
+  ],
+  "limits": [
+    "No commercial art, code, branding or music",
+    "No real-time asymmetric multiplayer, realistic pursuit, original maps/characters or violence rules",
+    "Initial native captures; final integration improves framing and signal labels",
+    "No human acceptance, production or weight updates"
+  ]
+}

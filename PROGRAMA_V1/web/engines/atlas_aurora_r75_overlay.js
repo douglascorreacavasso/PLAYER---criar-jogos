@@ -1,0 +1,2 @@
+/* WEB-041 additive overlay, no replacement. */
+(function(G){"use strict";const id="WEB-041",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Estação Após a Névoa","Evacuação de Aurora","Painel dos Últimos Sinais"],tripletesR75:true}};routes[id]=Object.freeze(["atlas_aurora_r75.html#vigia","atlas_aurora_r75.html#evacuacao","atlas_aurora_r75.html#sinais"])}G.ATLAS_AURORA_R75=Object.freeze(routes)})(globalThis);
