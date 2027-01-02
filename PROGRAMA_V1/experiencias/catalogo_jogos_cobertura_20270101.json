@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 77,
+    "candidateUniqueProven": 78,
     "pendingR7": 0,
-    "unimplemented": 58,
+    "unimplemented": 57,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 98,
-    "effectiveAtlasCards": 167,
+    "totalUniqueCoveredCandidate": 99,
+    "effectiveAtlasCards": 168,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 50,
+    "partialCoreTripletsWithTwoInspired": 51,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -582,7 +582,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR110",
+        "name": "Cavernas da Vigília",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Cavernas da Vigília",
+          "status": "partial_core_prototype",
+          "ci": 53352081996
+        },
+        "inspiredA": {
+          "name": "Dossel das Correntes",
+          "ci": 53352081996
+        },
+        "inspiredB": {
+          "name": "Órgão das Pedras",
+          "ci": 53352081996
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Portal 2",
