@@ -1,0 +1,2 @@
+/* WEB-044 additive overlay, no replacement. */
+(function(G){"use strict";const id="WEB-044",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Eras da Biosfera","Semeadura de Atmosferas","Entre Sóis de Índigo"],tripletesR72:true}};routes[id]=Object.freeze(["atlas_biosfera_r72.html#biosfera","atlas_biosfera_r72.html#atmosfera","atlas_biosfera_r72.html#orbita"])}G.ATLAS_BIOSFERA_R72=Object.freeze(routes)})(globalThis);

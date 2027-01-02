@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 78,
+    "candidateUniqueProven": 79,
     "pendingR7": 0,
-    "unimplemented": 57,
+    "unimplemented": 56,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 99,
-    "effectiveAtlasCards": 168,
+    "totalUniqueCoveredCandidate": 100,
+    "effectiveAtlasCards": 169,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 51,
+    "partialCoreTripletsWithTwoInspired": 52,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -972,7 +972,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR111",
+        "name": "Eras da Biosfera",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Eras da Biosfera",
+          "status": "partial_core_prototype",
+          "ci": 53353306684
+        },
+        "inspiredA": {
+          "name": "Semeadura de Atmosferas",
+          "ci": 53353306684
+        },
+        "inspiredB": {
+          "name": "Entre Sóis de Índigo",
+          "ci": 53353306684
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Human Resource Machine",
