@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 65,
+    "candidateUniqueProven": 66,
     "pendingR7": 0,
-    "unimplemented": 70,
+    "unimplemented": 69,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 86,
-    "effectiveAtlasCards": 155,
+    "totalUniqueCoveredCandidate": 87,
+    "effectiveAtlasCards": 156,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 38,
+    "partialCoreTripletsWithTwoInspired": 39,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2395,7 +2395,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR98",
+        "name": "Aldeia das Pilhas",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Aldeia das Pilhas",
+          "status": "partial_core_prototype",
+          "ci": 53336510678
+        },
+        "inspiredA": {
+          "name": "Ofício do Mosaico",
+          "ci": 53336510678
+        },
+        "inspiredB": {
+          "name": "Horta das Estações",
+          "ci": 53336510678
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Griftlands",

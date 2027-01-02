@@ -1,0 +1,2 @@
+/* HYB-007 additive overlay, no replacement. */
+(function(G){"use strict";const id="HYB-007",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Aldeia das Pilhas","Ofício do Mosaico","Horta das Estações"],tripletesR59:true}};routes[id]=Object.freeze(["atlas_pilhas_r59.html#aldeia","atlas_pilhas_r59.html#oficio","atlas_pilhas_r59.html#horta"])}G.ATLAS_PILHAS_R59=Object.freeze(routes)})(globalThis);
