@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 56,
+    "partialCoreTripletsWithTwoInspired": 57,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4598,26 +4598,51 @@
         "CARD-007"
       ],
       "genre": "Rummy / Pife",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "official_general_mechanics",
+      "sources": [
+        "https://bicyclecards.com/how-to-play/gin-rummy/"
       ],
-      "implemented": [],
+      "target": [
+        "mão de dez cartas",
+        "conjuntos e sequências de três ou mais",
+        "comprar e descartar",
+        "pontos soltos e encerramento"
+      ],
+      "implemented": [
+        "baralho de 52 cartas",
+        "particionamento ótimo de pontos soltos",
+        "rival determinístico",
+        "encerramento treino de mão única"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem primeira oferta, encaixe de cartas do rival, partida a 100 pontos ou serviço comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Sala do Baralho Azul",
+        "status": "partial_core_prototype",
+        "ci": 53360138011,
+        "commit": "1d0b7c1e971e7bd59177525a730ae9830b38f367",
+        "evidence": "Chromium gin 0 pontos soltos, vitória 30, derrota rival gin -30, persistência e replay"
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Pontes das Três Margens",
+        "status": "native_ci_pass",
+        "distinct": "Distribuição de cargas nas três docas",
+        "ci": 53360138011
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Relógios da Oficina",
+        "status": "native_ci_pass",
+        "distinct": "Pulsos discretos acoplados em quatro eixos",
+        "ci": 53360138011
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR116",
+        "name": "Sala do Baralho Azul",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "UNO",

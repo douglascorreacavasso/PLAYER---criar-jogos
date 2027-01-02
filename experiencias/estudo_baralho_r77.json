@@ -1,0 +1,404 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "CARD007-baralho-r77",
+  "titulo": "Cartas, cargas e relógios",
+  "termos": [
+    "partição",
+    "sequência",
+    "pontos soltos",
+    "capacidade",
+    "pulso modular",
+    "CARD-007"
+  ],
+  "fontes": [
+    {
+      "url": "https://bicyclecards.com/how-to-play/gin-rummy/"
+    }
+  ],
+  "proved": {
+    "commit": "1d0b7c1e971e7bd59177525a730ae9830b38f367",
+    "ci": 53360138011,
+    "job": 165254718555,
+    "artifact": 18490946149,
+    "artifact_sha256": "6e99c2b159c8a8c0120e0e2609a55f468a4b23bbfc8b6cca36ed5f14c53d4e0a",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Gin Rummy — Bicycle",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "Particionamento bitmask minimiza pontuação sem dupla contagem",
+      "Cargas respeitam capacidade e soma exata",
+      "Pulsos acoplados geram transições modulares verificáveis"
+    ]
+  },
+  "screens": [
+    {
+      "id": "sala",
+      "win": {
+        "status": "won",
+        "actions": 3,
+        "hand": [
+          1,
+          2,
+          3,
+          18,
+          31,
+          44,
+          34,
+          35,
+          36,
+          37
+        ],
+        "rival": [
+          6,
+          7,
+          8,
+          19,
+          20,
+          21,
+          45,
+          46,
+          47,
+          52
+        ],
+        "stock": 31,
+        "discard": 13,
+        "phase": "close",
+        "deadwood": 0,
+        "rivalDeadwood": 10,
+        "turns": 0,
+        "score": 30,
+        "assigned": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "sums": [
+          0,
+          0,
+          0
+        ],
+        "gears": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "aligned": 0,
+        "moves": 0,
+        "turn": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "hand": [
+          1,
+          2,
+          3,
+          18,
+          31,
+          44,
+          34,
+          35,
+          36,
+          11
+        ],
+        "rival": [
+          6,
+          7,
+          8,
+          19,
+          20,
+          21,
+          45,
+          46,
+          47,
+          48
+        ],
+        "stock": 29,
+        "discard": 52,
+        "phase": "close",
+        "deadwood": 10,
+        "rivalDeadwood": 0,
+        "turns": 1,
+        "score": -30,
+        "assigned": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "sums": [
+          0,
+          0,
+          0
+        ],
+        "gears": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "aligned": 0,
+        "moves": 0,
+        "turn": 3
+      },
+      "material": 74513,
+      "light": 352336,
+      "triangles": 5016,
+      "sha256": "70ae0b7fc3b9feba93a10a0e1e4e39109287c7854fa05e15cd66f1a0fb9048bf"
+    },
+    {
+      "id": "pontes",
+      "win": {
+        "status": "won",
+        "actions": 13,
+        "hand": [
+          1,
+          2,
+          3,
+          18,
+          31,
+          44,
+          34,
+          35,
+          36,
+          13
+        ],
+        "rival": [
+          6,
+          7,
+          8,
+          19,
+          20,
+          21,
+          45,
+          46,
+          47,
+          52
+        ],
+        "stock": 31,
+        "discard": 37,
+        "phase": "draw",
+        "deadwood": 10,
+        "rivalDeadwood": 10,
+        "turns": 0,
+        "score": 0,
+        "assigned": [
+          0,
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "sums": [
+          6,
+          7,
+          8
+        ],
+        "gears": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "aligned": 0,
+        "moves": 0,
+        "turn": 13
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "hand": [
+          1,
+          2,
+          3,
+          18,
+          31,
+          44,
+          34,
+          35,
+          36,
+          13
+        ],
+        "rival": [
+          6,
+          7,
+          8,
+          19,
+          20,
+          21,
+          45,
+          46,
+          47,
+          52
+        ],
+        "stock": 31,
+        "discard": 37,
+        "phase": "draw",
+        "deadwood": 10,
+        "rivalDeadwood": 10,
+        "turns": 0,
+        "score": 0,
+        "assigned": [
+          0,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "sums": [
+          1,
+          0,
+          0
+        ],
+        "gears": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "aligned": 0,
+        "moves": 0,
+        "turn": 3
+      },
+      "material": 137714,
+      "light": 352113,
+      "triangles": 4812,
+      "sha256": "e83f57e310297d81fb00b64dc19523bc9e56b2ae6008424df78d56fe7739a4ba"
+    },
+    {
+      "id": "relogios",
+      "win": {
+        "status": "won",
+        "actions": 4,
+        "hand": [
+          1,
+          2,
+          3,
+          18,
+          31,
+          44,
+          34,
+          35,
+          36,
+          13
+        ],
+        "rival": [
+          6,
+          7,
+          8,
+          19,
+          20,
+          21,
+          45,
+          46,
+          47,
+          52
+        ],
+        "stock": 31,
+        "discard": 37,
+        "phase": "draw",
+        "deadwood": 10,
+        "rivalDeadwood": 10,
+        "turns": 0,
+        "score": 0,
+        "assigned": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "sums": [
+          0,
+          0,
+          0
+        ],
+        "gears": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "aligned": 4,
+        "moves": 3,
+        "turn": 4
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "hand": [
+          1,
+          2,
+          3,
+          18,
+          31,
+          44,
+          34,
+          35,
+          36,
+          13
+        ],
+        "rival": [
+          6,
+          7,
+          8,
+          19,
+          20,
+          21,
+          45,
+          46,
+          47,
+          52
+        ],
+        "stock": 31,
+        "discard": 37,
+        "phase": "draw",
+        "deadwood": 10,
+        "rivalDeadwood": 10,
+        "turns": 0,
+        "score": 0,
+        "assigned": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "sums": [
+          0,
+          0,
+          0
+        ],
+        "gears": [
+          1,
+          2,
+          2,
+          3
+        ],
+        "aligned": 1,
+        "moves": 1,
+        "turn": 2
+      },
+      "material": 114612,
+      "light": 352336,
+      "triangles": 7144,
+      "sha256": "8c8ae00abbf7c74a19ff4a8aefeea1edca419af1b9799e07640937b1111e7ba3"
+    }
+  ],
+  "limits": [
+    "Sem primeira oferta, encaixe rival, partida a 100 pontos ou paridade integral",
+    "Sem apostas, marcas, mídia protegida, música ou mudança de pesos neurais/instalação"
+  ]
+}
