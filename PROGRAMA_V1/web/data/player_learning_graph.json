@@ -2668,6 +2668,40 @@
         "external_engine_observed": false,
         "neural_weights_updated": false
       }
+    },
+    {
+      "id": "gap007_subsolo_r65",
+      "type": "experiment",
+      "label": "GAP007 · Subsolo, calor e canais",
+      "status": "partial",
+      "detail": "Produção e consumo por ciclos, conservação térmica fictícia e fluxo discreto. Recibo experiencias/estudo_subsolo_r65.json, CI53343457658. Sem benchmark, pesos neurais ou paridade comercial.",
+      "metrics": {
+        "native_test_groups": 7,
+        "interactive_games": 3,
+        "colony_cycles": 6,
+        "heat_units": 12,
+        "flow_units": 4,
+        "material_ab_pixels_1": 137449,
+        "material_ab_pixels_2": 195916,
+        "material_ab_pixels_3": 162860,
+        "light_ab_pixels_1": 380418,
+        "light_ab_pixels_2": 380418,
+        "light_ab_pixels_3": 380418
+      },
+      "evidence_metrics": {
+        "material_ab_pixels": [
+          137449,
+          195916,
+          162860
+        ],
+        "light_ab_pixels": [
+          380418,
+          380418,
+          380418
+        ],
+        "external_engine_observed": false,
+        "neural_weights_updated": false
+      }
     }
   ],
   "edges": [
@@ -4059,6 +4093,16 @@
     {
       "source": "project",
       "target": "card002_teia_r64",
+      "relation": "render_nativo_e_recibo"
+    },
+    {
+      "source": "atlas_r7_lote",
+      "target": "gap007_subsolo_r65",
+      "relation": "expansão_jogo_próprio_e_mecânicas_verificadas"
+    },
+    {
+      "source": "project",
+      "target": "gap007_subsolo_r65",
       "relation": "render_nativo_e_recibo"
     }
   ]

@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 44,
+    "partialCoreTripletsWithTwoInspired": 45,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4172,26 +4172,45 @@
         "GAP-007"
       ],
       "genre": "Sobrevivência de colônia e simulação sistêmica",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Klei official description verifies oxygen, warmth and nourishment constraints; independent deterministic resource challenge",
+      "sources": [
+        "https://www.klei.com/games/oxygen-not-included"
       ],
-      "implemented": [],
+      "target": [
+        "gestão simultânea de ar, calor, alimento e energia"
+      ],
+      "implemented": [
+        "3 módulos permanentes, 6 ciclos, produção/consumo e custo, proteção contra falha, estoque e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem física real, mineração, agentes autônomos, pressão/difusão, pesquisa, campanha, arte, marca, áudio ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Estação do Subsolo",
+        "status": "partial_core_prototype",
+        "ci": 53343457658,
+        "commit": "2bb0e4086e1c1c9e29bd33681a9114f61cdb2eae",
+        "evidence": "7 grupos Node; Chromium vitória 6 ciclos, estoques [11,7,6], vedação ativa; derrota por estoque esgotado."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Mosaico Térmico",
+        "status": "native_ci_pass",
+        "distinct": "conservação de 12 unidades térmicas, adjacência e equilíbrio",
+        "ci": 53343457658
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Canais do Horizonte",
+        "status": "native_ci_pass",
+        "distinct": "orientação de cinco canais, entrega 2+2 e nenhuma fuga",
+        "ci": 53343457658
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR104",
+        "name": "Estação do Subsolo",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Klondike",

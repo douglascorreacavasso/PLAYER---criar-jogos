@@ -1,0 +1,2 @@
+/* GAP-007 additive overlay, no replacement. */
+(function(G){"use strict";const id="GAP-007",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Estação do Subsolo","Mosaico Térmico","Canais do Horizonte"],tripletesR65:true}};routes[id]=Object.freeze(["atlas_subsolo_r65.html#colonia","atlas_subsolo_r65.html#calor","atlas_subsolo_r65.html#canais"])}G.ATLAS_SUBSOLO_R65=Object.freeze(routes)})(globalThis);
