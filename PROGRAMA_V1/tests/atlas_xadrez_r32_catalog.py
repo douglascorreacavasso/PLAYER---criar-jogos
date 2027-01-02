@@ -1,0 +1,41 @@
+import hashlib,json,subprocess
+from pathlib import Path
+root=Path(__file__).resolve().parents[1];repo=root.parent
+manifest=json.loads((root/'web/assets/pbr-cc0-reference/MANIFEST.json').read_text());canon=json.loads((root/'web/data/fotriz-pbr-sources.json').read_text());assert len(manifest['maps'])==8 and len(manifest['held'])==5 and manifest['license']=='CC0-1.0'
+for m in manifest['maps']:
+ p=repo/m['path'];raw=p.read_bytes();assert len(raw)==m['size'] and hashlib.sha256(raw).hexdigest()==m['sha256'] and hashlib.md5(raw).hexdigest()==m['md5'];assert subprocess.check_output(['git','hash-object',str(p)],cwd=repo,text=True).strip()==m['git_blob_sha'];q=next(x for x in canon['maps'] if x['file']==m['file']);assert q['sha256']==m['sha256'] and q['role']==m['role'] and q['channel']==m['channel']
+folder=root/'web/assets/pbr-cc0-reference';assert {p.name for p in folder.iterdir()}=={'MANIFEST.json'}|{x['file'] for x in manifest['maps']};assert not any((folder/x['file']).exists() for x in manifest['held'])
+ledger=json.loads((root/'experiencias/catalogo_jogos_cobertura_20270101.json').read_text());matrix=json.loads((root/'experiencias/catalogo_fidelidade_tripletes_20270101.json').read_text());assert ledger['counts']['effectiveAtlasCards']==129 and ledger['counts']['totalUniqueCoveredCandidate']==60 and ledger['counts']['unimplemented']==96;assert matrix['referenceCount']==156 and matrix['summary']['faithfulCommercialParityVerified']==0
+tx=next(x for x in matrix['references'] if 'WEB-022' in x['ids']);assert tx['faithful']['status']=='partial_core_prototype' and tx['faithful']['ci']==53176989791 and tx['observedLearning']['profile']=='observed063r3' and not tx['observedLearning']['fullCoverage']
+net=next(x for x in matrix['references'] if 'WEB-032' in x['ids']);assert net['observedLearning']['status']=='partial_incomplete_coverage' and not net['observedLearning']['runtimePromoted']
+g=json.loads((root/'web/data/player_learning_graph.json').read_text());assert len(g['nodes'])==105 and len(g['edges'])==214 and g['neural_weights_updated']==False
+print('8 exact CC0 files and git objects; 5 vaulted excluded; 129/60/96 intact; optional learning, no full parity.')
+
+r=json.loads((repo/'experiencias/estudo_go_logico_r30.json').read_text());assert r['proved']['ci']==53190433270 and r['proved']['commit']=='39ad3f58a68f8e22c1ac6f6bdc23442d9088aeb5' and r['proved']['interactive_games']==3 and not r['proved']['benchmarkGain'] and len(r['screens'])==3
+go=next(x for x in matrix['references'] if 'NEW-030' in x['ids']);assert go['faithful']['status']=='core_mechanics_verified' and go['inspiredA']['status']==go['inspiredB']['status']=='native_ci_pass'
+assert matrix['summary']['faithfulCoreTripletsVerified']==4
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_go_logico_r30.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new030_logical_go_r30' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_go_logico_r30.json' for x in memory['indice'])
+print('Go receipt and native cumulative memory index validated; no neural weight change or external benchmark.')
+
+selos=next(x for x in matrix['references'] if 'NEW-037' in x['ids'])
+assert selos['faithful']['status']=='partial_core_prototype' and selos['inspiredA']['status']==selos['inspiredB']['status']=='native_ci_pass'
+assert matrix['summary']['partialCoreTripletsWithTwoInspired']==12
+s=json.loads((repo/'experiencias/estudo_selos_r31.json').read_text())
+assert s['proved']['ci']==53191716962 and s['proved']['commit']=='742ccf5f3b5639696e362952c17af960310d9f69' and s['proved']['native_test_groups']==6 and s['proved']['interactive_games']==3 and not s['proved']['benchmarkGain']
+assert [q['win']['removed'] for q in s['screens']]==[144,5,16] and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in s['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_selos_r31.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new037_selos_r31' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_selos_r31.json' for x in memory['indice'])
+print('Selos receipt and cumulative memory index verified; commercial parity remains unproved.')
+
+xadrez=next(x for x in matrix['references'] if 'NEW-029' in x['ids'])
+assert xadrez['faithful']['status']=='partial_core_prototype' and xadrez['inspiredA']['status']==xadrez['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_xadrez_r32.json').read_text())
+assert r['proved']['ci']==53302896239 and r['proved']['commit']=='3df29c7b36c9e45399ce2b6cbe001b07e943581a' and r['proved']['native_test_groups']==9 and r['proved']['perft']==[20,400,8902] and r['proved']['interactive_games']==3 and not r['proved']['benchmarkGain']
+a,b,c=r['screens'];assert a['win']['winner']=='w' and a['loss']['winner']=='b' and a['win']['status']==a['loss']['status']=='mate' and len(b['win']['visited'])==3 and len(c['win']['queens'])==8 and b['loss']['status']==c['loss']['status']=='lost'
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_xadrez_r32.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new029_xadrez_r32' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_xadrez_r32.json' for x in memory['indice'])
+print('Xadrez receipt and cumulative memory verified; software render not GPU FPS, no commercial parity.')
