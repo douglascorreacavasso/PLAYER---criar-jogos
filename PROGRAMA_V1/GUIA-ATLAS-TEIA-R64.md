@@ -1,0 +1,3 @@
+# PLAYER Atlas R64 — Teias
+CARD-002: Spider Solitaire, regras publicadas pela Bicycle https://lb.bicyclecards.com/how-to-play/spider-solitaire .
+Recriação independente do núcleo de sequência decrescente, transferência de sufixo de um naipe, coluna vazia, estoque e retirada de K–A. Paciência das Oito Teias: 104 cartas identificadas, fim de partida didático com vitória verificável e distribuição clássica determinística 54/50, sem certificar solvabilidade desta distribuição. Oficina das Cargas: transferência de quatro caixas por tamanho e capacidade. Arquivo dos Dobradores: ordenação de seis placas por inversões de segmentos. Sem arte, código, marca, áudio ou paridade comercial; apenas variantes de treino próprias. CI pendente.
