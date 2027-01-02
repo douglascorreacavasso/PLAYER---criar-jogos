@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 41,
+    "candidateUniqueProven": 42,
     "pendingR7": 0,
-    "unimplemented": 94,
+    "unimplemented": 93,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 62,
-    "effectiveAtlasCards": 131,
+    "totalUniqueCoveredCandidate": 63,
+    "effectiveAtlasCards": 132,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 14,
+    "partialCoreTripletsWithTwoInspired": 15,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1220,7 +1220,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR74",
+        "name": "O Arquivo de Âmbar",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "O Arquivo de Âmbar",
+          "status": "partial_core_prototype",
+          "ci": 53307244646
+        },
+        "inspiredA": {
+          "name": "Espelhos da Antiquária",
+          "ci": 53307244646
+        },
+        "inspiredB": {
+          "name": "Crônica do Relógio",
+          "ci": 53307244646
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Microsoft Jigsaw",

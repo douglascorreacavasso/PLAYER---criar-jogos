@@ -20,6 +20,7 @@ jobs:
       - run: node --test PROGRAMA_V1/tests/atlas_enigmas_r35.test.js
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python PROGRAMA_V1/tests/atlas_enigmas_r35_browser.py
+      - run: python PROGRAMA_V1/tests/atlas_enigmas_r35_catalog.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

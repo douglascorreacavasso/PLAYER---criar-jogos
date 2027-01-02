@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 14,
+    "partialCoreTripletsWithTwoInspired": 15,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3177,26 +3177,45 @@
         "NEW-035"
       ],
       "genre": "Objetos escondidos",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Big Fish publisher generic hidden-object mystery mechanics checked; independent native browser verified; original commercial assets not observed",
+      "sources": [
+        "https://www.bigfishgames.com/mystery-case-files-detective-training-f2179t1l1.html"
       ],
-      "implemented": [],
+      "target": [
+        "busca de objetos escondidos em cenas, pistas, progressão e quebra-cabeça final"
+      ],
+      "implemented": [
+        "duas salas próprias com 16 objetos cada e 5 alvos cada; picking WebGL, pistas de posição, quatro erros, cofre por três sinais, variação por semente, replay e teclado"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem as localidades/casos/quantidade de objetos, história, cenas, arte ou recursos do Huntsville original; sem paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "O Arquivo de Âmbar",
+        "status": "partial_core_prototype",
+        "ci": 53307244646,
+        "commit": "056a3c1cefd77b96aa47a4647ac8de061e65379a",
+        "evidence": "6 grupos Node, Chromium real: 10 objetos e cofre em 11 ações, derrota por quatro erros."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Espelhos da Antiquária",
+        "status": "native_ci_pass",
+        "distinct": "comparar mesas com diferenças de forma, cor, tamanho, orçamento de erros",
+        "ci": 53307244646
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Crônica do Relógio",
+        "status": "native_ci_pass",
+        "distinct": "ordenar quatro registros por restrições lógicas com 3 validações",
+        "ci": 53307244646
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR74",
+        "name": "O Arquivo de Âmbar",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Microsoft Jigsaw",

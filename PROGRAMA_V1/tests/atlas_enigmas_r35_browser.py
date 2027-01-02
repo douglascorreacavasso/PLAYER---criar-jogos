@@ -35,6 +35,7 @@ with sync_playwright() as p:
  losses={'acervo':['o0','o2','o4','o5'],'espelho':['a0','b1','a3'],'cronica':['e3','e2','e1','e0','check']*3}
  for id in ['acervo','espelho','cronica']:
   page.goto(origin+'/atlas_enigmas_r35.html#'+id);expect(page.locator('#status')).to_have_attribute('data-status','playing');assert page.evaluate('PlayerEnigmasQA.mode()')=='WebGL'
+  if id=='cronica':assert [q['id'] for q in state()['labels'] if q['id'].startswith('ev')]==['ev2','ev0','ev3','ev1']
   for k,a in enumerate(wins[id]):
    action(a,k,click_board=(id=='acervo' and k==0))
    if k==1:
@@ -48,6 +49,11 @@ with sync_playwright() as p:
   loss=compact();assert loss['status']=='lost';save=state();page.reload();assert state()==save
   page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1');page.set_viewport_size({'width':1180,'height':930})
   out.append(dict(id=id,win=win,loss=loss,**got))
+ page.goto(origin+'/oficina.html');assert '132 fichas têm jogos próprios' in page.locator('#summary').inner_text()
+ for card,expected in [('NEW-035',[('O Arquivo de Âmbar','atlas_enigmas_r35.html#acervo'),('Espelhos da Antiquária','atlas_enigmas_r35.html#espelho'),('Crônica do Relógio','atlas_enigmas_r35.html#cronica')]),('NEW-023',[('Forja das Auroras','atlas_elementos_r34.html#forja'),('Estações de Bruma','atlas_elementos_r34.html#canais'),('Prisma da Maré','atlas_elementos_r34.html#prisma')]),('CARD-001',[('Acervo dos Quatro Ventos','atlas_cartas_r33.html#acervo'),('Rotas de Esmeralda','atlas_cartas_r33.html#rotas'),('Constelação das Cartas','atlas_cartas_r33.html#constelacao')]),('NEW-029',[('Duelo do Meridiano','atlas_xadrez_r32.html#duelo'),('Rota dos Faróis','atlas_xadrez_r32.html#rota'),('Coroas do Solstício','atlas_xadrez_r32.html#coroas')]),('NEW-037',[('Salão dos 144 Selos','atlas_selos_r31.html#salao'),('Caminho de Âmbar','atlas_selos_r31.html#ambar'),('Memória do Observatório','atlas_selos_r31.html#memoria')]),('NEW-030',[('Pedras do Silêncio','atlas_go_r30.html#pedras'),('Jardim dos Recintos','atlas_go_r30.html#jardim'),('Pontes de Jade','atlas_go_r30.html#pontes')])]:
+  page.locator('input').first.fill(card);expect(page.locator('main article')).to_have_count(1)
+  for name,href in expected:expect(page.get_by_role('link',name=name,exact=True)).to_have_attribute('href',href)
+ page.locator('input').first.fill('WEB-022');expect(page.locator('main article')).to_have_count(1);assert page.locator('main a[href*="atlas_plataformas_r19"]').count()==3
  assert not errors and not external,(errors,external);b.close()
 s.shutdown();s.server_close()
 (proof/'atlas-r35.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))

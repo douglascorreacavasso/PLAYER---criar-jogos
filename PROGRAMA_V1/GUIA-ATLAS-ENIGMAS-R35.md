@@ -4,3 +4,5 @@ Fonte primária: Big Fish Studios, https://www.bigfishgames.com/mystery-case-fil
 - Espelhos da Antiquária: duas mesas correspondentes, três diferenças (forma, cor e tamanho), três erros; escolha por posição em qualquer lado, sem duplicação de pontuação.
 - Crônica do Relógio: quatro eventos devem ser ordenados pelas restrições lógicas, três validações disponíveis.
 SGCore, SGWorkspace, SGGame e SGRenderer; clique direto, seletor de posição numerada acessível, Enter, replay local, desfazer e reinício. Nenhum benchmark comercial, pesos neurais ou instalação.
+
+CI inicial 53307244646: 6 grupos Node e três jogos Chromium; 10 objetos e cofre em 11 ações, derrota por 4 erros, comparação e ordem testadas. Recibo experiencias/estudo_enigmas_r35.json. Sucessor diferencia visualmente a segunda sala, embaralha apresentação de eventos e integra Atlas/memória.
