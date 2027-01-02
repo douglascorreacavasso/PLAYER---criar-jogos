@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 81,
+    "candidateUniqueProven": 82,
     "pendingR7": 0,
-    "unimplemented": 54,
+    "unimplemented": 53,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 102,
-    "effectiveAtlasCards": 171,
+    "totalUniqueCoveredCandidate": 103,
+    "effectiveAtlasCards": 172,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 54,
+    "partialCoreTripletsWithTwoInspired": 55,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -945,7 +945,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR114",
+        "name": "Estação Após a Névoa",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Estação Após a Névoa",
+          "status": "partial_core_prototype",
+          "ci": 53357615322
+        },
+        "inspiredA": {
+          "name": "Evacuação de Aurora",
+          "ci": 53357615322
+        },
+        "inspiredB": {
+          "name": "Painel dos Últimos Sinais",
+          "ci": 53357615322
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Genshin Impact",

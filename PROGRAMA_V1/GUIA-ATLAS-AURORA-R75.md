@@ -1,2 +1,4 @@
 # Atlas Aurora R75 — WEB-041
 Fonte oficial de mecânicas gerais: [Dead by Daylight — Behaviour Interactive](https://deadbydaylight.com/game/?category=survivor). Objetivos de reparo, fuga e trabalho em equipe. Estação Após a Névoa usa três balizas e vigia robótico fictício não violento, com posições e turnos. Evacuação de Aurora: três equipes e abrigos próprios. Painel dos Últimos Sinais: recursos e canais de comunicação. Não reproduz personagens, narrativa, arte, mapas, música, código ou regras específicas de caça/sacrifício; sem ação contínua ou multiplayer. Candidatos silenciosos.
+
+Recibo inicial CI 53357615322, commit 8eb51127afcb0fc4d4568eb232b014444580127b, três partidas Chromium: vitória/derrota, persistência, undo, A/B materiais/luz e 7 grupos Node. Recibo em experiencias/estudo_aurora_r75.json. Catálogo cumulativo candidato 172/103/53. Sem paridade comercial, instalação ou promoção.

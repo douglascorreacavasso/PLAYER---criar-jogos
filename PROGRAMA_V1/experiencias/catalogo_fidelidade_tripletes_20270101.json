@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 54,
+    "partialCoreTripletsWithTwoInspired": 55,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2202,26 +2202,45 @@
         "WEB-041"
       ],
       "genre": "Terror assimétrico",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Behaviour Interactive official survivor objectives: repair generators, power exit and cooperate; independent nonviolent fictional station challenge",
+      "sources": [
+        "https://deadbydaylight.com/game/?category=survivor"
       ],
-      "implemented": [],
+      "target": [
+        "reparo de dispositivos, risco de bloqueio e saída condicionada à energização"
+      ],
+      "implemented": [
+        "mapa 6×6 original, três balizas, vigia robótico discreto, bloqueio e integridade, abrigo e saída"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem ação contínua, multiplayer assimétrico, combate, perseguição realista, personagens, mapas, regras de sacrifício, arte, código, marca, música ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Estação Após a Névoa",
+        "status": "partial_core_prototype",
+        "ci": 53357615322,
+        "commit": "8eb51127afcb0fc4d4568eb232b014444580127b",
+        "evidence": "7 grupos Node; Chromium três balizas 2/2, saída em 23 ações e integridade 2, derrota por sair antes do reparo."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Evacuação de Aurora",
+        "status": "native_ci_pass",
+        "distinct": "três equipes com rotas, seleção e abrigos de cores diferentes",
+        "ci": 53357615322
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Painel dos Últimos Sinais",
+        "status": "native_ci_pass",
+        "distinct": "quatro repetidores, pulsos, canais e limite de alarme",
+        "ci": 53357615322
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR114",
+        "name": "Estação Após a Névoa",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Genshin Impact",
