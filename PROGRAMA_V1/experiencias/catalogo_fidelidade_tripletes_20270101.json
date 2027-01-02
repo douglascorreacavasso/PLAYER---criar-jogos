@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 49,
+    "partialCoreTripletsWithTwoInspired": 50,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2666,26 +2666,45 @@
         "NEW-008"
       ],
       "genre": "Sobrevivência de arena",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary developer Google Play description verifies sphere growth, direct bump and launch to displace rivals from arena; independent turn-based simulation",
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.geishatokyo.snowballio"
       ],
-      "implemented": [],
+      "target": [
+        "crescimento de esfera, lançamento direcional, deslocamento e eliminação fora da arena"
+      ],
+      "implemented": [
+        "grade de gelo 7×7, crescimento limitado, três autômatos, impacto direto e remoto, retração por turnos, vitória/derrota"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem tempo real, física contínua, gestos equivalentes, campanha, skins, multiplayer ou paridade comercial; sem expressão, código, marca ou música protegida"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Duelo do Glaciar",
+        "status": "partial_core_prototype",
+        "ci": 53350788877,
+        "commit": "9cda5c49894a90ee234b39f5a61c0c6f00f6c014",
+        "evidence": "7 grupos Node; Chromium vitória em 6 ações, três autômatos fora; derrota ao sair do gelo."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Pista de Gelo Lúcido",
+        "status": "native_ci_pass",
+        "distinct": "deslize até batentes e três balizas visitadas",
+        "ci": 53350788877
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Resgate na Serra Azul",
+        "status": "native_ci_pass",
+        "distinct": "limpeza de neve e carga limitada com descarregamento e três resgates",
+        "ci": 53350788877
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR109",
+        "name": "Duelo do Glaciar",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Yu-Gi-Oh! Master Duel",

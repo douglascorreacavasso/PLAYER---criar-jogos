@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 76,
+    "candidateUniqueProven": 77,
     "pendingR7": 0,
-    "unimplemented": 59,
+    "unimplemented": 58,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 97,
-    "effectiveAtlasCards": 166,
+    "totalUniqueCoveredCandidate": 98,
+    "effectiveAtlasCards": 167,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 49,
+    "partialCoreTripletsWithTwoInspired": 50,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1149,7 +1149,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR109",
+        "name": "Duelo do Glaciar",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Duelo do Glaciar",
+          "status": "partial_core_prototype",
+          "ci": 53350788877
+        },
+        "inspiredA": {
+          "name": "Pista de Gelo Lúcido",
+          "ci": 53350788877
+        },
+        "inspiredB": {
+          "name": "Resgate na Serra Azul",
+          "ci": 53350788877
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Yu-Gi-Oh! Master Duel",
