@@ -1,0 +1,2 @@
+/* CARD-031 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-031",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Prismas do Equinócio", "Matriz dos Sinais", "Três Fases da Estrela"],tripletesR42:true}};routes[id]=Object.freeze(["atlas_prismas_r42.html#prismas","atlas_prismas_r42.html#matriz","atlas_prismas_r42.html#estrela"])}G.ATLAS_PRISMAS_R42=Object.freeze(routes)})(globalThis);

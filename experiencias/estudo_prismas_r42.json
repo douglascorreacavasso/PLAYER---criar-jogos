@@ -1,0 +1,383 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "CARD031-prismas-r42",
+  "titulo": "Trios, matriz e fases",
+  "termos": [
+    "trios",
+    "atributos",
+    "módulo",
+    "deck",
+    "matriz latina",
+    "restrições",
+    "fase",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.playmonster.com/wp-content/uploads/2020/01/SETRules.pdf"
+    }
+  ],
+  "proved": {
+    "commit": "a11fa9879a8b38fac56f3fd9446361aea7666be6",
+    "ci": 53316584990,
+    "job": 165115436324,
+    "artifact": 18473032339,
+    "artifact_sha256": "3883bf5e48306c239715d0c8fd94160db66fa736c33fec35332f624e39e58833",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "publisher generic ternary attribute rules; original procedural minerals",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "ternary modular sum invariant and 1080 unique valid triples over full deck",
+      "deterministic deck and replacement",
+      "row and column all-different constraints",
+      "exhaustive phase equation uniqueness on 27 states",
+      "native click keyboard and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "prismas",
+      "win": {
+        "status": "won",
+        "actions": 16,
+        "cards": [
+          16,
+          58,
+          18,
+          70,
+          42,
+          8,
+          26,
+          20,
+          37,
+          54,
+          33,
+          19
+        ],
+        "pile": 57,
+        "selected": [],
+        "found": [
+          [
+            68,
+            14,
+            41
+          ],
+          [
+            6,
+            4,
+            2
+          ],
+          [
+            34,
+            38,
+            48
+          ],
+          [
+            66,
+            60,
+            72
+          ]
+        ],
+        "errors": 0,
+        "matrix": [
+          0,
+          null,
+          2,
+          1,
+          2,
+          null,
+          null,
+          0,
+          1
+        ],
+        "phase": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "channel": [
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 12,
+        "cards": [
+          68,
+          6,
+          34,
+          14,
+          4,
+          66,
+          2,
+          38,
+          16,
+          41,
+          48,
+          58
+        ],
+        "pile": 69,
+        "selected": [],
+        "found": [],
+        "errors": 3,
+        "matrix": [
+          0,
+          null,
+          2,
+          1,
+          2,
+          null,
+          null,
+          0,
+          1
+        ],
+        "phase": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "channel": [
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      "material": 131918,
+      "light": 321408,
+      "triangles": 10424,
+      "sha256": "8695f1d0772ce67b60877368e561bdc3de99fa5ce394b36e66f7248f540308ff"
+    },
+    {
+      "id": "matriz",
+      "win": {
+        "status": "won",
+        "actions": 3,
+        "cards": [
+          68,
+          6,
+          34,
+          14,
+          4,
+          66,
+          2,
+          38,
+          16,
+          41,
+          48,
+          58
+        ],
+        "pile": 69,
+        "selected": [],
+        "found": [],
+        "errors": 0,
+        "matrix": [
+          0,
+          1,
+          2,
+          1,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        "phase": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "channel": [
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "cards": [
+          68,
+          6,
+          34,
+          14,
+          4,
+          66,
+          2,
+          38,
+          16,
+          41,
+          48,
+          58
+        ],
+        "pile": 69,
+        "selected": [],
+        "found": [],
+        "errors": 2,
+        "matrix": [
+          0,
+          null,
+          2,
+          1,
+          2,
+          null,
+          null,
+          0,
+          1
+        ],
+        "phase": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "channel": [
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      "material": 124988,
+      "light": 321408,
+      "triangles": 6244,
+      "sha256": "f5c77b2a4fbcb29c72119297a75ed9b6093aa1a2c7e14151e6e28e30a509d4db"
+    },
+    {
+      "id": "estrela",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "cards": [
+          68,
+          6,
+          34,
+          14,
+          4,
+          66,
+          2,
+          38,
+          16,
+          41,
+          48,
+          58
+        ],
+        "pile": 69,
+        "selected": [],
+        "found": [],
+        "errors": 0,
+        "matrix": [
+          0,
+          null,
+          2,
+          1,
+          2,
+          null,
+          null,
+          0,
+          1
+        ],
+        "phase": [
+          1,
+          2,
+          2
+        ],
+        "steps": 5,
+        "channel": [
+          0,
+          1,
+          2
+        ],
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "cards": [
+          68,
+          6,
+          34,
+          14,
+          4,
+          66,
+          2,
+          38,
+          16,
+          41,
+          48,
+          58
+        ],
+        "pile": 69,
+        "selected": [],
+        "found": [],
+        "errors": 0,
+        "matrix": [
+          0,
+          null,
+          2,
+          1,
+          2,
+          null,
+          null,
+          0,
+          1
+        ],
+        "phase": [
+          0,
+          0,
+          0
+        ],
+        "steps": 0,
+        "channel": [
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          1,
+          2
+        ]
+      },
+      "material": 143852,
+      "light": 321408,
+      "triangles": 5136,
+      "sha256": "d854e45b84b1df8f768dc7807d7a9193afdda8fe59bcecf5be9389fabacac176"
+    }
+  ],
+  "limits": [
+    "No original code, art, characters, scene or sound",
+    "No real-time multiplayer or commercial scoring",
+    "No full commercial parity, human approval or neural weight update",
+    "Screens from initial native CI; catalogue successor does not alter engine/render"
+  ]
+}
