@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 32,
+    "partialCoreTripletsWithTwoInspired": 33,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4359,26 +4359,45 @@
         "CARD-009"
       ],
       "genre": "Vazas com evitação",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Bicycle Cards traditional Hearts rules; independent bounded one-hand challenge",
+      "sources": [
+        "https://bicyclecards.com/how-to-play/hearts/"
       ],
-      "implemented": [],
+      "target": [
+        "52 cartas, quatro jogadores, seguir naipe, 13 vazas e penalidades"
+      ],
+      "implemented": [
+        "baralho de 52, quatro mãos de 13, três rivais determinísticos, 2 paus inicia, seguir naipe, restrições iniciais/copas, contagem de 26 pontos, regra de lua implementada, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem troca inicial, campanha multi-mãos, multiplayer humano, modos comerciais; regra de lua não ocorreu nas capturas, paridade integral não certificada"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Mesa das Quatro Folhas",
+        "status": "partial_core_prototype",
+        "ci": 53329972796,
+        "commit": "86fcd241e6d557830990a4092af74d9309def6ad",
+        "evidence": "7 grupos Node; Chromium real 13 vazas por partida, vitória [0,1,21,4], derrota [7,1,18,0]; 52 cartas únicas e 26 penalidades conferidas."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Correio das Quatro Casas",
+        "status": "native_ci_pass",
+        "distinct": "seis mensagens em ordem com troca única da reserva",
+        "ci": 53329972796
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Balança do Equinócio",
+        "status": "native_ci_pass",
+        "distinct": "seis pedras e três partições de soma igual",
+        "ci": 53329972796
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR92",
+        "name": "Mesa das Quatro Folhas",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Bridge Base Online",

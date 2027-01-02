@@ -1,0 +1,1006 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "CARD009-folhas-r53",
+  "titulo": "Vazas, entregas e equilíbrio",
+  "termos": [
+    "copas",
+    "baralho",
+    "naipe",
+    "vazas",
+    "penalidade",
+    "reserva",
+    "ordenação",
+    "partição",
+    "soma",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://bicyclecards.com/how-to-play/hearts/"
+    }
+  ],
+  "proved": {
+    "commit": "86fcd241e6d557830990a4092af74d9309def6ad",
+    "ci": 53329972796,
+    "job": 165157981842,
+    "artifact": 18478786326,
+    "artifact_sha256": "27571fbf6b874f2c2200eeb1770ea6fc58d113b1dde01fcff62614474d7079a8",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Bicycle traditional Hearts game rules; one-hand independent challenge",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "legal action filtering by lead suit and first-trick constraints",
+      "deterministic four-player turn/trick resolution",
+      "52 unique card conservation and 26 point penalty accounting",
+      "ordered queue with limited substitution",
+      "equal-sum partition and capacity bounds",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "copas",
+      "win": {
+        "status": "won",
+        "actions": 13,
+        "hand": [],
+        "table": [],
+        "last": [
+          {
+            "player": 2,
+            "card": 37
+          },
+          {
+            "player": 3,
+            "card": 47
+          },
+          {
+            "player": 0,
+            "card": 36
+          },
+          {
+            "player": 1,
+            "card": 19
+          }
+        ],
+        "history": [
+          {
+            "cards": [
+              {
+                "player": 0,
+                "card": 0
+              },
+              {
+                "player": 1,
+                "card": 2
+              },
+              {
+                "player": 2,
+                "card": 3
+              },
+              {
+                "player": 3,
+                "card": 1
+              }
+            ],
+            "winner": 2,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 5
+              },
+              {
+                "player": 3,
+                "card": 4
+              },
+              {
+                "player": 0,
+                "card": 7
+              },
+              {
+                "player": 1,
+                "card": 10
+              }
+            ],
+            "winner": 1,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 1,
+                "card": 14
+              },
+              {
+                "player": 2,
+                "card": 20
+              },
+              {
+                "player": 3,
+                "card": 16
+              },
+              {
+                "player": 0,
+                "card": 13
+              }
+            ],
+            "winner": 2,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 6
+              },
+              {
+                "player": 3,
+                "card": 38
+              },
+              {
+                "player": 0,
+                "card": 11
+              },
+              {
+                "player": 1,
+                "card": 12
+              }
+            ],
+            "winner": 1,
+            "points": 1
+          },
+          {
+            "cards": [
+              {
+                "player": 1,
+                "card": 29
+              },
+              {
+                "player": 2,
+                "card": 26
+              },
+              {
+                "player": 3,
+                "card": 32
+              },
+              {
+                "player": 0,
+                "card": 27
+              }
+            ],
+            "winner": 3,
+            "points": 4
+          },
+          {
+            "cards": [
+              {
+                "player": 3,
+                "card": 39
+              },
+              {
+                "player": 0,
+                "card": 40
+              },
+              {
+                "player": 1,
+                "card": 42
+              },
+              {
+                "player": 2,
+                "card": 45
+              }
+            ],
+            "winner": 2,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 33
+              },
+              {
+                "player": 3,
+                "card": 51
+              },
+              {
+                "player": 0,
+                "card": 28
+              },
+              {
+                "player": 1,
+                "card": 30
+              }
+            ],
+            "winner": 2,
+            "points": 3
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 46
+              },
+              {
+                "player": 3,
+                "card": 41
+              },
+              {
+                "player": 0,
+                "card": 48
+              },
+              {
+                "player": 1,
+                "card": 43
+              }
+            ],
+            "winner": 0,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 0,
+                "card": 15
+              },
+              {
+                "player": 1,
+                "card": 18
+              },
+              {
+                "player": 2,
+                "card": 23
+              },
+              {
+                "player": 3,
+                "card": 17
+              }
+            ],
+            "winner": 2,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 8
+              },
+              {
+                "player": 3,
+                "card": 24
+              },
+              {
+                "player": 0,
+                "card": 22
+              },
+              {
+                "player": 1,
+                "card": 31
+              }
+            ],
+            "winner": 2,
+            "points": 1
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 9
+              },
+              {
+                "player": 3,
+                "card": 50
+              },
+              {
+                "player": 0,
+                "card": 34
+              },
+              {
+                "player": 1,
+                "card": 25
+              }
+            ],
+            "winner": 2,
+            "points": 1
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 49
+              },
+              {
+                "player": 3,
+                "card": 44
+              },
+              {
+                "player": 0,
+                "card": 35
+              },
+              {
+                "player": 1,
+                "card": 21
+              }
+            ],
+            "winner": 2,
+            "points": 14
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 37
+              },
+              {
+                "player": 3,
+                "card": 47
+              },
+              {
+                "player": 0,
+                "card": 36
+              },
+              {
+                "player": 1,
+                "card": 19
+              }
+            ],
+            "winner": 2,
+            "points": 2
+          }
+        ],
+        "scores": [
+          0,
+          1,
+          21,
+          4
+        ],
+        "points": [
+          0,
+          1,
+          21,
+          4
+        ],
+        "broken": true,
+        "turn": 2,
+        "outbox": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          2
+        ],
+        "usedReserve": false,
+        "delivered": [],
+        "slots": [
+          [],
+          [],
+          []
+        ],
+        "remaining": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 13,
+        "hand": [],
+        "table": [],
+        "last": [
+          {
+            "player": 2,
+            "card": 49
+          },
+          {
+            "player": 3,
+            "card": 44
+          },
+          {
+            "player": 0,
+            "card": 13
+          },
+          {
+            "player": 1,
+            "card": 19
+          }
+        ],
+        "history": [
+          {
+            "cards": [
+              {
+                "player": 0,
+                "card": 0
+              },
+              {
+                "player": 1,
+                "card": 2
+              },
+              {
+                "player": 2,
+                "card": 3
+              },
+              {
+                "player": 3,
+                "card": 1
+              }
+            ],
+            "winner": 2,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 5
+              },
+              {
+                "player": 3,
+                "card": 4
+              },
+              {
+                "player": 0,
+                "card": 11
+              },
+              {
+                "player": 1,
+                "card": 10
+              }
+            ],
+            "winner": 0,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 0,
+                "card": 48
+              },
+              {
+                "player": 1,
+                "card": 42
+              },
+              {
+                "player": 2,
+                "card": 45
+              },
+              {
+                "player": 3,
+                "card": 39
+              }
+            ],
+            "winner": 0,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 0,
+                "card": 40
+              },
+              {
+                "player": 1,
+                "card": 43
+              },
+              {
+                "player": 2,
+                "card": 46
+              },
+              {
+                "player": 3,
+                "card": 41
+              }
+            ],
+            "winner": 2,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 6
+              },
+              {
+                "player": 3,
+                "card": 38
+              },
+              {
+                "player": 0,
+                "card": 7
+              },
+              {
+                "player": 1,
+                "card": 12
+              }
+            ],
+            "winner": 1,
+            "points": 1
+          },
+          {
+            "cards": [
+              {
+                "player": 1,
+                "card": 14
+              },
+              {
+                "player": 2,
+                "card": 20
+              },
+              {
+                "player": 3,
+                "card": 16
+              },
+              {
+                "player": 0,
+                "card": 22
+              }
+            ],
+            "winner": 0,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 0,
+                "card": 36
+              },
+              {
+                "player": 1,
+                "card": 29
+              },
+              {
+                "player": 2,
+                "card": 26
+              },
+              {
+                "player": 3,
+                "card": 32
+              }
+            ],
+            "winner": 0,
+            "points": 4
+          },
+          {
+            "cards": [
+              {
+                "player": 0,
+                "card": 35
+              },
+              {
+                "player": 1,
+                "card": 30
+              },
+              {
+                "player": 2,
+                "card": 33
+              },
+              {
+                "player": 3,
+                "card": 51
+              }
+            ],
+            "winner": 0,
+            "points": 3
+          },
+          {
+            "cards": [
+              {
+                "player": 0,
+                "card": 34
+              },
+              {
+                "player": 1,
+                "card": 31
+              },
+              {
+                "player": 2,
+                "card": 37
+              },
+              {
+                "player": 3,
+                "card": 24
+              }
+            ],
+            "winner": 2,
+            "points": 3
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 8
+              },
+              {
+                "player": 3,
+                "card": 50
+              },
+              {
+                "player": 0,
+                "card": 28
+              },
+              {
+                "player": 1,
+                "card": 25
+              }
+            ],
+            "winner": 2,
+            "points": 1
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 9
+              },
+              {
+                "player": 3,
+                "card": 47
+              },
+              {
+                "player": 0,
+                "card": 27
+              },
+              {
+                "player": 1,
+                "card": 21
+              }
+            ],
+            "winner": 2,
+            "points": 1
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 23
+              },
+              {
+                "player": 3,
+                "card": 17
+              },
+              {
+                "player": 0,
+                "card": 15
+              },
+              {
+                "player": 1,
+                "card": 18
+              }
+            ],
+            "winner": 2,
+            "points": 0
+          },
+          {
+            "cards": [
+              {
+                "player": 2,
+                "card": 49
+              },
+              {
+                "player": 3,
+                "card": 44
+              },
+              {
+                "player": 0,
+                "card": 13
+              },
+              {
+                "player": 1,
+                "card": 19
+              }
+            ],
+            "winner": 2,
+            "points": 13
+          }
+        ],
+        "scores": [
+          7,
+          1,
+          18,
+          0
+        ],
+        "points": [
+          7,
+          1,
+          18,
+          0
+        ],
+        "broken": true,
+        "turn": 2,
+        "outbox": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          2
+        ],
+        "usedReserve": false,
+        "delivered": [],
+        "slots": [
+          [],
+          [],
+          []
+        ],
+        "remaining": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "material": 110708,
+      "light": 374923,
+      "triangles": 4788,
+      "sha256": "133629653eb0404d6d8e7a49ba92b622f3f8223431f5b089243b6973bc9714dc"
+    },
+    {
+      "id": "correio",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "hand": [
+          0,
+          7,
+          11,
+          13,
+          15,
+          22,
+          27,
+          28,
+          34,
+          35,
+          36,
+          40,
+          48
+        ],
+        "table": [],
+        "last": [],
+        "history": [],
+        "scores": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "broken": false,
+        "turn": 0,
+        "outbox": [],
+        "usedReserve": true,
+        "delivered": [
+          0,
+          1,
+          3,
+          2,
+          0,
+          3
+        ],
+        "slots": [
+          [],
+          [],
+          []
+        ],
+        "remaining": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "hand": [
+          0,
+          7,
+          11,
+          13,
+          15,
+          22,
+          27,
+          28,
+          34,
+          35,
+          36,
+          40,
+          48
+        ],
+        "table": [],
+        "last": [],
+        "history": [],
+        "scores": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "broken": false,
+        "turn": 0,
+        "outbox": [
+          0,
+          2,
+          3,
+          0,
+          2
+        ],
+        "usedReserve": false,
+        "delivered": [],
+        "slots": [
+          [],
+          [],
+          []
+        ],
+        "remaining": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "material": 196906,
+      "light": 374923,
+      "triangles": 4716,
+      "sha256": "541e5fb162ef62906e03e2455e56ea0127a3bc36851e539628055e67eab315a6"
+    },
+    {
+      "id": "balanca",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "hand": [
+          0,
+          7,
+          11,
+          13,
+          15,
+          22,
+          27,
+          28,
+          34,
+          35,
+          36,
+          40,
+          48
+        ],
+        "table": [],
+        "last": [],
+        "history": [],
+        "scores": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "broken": false,
+        "turn": 0,
+        "outbox": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          2
+        ],
+        "usedReserve": false,
+        "delivered": [],
+        "slots": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "remaining": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "hand": [
+          0,
+          7,
+          11,
+          13,
+          15,
+          22,
+          27,
+          28,
+          34,
+          35,
+          36,
+          40,
+          48
+        ],
+        "table": [],
+        "last": [],
+        "history": [],
+        "scores": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "points": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "broken": false,
+        "turn": 0,
+        "outbox": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          2
+        ],
+        "usedReserve": false,
+        "delivered": [],
+        "slots": [
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        "remaining": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "material": 194971,
+      "light": 374923,
+      "triangles": 7500,
+      "sha256": "c596c277c8de357c178c23212cb61fd11590676a82f99dcbfbf3bb349ef74873"
+    }
+  ],
+  "limits": [
+    "No original commercial assets, code, branding, music, wagering or commercial parity",
+    "One deterministic hand, no initial pass or multi-hand campaign; moon rule implemented but not observed in CI paths",
+    "No human approval, production integration or neural weight update"
+  ]
+}

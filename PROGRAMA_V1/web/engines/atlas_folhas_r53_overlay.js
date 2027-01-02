@@ -1,0 +1,2 @@
+/* CARD-009 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-009",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Mesa das Quatro Folhas","Correio das Quatro Casas","Balança do Equinócio"],tripletesR53:true}};routes[id]=Object.freeze(["atlas_folhas_r53.html#copas","atlas_folhas_r53.html#correio","atlas_folhas_r53.html#balanca"])}G.ATLAS_FOLHAS_R53=Object.freeze(routes)})(globalThis);
