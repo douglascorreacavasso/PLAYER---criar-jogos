@@ -1,0 +1,2 @@
+/* NEW-006 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-006",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Circuito das Marés","Jardim das Eclusas","Arquipélago dos Faróis"],tripletesR49:true}};routes[id]=Object.freeze(["atlas_mares_r49.html#corrida","atlas_mares_r49.html#eclusas","atlas_mares_r49.html#travessia"])}G.ATLAS_MARES_R49=Object.freeze(routes)})(globalThis);

@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 28,
+    "partialCoreTripletsWithTwoInspired": 29,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2496,26 +2496,46 @@
         "NEW-006"
       ],
       "genre": "Corrida competitiva curta",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher store description verifies water-slide race, obstacles and finish order; independent turn-based implementation",
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.cassette.aquapark",
+        "https://apps.apple.com/us/app/aquapark-io/id1453989822"
       ],
-      "implemented": [],
+      "target": [
+        "corrida em toboágua, obstáculos, atalhos e disputa pela chegada"
+      ],
+      "implemented": [
+        "três pistas por turnos, 12 segmentos, dois rivais determinísticos, obstáculos, rampas com saltos de três segmentos, vitória/derrota e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem controle contínuo, física comercial, multiplayer, pistas ou arte originais, paridade integral"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Circuito das Marés",
+        "status": "partial_core_prototype",
+        "ci": 53325900307,
+        "commit": "8231812297a68c46b3dcd09f3cba07e22e738d2f",
+        "evidence": "7 grupos Node; Chromium real 12 segmentos em 6 rodadas, 3 saltos, derrota com 11 obstáculos."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Jardim das Eclusas",
+        "status": "native_ci_pass",
+        "distinct": "vazão e conservação de reservatório com três volumes exatos",
+        "ci": 53325900307
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Arquipélago dos Faróis",
+        "status": "native_ci_pass",
+        "distinct": "rota ponderada, combustível limitado e retorno ao porto",
+        "ci": 53325900307
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR88",
+        "name": "Circuito das Marés",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Diep.io",

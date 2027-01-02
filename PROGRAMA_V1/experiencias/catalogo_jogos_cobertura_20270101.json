@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 55,
+    "candidateUniqueProven": 56,
     "pendingR7": 0,
-    "unimplemented": 80,
+    "unimplemented": 79,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 76,
-    "effectiveAtlasCards": 145,
+    "totalUniqueCoveredCandidate": 77,
+    "effectiveAtlasCards": 146,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 28,
+    "partialCoreTripletsWithTwoInspired": 29,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1011,7 +1011,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR88",
+        "name": "Circuito das Marés",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Circuito das Marés",
+          "status": "partial_core_prototype",
+          "ci": 53325900307
+        },
+        "inspiredA": {
+          "name": "Jardim das Eclusas",
+          "ci": 53325900307
+        },
+        "inspiredB": {
+          "name": "Arquipélago dos Faróis",
+          "ci": 53325900307
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Diep.io",
