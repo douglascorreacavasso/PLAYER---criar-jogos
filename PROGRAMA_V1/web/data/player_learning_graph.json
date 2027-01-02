@@ -81,7 +81,8 @@
     "player_trinca",
     "player_alameda",
     "player_safra",
-    "player_oficina16"
+    "player_oficina16",
+    "player_bruma"
   ],
   "nodes": [
     {
@@ -1512,6 +1513,23 @@
         "simulations": 58,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_bruma",
+      "type": "experiment",
+      "label": "Correio das Brumas · Aviação",
+      "status": "partial",
+      "detail": "Validar a rota por comandos discretos com rajadas. Manter textos abaixo do avião em telas estreitas e acesso às rotas em paisagem. Separar medalhas de demonstrações. Restam 129 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "parity_cases": 2400,
+        "indexed": 183,
+        "sources": 2,
+        "simulations": 612,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2543,6 +2561,11 @@
     {
       "source": "player_safra",
       "target": "player_oficina16",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_oficina16",
+      "target": "player_bruma",
       "relation": "playtest"
     }
   ]

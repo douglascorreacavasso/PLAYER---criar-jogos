@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 284 entradas de protótipo em 95 fichas, incluindo os 27 modos de Nove Casas. As outras 130 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 287 entradas de protótipo em 96 fichas, incluindo os 27 modos de Nove Casas. As outras 129 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -380,3 +380,13 @@ Construa uma linha de produção na doca. Toque nas setas verdes para ligar as e
 Em Farol da barra, entregue quatro placas de cobre. Em Guincho sul e Dique da ilha, acrescente a etapa do torno e entregue cinco e sete engrenagens respectivamente. O tempo mostrado em cada máquina é a espera adicional antes do transporte. Uma máquina pode ser acelerada por vez. Use Um pulso para acompanhar as filas e Editar rota para interromper a produção e testar outra solução. A meta média divide o prazo pelo pedido e inclui o tempo de percurso. As esperas são contadas por peça bloqueada a cada pulso.
 
 Execute `node PROGRAMA_V1/tests/doca16.test.js`, `node PROGRAMA_V1/tests/oficina16_paridade.mjs` e `python PROGRAMA_V1/tests/oficina16_browser.py`. O último usa Edge, Playwright e FFmpeg.
+
+## Correio das Brumas · WEB-017
+
+[Jogar](PROGRAMA_V1/web/bruma.html) · [Voo](evidencias/bruma/voo.mp4) · [Estudo](experiencias/estudo_bruma.json)
+
+O hidroavião começa em voo. Use as setas, WASD ou os botões na tela. A seta para cima sobe. Solte os comandos para nivelar e corrija o vento lateral indicado à direita. A distância no centro mede quanto falta até o plano do arco. O centro da aeronave precisa passar dentro do círculo. Mantenha a altura entre 3 e 127 m e a distância lateral ao eixo do canal até 108 m. Os parâmetros são fictícios e a pilotagem é assistida.
+
+Cruze 4 de 5 arcos em Farol do Sul, 5 de 6 em Costa do Sol e 7 de 8 em Última luz. A demonstração percorre a rota sem registrar medalhas. Use Espaço para pausar. Requer WebGL.
+
+Testes com Node em `PROGRAMA_V1/tests/voo17.test.js` e `PROGRAMA_V1/tests/bruma_paridade.mjs`. Com Playwright e Edge execute `python PROGRAMA_V1/tests/bruma_browser.py` e `python PROGRAMA_V1/tests/bruma_teclado.py`. Defina VIDEO=1 para gravar a demonstração com FFmpeg.

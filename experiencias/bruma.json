@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Farol do Sul",
+    "wins": 200,
+    "worst": 469,
+    "negative": 4
+  },
+  {
+    "name": "Costa do Sol",
+    "wins": 200,
+    "worst": 567,
+    "negative": 4
+  },
+  {
+    "name": "Última luz",
+    "wins": 200,
+    "worst": 747,
+    "negative": 4
+  }
+]

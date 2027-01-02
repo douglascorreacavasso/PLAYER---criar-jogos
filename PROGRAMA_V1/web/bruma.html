@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correio das Brumas · PLAYER</title><link rel="stylesheet" href="bruma.css?v=1">
+<body><header><a href="atlas_r7.html">← Acervo</a><h1>Correio das Brumas</h1><button id="text" aria-label="Texto maior">A+</button><select aria-label="Rota"></select></header>
+<main>
+<section id="stage"><canvas></canvas>
+<div id="hud"><span id="alt"></span><span id="guide"></span><span id="wind"></span></div>
+<div id="status" role="status">Preparando o voo…</div></section>
+<div id="data"><strong id="mission"></strong><span id="score"></span></div>
+<nav><div id="pad"><button aria-label="Esquerda">←</button><button aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button aria-label="Direita">→</button></div>
+<button id="play">Voar</button><button id="demo">Demonstração</button><button id="reset">Reiniciar</button></nav>
+<p>Use as setas ou WASD. Segure dois comandos para voar na diagonal. Solte para nivelar. Espaço pausa.</p></main>
+<script src="vendor/three.min.js"></script><script src="data/memoria_bruma.js"></script>
+<script src="engines/bruma.js"></script><script src="engines/voo17.js"></script><script src="engines/costa17.js"></script><script src="bruma.js?v=1"></script></body></html>

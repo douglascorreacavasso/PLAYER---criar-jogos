@@ -1,0 +1,27 @@
+{
+  "ficha": "WEB-017",
+  "termos": [
+    "vento",
+    "voo",
+    "água",
+    "controle",
+    "movimento",
+    "textura",
+    "luz",
+    "sombra",
+    "interface",
+    "toque",
+    "câmera"
+  ],
+  "fontes": [
+    {
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/",
+      "uso": "Simplificar a troca de velocidade por subida e a perda por arrasto."
+    },
+    {
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-rotations/",
+      "uso": "Separar rolagem, arfagem e orientação da fuselagem."
+    }
+  ],
+  "velocidade": 36
+}

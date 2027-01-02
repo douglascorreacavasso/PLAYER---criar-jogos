@@ -881,7 +881,11 @@ window.ATLAS_INDEX={
   "WEB-017": {
     "titulo": "Microsoft Flight Simulator",
     "genero": "Simulação de veículos",
-    "prototipos": [],
+    "prototipos": [
+      "Correio das Brumas · Farol do Sul",
+      "Correio das Brumas · Costa do Sol",
+      "Correio das Brumas · Última luz"
+    ],
     "aprovados": []
   },
   "WEB-048": {
