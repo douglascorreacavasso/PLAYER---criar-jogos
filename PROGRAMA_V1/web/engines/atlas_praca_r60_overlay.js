@@ -1,0 +1,2 @@
+/* NEW-005 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-005",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Praça das Multidões","Comboio das Lanternas","Rede dos Vagalumes"],tripletesR60:true}};routes[id]=Object.freeze(["atlas_praca_r60.html#praca","atlas_praca_r60.html#comboio","atlas_praca_r60.html#rede"])}G.ATLAS_PRACA_R60=Object.freeze(routes)})(globalThis);

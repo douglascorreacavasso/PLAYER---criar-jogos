@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 39,
+    "partialCoreTripletsWithTwoInspired": 40,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2527,26 +2527,45 @@
         "NEW-005"
       ],
       "genre": "Multidão / absorção de equipes",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher Voodoo App Store description verifies gathering crowds and competing with rival groups; independent deterministic challenge",
+      "sources": [
+        "https://apps.apple.com/us/app/crowd-city/id1444062497"
       ],
-      "implemented": [],
+      "target": [
+        "reunir população e competir com grupos por tamanho"
+      ],
+      "implemented": [
+        "grade 5x5, nove grupos neutros, rival determinístico, obstáculos, oito rodadas e absorção por maioria"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem movimento contínuo, multiplayer, mapa comercial, escala original, marca, arte, som ou paridade integral"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Praça das Multidões",
+        "status": "partial_core_prototype",
+        "ci": 53337474618,
+        "commit": "2a0953836d3d33858e2f318fe11eccf4b35c5b8b",
+        "evidence": "7 grupos Node; Chromium real vitória 17 contra 7, derrota 1 contra 7."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Comboio das Lanternas",
+        "status": "native_ci_pass",
+        "distinct": "escolta de carga, portas limitadas e prazo",
+        "ci": 53337474618
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Rede dos Vagalumes",
+        "status": "native_ci_pass",
+        "distinct": "propagação de sinal por alcance Manhattan e orçamento",
+        "ci": 53337474618
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR99",
+        "name": "Praça das Multidões",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Aquapark.io",
