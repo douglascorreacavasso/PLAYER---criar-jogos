@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 287 entradas de protótipo em 96 fichas, incluindo os 27 modos de Nove Casas. As outras 129 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 290 entradas de protótipo em 97 fichas, incluindo os 27 modos de Nove Casas. As outras 128 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -390,3 +390,13 @@ O hidroavião começa em voo. Use as setas, WASD ou os botões na tela. A seta p
 Cruze 4 de 5 arcos em Farol do Sul, 5 de 6 em Costa do Sol e 7 de 8 em Última luz. A demonstração percorre a rota sem registrar medalhas. Use Espaço para pausar. Requer WebGL.
 
 Testes com Node em `PROGRAMA_V1/tests/voo17.test.js` e `PROGRAMA_V1/tests/bruma_paridade.mjs`. Com Playwright e Edge execute `python PROGRAMA_V1/tests/bruma_browser.py` e `python PROGRAMA_V1/tests/bruma_teclado.py`. Defina VIDEO=1 para gravar a demonstração com FFmpeg.
+
+## Barcas do Açor · WEB-048
+
+[Jogar](PROGRAMA_V1/web/barcas.html) · [Partida](evidencias/barcas/barcas.mp4) · [Estudo](experiencias/estudo_barcas.json)
+
+Distribua a frota pelas quatro linhas para o porto central. Cada barca transporta até seis pessoas por dia. Use − para liberar uma barca e + para destiná-la a outro cais. Há duas vagas por linha. Comprar uma barca custa 36 e não a coloca automaticamente em serviço. A ressaca aumenta a despesa em quatro por barca escalada. A fila que ficou no cais passa ao dia seguinte.
+
+Confira a previsão antes de partir. Selecione uma linha para ver tarifa, custo e saldo. Para cumprir o contrato, mantenha o caixa positivo ou zerado durante a temporada e alcance as metas de reserva, embarques totais e mínimo por ilha ao fim de 5, 6 ou 8 dias. Desfazer recupera a última ação, inclusive depois da partida final. Requer WebGL.
+
+Testes com Node em `PROGRAMA_V1/tests/frota48.test.js` e `PROGRAMA_V1/tests/barcas_paridade.mjs`. Com Playwright, Edge e FFmpeg execute `python PROGRAMA_V1/tests/barcas_browser.py`.

@@ -1,0 +1,27 @@
+{
+  "ficha": "WEB-048",
+  "termos": [
+    "transporte",
+    "água",
+    "custo",
+    "economia",
+    "movimento",
+    "textura",
+    "luz",
+    "sombra",
+    "interface",
+    "toque",
+    "câmera"
+  ],
+  "fontes": [
+    {
+      "url": "https://transportgeography.org/contents/chapter3/transport-costs/",
+      "uso": "Separar investimento inicial e operação por trecho conforme distância."
+    },
+    {
+      "url": "https://www.transit.dot.gov/ntd/national-transit-database-ntd-glossary",
+      "uso": "Contabilizar embarques como viagens de passageiros."
+    }
+  ],
+  "lugares": 6
+}

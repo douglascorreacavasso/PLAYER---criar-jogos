@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barcas do Açor · PLAYER</title><link rel="stylesheet" href="barcas.css?v=1">
+<body><header><a href="atlas_r7.html">← Acervo</a><h1>Barcas do Açor</h1><button id="text" aria-label="Texto maior">A+</button><select aria-label="Missão"></select></header>
+<main><section>
+<div class="row" id="stats"></div>
+<div id="map"><canvas></canvas><div id="ports"></div><button id="zoom">Ampliar</button></div>
+<div id="report" role="status">Preparando as ilhas…</div>
+</section>
+<aside><h2></h2><p id="story"></p><div id="goals"></div>
+<div id="lines"></div>
+<div id="detail"></div>
+<div class="row"><strong id="fleet"></strong><button id="buy">Comprar · 36</button></div>
+<div id="budget"></div><button id="send">Partir</button>
+</aside></main>
+<footer><span>Selecione a ilha e ajuste a frota com − e +.</span><button id="undo">↶ Desfazer</button><button id="reset">Reiniciar</button></footer>
+<script src="vendor/three.min.js"></script><script src="data/memoria_barcas.js"></script><script src="engines/barcas.js"></script>
+<script src="engines/frota48.js"></script><script src="engines/ilhas48.js"></script><script src="barcas.js"></script></body></html>

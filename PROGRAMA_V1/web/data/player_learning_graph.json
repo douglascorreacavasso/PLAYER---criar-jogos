@@ -82,7 +82,8 @@
     "player_alameda",
     "player_safra",
     "player_oficina16",
-    "player_bruma"
+    "player_bruma",
+    "player_barcas"
   ],
   "nodes": [
     {
@@ -1530,6 +1531,23 @@
         "simulations": 612,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_barcas",
+      "type": "experiment",
+      "label": "Barcas do Açor · Gestão de transportes",
+      "status": "partial",
+      "detail": "Manter a fila visível junto aos controles de frota. Conferir o caixa após cada viagem e separar os custos em dias de ressaca. Evitar sobrepor botões a ilhas no celular. Restam 128 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "parity_cases": 2400,
+        "indexed": 186,
+        "sources": 2,
+        "simulations": 3000,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2566,6 +2584,11 @@
     {
       "source": "player_oficina16",
       "target": "player_bruma",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_bruma",
+      "target": "player_barcas",
       "relation": "playtest"
     }
   ]

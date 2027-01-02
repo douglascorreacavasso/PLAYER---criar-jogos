@@ -891,7 +891,11 @@
   "WEB-048": {
     "titulo": "OpenTTD",
     "genero": "Tycoon / transporte",
-    "prototipos": [],
+    "prototipos": [
+      "Barcas do Açor · Feira do cais",
+      "Barcas do Açor · Festa da luz",
+      "Barcas do Açor · Mar de inverno"
+    ],
     "aprovados": []
   },
   "WEB-018": {
