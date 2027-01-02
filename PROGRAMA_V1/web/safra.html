@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sítio das Andorinhas · PLAYER</title><link rel="stylesheet" href="safra.css">
+<body>
+<header><a href="atlas_r7.html"><svg viewBox="0 0 24 24"><path d="M11 4L3 12L11 20M3 12H22"/></svg>Acervo</a>
+<h1>Sítio das Andorinhas</h1><select aria-label="Missão"></select></header>
+<main><section>
+<nav><b id="cash"></b><b id="energy"></b><b id="tank"></b><button id="zoom">Ampliar</button></nav>
+<div id="view"><div id="stage"><canvas aria-label="Fazenda tridimensional"></canvas><div id="beds"></div></div></div>
+<div id="tools"></div><p id="tip"></p></section>
+<aside><div id="calendar"><b id="day"></b><span id="sky"></span></div>
+<div id="forecast"></div>
+<h2 id="title"></h2><p id="story"></p><div id="orders"></div>
+<button id="pump">Cisterna +3 · 9 moedas</button><button id="next">Encerrar dia</button></aside>
+</main>
+<footer><span id="msg" aria-live="polite"></span><button id="undo"><svg viewBox="0 0 24 24"><path d="M9 4L2 11L9 18M3 11H15Q21 11 21 18V20"/></svg>Desfazer</button><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 3V10H11M4 10A8.4 8.4 0 1 1 5 17"/></svg>Reiniciar</button></footer>
+<script src="vendor/three.min.js"></script><script src="data/memoria_safra.js"></script><script src="engines/safra.js"></script><script src="engines/garden15.js"></script><script src="engines/acre15.js"></script><script src="safra.js"></script></body></html>

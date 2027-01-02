@@ -861,7 +861,11 @@ window.ATLAS_INDEX={
   "WEB-015": {
     "titulo": "Stardew Valley",
     "genero": "Fazenda",
-    "prototipos": [],
+    "prototipos": [
+      "Sítio das Andorinhas · Feira da vila",
+      "Sítio das Andorinhas · Verão seco",
+      "Sítio das Andorinhas · Festa da colheita"
+    ],
     "aprovados": []
   },
   "WEB-016": {

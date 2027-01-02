@@ -1,14 +1,13 @@
 # Fila do Atlas R7
 
-225 fichas na ordem do documento. 93 têm pelo menos um protótipo e 132 aguardam o primeiro. 0 têm alguma aprovação registrada.
+225 fichas na ordem do documento. 94 têm pelo menos um protótipo e 131 aguardam o primeiro. 0 têm alguma aprovação registrada.
 
-As 278 entradas incluem variações de missão. O índice não distingue jogo independente de missão, nem comprova fidelidade visual. O total de jogos inspirados independentes ainda exige revisão.
+As 281 entradas incluem variações de missão. O índice não distingue jogo independente de missão, nem comprova fidelidade visual. O total de jogos inspirados independentes ainda exige revisão.
 
 ## Aguardam o primeiro protótipo
 
 | Ordem | Ficha | Gênero | Referência do Atlas | Entradas | Aprovações |
 |---:|---|---|---|---:|---:|
-| 87 | WEB-015 | Fazenda | Stardew Valley | 0 | 0 |
 | 88 | WEB-016 | Automação | Factorio | 0 | 0 |
 | 89 | WEB-017 | Simulação de veículos | Microsoft Flight Simulator | 0 | 0 |
 | 90 | WEB-048 | Tycoon / transporte | OpenTTD | 0 | 0 |
@@ -231,6 +230,7 @@ As 278 entradas incluem variações de missão. O índice não distingue jogo in
 | 84 | WEB-047 | Estratégia por turnos | Battle for Wesnoth | 3 | 0 |
 | 85 | WEB-050 | RTS | 0 A.D. | 3 | 0 |
 | 86 | WEB-014 | Gestão de cidades | Cities: Skylines | 3 | 0 |
+| 87 | WEB-015 | Fazenda | Stardew Valley | 3 | 0 |
 | 123 | NEW-001 | Consumo e crescimento | Hole.io | 3 | 0 |
 | 149 | NEW-027 | Ordenação por cor | Water Sort Puzzle | 3 | 0 |
 | 151 | NEW-031 | Sudoku | Sudoku | 3 | 0 |

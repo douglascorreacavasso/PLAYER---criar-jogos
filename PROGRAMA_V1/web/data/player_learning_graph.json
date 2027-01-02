@@ -79,7 +79,8 @@
     "player_revisao",
     "player_farol",
     "player_trinca",
-    "player_alameda"
+    "player_alameda",
+    "player_safra"
   ],
   "nodes": [
     {
@@ -1476,6 +1477,23 @@
         "simulations": 300,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_safra",
+      "type": "experiment",
+      "label": "Sítio das Andorinhas · Fazenda",
+      "status": "partial",
+      "detail": "Mostrar a previsão antes de gastar água. Separar crescimento de consumo e testar as cotas junto com o saldo de moedas. Conferir rótulos de umidade em telas estreitas. Restam 131 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "parity_cases": 2400,
+        "indexed": 177,
+        "sources": 4,
+        "simulations": 600,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2497,6 +2515,11 @@
     {
       "source": "player_trinca",
       "target": "player_alameda",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_alameda",
+      "target": "player_safra",
       "relation": "playtest"
     }
   ]

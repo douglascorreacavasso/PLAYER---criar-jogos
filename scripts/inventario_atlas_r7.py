@@ -68,6 +68,8 @@ for ref,title,missions in fronts:
     games[ref]=[title+' · '+mission for mission in missions]
 titles=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes.map(c=>c[0])))',str(logic.with_name('bay14.js'))]))
 games['WEB-014']=['Baía das Acácias · '+title for title in titles]
+titles=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(require(process.argv[1]).modes.map(c=>c[0])))',str(logic.with_name('garden15.js'))]))
+games['WEB-015']=['Sítio das Andorinhas · '+title for title in titles]
 rows = {}
 for end, line in enumerate(lines):
     if not line.startswith("Validação:"):

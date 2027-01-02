@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 278 entradas de protótipo em 93 fichas, incluindo os 27 modos de Nove Casas. As outras 132 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 281 entradas de protótipo em 94 fichas, incluindo os 27 modos de Nove Casas. As outras 131 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -360,3 +360,13 @@ Construa em lotes destacados ao lado das ruas ativas. A entrada viária fica no 
 As três missões compartilham uma maquete e têm objetivos próprios. Conclua Primeiro bairro com 80 moradores. Em Duas margens, alcance 100 moradores e duas casas ligadas a leste. Em Jardins da baía, mantenha 100 moradores e drenagem suficiente no fechamento do ano. Em todas, o saldo mensal deve ser não negativo e os lotes devem estar ligados. O comando Desfazer restaura o mês anterior ou a última obra.
 
 Para reproduzir os testes execute `node PROGRAMA_V1/tests/bay14.test.js`, `node PROGRAMA_V1/tests/alameda_paridade.mjs` e `python PROGRAMA_V1/tests/alameda_browser.py`. O último usa Edge, Playwright e FFmpeg.
+
+## Sítio das Andorinhas · WEB-015
+
+[Jogar](PROGRAMA_V1/web/safra.html) · [Partida](evidencias/safra/sitio.mp4) · [Estudo](experiencias/estudo_safra.json)
+
+Colha o primeiro rabanete, escolha sementes e toque em um canteiro vazio. Confira a previsão antes de gastar água. A chuva rega toda a horta. O número junto à umidade indica quanto falta para colher. Rabanete, cenoura e tomate precisam de 2, 3 e 4 turnos úmidos. Os prazos são fictícios. Cada colheita conta para a cesta e rende moedas.
+
+As três missões do mesmo jogo duram 6, 8 e 10 dias. Na Feira da vila, entregue três rabanetes e duas cenouras. No Verão seco, entregue três cenouras e três tomates com 20 moedas em reserva. Na Festa da colheita, entregue quatro de cada cultura e acumule 42 moedas.
+
+Execute `node PROGRAMA_V1/tests/garden15.test.js`, `node PROGRAMA_V1/tests/safra_paridade.mjs` e `python PROGRAMA_V1/tests/safra_browser.py`. O último usa Edge, Playwright e FFmpeg.

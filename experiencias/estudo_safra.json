@@ -1,0 +1,39 @@
+{
+  "ficha": "WEB-015",
+  "termos": [
+    "água",
+    "cultura",
+    "chuva",
+    "economia",
+    "movimento",
+    "terreno",
+    "animação",
+    "superfície",
+    "sombra",
+    "luz",
+    "interface"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.fao.org/4/x0490e/x0490e0a.htm",
+      "uso": "Evaporação e transpiração inspiram a perda de umidade."
+    },
+    {
+      "url": "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "uso": "Tabela 11. Exemplos de ciclos de 35, 100 e 135 dias para rabanete, cenoura e tomate em diferentes regiões. Cada ciclo foi comprimido para fins de jogo."
+    },
+    {
+      "url": "https://www.fao.org/4/x0490e/x0490e0c.htm",
+      "uso": "Distinguir cobertura vegetal e solo molhado."
+    },
+    {
+      "url": "https://www.fao.org/4/x0490e/x0490e0e.htm",
+      "uso": "Reserva de água no solo e estresse hídrico inspiram a pausa no crescimento."
+    }
+  ],
+  "ciclos": [
+    2,
+    3,
+    4
+  ]
+}
