@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 53,
+    "candidateUniqueProven": 54,
     "pendingR7": 0,
-    "unimplemented": 82,
+    "unimplemented": 81,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 74,
-    "effectiveAtlasCards": 143,
+    "totalUniqueCoveredCandidate": 75,
+    "effectiveAtlasCards": 144,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 26,
+    "partialCoreTripletsWithTwoInspired": 27,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -752,7 +752,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR86",
+        "name": "Ilha dos Ipês",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Ilha dos Ipês",
+          "status": "partial_core_prototype",
+          "ci": 53322826581
+        },
+        "inspiredA": {
+          "name": "Jardim das Estações",
+          "ci": 53322826581
+        },
+        "inspiredB": {
+          "name": "Casa de Vidro",
+          "ci": 53322826581
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Cookie Clicker",

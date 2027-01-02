@@ -1,0 +1,2 @@
+/* WEB-034 additive overlay, no replacement. */
+(function(G){"use strict";const id="WEB-034",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Ilha dos Ipês","Jardim das Estações","Casa de Vidro"],tripletesR47:true}};routes[id]=Object.freeze(["atlas_ipes_r47.html#ilha","atlas_ipes_r47.html#jardim","atlas_ipes_r47.html#casa"])}G.ATLAS_IPES_R47=Object.freeze(routes)})(globalThis);
