@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 54,
+    "candidateUniqueProven": 55,
     "pendingR7": 0,
-    "unimplemented": 81,
+    "unimplemented": 80,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 75,
-    "effectiveAtlasCards": 144,
+    "totalUniqueCoveredCandidate": 76,
+    "effectiveAtlasCards": 145,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 27,
+    "partialCoreTripletsWithTwoInspired": 28,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1594,7 +1594,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR87",
+        "name": "Salão das Constelações",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Salão das Constelações",
+          "status": "partial_core_prototype",
+          "ci": 53324647606
+        },
+        "inspiredA": {
+          "name": "Oficina de Constelações",
+          "ci": 53324647606
+        },
+        "inspiredB": {
+          "name": "Paleta das Quatro Estações",
+          "ci": 53324647606
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Gears of War 3",

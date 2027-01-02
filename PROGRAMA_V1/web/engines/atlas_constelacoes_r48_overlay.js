@@ -1,0 +1,2 @@
+/* NEW-043 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-043",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Salão das Constelações","Oficina de Constelações","Paleta das Quatro Estações"],tripletesR48:true}};routes[id]=Object.freeze(["atlas_constelacoes_r48.html#cartas","atlas_constelacoes_r48.html#constelacao","atlas_constelacoes_r48.html#paleta"])}G.ATLAS_CONSTELACOES_R48=Object.freeze(routes)})(globalThis);

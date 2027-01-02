@@ -1,0 +1,385 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW043-constelacoes-r48",
+  "titulo": "Combinações, sinergia e contratos",
+  "termos": [
+    "cartas",
+    "categorias",
+    "metas",
+    "pontos fictícios",
+    "módulos",
+    "sinergia",
+    "capacidade",
+    "pigmentos",
+    "contratos",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.playstack.com/games/balatro/"
+    }
+  ],
+  "proved": {
+    "commit": "3071180f4447fc23bc9351c94863f0518ad8baca",
+    "ci": 53324647606,
+    "job": 165141102932,
+    "artifact": 18476946460,
+    "artifact_sha256": "9ad0fa1dbb549e6ec50ef4cc9a2f256db727e5f1ed4cbd8de4263b7f27d898b3",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "Playstack generic card scoring synergy; own authored deterministic rounds; no wagering",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "traditional 5-card classification including ace-low straight",
+      "finite discard and hand budgets, distinct cards",
+      "sequential score gates and additive modifier synergies",
+      "module capacity vs power optimization",
+      "exact resource color/quantity contracts with consumption",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "cartas",
+      "win": {
+        "status": "won",
+        "actions": 22,
+        "round": 3,
+        "hand": [
+          36,
+          50,
+          0,
+          16,
+          31,
+          46,
+          9
+        ],
+        "reserve": [],
+        "selected": [],
+        "played": [
+          {
+            "round": 0,
+            "cards": [
+              0,
+              13,
+              28,
+              42,
+              5
+            ],
+            "cat": "pair",
+            "base": 40,
+            "bonus": 0,
+            "points": 40
+          },
+          {
+            "round": 1,
+            "cards": [
+              1,
+              15,
+              29,
+              43,
+              18
+            ],
+            "cat": "straight",
+            "base": 100,
+            "bonus": 40,
+            "points": 140
+          },
+          {
+            "round": 2,
+            "cards": [
+              12,
+              14,
+              38,
+              40,
+              25
+            ],
+            "cat": "fullHouse",
+            "base": 130,
+            "bonus": 40,
+            "points": 170
+          }
+        ],
+        "score": 170,
+        "total": 350,
+        "plays": 1,
+        "discarded": false,
+        "mods": [
+          "arc",
+          "nova"
+        ],
+        "shop": false,
+        "last": {
+          "cat": "fullHouse",
+          "base": 130,
+          "bonus": 40,
+          "points": 170
+        },
+        "moduleSel": [],
+        "moduleStats": {
+          "cost": 0,
+          "power": 0
+        },
+        "pigSel": [],
+        "pigUsed": [],
+        "contract": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 12,
+        "round": 0,
+        "hand": [
+          47,
+          11
+        ],
+        "reserve": [],
+        "selected": [],
+        "played": [
+          {
+            "round": 0,
+            "cards": [
+              0,
+              28,
+              42,
+              5,
+              20
+            ],
+            "cat": "high",
+            "base": 10,
+            "bonus": 0,
+            "points": 10
+          },
+          {
+            "round": 0,
+            "cards": [
+              13,
+              35,
+              1,
+              17,
+              32
+            ],
+            "cat": "high",
+            "base": 10,
+            "bonus": 0,
+            "points": 10
+          }
+        ],
+        "score": 20,
+        "total": 20,
+        "plays": 2,
+        "discarded": false,
+        "mods": [],
+        "shop": false,
+        "last": {
+          "cat": "high",
+          "base": 10,
+          "bonus": 0,
+          "points": 10
+        },
+        "moduleSel": [],
+        "moduleStats": {
+          "cost": 0,
+          "power": 0
+        },
+        "pigSel": [],
+        "pigUsed": [],
+        "contract": 0
+      },
+      "material": 130523,
+      "light": 321408,
+      "triangles": 4740,
+      "sha256": "35a9ed63530dfc13f3da009285afb32bb1d1ca5eaf180154fd8bda0b20711b05"
+    },
+    {
+      "id": "constelacao",
+      "win": {
+        "status": "won",
+        "actions": 4,
+        "round": 0,
+        "hand": [
+          0,
+          13,
+          28,
+          42,
+          5,
+          20,
+          35
+        ],
+        "reserve": [
+          1,
+          17,
+          32,
+          47,
+          11
+        ],
+        "selected": [],
+        "played": [],
+        "score": 0,
+        "total": 0,
+        "plays": 0,
+        "discarded": false,
+        "mods": [],
+        "shop": false,
+        "last": null,
+        "moduleSel": [
+          0,
+          1,
+          2
+        ],
+        "moduleStats": {
+          "cost": 6,
+          "power": 18
+        },
+        "pigSel": [],
+        "pigUsed": [],
+        "contract": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "round": 0,
+        "hand": [
+          0,
+          13,
+          28,
+          42,
+          5,
+          20,
+          35
+        ],
+        "reserve": [
+          1,
+          17,
+          32,
+          47,
+          11
+        ],
+        "selected": [],
+        "played": [],
+        "score": 0,
+        "total": 0,
+        "plays": 0,
+        "discarded": false,
+        "mods": [],
+        "shop": false,
+        "last": null,
+        "moduleSel": [
+          3,
+          4,
+          5
+        ],
+        "moduleStats": {
+          "cost": 6,
+          "power": 15
+        },
+        "pigSel": [],
+        "pigUsed": [],
+        "contract": 0
+      },
+      "material": 121359,
+      "light": 321408,
+      "triangles": 7332,
+      "sha256": "009ee656f0fcbcc8d82e78c0dfcd41eb141cd8d2b9639515d024634e75756b6a"
+    },
+    {
+      "id": "paleta",
+      "win": {
+        "status": "won",
+        "actions": 9,
+        "round": 0,
+        "hand": [
+          0,
+          13,
+          28,
+          42,
+          5,
+          20,
+          35
+        ],
+        "reserve": [
+          1,
+          17,
+          32,
+          47,
+          11
+        ],
+        "selected": [],
+        "played": [],
+        "score": 0,
+        "total": 0,
+        "plays": 0,
+        "discarded": false,
+        "mods": [],
+        "shop": false,
+        "last": null,
+        "moduleSel": [],
+        "moduleStats": {
+          "cost": 0,
+          "power": 0
+        },
+        "pigSel": [],
+        "pigUsed": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "contract": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "round": 0,
+        "hand": [
+          0,
+          13,
+          28,
+          42,
+          5,
+          20,
+          35
+        ],
+        "reserve": [
+          1,
+          17,
+          32,
+          47,
+          11
+        ],
+        "selected": [],
+        "played": [],
+        "score": 0,
+        "total": 0,
+        "plays": 0,
+        "discarded": false,
+        "mods": [],
+        "shop": false,
+        "last": null,
+        "moduleSel": [],
+        "moduleStats": {
+          "cost": 0,
+          "power": 0
+        },
+        "pigSel": [
+          0,
+          3
+        ],
+        "pigUsed": [],
+        "contract": 0
+      },
+      "material": 140713,
+      "light": 321408,
+      "triangles": 5288,
+      "sha256": "44209cc37b2faf4ed5d6c1fe5409a8c2328c4b1b147abf983b7541d8d2654a1f"
+    }
+  ],
+  "limits": [
+    "No original code, art, characters, scene or sound",
+    "No real wagers, money or payments; no procedural commercial campaign, decks or modifiers",
+    "No commercial parity, human approval or neural weight update",
+    "Screens from initial native CI; catalogue successor does not alter engine/render"
+  ]
+}
