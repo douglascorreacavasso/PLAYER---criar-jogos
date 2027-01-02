@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 51,
+    "candidateUniqueProven": 52,
     "pendingR7": 0,
-    "unimplemented": 84,
+    "unimplemented": 83,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 72,
-    "effectiveAtlasCards": 141,
+    "totalUniqueCoveredCandidate": 73,
+    "effectiveAtlasCards": 142,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 24,
+    "partialCoreTripletsWithTwoInspired": 25,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1311,7 +1311,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR84",
+        "name": "Gabinete de Âmbar",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Gabinete de Âmbar",
+          "status": "partial_core_prototype",
+          "ci": 53320552122
+        },
+        "inspiredA": {
+          "name": "Relógio das Marés",
+          "ci": 53320552122
+        },
+        "inspiredB": {
+          "name": "Arquivo de Luz",
+          "ci": 53320552122
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Mystery Case Files: Huntsville",

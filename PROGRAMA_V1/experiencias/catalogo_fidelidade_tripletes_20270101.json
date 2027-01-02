@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 24,
+    "partialCoreTripletsWithTwoInspired": 25,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3246,26 +3246,45 @@
         "NEW-034"
       ],
       "genre": "Escape / mecanismos",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher generic 3D puzzle box mechanics checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://www.fireproofgames.com/games/the-room"
       ],
-      "implemented": [],
+      "target": [
+        "caixa 3D, pista revelada, mecanismos e transformação"
+      ],
+      "implemented": [
+        "caixa fictícia 3D, lente, código em três discos, intertravamento de gaveta, selo e tampa deslizante, câmera orbital e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem salas, trama, física detalhada, exploração completa, mídia ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Gabinete de Âmbar",
+        "status": "partial_core_prototype",
+        "ci": 53320552122,
+        "commit": "6ec0a42ae2713a649ee4a28f520e4e85f08afc83",
+        "evidence": "6 grupos Node; Chromium real sequência completa de lente, discos, gaveta, selo e tampa; três códigos incorretos para derrota de treino."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Relógio das Marés",
+        "status": "native_ci_pass",
+        "distinct": "dois comandos acoplados, três fases em módulo quatro",
+        "ci": 53320552122
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Arquivo de Luz",
+        "status": "native_ci_pass",
+        "distinct": "três espelhos, caminho de reflexão único entre oito estados",
+        "ci": 53320552122
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR84",
+        "name": "Gabinete de Âmbar",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Mystery Case Files: Huntsville",
