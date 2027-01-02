@@ -1,0 +1,2 @@
+/* NEW-036 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-036",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Vale das Nove Peças","Mosaico do Vento","Vitrais de Aurora"],tripletesR46:true}};routes[id]=Object.freeze(["atlas_vale_r46.html#paisagem","atlas_vale_r46.html#mosaico","atlas_vale_r46.html#vitrais"])}G.ATLAS_VALE_R46=Object.freeze(routes)})(globalThis);
