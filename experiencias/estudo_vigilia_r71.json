@@ -1,0 +1,201 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB023-vigilia-r71",
+  "titulo": "Plataformas, impulso e cristais",
+  "termos": [
+    "exploração",
+    "plataforma",
+    "câmara",
+    "impulso",
+    "retorno",
+    "sentinela",
+    "vento",
+    "cristal",
+    "carga",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.hollowknight.com/"
+    }
+  ],
+  "proved": {
+    "commit": "46fe88ae1c16a050a1b9deeee05f79b74f813dbe",
+    "ci": 53352081996,
+    "job": 165228728968,
+    "artifact": 18487034532,
+    "artifact_sha256": "4e7d7b77db800c35af0bbc24ecb5d462661a34a353786cc09f50482a3285bab4",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Team Cherry official page describes interconnected world, abilities, exploration and enemies",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "travessia discreta com limites de altura",
+      "aquisição de habilidade e passagem bloqueada",
+      "retorno à câmara central",
+      "sentinelas e energia limitada",
+      "fase de vento e coleta",
+      "rede de cristais e propagação de carga",
+      "controles e replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "caverna",
+      "win": {
+        "status": "won",
+        "actions": 20,
+        "room": 2,
+        "pos": 6,
+        "health": 2,
+        "ability": true,
+        "defeated": [
+          1,
+          2
+        ],
+        "seals": [
+          "impulso"
+        ],
+        "phase": 0,
+        "seeds": [],
+        "polarity": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "heat": 0,
+        "turn": 20
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 8,
+        "room": 1,
+        "pos": 2,
+        "health": 0,
+        "ability": false,
+        "defeated": [],
+        "seals": [],
+        "phase": 0,
+        "seeds": [],
+        "polarity": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "heat": 0,
+        "turn": 8
+      },
+      "material": 189109,
+      "light": 279776,
+      "triangles": 9504,
+      "sha256": "7c570ccddd59576def8ac1233c8755e7d58661b6f0247211f7a1ead4d3519790"
+    },
+    {
+      "id": "dossel",
+      "win": {
+        "status": "won",
+        "actions": 9,
+        "room": 0,
+        "pos": 6,
+        "health": 4,
+        "ability": false,
+        "defeated": [],
+        "seals": [],
+        "phase": 0,
+        "seeds": [
+          2,
+          4,
+          6
+        ],
+        "polarity": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "heat": 0,
+        "turn": 9
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "room": 0,
+        "pos": 1,
+        "health": 4,
+        "ability": false,
+        "defeated": [],
+        "seals": [],
+        "phase": 2,
+        "seeds": [],
+        "polarity": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "heat": 0,
+        "turn": 2
+      },
+      "material": 191384,
+      "light": 279267,
+      "triangles": 11684,
+      "sha256": "cee760a67caf1baa2aeafdf5c6c186d16d09ebf6f56e512afb2083e73a1755f9"
+    },
+    {
+      "id": "ressonancia",
+      "win": {
+        "status": "won",
+        "actions": 5,
+        "room": 0,
+        "pos": 0,
+        "health": 4,
+        "ability": false,
+        "defeated": [],
+        "seals": [],
+        "phase": 0,
+        "seeds": [],
+        "polarity": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "heat": 3,
+        "turn": 5
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "room": 0,
+        "pos": 0,
+        "health": 4,
+        "ability": false,
+        "defeated": [],
+        "seals": [],
+        "phase": 0,
+        "seeds": [],
+        "polarity": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "heat": 6,
+        "turn": 3
+      },
+      "material": 257532,
+      "light": 323240,
+      "triangles": 17592,
+      "sha256": "5903b4d03d780f34bf1c4b134cceebe0c897fea5ab0f5c4e8dcf88c649bc5113"
+    }
+  ],
+  "limits": [
+    "No commercial art, code, characters, branding or music",
+    "No continuous realtime platform physics, original map/lore, complex combat or campaign",
+    "Initial native captures; final scene improves contrast, framing and original geometry",
+    "No human acceptance, production or weight updates"
+  ]
+}

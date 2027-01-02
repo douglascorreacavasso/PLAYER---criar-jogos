@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 50,
+    "partialCoreTripletsWithTwoInspired": 51,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -1267,26 +1267,45 @@
         "WEB-023"
       ],
       "genre": "Metroidvania",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary official Team Cherry describes interconnected areas, skills, exploration and foes; independent turn/discrete platform challenge",
+      "sources": [
+        "https://www.hollowknight.com/"
       ],
-      "implemented": [],
+      "target": [
+        "plataformas, câmaras conectadas, aquisição de capacidade de movimento e retorno às antigas passagens"
+      ],
+      "implemented": [
+        "três câmaras, saltos e impulso, retorno hub, duas sentinelas, saúde, habilidade e passagem final"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem plataforma contínua em tempo real, física/grande mapa original, combate complexo, campanha, lore, arte, código, marca, música ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Cavernas da Vigília",
+        "status": "partial_core_prototype",
+        "ci": 53352081996,
+        "commit": "46fe88ae1c16a050a1b9deeee05f79b74f813dbe",
+        "evidence": "7 grupos Node; Chromium volta ao hub, habilidade obtida, duas sentinelas desativadas, vitória 20 ações PV2; derrota por energia zero."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Dossel das Correntes",
+        "status": "native_ci_pass",
+        "distinct": "sete plataformas com salto condicionado à fase de vento e coleta de sementes",
+        "ci": 53352081996
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Órgão das Pedras",
+        "status": "native_ci_pass",
+        "distinct": "polaridade de cristais, vizinhança, carga limitada e estabilização",
+        "ci": 53352081996
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR110",
+        "name": "Cavernas da Vigília",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Portal 2",

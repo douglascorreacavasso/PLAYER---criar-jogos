@@ -1,0 +1,2 @@
+/* WEB-023 additive overlay, no replacement. */
+(function(G){"use strict";const id="WEB-023",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Cavernas da Vigília","Dossel das Correntes","Órgão das Pedras"],tripletesR71:true}};routes[id]=Object.freeze(["atlas_vigilia_r71.html#caverna","atlas_vigilia_r71.html#dossel","atlas_vigilia_r71.html#ressonancia"])}G.ATLAS_VIGILIA_R71=Object.freeze(routes)})(globalThis);
