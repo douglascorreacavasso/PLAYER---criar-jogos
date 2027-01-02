@@ -1,0 +1,2 @@
+/* NEW-040 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-040",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Sentinelas do Orvalho", "Canais de Quartzo", "Revezamento das Colmeias"],tripletesR39:true}};routes[id]=Object.freeze(["atlas_orvalho_r39.html#jardim","atlas_orvalho_r39.html#quartzo","atlas_orvalho_r39.html#colmeias"])}G.ATLAS_ORVALHO_R39=Object.freeze(routes)})(globalThis);

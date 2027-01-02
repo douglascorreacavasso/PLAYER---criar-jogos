@@ -1,0 +1,223 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW040-orvalho-r39",
+  "titulo": "Defesa abstrata, rotas e clima",
+  "termos": [
+    "ondas",
+    "camadas",
+    "cristais",
+    "melhorias",
+    "créditos fictícios",
+    "BFS",
+    "rotas",
+    "clima",
+    "reparo",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://store.steampowered.com/app/960090/Bloons_TD_6/"
+    }
+  ],
+  "proved": {
+    "commit": "444dc937c88a322dd46f8a6709f4e7f25048a7db",
+    "ci": 53312753618,
+    "job": 165103419828,
+    "artifact": 18470314700,
+    "artifact_sha256": "056f925b81fa1aa9ea447fe3d50f200480e2356f103512d93d9ec4d3d7e56302",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "publisher generic wave defense mechanics; original procedural assets",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "wave schedule and path layer dissipation",
+      "two distinct abstract crystal effects with cost and upgrades",
+      "BFS route constraint and blocker budget",
+      "limited repair under climate cycle forecast",
+      "native real input and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "jardim",
+      "win": {
+        "status": "won",
+        "actions": 14,
+        "coins": 22,
+        "lives": 4,
+        "wave": 3,
+        "pops": 12,
+        "leaks": 0,
+        "walls": [],
+        "route": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "health": [
+          4,
+          4,
+          4
+        ],
+        "repair": 4,
+        "day": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 9,
+        "coins": 11,
+        "lives": 0,
+        "wave": 1,
+        "pops": 0,
+        "leaks": 4,
+        "walls": [],
+        "route": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "health": [
+          4,
+          4,
+          4
+        ],
+        "repair": 4,
+        "day": 0
+      },
+      "material": 133927,
+      "light": 321408,
+      "triangles": 9040,
+      "sha256": "0fdc1ab889ef31db02b5b0af4a66eba54813c126a231e5bf3b7fe49a09bd9cdf"
+    },
+    {
+      "id": "quartzo",
+      "win": {
+        "status": "won",
+        "actions": 5,
+        "coins": 8,
+        "lives": 4,
+        "wave": 0,
+        "pops": 0,
+        "leaks": 0,
+        "walls": [
+          7,
+          12,
+          17,
+          22
+        ],
+        "route": [
+          10,
+          5,
+          0,
+          1,
+          2,
+          3,
+          8,
+          13,
+          14
+        ],
+        "health": [
+          4,
+          4,
+          4
+        ],
+        "repair": 4,
+        "day": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "coins": 8,
+        "lives": 4,
+        "wave": 0,
+        "pops": 0,
+        "leaks": 0,
+        "walls": [],
+        "route": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "health": [
+          4,
+          4,
+          4
+        ],
+        "repair": 4,
+        "day": 0
+      },
+      "material": 113379,
+      "light": 321408,
+      "triangles": 5208,
+      "sha256": "caf55cc66d63e6ecbf9554b6dc82bfb4feccf4f94e0f7358b7b1d50fd116c219"
+    },
+    {
+      "id": "colmeias",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "coins": 8,
+        "lives": 4,
+        "wave": 0,
+        "pops": 0,
+        "leaks": 0,
+        "walls": [],
+        "route": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "health": [
+          1,
+          2,
+          2
+        ],
+        "repair": 1,
+        "day": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "coins": 8,
+        "lives": 4,
+        "wave": 0,
+        "pops": 0,
+        "leaks": 0,
+        "walls": [],
+        "route": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "health": [
+          0,
+          1,
+          1
+        ],
+        "repair": 4,
+        "day": 4
+      },
+      "material": 167511,
+      "light": 321332,
+      "triangles": 5136,
+      "sha256": "328ce8a070810d2111cf0c3ef73cac417e886854791a78e12a2dcd89adf26aa4"
+    }
+  ],
+  "limits": [
+    "No original code, art, characters, scene or sound",
+    "No full commercial parity, progression, co-op, heroes or approval",
+    "No neural weight update",
+    "Screens from initial native CI; catalogue successor does not change game engine or rendering"
+  ]
+}

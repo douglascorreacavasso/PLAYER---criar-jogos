@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 45,
+    "candidateUniqueProven": 46,
     "pendingR7": 0,
-    "unimplemented": 90,
+    "unimplemented": 89,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 66,
-    "effectiveAtlasCards": 135,
+    "totalUniqueCoveredCandidate": 67,
+    "effectiveAtlasCards": 136,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 18,
+    "partialCoreTripletsWithTwoInspired": 19,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1407,7 +1407,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR78",
+        "name": "Sentinelas do Orvalho",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Sentinelas do Orvalho",
+          "status": "partial_core_prototype",
+          "ci": 53312753618
+        },
+        "inspiredA": {
+          "name": "Canais de Quartzo",
+          "ci": 53312753618
+        },
+        "inspiredB": {
+          "name": "Revezamento das Colmeias",
+          "ci": 53312753618
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "AdVenture Capitalist",

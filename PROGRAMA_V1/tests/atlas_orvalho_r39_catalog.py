@@ -1,0 +1,104 @@
+import hashlib,json,subprocess
+from pathlib import Path
+root=Path(__file__).resolve().parents[1];repo=root.parent
+manifest=json.loads((root/'web/assets/pbr-cc0-reference/MANIFEST.json').read_text());canon=json.loads((root/'web/data/fotriz-pbr-sources.json').read_text());assert len(manifest['maps'])==8 and len(manifest['held'])==5 and manifest['license']=='CC0-1.0'
+for m in manifest['maps']:
+ p=repo/m['path'];raw=p.read_bytes();assert len(raw)==m['size'] and hashlib.sha256(raw).hexdigest()==m['sha256'] and hashlib.md5(raw).hexdigest()==m['md5'];assert subprocess.check_output(['git','hash-object',str(p)],cwd=repo,text=True).strip()==m['git_blob_sha'];q=next(x for x in canon['maps'] if x['file']==m['file']);assert q['sha256']==m['sha256'] and q['role']==m['role'] and q['channel']==m['channel']
+folder=root/'web/assets/pbr-cc0-reference';assert {p.name for p in folder.iterdir()}=={'MANIFEST.json'}|{x['file'] for x in manifest['maps']};assert not any((folder/x['file']).exists() for x in manifest['held'])
+ledger=json.loads((root/'experiencias/catalogo_jogos_cobertura_20270101.json').read_text());matrix=json.loads((root/'experiencias/catalogo_fidelidade_tripletes_20270101.json').read_text());assert ledger['counts']['effectiveAtlasCards']==136 and ledger['counts']['totalUniqueCoveredCandidate']==67 and ledger['counts']['unimplemented']==89;assert matrix['referenceCount']==156 and matrix['summary']['faithfulCommercialParityVerified']==0
+tx=next(x for x in matrix['references'] if 'WEB-022' in x['ids']);assert tx['faithful']['status']=='partial_core_prototype' and tx['faithful']['ci']==53176989791 and tx['observedLearning']['profile']=='observed063r3' and not tx['observedLearning']['fullCoverage']
+net=next(x for x in matrix['references'] if 'WEB-032' in x['ids']);assert net['observedLearning']['status']=='partial_incomplete_coverage' and not net['observedLearning']['runtimePromoted']
+g=json.loads((root/'web/data/player_learning_graph.json').read_text());assert len(g['nodes'])==112 and len(g['edges'])==228 and g['neural_weights_updated']==False
+print('8 exact CC0 files and git objects; 5 vaulted excluded; 136/67/89 intact; optional learning, no full parity.')
+
+r=json.loads((repo/'experiencias/estudo_go_logico_r30.json').read_text());assert r['proved']['ci']==53190433270 and r['proved']['commit']=='39ad3f58a68f8e22c1ac6f6bdc23442d9088aeb5' and r['proved']['interactive_games']==3 and not r['proved']['benchmarkGain'] and len(r['screens'])==3
+go=next(x for x in matrix['references'] if 'NEW-030' in x['ids']);assert go['faithful']['status']=='core_mechanics_verified' and go['inspiredA']['status']==go['inspiredB']['status']=='native_ci_pass'
+assert matrix['summary']['faithfulCoreTripletsVerified']==4
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_go_logico_r30.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new030_logical_go_r30' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_go_logico_r30.json' for x in memory['indice'])
+print('Go receipt and native cumulative memory index validated; no neural weight change or external benchmark.')
+
+selos=next(x for x in matrix['references'] if 'NEW-037' in x['ids'])
+assert selos['faithful']['status']=='partial_core_prototype' and selos['inspiredA']['status']==selos['inspiredB']['status']=='native_ci_pass'
+assert matrix['summary']['partialCoreTripletsWithTwoInspired']==19
+s=json.loads((repo/'experiencias/estudo_selos_r31.json').read_text())
+assert s['proved']['ci']==53191716962 and s['proved']['commit']=='742ccf5f3b5639696e362952c17af960310d9f69' and s['proved']['native_test_groups']==6 and s['proved']['interactive_games']==3 and not s['proved']['benchmarkGain']
+assert [q['win']['removed'] for q in s['screens']]==[144,5,16] and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in s['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_selos_r31.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new037_selos_r31' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_selos_r31.json' for x in memory['indice'])
+print('Selos receipt and cumulative memory index verified; commercial parity remains unproved.')
+
+xadrez=next(x for x in matrix['references'] if 'NEW-029' in x['ids'])
+assert xadrez['faithful']['status']=='partial_core_prototype' and xadrez['inspiredA']['status']==xadrez['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_xadrez_r32.json').read_text())
+assert r['proved']['ci']==53302896239 and r['proved']['commit']=='3df29c7b36c9e45399ce2b6cbe001b07e943581a' and r['proved']['native_test_groups']==9 and r['proved']['perft']==[20,400,8902] and r['proved']['interactive_games']==3 and not r['proved']['benchmarkGain']
+a,b,c=r['screens'];assert a['win']['winner']=='w' and a['loss']['winner']=='b' and a['win']['status']==a['loss']['status']=='mate' and len(b['win']['visited'])==3 and len(c['win']['queens'])==8 and b['loss']['status']==c['loss']['status']=='lost'
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_xadrez_r32.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new029_xadrez_r32' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_xadrez_r32.json' for x in memory['indice'])
+print('Xadrez receipt and cumulative memory verified; software render not GPU FPS, no commercial parity.')
+
+cartas=next(x for x in matrix['references'] if 'CARD-001' in x['ids'])
+assert cartas['faithful']['status']=='partial_core_prototype' and cartas['inspiredA']['status']==cartas['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_cartas_r33.json').read_text());assert r['proved']['ci']==53304595898 and r['proved']['commit']=='2729aa78c26f1e9b2196abe9d47e78ee79eb7e12' and r['proved']['native_test_groups']==7 and r['proved']['interactive_games']==3
+a,b,c=r['screens'];assert a['win']['found']==[13,13,13,13] and a['loss']['passes']==2 and c['win']['total']==22 and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in r['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_cartas_r33.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#card001_cartas_r33' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_cartas_r33.json' for x in memory['indice'])
+print('Cartas receipt and cumulative memory verified; no commercial parity.')
+
+elem=next(x for x in matrix['references'] if 'NEW-023' in x['ids'])
+assert elem['faithful']['status']=='partial_core_prototype' and elem['inspiredA']['status']==elem['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_elementos_r34.json').read_text());assert r['proved']['ci']==53306046811 and r['proved']['commit']=='6ccf712aa8de02e57ab077492695824eb72abd05' and r['proved']['native_test_groups']==7 and r['proved']['interactive_games']==3
+a,b,c=r['screens'];assert a['win']['known']==20 and a['loss']['energy']==0 and b['win']['stock']['painel']==2 and b['win']['stock']['reserva']==1 and c['win']['lit']==9 and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in r['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_elementos_r34.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new023_elementos_r34' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_elementos_r34.json' for x in memory['indice'])
+print('Elementos receipt and cumulative memory verified; no commercial parity.')
+
+enigma=next(x for x in matrix['references'] if 'NEW-035' in x['ids'])
+assert enigma['faithful']['status']=='partial_core_prototype' and enigma['inspiredA']['status']==enigma['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_enigmas_r35.json').read_text());assert r['proved']['ci']==53307244646 and r['proved']['commit']=='056a3c1cefd77b96aa47a4647ac8de061e65379a' and r['proved']['native_test_groups']==6 and r['proved']['interactive_games']==3
+a,b,c=r['screens'];assert list(map(len,a['win']['found']))==[5,5] and a['loss']['errors']==4 and b['win']['marks']==[2,4,7] and c['win']['order']==[0,1,2,3] and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in r['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_enigmas_r35.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new035_enigmas_r35' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_enigmas_r35.json' for x in memory['indice'])
+print('Enigmas receipt and cumulative memory verified; no commercial parity.')
+
+orb=next(x for x in matrix['references'] if 'NEW-002' in x['ids'])
+assert orb['faithful']['status']=='partial_core_prototype' and orb['inspiredA']['status']==orb['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_orbita_r36.json').read_text());assert r['proved']['ci']==53308946949 and r['proved']['commit']=='b95e4bec009bdf7474b5cd71174b34d1f14211cd' and r['proved']['native_test_groups']==7 and r['proved']['interactive_games']==3
+a,b,c=r['screens'];assert a['win']['mass']==34 and a['loss']['mass']==0 and a['win']['eatenBots']==1 and b['win']['delivered']==3 and c['win']['blocks']==6 and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in r['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_orbita_r36.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new002_orbita_r36' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_orbita_r36.json' for x in memory['indice'])
+print('Orbita receipt and cumulative memory verified; no commercial parity.')
+
+dist=next(x for x in matrix['references'] if 'NEW-041' in x['ids'])
+assert dist['faithful']['status']=='partial_core_prototype' and dist['inspiredA']['status']==dist['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_distrito_r37.json').read_text());assert r['proved']['ci']==53310236238 and r['proved']['commit']=='b03022be795a19894cd97ed7e34a378024113480' and r['proved']['native_test_groups']==7 and r['proved']['interactive_games']==3
+a,b,c=r['screens'];assert a['win']['earned']==184 and a['win']['time']==40 and a['loss']['earned']==0 and b['win']['done']==[0,1,2] and b['win']['time']==7 and c['win']['lots'].count('home')==3 and c['win']['permits']==0 and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in r['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_distrito_r37.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new041_distrito_r37' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_distrito_r37.json' for x in memory['indice'])
+print('Distrito receipt and cumulative memory verified; no commercial parity.')
+
+pista=next(x for x in matrix['references'] if 'NEW-025' in x['ids'])
+assert pista['faithful']['status']=='partial_core_prototype' and pista['inspiredA']['status']==pista['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_pista_r38.json').read_text());assert r['proved']['ci']==53311506094 and r['proved']['commit']=='495d10bbd840e54627b906f22107c01cae95a8fb' and r['proved']['native_test_groups']==6 and r['proved']['interactive_games']==3
+a,b,c=r['screens'];assert a['win']['tokens']==12 and a['win']['distance']==48 and a['loss']['actions']==1 and b['win']['round']==2 and b['loss']['errors']==3 and c['win']['island']==5 and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in r['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_pista_r38.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new025_pista_r38' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_pista_r38.json' for x in memory['indice'])
+print('Pista receipt and cumulative memory verified; no commercial parity.')
+
+orvalho=next(x for x in matrix['references'] if 'NEW-040' in x['ids'])
+assert orvalho['faithful']['status']=='partial_core_prototype' and orvalho['inspiredA']['status']==orvalho['inspiredB']['status']=='native_ci_pass'
+r=json.loads((repo/'experiencias/estudo_orvalho_r39.json').read_text());assert r['proved']['ci']==53312753618 and r['proved']['commit']=='444dc937c88a322dd46f8a6709f4e7f25048a7db' and r['proved']['native_test_groups']==6 and r['proved']['interactive_games']==3
+a,b,c=r['screens'];assert a['win']['wave']==3 and a['win']['pops']==12 and a['win']['leaks']==0 and a['loss']['lives']==0 and 2 in b['win']['route'] and 2 not in b['loss']['route'] and c['win']['day']==6 and c['win']['health']==[1,2,2] and all(q['win']['status']=='won' and q['loss']['status']=='lost' for q in r['screens'])
+memory=json.loads(subprocess.check_output(['python','-B',str(repo/'scripts/memoria_cumulativa.py'),'experiencias/estudo_orvalho_r39.json'],cwd=repo,text=True))
+assert any(x['origem']=='grafo#new040_orvalho_r39' for x in memory['indice'])
+assert any(x['origem']=='experiencias/estudo_orvalho_r39.json' for x in memory['indice'])
+print('Orvalho receipt and cumulative memory verified; no commercial parity.')
