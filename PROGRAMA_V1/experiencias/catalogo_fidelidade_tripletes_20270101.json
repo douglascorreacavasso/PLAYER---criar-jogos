@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 18,
+    "partialCoreTripletsWithTwoInspired": 19,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3503,26 +3503,45 @@
         "NEW-040"
       ],
       "genre": "Tower defense com evolução persistente",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher generic tower defense mechanics checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://store.steampowered.com/app/960090/Bloons_TD_6/"
       ],
-      "implemented": [],
+      "target": [
+        "defesa por ondas, posicionamento, melhorias de unidades"
+      ],
+      "implemented": [
+        "três ondas, seis posições, dois cristais abstratos, melhorias força/alcance, créditos fictícios, camadas e integridade de portal, cronômetro, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem mapas, personagens, mídia, cooperação, metaprogressão, heróis, camuflagem ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Sentinelas do Orvalho",
+        "status": "partial_core_prototype",
+        "ci": 53312753618,
+        "commit": "444dc937c88a322dd46f8a6709f4e7f25048a7db",
+        "evidence": "6 grupos Node; Chromium real três ondas, 12 dissipados, zero escapes; derrota com 4 escapes."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Canais de Quartzo",
+        "status": "native_ci_pass",
+        "distinct": "BFS com quatro bloqueios e coletor obrigatório",
+        "ci": 53312753618
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Revezamento das Colmeias",
+        "status": "native_ci_pass",
+        "distinct": "reparos limitados para três colmeias em seis ciclos climáticos",
+        "ci": 53312753618
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR78",
+        "name": "Sentinelas do Orvalho",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "AdVenture Capitalist",
