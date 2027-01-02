@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 15,
+    "partialCoreTripletsWithTwoInspired": 16,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2312,26 +2312,45 @@
         "NEW-002"
       ],
       "genre": "Células de massa",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Miniclip generic mass combat rules checked; independent native browser verified; no commercial service or assets",
+      "sources": [
+        "https://support.miniclip.com/hc/en-us/articles/4404685562641-How-to-start-playing-Agar-io"
       ],
-      "implemented": [],
+      "target": [
+        "mass growth via food and smaller cells; avoidance of larger cells; split and eject; movement"
+      ],
+      "implemented": [
+        "arena local com quatro bots, raio derivado de massa, 16 passos fixos por comando, atração/absorção por tamanho, divisão/reunião e ejeção com conservação, meta de massa 32, replay e pointer/teclado"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem multiplayer, vírus, skins, física competitiva validada, modos e matchmaking originais; sem equivalência comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Micélio de Cristal",
+        "status": "partial_core_prototype",
+        "ci": 53308946949,
+        "commit": "b95e4bec009bdf7474b5cd71174b34d1f14211cd",
+        "evidence": "7 grupos Node; Chromium real massa34, 46 ticks, 7 nutrientes e um menor; perda por absorção total, divisão/ejeção."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Marés de Safira",
+        "status": "native_ci_pass",
+        "distinct": "coleta e entrega colorida, recifes e orçamento de movimento",
+        "ci": 53308946949
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Cinturão de Íris",
+        "status": "native_ci_pass",
+        "distinct": "escudo direcional circular, interceptar 6 pulsos de 8",
+        "ci": 53308946949
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR75",
+        "name": "Micélio de Cristal",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Slither.io",

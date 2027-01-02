@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 42,
+    "candidateUniqueProven": 43,
     "pendingR7": 0,
-    "unimplemented": 93,
+    "unimplemented": 92,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 63,
-    "effectiveAtlasCards": 132,
+    "totalUniqueCoveredCandidate": 64,
+    "effectiveAtlasCards": 133,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 15,
+    "partialCoreTripletsWithTwoInspired": 16,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -895,7 +895,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR75",
+        "name": "Micélio de Cristal",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Micélio de Cristal",
+          "status": "partial_core_prototype",
+          "ci": 53308946949
+        },
+        "inspiredA": {
+          "name": "Marés de Safira",
+          "ci": 53308946949
+        },
+        "inspiredB": {
+          "name": "Cinturão de Íris",
+          "ci": 53308946949
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Slither.io",

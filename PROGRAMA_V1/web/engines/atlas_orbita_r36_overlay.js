@@ -1,0 +1,2 @@
+/* NEW-002 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-002",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Micélio de Cristal","Marés de Safira","Cinturão de Íris"],tripletesR36:true}};routes[id]=Object.freeze(["atlas_orbita_r36.html#micelio","atlas_orbita_r36.html#mares","atlas_orbita_r36.html#iris"])}G.ATLAS_ORBITA_R36=Object.freeze(routes)})(globalThis);
