@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 48,
+    "partialCoreTripletsWithTwoInspired": 49,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4883,26 +4883,45 @@
         "CARD-030"
       ],
       "genre": "Draft leve e conjuntos",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary official Gamewright description verifies card selection/pass and scoring combinations; independent three-player draft",
+      "sources": [
+        "https://www.gamewright.com/product/Sushi-Go"
       ],
-      "implemented": [],
+      "target": [
+        "escolha individual, passagem de mãos, avaliação de conjuntos e pontuação cumulativa"
+      ],
+      "implemented": [
+        "três participantes, adversários determinísticos, doze escolhas em três rodadas, quatro símbolos reais e contribuição por conjuntos"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem baralho comercial de 108 cartas, combinações/tema específicos do original, multiplayer 2–5 ou paridade comercial; sem arte/código/marca/música protegida"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Feira das Estações",
+        "status": "partial_core_prototype",
+        "ci": 53349430089,
+        "commit": "3ccdef92567ef7d889caabb3082133ada03263da",
+        "evidence": "7 grupos Node, Chromium vitória [17,12,16], derrota [16,16,19], mãos esvaziadas e três rodadas."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Mosaico dos Aromas",
+        "status": "native_ci_pass",
+        "distinct": "quatro peças duplas giratórias, grade 3×3 e linhas/colunas sem repetição",
+        "ci": 53349430089
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Despensa das Receitas",
+        "status": "native_ci_pass",
+        "distinct": "quatro recursos finitos, três encomendas e ordem de serviço",
+        "ci": 53349430089
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR108",
+        "name": "Feira das Estações",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Magic: The Gathering Arena Draft",

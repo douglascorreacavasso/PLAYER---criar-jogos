@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 75,
+    "candidateUniqueProven": 76,
     "pendingR7": 0,
-    "unimplemented": 60,
+    "unimplemented": 59,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 96,
-    "effectiveAtlasCards": 165,
+    "totalUniqueCoveredCandidate": 97,
+    "effectiveAtlasCards": 166,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 48,
+    "partialCoreTripletsWithTwoInspired": 49,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2268,7 +2268,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR108",
+        "name": "Feira das Estações",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Feira das Estações",
+          "status": "partial_core_prototype",
+          "ci": 53349430089
+        },
+        "inspiredA": {
+          "name": "Mosaico dos Aromas",
+          "ci": 53349430089
+        },
+        "inspiredB": {
+          "name": "Despensa das Receitas",
+          "ci": 53349430089
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Magic: The Gathering Arena Draft",

@@ -1,2 +1,4 @@
 # Atlas Feira R69 — CARD-030
 Fonte de mecânicas gerais: [Sushi Go!](https://www.gamewright.com/product/Sushi-Go), Gamewright. Seleção individual e passagem de mãos, pontuação por combinações. Feira das Estações é independente de tema, regras, arte, marcas, música ou código comercial; sem deck original de 108 cartas ou multiplayer 2–5. Mosaico dos Aromas: colocação espacial de peças duplas; Despensa das Receitas: alocação de ingredientes e ordem. Jogos silenciosos autorais, candidato não instalado.
+
+Recibo inicial CI 53349430089, commit 3ccdef92567ef7d889caabb3082133ada03263da, três partidas Chromium: vitória/derrota, persistência, undo, A/B materiais/luz e 7 grupos Node. Recibo em experiencias/estudo_feira_r69.json. Catálogo cumulativo candidato 166/97/59. Sem paridade comercial, instalação ou promoção.
