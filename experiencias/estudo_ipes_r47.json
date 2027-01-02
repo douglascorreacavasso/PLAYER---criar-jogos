@@ -1,0 +1,326 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "WEB034-ipes-r47",
+  "titulo": "Coleta, cultivo e espaço",
+  "termos": [
+    "ilha",
+    "adjacência",
+    "coleta",
+    "receitas",
+    "ferramenta",
+    "pesca",
+    "pedido",
+    "decoração",
+    "clima",
+    "BFS",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://animalcrossing.nintendo.com/new-horizons/create/"
+    }
+  ],
+  "proved": {
+    "commit": "75141f4e697bfd88e1b7241ad3007a2e2fde9e60",
+    "ci": 53322826581,
+    "job": 165135302801,
+    "artifact": 18475687825,
+    "artifact_sha256": "98981270fbd0fb8dc0b1644edb64a0fbc4d0fabda76a6181e9b679d41fa672f9",
+    "native_test_groups": 6,
+    "interactive_games": 3,
+    "source_reference": "Nintendo generic island crafting description; own procedural island objects",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "location graph and resource depletion",
+      "material recipe dependency and tool gated fishing",
+      "request fulfilment and furniture placement",
+      "weather forecast, moisture and finite watering",
+      "furniture adjacency and BFS passage",
+      "native input and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "ilha",
+      "win": {
+        "status": "won",
+        "actions": 18,
+        "loc": 5,
+        "clock": 18,
+        "stockWood": 0,
+        "stockStone": 1,
+        "woodLeft": 0,
+        "stoneLeft": 0,
+        "rod": true,
+        "bench": true,
+        "fish": false,
+        "delivered": true,
+        "placed": true,
+        "day": 0,
+        "moisture": [
+          0,
+          1,
+          0
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": 4,
+        "furniture": [],
+        "path": [
+          22,
+          17,
+          12,
+          7,
+          2
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 6,
+        "loc": 0,
+        "clock": 24,
+        "stockWood": 0,
+        "stockStone": 0,
+        "woodLeft": 4,
+        "stoneLeft": 4,
+        "rod": false,
+        "bench": false,
+        "fish": false,
+        "delivered": false,
+        "placed": false,
+        "day": 0,
+        "moisture": [
+          0,
+          1,
+          0
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": 4,
+        "furniture": [],
+        "path": [
+          22,
+          17,
+          12,
+          7,
+          2
+        ]
+      },
+      "material": 80141,
+      "light": 300619,
+      "triangles": 9000,
+      "sha256": "d4dc29a46207b3b9fc734a054da97d0a46fee7993327be41ab23adb664114443"
+    },
+    {
+      "id": "jardim",
+      "win": {
+        "status": "won",
+        "actions": 7,
+        "loc": 0,
+        "clock": 0,
+        "stockWood": 0,
+        "stockStone": 0,
+        "woodLeft": 4,
+        "stoneLeft": 4,
+        "rod": false,
+        "bench": false,
+        "fish": false,
+        "delivered": false,
+        "placed": false,
+        "day": 4,
+        "moisture": [
+          0,
+          0,
+          0
+        ],
+        "growth": [
+          3,
+          4,
+          3
+        ],
+        "water": 1,
+        "furniture": [],
+        "path": [
+          22,
+          17,
+          12,
+          7,
+          2
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "loc": 0,
+        "clock": 0,
+        "stockWood": 0,
+        "stockStone": 0,
+        "woodLeft": 4,
+        "stoneLeft": 4,
+        "rod": false,
+        "bench": false,
+        "fish": false,
+        "delivered": false,
+        "placed": false,
+        "day": 4,
+        "moisture": [
+          0,
+          0,
+          0
+        ],
+        "growth": [
+          1,
+          2,
+          1
+        ],
+        "water": 4,
+        "furniture": [],
+        "path": [
+          22,
+          17,
+          12,
+          7,
+          2
+        ]
+      },
+      "material": 173570,
+      "light": 321223,
+      "triangles": 12656,
+      "sha256": "fb5979e90710bd8a7a368fc637fc2beb14fe7ce3dc59f1362d228de6970eea44"
+    },
+    {
+      "id": "casa",
+      "win": {
+        "status": "won",
+        "actions": 4,
+        "loc": 0,
+        "clock": 0,
+        "stockWood": 0,
+        "stockStone": 0,
+        "woodLeft": 4,
+        "stoneLeft": 4,
+        "rod": false,
+        "bench": false,
+        "fish": false,
+        "delivered": false,
+        "placed": false,
+        "day": 0,
+        "moisture": [
+          0,
+          1,
+          0
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": 4,
+        "furniture": [
+          {
+            "type": 0,
+            "cells": [
+              6,
+              7
+            ]
+          },
+          {
+            "type": 1,
+            "cells": [
+              11
+            ]
+          },
+          {
+            "type": 2,
+            "cells": [
+              3
+            ]
+          }
+        ],
+        "path": [
+          22,
+          17,
+          16,
+          15,
+          10,
+          5,
+          0,
+          1,
+          2
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "loc": 0,
+        "clock": 0,
+        "stockWood": 0,
+        "stockStone": 0,
+        "woodLeft": 4,
+        "stoneLeft": 4,
+        "rod": false,
+        "bench": false,
+        "fish": false,
+        "delivered": false,
+        "placed": false,
+        "day": 0,
+        "moisture": [
+          0,
+          1,
+          0
+        ],
+        "growth": [
+          0,
+          0,
+          0
+        ],
+        "water": 4,
+        "furniture": [
+          {
+            "type": 0,
+            "cells": [
+              0,
+              1
+            ]
+          },
+          {
+            "type": 1,
+            "cells": [
+              24
+            ]
+          },
+          {
+            "type": 2,
+            "cells": [
+              23
+            ]
+          }
+        ],
+        "path": [
+          22,
+          17,
+          12,
+          7,
+          2
+        ]
+      },
+      "material": 102907,
+      "light": 321408,
+      "triangles": 5128,
+      "sha256": "7ed94c187669c0897e4a53ab8cb66fe94e7d6f7d3d656476ef4221c3f9aaa599"
+    }
+  ],
+  "limits": [
+    "No original code, art, characters, scene or sound",
+    "No continuous world, real-time clock, full social simulation, terraforming or multiplayer",
+    "No commercial parity, human approval or neural weight update",
+    "Screens from initial native CI; catalogue successor does not alter engine/render"
+  ]
+}

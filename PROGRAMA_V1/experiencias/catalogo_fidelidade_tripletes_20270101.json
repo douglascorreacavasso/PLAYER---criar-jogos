@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 26,
+    "partialCoreTripletsWithTwoInspired": 27,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -1819,26 +1819,45 @@
         "WEB-034"
       ],
       "genre": "Cozy / vida",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Nintendo publisher generic island crafting mechanics checked; independent browser verified; no original media copied",
+      "sources": [
+        "https://animalcrossing.nintendo.com/new-horizons/create/"
       ],
-      "implemented": [],
+      "target": [
+        "explorar, coletar recursos, fabricar ferramentas e móveis, decorar"
+      ],
+      "implemented": [
+        "seis locais próprios, viagem por adjacência, recursos finitos, fabricar vara e banco, pesca dependente de ferramenta, pedido e colocação, dia discreto de 24 horas, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem mundo contínuo, relógio real, amplo sistema social, terraformação, multiplayer, mídia ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Ilha dos Ipês",
+        "status": "partial_core_prototype",
+        "ci": 53322826581,
+        "commit": "75141f4e697bfd88e1b7241ad3007a2e2fde9e60",
+        "evidence": "6 grupos Node; Chromium real ciclo completo em 18 horas, derrota por 24 horas sem pedido."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Jardim das Estações",
+        "status": "native_ci_pass",
+        "distinct": "quatro dias, clima, água limitada e três canteiros",
+        "ci": 53322826581
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Casa de Vidro",
+        "status": "native_ci_pass",
+        "distinct": "três móveis, adjacência e rota livre por busca em largura",
+        "ci": 53322826581
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR86",
+        "name": "Ilha dos Ipês",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Cookie Clicker",
