@@ -1,0 +1,3 @@
+# PLAYER Atlas R66 — Boreal
+WEB-027: Assetto Corsa, descrição oficial Kunos https://assettocorsa.gg/assetto-corsa/ .
+Recriação independente parcial de pista, variação de aderência, controle de velocidade e telemetria. Circuito Boreal: volta fictícia de 16 setores, linha interna/externa, penalidade de desgaste e relógio. Estafeta de Íons: seis trechos, três perfis de consumo/tempo e recuperação fictícia. Boxes do Circuito: seis tarefas em dois postos com dependências e prazos. Não é física realista, direção contínua, simulador de treinamento, pista/veículo real, código, marca, música ou arte original. Candidato silencioso, CI pendente.
