@@ -4,3 +4,5 @@ Fonte de mecânica: Bicycle Cards, https://bicyclecards.com/how-to-play/klondike
 - Rotas de Esmeralda: percurso ortogonal de valores crescentes e cores alternadas com três selos e destino.
 - Constelação das Cartas: escolha de quatro cartas de naipes únicos cuja soma é 22; falha quando não há complemento.
 Núcleo SGCore/SGWorkspace/SGGame/SGRenderer, geometria própria e materiais existentes. Entrada por seletor de ações, botão e Enter, replay local, desfazer, reinício. Sem benchmark contra produto comercial, pesos neurais ou instalação.
+
+CI inicial 53304595898: 7 grupos Node, três jogos em Chromium, provas com 52 cartas nas bases e derrota sem ações, evidência experiencias/estudo_cartas_r33.json. Sucessor melhora contraste dos marcadores e integra Atlas/memória. Rascunho, não instalação.

@@ -1,0 +1,2 @@
+/* CARD-001 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-001",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Acervo dos Quatro Ventos","Rotas de Esmeralda","Constelação das Cartas"],tripletesR33:true}};routes[id]=Object.freeze(["atlas_cartas_r33.html#acervo","atlas_cartas_r33.html#rotas","atlas_cartas_r33.html#constelacao"])}G.ATLAS_CARTAS_R33=Object.freeze(routes)})(globalThis);

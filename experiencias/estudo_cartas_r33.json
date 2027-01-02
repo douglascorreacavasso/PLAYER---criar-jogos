@@ -1,0 +1,203 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "CARD001-cartas-r33",
+  "titulo": "Cartas 3D — paciência, percurso e soma",
+  "termos": [
+    "paciência",
+    "klondike",
+    "cartas",
+    "pilhas",
+    "replay",
+    "naipes",
+    "ordenação",
+    "restrição",
+    "vizinhança",
+    "soma"
+  ],
+  "fontes": [
+    {
+      "url": "https://bicyclecards.com/how-to-play/klondike/"
+    }
+  ],
+  "proved": {
+    "commit": "2729aa78c26f1e9b2196abe9d47e78ee79eb7e12",
+    "ci": 53304595898,
+    "job": 165077848115,
+    "artifact": 18467613804,
+    "artifact_sha256": "4faa16c914e4d5a0a315dc0d6650b7db90bf8f7e8288bdee5a0d8463ca9df00a",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Bicycle Klondike generic rules; independent variant with limited recycle",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "52-card conservation invariant",
+      "visible-card alternating descending run and ascending suit foundations",
+      "deterministic deal and hidden visible reveal",
+      "stock draw one or three and bounded recycle",
+      "orthogonal route with rank/color constraints",
+      "completion-search over unique suits and exact sum",
+      "native renderer and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "acervo",
+      "win": {
+        "status": "won",
+        "actions": 76,
+        "found": [
+          13,
+          13,
+          13,
+          13
+        ],
+        "stock": 0,
+        "waste": 0,
+        "passes": 0,
+        "path": [
+          0
+        ],
+        "chosen": [],
+        "total": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 26,
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stock": 0,
+        "waste": 24,
+        "passes": 2,
+        "path": [
+          0
+        ],
+        "chosen": [],
+        "total": 0
+      },
+      "material": 83080,
+      "light": 288831,
+      "triangles": 5340,
+      "sha256": "b2bdc47a3d08419a1b269e4d7db5e9c3b3230214b026d33a95a493a59f9a8c0e"
+    },
+    {
+      "id": "rotas",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stock": 24,
+        "waste": 0,
+        "passes": 0,
+        "path": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          11,
+          15
+        ],
+        "chosen": [],
+        "total": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 6,
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stock": 24,
+        "waste": 0,
+        "passes": 0,
+        "path": [
+          0,
+          1,
+          2,
+          6,
+          10,
+          11,
+          15
+        ],
+        "chosen": [],
+        "total": 0
+      },
+      "material": 81155,
+      "light": 288831,
+      "triangles": 5016,
+      "sha256": "a34780a3b9b21d39363641547c4f5b110da2669e1a1df8b484b8056e56830cc3"
+    },
+    {
+      "id": "constelacao",
+      "win": {
+        "status": "won",
+        "actions": 4,
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stock": 24,
+        "waste": 0,
+        "passes": 0,
+        "path": [
+          0
+        ],
+        "chosen": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "total": 22
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "found": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stock": 24,
+        "waste": 0,
+        "passes": 0,
+        "path": [
+          0
+        ],
+        "chosen": [
+          1,
+          3,
+          4
+        ],
+        "total": 24
+      },
+      "material": 96488,
+      "light": 288831,
+      "triangles": 4824,
+      "sha256": "b6bc9b74d87d36bfe6b595f05fa7a636f6a46d35765ee7c06ecd3deca4b6b308"
+    }
+  ],
+  "limits": [
+    "No commercial original or engine benchmark",
+    "No commercial parity or human approval",
+    "No foundation-to-table, unlimited recycling variant, competitive score or general solver",
+    "No neural weight update",
+    "No protected original media or sound",
+    "Screens are initial proof, before successor marker contrast enhancement"
+  ]
+}

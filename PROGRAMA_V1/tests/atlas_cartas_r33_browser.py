@@ -33,7 +33,10 @@ with sync_playwright() as p:
    if k==1:
     save=state();page.reload();assert state()==save
    if k=={'acervo':4,'rotas':2,'constelacao':1}[id]:
-    got=ab();page.locator('#camera').select_option('orbit');page.locator('#turn').click()
+    got=ab();
+    if id=='rotas':assert '✦' in page.locator('#labels').inner_text() and '◎' in page.locator('#labels').inner_text() and '✓' in page.locator('#labels').inner_text()
+    if id=='constelacao':assert page.locator('#labels').inner_text().count('✓')==2
+    page.locator('#camera').select_option('orbit');page.locator('#turn').click()
     shot=proof/f'PLAYER-R33-{id}-real.png';page.screenshot(path=str(shot),full_page=True);got['sha256']=hashlib.sha256(shot.read_bytes()).hexdigest();page.locator('#camera').select_option('top')
   wins=compact();assert wins['status']=='won'
   page.locator('#undo').click();assert state()['status']=='playing'
@@ -46,6 +49,11 @@ with sync_playwright() as p:
   losses=compact();assert losses['status']=='lost' and not state()['options'];save=state();page.reload();assert state()==save
   page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1');page.set_viewport_size({'width':1180,'height':930})
   out.append(dict(id=id,win=wins,loss=losses,**got))
+ page.goto(origin+'/oficina.html');assert '130 fichas têm jogos próprios' in page.locator('#summary').inner_text()
+ for card,expected in [('CARD-001',[('Acervo dos Quatro Ventos','atlas_cartas_r33.html#acervo'),('Rotas de Esmeralda','atlas_cartas_r33.html#rotas'),('Constelação das Cartas','atlas_cartas_r33.html#constelacao')]),('NEW-029',[('Duelo do Meridiano','atlas_xadrez_r32.html#duelo'),('Rota dos Faróis','atlas_xadrez_r32.html#rota'),('Coroas do Solstício','atlas_xadrez_r32.html#coroas')]),('NEW-037',[('Salão dos 144 Selos','atlas_selos_r31.html#salao'),('Caminho de Âmbar','atlas_selos_r31.html#ambar'),('Memória do Observatório','atlas_selos_r31.html#memoria')]),('NEW-030',[('Pedras do Silêncio','atlas_go_r30.html#pedras'),('Jardim dos Recintos','atlas_go_r30.html#jardim'),('Pontes de Jade','atlas_go_r30.html#pontes')])]:
+  page.locator('input').first.fill(card);expect(page.locator('main article')).to_have_count(1)
+  for name,href in expected:expect(page.get_by_role('link',name=name,exact=True)).to_have_attribute('href',href)
+ page.locator('input').first.fill('WEB-022');expect(page.locator('main article')).to_have_count(1);assert page.locator('main a[href*="atlas_plataformas_r19"]').count()==3
  assert not errors and not external,(errors,external);b.close()
 s.shutdown();s.server_close()
 (proof/'atlas-r33.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))

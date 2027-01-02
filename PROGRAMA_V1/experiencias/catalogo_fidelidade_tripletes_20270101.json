@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 12,
+    "partialCoreTripletsWithTwoInspired": 13,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3793,26 +3793,45 @@
         "CARD-001"
       ],
       "genre": "Paciência Klondike",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Bicycle Klondike rules checked; independent native browser verified; no commercial parity",
+      "sources": [
+        "https://bicyclecards.com/how-to-play/klondike/"
       ],
-      "implemented": [],
+      "target": [
+        "52 cartas, sete pilhas, bases por naipe A–K, alternância descendente, estoque e descarte"
+      ],
+      "implemented": [
+        "52 cartas únicas, ocultação/revelação, sequência alternada, reis nas vagas, base por naipe, virada 1/3, duas reciclagens; semente treino e embaralhada, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem retorno da base, variantes de reciclagem ilimitada, solver geral, placar ou comparação comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Acervo dos Quatro Ventos",
+        "status": "partial_core_prototype",
+        "ci": 53304595898,
+        "commit": "2729aa78c26f1e9b2196abe9d47e78ee79eb7e12",
+        "evidence": "Node 7 grupos; Chromium 52/52 bases, 76 ações; perda por nenhuma ação legal em 26."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Rotas de Esmeralda",
+        "status": "native_ci_pass",
+        "distinct": "rota por vizinhança ortogonal, cor alternada, valor crescente, três selos e destino",
+        "ci": 53304595898
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Constelação das Cartas",
+        "status": "native_ci_pass",
+        "distinct": "escolher quatro cartas, uma por naipe, soma 22; falha por impossibilidade",
+        "ci": 53304595898
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR72",
+        "name": "Acervo dos Quatro Ventos",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Spider Solitaire",

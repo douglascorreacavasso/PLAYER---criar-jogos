@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 39,
+    "candidateUniqueProven": 40,
     "pendingR7": 0,
-    "unimplemented": 96,
+    "unimplemented": 95,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 60,
-    "effectiveAtlasCards": 129,
+    "totalUniqueCoveredCandidate": 61,
+    "effectiveAtlasCards": 130,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 12,
+    "partialCoreTripletsWithTwoInspired": 13,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1478,7 +1478,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR72",
+        "name": "Acervo dos Quatro Ventos",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Acervo dos Quatro Ventos",
+          "status": "partial_core_prototype",
+          "ci": 53304595898
+        },
+        "inspiredA": {
+          "name": "Rotas de Esmeralda",
+          "ci": 53304595898
+        },
+        "inspiredB": {
+          "name": "Constelação das Cartas",
+          "ci": 53304595898
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Spider Solitaire",
