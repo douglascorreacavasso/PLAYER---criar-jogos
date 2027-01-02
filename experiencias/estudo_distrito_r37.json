@@ -1,0 +1,376 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW041-distrito-r37",
+  "titulo": "Distrito 3D — produção incremental, prazo e vizinhança",
+  "termos": [
+    "idle",
+    "incremental",
+    "automação",
+    "gerentes",
+    "ciclos",
+    "custo",
+    "melhoria",
+    "agenda",
+    "prazo",
+    "adjacência",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://hyperhippo.com/games/adventure-capitalist/"
+    },
+    {
+      "url": "https://hyperhippo.com/celebrating-10-years/"
+    }
+  ],
+  "proved": {
+    "commit": "b03022be795a19894cd97ed7e34a378024113480",
+    "ci": 53310236238,
+    "job": 165095523574,
+    "artifact": 18471175717,
+    "artifact_sha256": "e0e9c1c105a3f3c1cd5a9b54682abb81f16a5c52b1749885abefd0af8de402c4",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Hyper Hippo generic incremental mechanics; fictional economy independently authored",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "progressive unit investment costs",
+      "cycle yield snapshot and timed credit",
+      "automatic restart managers and browser clock pause",
+      "free no-loss mode distinct from optional challenge",
+      "non-interrupted scheduling with deadlines",
+      "orthogonal residential service constraints under permit budget",
+      "native 3D and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "distrito",
+      "win": {
+        "status": "won",
+        "actions": 9,
+        "cash": 151,
+        "earned": 184,
+        "time": 40,
+        "business": [
+          {
+            "units": 1,
+            "remaining": 2,
+            "manager": true,
+            "mult": 1,
+            "cycles": 20,
+            "cycleYield": 5,
+            "cost": 14
+          },
+          {
+            "units": 1,
+            "remaining": 1,
+            "manager": true,
+            "mult": 1,
+            "cycles": 7,
+            "cycleYield": 12,
+            "cost": 27
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 45
+          }
+        ],
+        "done": [],
+        "lots": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "permits": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "cash": 15,
+        "earned": 0,
+        "time": 40,
+        "business": [
+          {
+            "units": 1,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 14
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 20
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 45
+          }
+        ],
+        "done": [],
+        "lots": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "permits": 6
+      },
+      "material": 134762,
+      "light": 309272,
+      "triangles": 5156,
+      "sha256": "737b5e763aaa8136ae592d5198794aebff35b904b1f49178fb3f575ee8028155"
+    },
+    {
+      "id": "estaleiro",
+      "win": {
+        "status": "won",
+        "actions": 10,
+        "cash": 15,
+        "earned": 0,
+        "time": 7,
+        "business": [
+          {
+            "units": 1,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 14
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 20
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 45
+          }
+        ],
+        "done": [
+          0,
+          1,
+          2
+        ],
+        "lots": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "permits": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "cash": 15,
+        "earned": 0,
+        "time": 3,
+        "business": [
+          {
+            "units": 1,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 14
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 20
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 45
+          }
+        ],
+        "done": [
+          1
+        ],
+        "lots": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "permits": 6
+      },
+      "material": 103265,
+      "light": 309370,
+      "triangles": 4728,
+      "sha256": "67145f5c3754c2ced5bd8fa87a3bc77bbf456d1f4a39f5d7154e2845b20a20da"
+    },
+    {
+      "id": "bairro",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "cash": 15,
+        "earned": 0,
+        "time": 0,
+        "business": [
+          {
+            "units": 1,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 14
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 20
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 45
+          }
+        ],
+        "done": [],
+        "lots": [
+          "water",
+          "home",
+          "water",
+          "home",
+          "solar",
+          "home",
+          null,
+          null,
+          null
+        ],
+        "permits": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 6,
+        "cash": 15,
+        "earned": 0,
+        "time": 0,
+        "business": [
+          {
+            "units": 1,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 14
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 20
+          },
+          {
+            "units": 0,
+            "remaining": 0,
+            "manager": false,
+            "mult": 1,
+            "cycles": 0,
+            "cycleYield": 0,
+            "cost": 45
+          }
+        ],
+        "done": [],
+        "lots": [
+          "water",
+          "water",
+          "water",
+          "water",
+          "water",
+          "water",
+          null,
+          null,
+          null
+        ],
+        "permits": 0
+      },
+      "material": 129334,
+      "light": 309370,
+      "triangles": 5212,
+      "sha256": "a00fec80abcffd0040b042d3041e4cb0a1bc168da8bc9ee8d991d32f182b946a"
+    }
+  ],
+  "limits": [
+    "Fictional tokens; no real financial activity",
+    "No commercial parity or human approval",
+    "No offline earnings, prestige, events, monetization or original parameters/assets/music",
+    "No neural weight update"
+  ]
+}

@@ -1,0 +1,2 @@
+/* NEW-041 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-041",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Distrito de Cobre","Estaleiro das Horas","Bairro em Equilíbrio"],tripletesR37:true}};routes[id]=Object.freeze(["atlas_distrito_r37.html#distrito","atlas_distrito_r37.html#estaleiro","atlas_distrito_r37.html#bairro"])}G.ATLAS_DISTRITO_R37=Object.freeze(routes)})(globalThis);

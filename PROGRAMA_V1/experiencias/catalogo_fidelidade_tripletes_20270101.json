@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 16,
+    "partialCoreTripletsWithTwoInspired": 17,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -3510,26 +3510,46 @@
         "NEW-041"
       ],
       "genre": "Idle empresarial / magnata",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Hyper Hippo developer generic idle business mechanics checked; independent native browser verified; no commercial service",
+      "sources": [
+        "https://hyperhippo.com/games/adventure-capitalist/",
+        "https://hyperhippo.com/celebrating-10-years/"
       ],
-      "implemented": [],
+      "target": [
+        "manual cycles, expanding units, automated managers, upgrades and loss-free progress"
+      ],
+      "implemented": [
+        "três negócios fictícios, custos progressivos, receita por duração, gestores que reiniciam ciclos, melhoria de próximo ciclo sem retroatividade, relógio em página aberta, modo livre e desafio opcional, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem renda offline real, prestígio, mundos, eventos, monetização, parâmetros ou mídia comercial; sem equivalência comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Distrito de Cobre",
+        "status": "partial_core_prototype",
+        "ci": 53310236238,
+        "commit": "b03022be795a19894cd97ed7e34a378024113480",
+        "evidence": "7 grupos Node; Chromium real automação/pausa, vitória 184 receita e 2 gestores em 40s, derrota desafio opcional."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Estaleiro das Horas",
+        "status": "native_ci_pass",
+        "distinct": "agendamento de três encomendas não interrompíveis em estação única e prazos",
+        "ci": 53310236238
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Bairro em Equilíbrio",
+        "status": "native_ci_pass",
+        "distinct": "nove lotes e seis permissões para três casas atendidas por vizinhos de água e energia",
+        "ci": 53310236238
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR76",
+        "name": "Distrito de Cobre",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Vampire Survivors",

@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 43,
+    "candidateUniqueProven": 44,
     "pendingR7": 0,
-    "unimplemented": 92,
+    "unimplemented": 91,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 64,
-    "effectiveAtlasCards": 133,
+    "totalUniqueCoveredCandidate": 65,
+    "effectiveAtlasCards": 134,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 16,
+    "partialCoreTripletsWithTwoInspired": 17,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1396,7 +1396,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR76",
+        "name": "Distrito de Cobre",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Distrito de Cobre",
+          "status": "partial_core_prototype",
+          "ci": 53310236238
+        },
+        "inspiredA": {
+          "name": "Estaleiro das Horas",
+          "ci": 53310236238
+        },
+        "inspiredB": {
+          "name": "Bairro em Equilíbrio",
+          "ci": 53310236238
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Vampire Survivors",
