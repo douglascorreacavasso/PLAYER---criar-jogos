@@ -1,0 +1,2 @@
+# Atlas Vigília R71 — WEB-023
+Fonte de mecânicas gerais: [Hollow Knight — Team Cherry](https://www.hollowknight.com/). Exploração de ambientes conectados e habilidades que permitem revisitar passagens. Cavernas da Vigília: plataforma discreta autoral, três câmaras, aquisição de impulso e retorno. Dossel das Correntes: saltos com fase de vento; Órgão das Pedras: polaridades e limite de carga. Sem plataforma contínua/campanha/lore/arte/marca/áudio/código comercial; jogos silenciosos, candidato.
