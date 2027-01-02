@@ -1,0 +1,177 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW023-elementos-r34",
+  "titulo": "Elementos 3D — descoberta, produção finita e luzes",
+  "termos": [
+    "elementos",
+    "combinação",
+    "descoberta",
+    "receitas",
+    "progresso",
+    "logística",
+    "estoque",
+    "puzzle",
+    "luzes",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://hints.littlealchemy2.com/"
+    },
+    {
+      "url": "https://help.littlealchemy2.com/general/item-types"
+    }
+  ],
+  "proved": {
+    "commit": "6ccf712aa8de02e57ab077492695824eb72abd05",
+    "ci": 53306046811,
+    "job": 165082410580,
+    "artifact": 18467889302,
+    "artifact_sha256": "dbebaf84aceee7482a1162e6a8443bb53ed35616b4e8323dcd20a7b8ee584c09",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Official developer generic discovery mechanics, independently authored recipes and scenes",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "commutative binary recipe lookup and same-input pair",
+      "progress-gated discovery and persistent journal",
+      "penalty-free exploration separate from optional budget",
+      "finite inventories and irreversible resource impossibility bounds",
+      "cross adjacency binary inversion and pulse budget",
+      "native input, renderer and replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "forja",
+      "win": {
+        "status": "won",
+        "actions": 15,
+        "energy": null,
+        "known": 20,
+        "journal": 16,
+        "stock": {
+          "areia": 3,
+          "agua": 3,
+          "calor": 3,
+          "vidro": 0,
+          "painel": 0,
+          "filtro": 0,
+          "reserva": 0
+        },
+        "lit": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 20,
+        "energy": 0,
+        "known": 4,
+        "journal": 0,
+        "stock": {
+          "areia": 3,
+          "agua": 3,
+          "calor": 3,
+          "vidro": 0,
+          "painel": 0,
+          "filtro": 0,
+          "reserva": 0
+        },
+        "lit": 6
+      },
+      "material": 107779,
+      "light": 300964,
+      "triangles": 10216,
+      "sha256": "6e0875e74f3ec08a914d1a6190f1e71b9ed0a7aa6ab04795011c4a75a5c7bf0e"
+    },
+    {
+      "id": "canais",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "energy": 2,
+        "known": 4,
+        "journal": 0,
+        "stock": {
+          "areia": 0,
+          "agua": 0,
+          "calor": 1,
+          "vidro": 0,
+          "painel": 2,
+          "filtro": 0,
+          "reserva": 1
+        },
+        "lit": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "energy": 6,
+        "known": 4,
+        "journal": 0,
+        "stock": {
+          "areia": 3,
+          "agua": 3,
+          "calor": 1,
+          "vidro": 0,
+          "painel": 0,
+          "filtro": 0,
+          "reserva": 0
+        },
+        "lit": 6
+      },
+      "material": 113178,
+      "light": 301005,
+      "triangles": 5868,
+      "sha256": "bb3fd06375b1c1365cb0813e716ccb4a70c5de8a7b8b6396c4d15815cd8a07f0"
+    },
+    {
+      "id": "prisma",
+      "win": {
+        "status": "won",
+        "actions": 3,
+        "energy": 2,
+        "known": 4,
+        "journal": 0,
+        "stock": {
+          "areia": 3,
+          "agua": 3,
+          "calor": 3,
+          "vidro": 0,
+          "painel": 0,
+          "filtro": 0,
+          "reserva": 0
+        },
+        "lit": 9
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 5,
+        "energy": 0,
+        "known": 4,
+        "journal": 0,
+        "stock": {
+          "areia": 3,
+          "agua": 3,
+          "calor": 3,
+          "vidro": 0,
+          "painel": 0,
+          "filtro": 0,
+          "reserva": 0
+        },
+        "lit": 5
+      },
+      "material": 81544,
+      "light": 301005,
+      "triangles": 5100,
+      "sha256": "2c5d0bbd828337f986347d21e5d47f9ee52b5c353928482c5bbd9bbf36570d5c"
+    }
+  ],
+  "limits": [
+    "No commercial catalog or recipe table copied",
+    "No commercial parity or human approval",
+    "No full catalog, search, hints, item depletion or commercial comparison",
+    "No neural weight update",
+    "No protected original media or sound"
+  ]
+}

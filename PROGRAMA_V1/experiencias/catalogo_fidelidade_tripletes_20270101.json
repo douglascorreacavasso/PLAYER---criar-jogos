@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 13,
+    "partialCoreTripletsWithTwoInspired": 14,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2852,26 +2852,46 @@
         "NEW-023"
       ],
       "genre": "Combinação e descoberta de elementos",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary developer generic discovery rules checked; independent native browser verified; no commercial collection copied",
+      "sources": [
+        "https://hints.littlealchemy2.com/",
+        "https://help.littlealchemy2.com/general/item-types"
       ],
-      "implemented": [],
+      "target": [
+        "quatro elementos iniciais, combinação binária reutilizável e comutativa, autocomposição, liberação por progresso e biblioteca"
+      ],
+      "implemented": [
+        "20 entradas (4 iniciais, 15 receitas próprias e 1 desbloqueio); biblioteca e diário, exploração livre sem punição, desafio opcional limitado, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "não reproduz catálogo comercial, receitas originais, conteúdo adicional, dicas, pesquisa da biblioteca ou lógica de esgotamento"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Forja das Auroras",
+        "status": "partial_core_prototype",
+        "ci": 53306046811,
+        "commit": "6ccf712aa8de02e57ab077492695824eb72abd05",
+        "evidence": "Node 7 grupos; Chromium 20/20 em 15 ações, derrota desafio opcional em 20 tentativas."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Estações de Bruma",
+        "status": "native_ci_pass",
+        "distinct": "logística consumível e dois painéis/uma reserva com estoques finitos",
+        "ci": 53306046811
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Prisma da Maré",
+        "status": "native_ci_pass",
+        "distinct": "nove luzes em cruz, orçamento de cinco pulsos",
+        "ci": 53306046811
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR73",
+        "name": "Forja das Auroras",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Evolution Merge",

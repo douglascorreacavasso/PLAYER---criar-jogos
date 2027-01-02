@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 40,
+    "candidateUniqueProven": 41,
     "pendingR7": 0,
-    "unimplemented": 95,
+    "unimplemented": 94,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 61,
-    "effectiveAtlasCards": 130,
+    "totalUniqueCoveredCandidate": 62,
+    "effectiveAtlasCards": 131,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 13,
+    "partialCoreTripletsWithTwoInspired": 14,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1075,7 +1075,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR73",
+        "name": "Forja das Auroras",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Forja das Auroras",
+          "status": "partial_core_prototype",
+          "ci": 53306046811
+        },
+        "inspiredA": {
+          "name": "Estações de Bruma",
+          "ci": 53306046811
+        },
+        "inspiredB": {
+          "name": "Prisma da Maré",
+          "ci": 53306046811
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Evolution Merge",

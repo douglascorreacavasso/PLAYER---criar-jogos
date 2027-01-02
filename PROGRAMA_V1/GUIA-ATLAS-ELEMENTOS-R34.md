@@ -4,3 +4,5 @@ Fonte de mecânica: Little Alchemy 2, documentação primária https://hints.lit
 - Estações de Bruma: gestão de estoques e produção consumível, areia/água/calor transformados em dois painéis e uma reserva antes de oito operações; derrota por recursos inviáveis ou tempo.
 - Prisma da Maré: lógica de nove luzes, cada ação inverte centro e vizinhança ortogonal; cinco pulsos disponíveis.
 Jogos próprios SGCore, SGWorkspace, SGGame, SGRenderer, formas geométricas próprias e materiais existentes; entrada por seletor/confirmar/Enter, clique no prisma, replay, desfazer, reiniciar. Sem equivalência comercial, treinamento neural ou instalação.
+
+CI inicial 53306046811: 7 grupos Node e três jogos Chromium, coleção completa 20/20, perda desafio opcional, produção 2/1, nove luzes. Recibo experiencias/estudo_elementos_r34.json. Sucessor integra Atlas/memória sem promover main.
