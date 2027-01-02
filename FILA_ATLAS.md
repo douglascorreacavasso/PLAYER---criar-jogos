@@ -1,14 +1,13 @@
 # Fila do Atlas R7
 
-225 fichas na ordem do documento. 97 têm pelo menos um protótipo e 128 aguardam o primeiro. 0 têm alguma aprovação registrada.
+225 fichas na ordem do documento. 98 têm pelo menos um protótipo e 127 aguardam o primeiro. 0 têm alguma aprovação registrada.
 
-As 290 entradas incluem variações de missão. O índice não distingue jogo independente de missão, nem comprova fidelidade visual. O total de jogos inspirados independentes ainda exige revisão.
+As 293 entradas incluem variações de missão. O índice não distingue jogo independente de missão, nem comprova fidelidade visual. O total de jogos inspirados independentes ainda exige revisão.
 
 ## Aguardam o primeiro protótipo
 
 | Ordem | Ficha | Gênero | Referência do Atlas | Entradas | Aprovações |
 |---:|---|---|---|---:|---:|
-| 91 | WEB-018 | Sobrevivência / crafting | Minecraft | 0 | 0 |
 | 92 | WEB-019 | Sandbox / construção | Terraria | 0 | 0 |
 | 93 | WEB-020 | Puzzle lógico | Baba Is You | 0 | 0 |
 | 94 | WEB-021 | Match-3 | Candy Crush Saga | 0 | 0 |
@@ -231,6 +230,7 @@ As 290 entradas incluem variações de missão. O índice não distingue jogo in
 | 88 | WEB-016 | Automação | Factorio | 3 | 0 |
 | 89 | WEB-017 | Simulação de veículos | Microsoft Flight Simulator | 3 | 0 |
 | 90 | WEB-048 | Tycoon / transporte | OpenTTD | 3 | 0 |
+| 91 | WEB-018 | Sobrevivência / crafting | Minecraft | 3 | 0 |
 | 123 | NEW-001 | Consumo e crescimento | Hole.io | 3 | 0 |
 | 149 | NEW-027 | Ordenação por cor | Water Sort Puzzle | 3 | 0 |
 | 151 | NEW-031 | Sudoku | Sudoku | 3 | 0 |

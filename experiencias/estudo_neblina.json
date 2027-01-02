@@ -1,0 +1,27 @@
+{
+  "ficha": "WEB-018",
+  "termos": [
+    "sobrevivência",
+    "chuva",
+    "fogo",
+    "abrigo",
+    "movimento",
+    "textura",
+    "luz",
+    "sombra",
+    "interface",
+    "toque",
+    "câmera"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.nps.gov/articles/10essentials.htm",
+      "uso": "Distinguir abrigo, reserva de alimento e vestuário."
+    },
+    {
+      "url": "https://www.cdc.gov/winter-weather/prevention/",
+      "uso": "A chuva aumenta a perda de calor no modelo fictício."
+    }
+  ],
+  "racao": 8
+}

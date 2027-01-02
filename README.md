@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 290 entradas de protótipo em 97 fichas, incluindo os 27 modos de Nove Casas. As outras 128 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 293 entradas de protótipo em 98 fichas, incluindo os 27 modos de Nove Casas. As outras 127 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -400,3 +400,13 @@ Distribua a frota pelas quatro linhas para o porto central. Cada barca transport
 Confira a previsão antes de partir. Selecione uma linha para ver tarifa, custo e saldo. Para cumprir o contrato, mantenha o caixa positivo ou zerado durante a temporada e alcance as metas de reserva, embarques totais e mínimo por ilha ao fim de 5, 6 ou 8 dias. Desfazer recupera a última ação, inclusive depois da partida final. Requer WebGL.
 
 Testes com Node em `PROGRAMA_V1/tests/frota48.test.js` e `PROGRAMA_V1/tests/barcas_paridade.mjs`. Com Playwright, Edge e FFmpeg execute `python PROGRAMA_V1/tests/barcas_browser.py`.
+
+## Refúgio da Neblina · WEB-018
+
+[Jogar](PROGRAMA_V1/web/neblina.html) · [Partida](evidencias/neblina/neblina.mp4) · [Estudo](experiencias/estudo_neblina.json)
+
+Selecione uma coleta ou receita, verifique o custo e confirme. O guarda percorre as trilhas automaticamente. Cada ação gasta um turno e o deslocamento aumenta o custo de energia. A ração é de uso único. A capa reduz a perda de calor. A chuva apaga uma fogueira sem abrigo. O depósito só pode ser aberto uma vez e exige a ponte. O machado dobra a coleta de lenha.
+
+Em Primeira noite, prepare abrigo e fogo em até 9 turnos. Em Outra margem, faça o machado, a ponte e o sinal em até 12. Em Frente fria, prepare abrigo, fogo, ponte e sinal em até 17. O calor deve permanecer acima de zero e a energia não pode ficar negativa. Use Desfazer para rever cada decisão. Requer WebGL.
+
+Execute `node PROGRAMA_V1/tests/trilha18.test.js`, `node PROGRAMA_V1/tests/neblina_paridade.mjs` e `python PROGRAMA_V1/tests/neblina_browser.py`. O último usa Edge, Playwright e FFmpeg.

@@ -83,7 +83,8 @@
     "player_safra",
     "player_oficina16",
     "player_bruma",
-    "player_barcas"
+    "player_barcas",
+    "player_neblina"
   ],
   "nodes": [
     {
@@ -1548,6 +1549,23 @@
         "simulations": 3000,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_neblina",
+      "type": "experiment",
+      "label": "Refúgio da Neblina · Sobrevivência",
+      "status": "partial",
+      "detail": "Testar perdas por chuva e proteção em sequência. Preservar o estoque em receitas incompletas. Verificar acesso pelas duas cabeceiras da ponte e deixar a trilha livre. Restam 127 fichas.",
+      "metrics": {
+        "motors": 4,
+        "supermotors": 2,
+        "missions": 3,
+        "parity_cases": 2400,
+        "indexed": 189,
+        "sources": 2,
+        "simulations": 3000,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2589,6 +2607,11 @@
     {
       "source": "player_bruma",
       "target": "player_barcas",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_barcas",
+      "target": "player_neblina",
       "relation": "playtest"
     }
   ]

@@ -901,7 +901,11 @@ window.ATLAS_INDEX={
   "WEB-018": {
     "titulo": "Minecraft",
     "genero": "Sobrevivência / crafting",
-    "prototipos": [],
+    "prototipos": [
+      "Refúgio da Neblina · Primeira noite",
+      "Refúgio da Neblina · Outra margem",
+      "Refúgio da Neblina · Frente fria"
+    ],
     "aprovados": []
   },
   "WEB-019": {
