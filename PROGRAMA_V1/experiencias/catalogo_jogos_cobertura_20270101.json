@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 66,
+    "candidateUniqueProven": 67,
     "pendingR7": 0,
-    "unimplemented": 69,
+    "unimplemented": 68,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 87,
-    "effectiveAtlasCards": 156,
+    "totalUniqueCoveredCandidate": 88,
+    "effectiveAtlasCards": 157,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 39,
+    "partialCoreTripletsWithTwoInspired": 40,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1062,7 +1062,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR99",
+        "name": "Praça das Multidões",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Praça das Multidões",
+          "status": "partial_core_prototype",
+          "ci": 53337474618
+        },
+        "inspiredA": {
+          "name": "Comboio das Lanternas",
+          "ci": 53337474618
+        },
+        "inspiredB": {
+          "name": "Rede dos Vagalumes",
+          "ci": 53337474618
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Aquapark.io",
