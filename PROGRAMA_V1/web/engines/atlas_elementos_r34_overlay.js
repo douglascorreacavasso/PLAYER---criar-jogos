@@ -1,0 +1,2 @@
+/* NEW-023 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-023",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Forja das Auroras","Estações de Bruma","Prisma da Maré"],tripletesR34:true}};routes[id]=Object.freeze(["atlas_elementos_r34.html#forja","atlas_elementos_r34.html#canais","atlas_elementos_r34.html#prisma"])}G.ATLAS_ELEMENTOS_R34=Object.freeze(routes)})(globalThis);
