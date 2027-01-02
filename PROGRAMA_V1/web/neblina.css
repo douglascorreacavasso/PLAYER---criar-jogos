@@ -18,11 +18,28 @@ canvas,#ports{position:absolute;width:100%;height:100%;inset:0}
 #goals,#forecast{color:#ebd4a4}
 #bag b{color:#ffd594}
 #gather,#recipes{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}
-#gather button,#recipes button{padding:5px 3px}
-#gather button:last-child{grid-column:span 2}
+#gather button,#recipes button{padding:5px 3px}#gather button{font-size:16px;gap:3px}#gather svg{width:18px}
+
 button[aria-pressed=true],#go{background:linear-gradient(#ffe2a2,#e4ac65);color:#31200d}
 #go{font-size:1.18em}
 @media(max-width:1050px){body{font-size:16px}header,footer{gap:6px}button,a,select{padding:6px}aside,section{padding:9px}#stats{font-size:1em}}
 @media(max-width:850px){main{display:block}header,footer{flex-wrap:wrap}footer span{flex-basis:100%}footer button{flex:1}section{padding:6px}aside{padding:10px}#bag,#report,#detail{padding:8px}#zoom{font-size:16px}}
 @media(max-width:640px){h1{order:-1;text-align:center;flex-basis:100%}header{margin:6px 0}select{max-width:100%}#stats{display:grid;grid-template-columns:1fr 1fr}#stats b:nth-child(even){text-align:right}#bag{flex-wrap:wrap}#gather,#recipes{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:380px){header select{flex-basis:100%}}
+
+svg{width:23px;height:23px;flex-shrink:0}
+#pins button,#bag span,#cost button,#gather button{display:flex;align-items:center;justify-content:center;gap:5px}
+#pins button{position:absolute;transform:translate(-50%,-50%);border:2px solid #ffdc87;background:#142f25ed;padding:4px 8px;animation:guide 1.8s infinite}
+@keyframes guide{0%,100%{box-shadow:0 0 0 2px #ffde8fb0}50%{box-shadow:0 0 0 10px #ffde8f30}}
+@media(prefers-reduced-motion:reduce){#pins button{animation:none}}
+#cost{display:flex;flex-wrap:wrap;gap:5px}
+#cost button{font-size:.92em;padding:3px 6px}
+#reward{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#ffe6ae;color:#32230f;border-radius:10px;text-align:center;padding:8px 12px;font-weight:bold;pointer-events:none}
+#bag{flex-wrap:wrap}
+aside{gap:7px}
+#recipes button{font-size:.95em}
+#recipes button:last-child{grid-column:span 2}
+#audio{background:#254738;color:#fff3d1}
+@media(max-width:1150px){#gather button{flex-wrap:wrap;gap:2px}#gather svg{width:18px}#recipes button{font-size:16px}}
+@media(max-width:900px){header{flex-wrap:wrap}h1{order:-1;flex-basis:100%;text-align:center}}
+@media(max-width:600px){#pins button{font-size:15px;gap:2px;padding:2px 3px}#pins svg{width:17px}#zoom{bottom:2px}#bag{display:grid;grid-template-columns:1fr 1fr}#recipes button:last-child{grid-column:span 2}#pins button[data-site="1"],#pins button[data-site="2"]{max-width:92px}}

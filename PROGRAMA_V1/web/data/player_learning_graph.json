@@ -84,7 +84,8 @@
     "player_oficina16",
     "player_bruma",
     "player_barcas",
-    "player_neblina"
+    "player_neblina",
+    "player_lavra"
   ],
   "nodes": [
     {
@@ -1566,6 +1567,21 @@
         "simulations": 3000,
         "visual_approvals": 0
       }
+    },
+    {
+      "id": "player_lavra",
+      "type": "experiment",
+      "label": "Refúgio da Neblina · Lavra e construção",
+      "status": "partial",
+      "detail": "Aplicar o raio da fogueira e a largura da trilha no teste. Marcar insumos no mapa. Comparar coleta manual, picareta e perfuratriz. Separar a casa em base, paredes e cobertura.",
+      "metrics": {
+        "motors": 2,
+        "supermotors": 1,
+        "missions": 5,
+        "parity_cases": 1200,
+        "simulations": 3000,
+        "visual_approvals": 0
+      }
     }
   ],
   "edges": [
@@ -2612,6 +2628,11 @@
     {
       "source": "player_barcas",
       "target": "player_neblina",
+      "relation": "playtest"
+    },
+    {
+      "source": "player_neblina",
+      "target": "player_lavra",
       "relation": "playtest"
     }
   ]

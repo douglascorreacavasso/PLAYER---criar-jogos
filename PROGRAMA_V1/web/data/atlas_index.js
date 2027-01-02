@@ -904,7 +904,9 @@ window.ATLAS_INDEX={
     "prototipos": [
       "Refúgio da Neblina · Primeira noite",
       "Refúgio da Neblina · Outra margem",
-      "Refúgio da Neblina · Frente fria"
+      "Refúgio da Neblina · Frente fria",
+      "Refúgio da Neblina · Pedreira vermelha",
+      "Refúgio da Neblina · Vigia da mata"
     ],
     "aprovados": []
   },

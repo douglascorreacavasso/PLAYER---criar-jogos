@@ -148,7 +148,7 @@ Abra [campanhas.html](PROGRAMA_V1/web/campanhas.html) no navegador após baixar 
 
 As 225 fichas oferecem três modos cada, distribuídos entre 11 famílias de regras. Cada partida tem duas etapas, escolhas de custo e risco, dois destinos e epílogos que respondem à reserva final. Vencer o jogo ou a travessia correspondente concede uma provisão. Após duas derrotas, a repetição oferece ajuda progressiva até três pontos. O histórico fica no navegador. Veja a [versão para toque](evidencias/campanhas/toque.png).
 
-São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 293 entradas de protótipo em 98 fichas, incluindo os 27 modos de Nove Casas. As outras 127 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
+São campanhas originais de tabuleiro com regras compartilhadas. O acervo mantém 295 entradas de protótipo em 98 fichas, incluindo os 27 modos de Nove Casas. As outras 127 ainda precisam de implementações específicas. Nenhuma equivalência visual foi aprovada.
 
 ### Como reproduzir a análise
 
@@ -405,8 +405,10 @@ Testes com Node em `PROGRAMA_V1/tests/frota48.test.js` e `PROGRAMA_V1/tests/barc
 
 [Jogar](PROGRAMA_V1/web/neblina.html) · [Partida](evidencias/neblina/neblina.mp4) · [Estudo](experiencias/estudo_neblina.json)
 
-Selecione uma coleta ou receita, verifique o custo e confirme. O guarda percorre as trilhas automaticamente. Cada ação gasta um turno e o deslocamento aumenta o custo de energia. A ração é de uso único. A capa reduz a perda de calor. A chuva apaga uma fogueira sem abrigo. O depósito só pode ser aberto uma vez e exige a ponte. O machado dobra a coleta de lenha.
+Escolha uma construção. Os ícones indicam quanto você tem e quanto precisa. Toque nos materiais em falta para localizar e coletar os recursos. O guarda segue automaticamente as trilhas. Use Aproximar para acompanhar a caminhada. Os efeitos de coleta e conclusão podem ser desligados.
 
-Em Primeira noite, prepare abrigo e fogo em até 9 turnos. Em Outra margem, faça o machado, a ponte e o sinal em até 12. Em Frente fria, prepare abrigo, fogo, ponte e sinal em até 17. O calor deve permanecer acima de zero e a energia não pode ficar negativa. Use Desfazer para rever cada decisão. Requer WebGL.
+A casa exige base, paredes e telhado. Proteja a fogueira da chuva e cuide da energia e do calor. Extraia uma pedra à mão, três com a picareta ou seis com a perfuratriz, respeitando o limite de 16. A máquina entrega uma pedra extra por turno após a instalação. Faça a ponte e leve a picareta para buscar cobre. As cinco fases têm mapas com recursos em posições diferentes, metas próprias e inventários independentes.
 
-Execute `node PROGRAMA_V1/tests/trilha18.test.js`, `node PROGRAMA_V1/tests/neblina_paridade.mjs` e `python PROGRAMA_V1/tests/neblina_browser.py`. O último usa Edge, Playwright e FFmpeg.
+[Rotas de teste](experiencias/lavra.json) · [Fábrica de comparação FOTRIZ](experiencias/fabrica_lavra.json)
+
+Execute `node PROGRAMA_V1/tests/trilha18.test.js`, `node PROGRAMA_V1/tests/neblina_paridade.mjs`, `node PROGRAMA_V1/tests/lavra_paridade.mjs` e `python PROGRAMA_V1/tests/neblina_browser.py`. O último usa Edge, Playwright e FFmpeg. Com FOTRIZ R2 instalado, execute `python scripts/fabrica_lavra.py` para comparar cenários sintéticos com a versão b34d3bc0. A verificação geométrica mede a folga da antiga trilha entre campo e pedreira. Os cenários sintéticos não estimam resultados de jogadores reais.
