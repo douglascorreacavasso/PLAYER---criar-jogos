@@ -1,0 +1,3 @@
+# PLAYER Atlas R65 — Subsolo
+GAP-007: Oxygen Not Included, descrição oficial Klei https://www.klei.com/games/oxygen-not-included .
+Recriação independente parcial de gestão de recursos vitais, produção/consumo, energia e evento. Estação do Subsolo: módulos permanentes, seis ciclos e vedação antes de falha. Mosaico Térmico: conservação de unidades fictícias por transferências adjacentes. Canais do Horizonte: rota particionada de duas fontes e dois reservatórios. São regras de jogo abstratas, não modelos físicos reais, não equivalência comercial/engenharia, sem personagens, código, arte, áudio ou marca original. CI pendente.
