@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 53,
+    "partialCoreTripletsWithTwoInspired": 54,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4833,26 +4833,45 @@
         "CARD-013"
       ],
       "genre": "Deckbuilding de mercado comum",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher Rio Grande Games explains deck-building with resources, actions and victory cards; independent deterministic solo challenge",
+      "sources": [
+        "https://www.riograndegames.com/games/dominion/"
       ],
-      "implemented": [],
+      "target": [
+        "construção de baralho, compra de cartas, descarte e reciclo, recursos, técnica e pontos"
+      ],
+      "implemented": [
+        "baralho inicial autoral de oito cartas, cinco tipos, mão quatro cartas, quatro pilhas de mercado, compra por rodada, ação técnica, oito rodadas, objetivo de acervo"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem multiplayer, baralho comercial, cartas e regras específicas do original, expansões, tema, arte, código, marca, música ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Biblioteca dos Ofícios",
+        "status": "partial_core_prototype",
+        "ci": 53356436065,
+        "commit": "24c33fedbb51db695d531bdc9455ffeac0453b25",
+        "evidence": "7 grupos Node; Chromium 8 rodadas, baralho ampliado de 8 a 14 cartas, 10 pontos, lente e técnica; derrota sem compras."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Sequência dos Artífices",
+        "status": "native_ci_pass",
+        "distinct": "programação de cinco técnicas em ordem e transformação de recursos",
+        "ci": 53356436065
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Triagem do Arquivo Vivo",
+        "status": "native_ci_pass",
+        "distinct": "remoção de ruído com orçamento e avaliação de três amostras",
+        "ci": 53356436065
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR113",
+        "name": "Biblioteca dos Ofícios",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "7 Wonders",

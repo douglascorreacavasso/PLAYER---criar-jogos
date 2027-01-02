@@ -1,0 +1,2 @@
+/* CARD-013 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-013",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Biblioteca dos Ofícios","Sequência dos Artífices","Triagem do Arquivo Vivo"],tripletesR74:true}};routes[id]=Object.freeze(["atlas_acervo_r74.html#biblioteca","atlas_acervo_r74.html#sequencia","atlas_acervo_r74.html#triagem"])}G.ATLAS_ACERVO_R74=Object.freeze(routes)})(globalThis);
