@@ -1,0 +1,300 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "CARD008-cores-r61",
+  "titulo": "Cores, corrente e alocação",
+  "termos": [
+    "cartas",
+    "cores",
+    "números",
+    "correspondência",
+    "descarte",
+    "estoque",
+    "rival",
+    "corrente",
+    "alocação",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://service.mattel.com/instruction_sheets/B0001-Eng.pdf"
+    }
+  ],
+  "proved": {
+    "commit": "db04921e5a0045e77d802df8cb9de882c6bb963d",
+    "ci": 53338526113,
+    "job": 165185326512,
+    "artifact": 18482376142,
+    "artifact_sha256": "e5bad5be392fc9e1567e5d83a8de6b8ebb80f5d3c99224b039ae686db729b1d8",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Mattel official instructions: match by color/number/symbol, draw and empty hand",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "exact card conservation and legal matches",
+      "alternating deterministic opponent",
+      "hand depletion outcomes",
+      "alternating attribute chain",
+      "exact sum and different-color pair constraints",
+      "native interaction and deterministic replay"
+    ]
+  },
+  "screens": [
+    {
+      "id": "vitrais",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "hand": [],
+        "opponent": 2,
+        "deck": [
+          10,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "top": 5,
+        "discard": [
+          0,
+          1,
+          8,
+          9,
+          3,
+          2,
+          15,
+          7,
+          6
+        ],
+        "chain": [
+          0
+        ],
+        "phase": "number",
+        "selected": null,
+        "trays": [
+          [],
+          [],
+          []
+        ],
+        "turn": 6
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 5,
+        "hand": [
+          3,
+          5,
+          4
+        ],
+        "opponent": 0,
+        "deck": [
+          10,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "top": 11,
+        "discard": [
+          0,
+          1,
+          8,
+          9,
+          2,
+          15,
+          7,
+          6
+        ],
+        "chain": [
+          0
+        ],
+        "phase": "number",
+        "selected": null,
+        "trays": [
+          [],
+          [],
+          []
+        ],
+        "turn": 5
+      },
+      "material": 196520,
+      "light": 374923,
+      "triangles": 5664,
+      "sha256": "df3727b4ce8b86630e8836ac20a6408b6be57026ecc5e277cb430a8030956661"
+    },
+    {
+      "id": "trilha",
+      "win": {
+        "status": "won",
+        "actions": 5,
+        "hand": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "opponent": 5,
+        "deck": [
+          2,
+          4,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "top": 0,
+        "discard": [],
+        "chain": [
+          0,
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "phase": "color",
+        "selected": null,
+        "trays": [
+          [],
+          [],
+          []
+        ],
+        "turn": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "hand": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "opponent": 5,
+        "deck": [
+          2,
+          4,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "top": 0,
+        "discard": [],
+        "chain": [
+          0
+        ],
+        "phase": "number",
+        "selected": null,
+        "trays": [
+          [],
+          [],
+          []
+        ],
+        "turn": 0
+      },
+      "material": 185356,
+      "light": 374923,
+      "triangles": 7340,
+      "sha256": "b998aed96130096e0aa3f4fe41b46722e84f0b7b922b1745d6e4e488a05b93f5"
+    },
+    {
+      "id": "balanca",
+      "win": {
+        "status": "won",
+        "actions": 13,
+        "hand": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "opponent": 5,
+        "deck": [
+          2,
+          4,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "top": 0,
+        "discard": [],
+        "chain": [
+          0
+        ],
+        "phase": "number",
+        "selected": null,
+        "trays": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "turn": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 3,
+        "hand": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "opponent": 5,
+        "deck": [
+          2,
+          4,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "top": 0,
+        "discard": [],
+        "chain": [
+          0
+        ],
+        "phase": "number",
+        "selected": null,
+        "trays": [
+          [
+            0
+          ],
+          [],
+          []
+        ],
+        "turn": 0
+      },
+      "material": 180802,
+      "light": 374923,
+      "triangles": 5928,
+      "sha256": "00d243f6af96bf2e37cd8bbf2ee458553ef0cd5fc986ef0efbb311232f310940"
+    }
+  ],
+  "limits": [
+    "No commercial art code branding or music",
+    "No action cards, large official deck, multi-round scoring or commercial parity",
+    "Initial native screenshots; integration revalidates direct label click",
+    "No human acceptance, production or weight updates"
+  ]
+}

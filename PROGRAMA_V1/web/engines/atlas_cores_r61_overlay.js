@@ -1,0 +1,2 @@
+/* CARD-008 additive overlay, no replacement. */
+(function(G){"use strict";const id="CARD-008",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Duelo das Quatro Cores","Trilha dos Espectros","Balança dos Pigmentos"],tripletesR61:true}};routes[id]=Object.freeze(["atlas_cores_r61.html#vitrais","atlas_cores_r61.html#trilha","atlas_cores_r61.html#balanca"])}G.ATLAS_CORES_R61=Object.freeze(routes)})(globalThis);

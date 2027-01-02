@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 40,
+    "partialCoreTripletsWithTwoInspired": 41,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -4411,26 +4411,45 @@
         "CARD-008"
       ],
       "genre": "Descarte competitivo (shedding)",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Mattel instructions: match color or number/symbol, draw, alternating turns and empty hand; independent deterministic challenge",
+      "sources": [
+        "https://service.mattel.com/instruction_sheets/B0001-Eng.pdf"
       ],
-      "implemented": [],
+      "target": [
+        "correspondência por cor/número, compra e descarte, alternância, esvaziar mão"
+      ],
+      "implemented": [
+        "18 cartas autorais, alternância com rival determinístico, compra/passe, exclusividade e conservação de cartas, vitória/derrota, replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem cartas especiais, regras de desafios/penalidades, pontuação multirrodada, baralho comercial, marca, arte, áudio ou paridade integral"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Duelo das Quatro Cores",
+        "status": "partial_core_prototype",
+        "ci": 53338526113,
+        "commit": "db04921e5a0045e77d802df8cb9de882c6bb963d",
+        "evidence": "7 grupos Node; Chromium vitória mão vazia em 6 turnos, derrota rival mão vazia em 5 turnos."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Trilha dos Espectros",
+        "status": "native_ci_pass",
+        "distinct": "cadeia de seis peças alternando correspondência de cor e número",
+        "ci": 53338526113
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Balança dos Pigmentos",
+        "status": "native_ci_pass",
+        "distinct": "três bandejas com pares de cores distintas e soma exata",
+        "ci": 53338526113
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR100",
+        "name": "Duelo das Quatro Cores",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Hearts",

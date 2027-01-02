@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 67,
+    "candidateUniqueProven": 68,
     "pendingR7": 0,
-    "unimplemented": 68,
+    "unimplemented": 67,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 88,
-    "effectiveAtlasCards": 157,
+    "totalUniqueCoveredCandidate": 89,
+    "effectiveAtlasCards": 158,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 40,
+    "partialCoreTripletsWithTwoInspired": 41,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -1985,7 +1985,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR100",
+        "name": "Duelo das Quatro Cores",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Duelo das Quatro Cores",
+          "status": "partial_core_prototype",
+          "ci": 53338526113
+        },
+        "inspiredA": {
+          "name": "Trilha dos Espectros",
+          "ci": 53338526113
+        },
+        "inspiredB": {
+          "name": "Balança dos Pigmentos",
+          "ci": 53338526113
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Hearts",
