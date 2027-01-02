@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 52,
+    "partialCoreTripletsWithTwoInspired": 53,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -5733,26 +5733,45 @@
         "HYB-017"
       ],
       "genre": "Cartas + roguelike + auto-battle + construção de mapa",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary publisher Devolver official describes loop path, cards placement, auto-battles, resource and equipment reinforcement; independent deterministic challenge",
+      "sources": [
+        "https://www.devolverdigital.com/games/loop-hero"
       ],
-      "implemented": [],
+      "target": [
+        "cartas de terreno no circuito, encontros resolvidos por etapas, recursos e equipamento"
+      ],
+      "implemented": [
+        "oito pontos do circuito, quatro terrenos, estoque limitado, três voltas, energia, recursos, reforço de equipamento e encontros automáticos"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem geração procedural, avanço contínuo, baralho original, classes, campanha, chefes, tema, arte, código, marca, música ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Circuito das Estações Perdidas",
+        "status": "partial_core_prototype",
+        "ci": 53355074562,
+        "commit": "1a66c9a0353ae2a01a123d5862bbbe0dc88d5233",
+        "evidence": "7 grupos Node; Chromium três voltas, 24 passos, 12 PV e equipamento 3; derrota sem terrenos."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Bioma dos Quatro Ciclos",
+        "status": "native_ci_pass",
+        "distinct": "mosaico 3×3, três tipos de habitat e pontuação de adjacência",
+        "ci": 53355074562
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Revezamento da Oficina Solar",
+        "status": "native_ci_pass",
+        "distinct": "manutenção periódica de três módulos, desgaste e prioridades limitadas",
+        "ci": 53355074562
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR112",
+        "name": "Circuito das Estações Perdidas",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Library of Ruina",

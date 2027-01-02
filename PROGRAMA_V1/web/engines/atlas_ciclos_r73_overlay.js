@@ -1,0 +1,2 @@
+/* HYB-017 additive overlay, no replacement. */
+(function(G){"use strict";const id="HYB-017",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Circuito das Estações Perdidas","Bioma dos Quatro Ciclos","Revezamento da Oficina Solar"],tripletesR73:true}};routes[id]=Object.freeze(["atlas_ciclos_r73.html#circuito","atlas_ciclos_r73.html#bioma","atlas_ciclos_r73.html#revezamento"])}G.ATLAS_CICLOS_R73=Object.freeze(routes)})(globalThis);

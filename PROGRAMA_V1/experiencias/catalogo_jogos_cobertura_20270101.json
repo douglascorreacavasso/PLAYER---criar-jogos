@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 79,
+    "candidateUniqueProven": 80,
     "pendingR7": 0,
-    "unimplemented": 56,
+    "unimplemented": 55,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 100,
-    "effectiveAtlasCards": 169,
+    "totalUniqueCoveredCandidate": 101,
+    "effectiveAtlasCards": 170,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 52,
+    "partialCoreTripletsWithTwoInspired": 53,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2682,7 +2682,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR112",
+        "name": "Circuito das Estações Perdidas",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Circuito das Estações Perdidas",
+          "status": "partial_core_prototype",
+          "ci": 53355074562
+        },
+        "inspiredA": {
+          "name": "Bioma dos Quatro Ciclos",
+          "ci": 53355074562
+        },
+        "inspiredB": {
+          "name": "Revezamento da Oficina Solar",
+          "ci": 53355074562
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Library of Ruina",

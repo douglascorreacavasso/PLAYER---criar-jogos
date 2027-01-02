@@ -1,0 +1,659 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "HYB017-ciclos-r73",
+  "titulo": "Circuitos, terrenos e manutenção",
+  "termos": [
+    "circuito",
+    "cartas",
+    "terreno",
+    "recurso",
+    "equipamento",
+    "adjacência",
+    "habitat",
+    "manutenção",
+    "desgaste",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://www.devolverdigital.com/games/loop-hero"
+    }
+  ],
+  "proved": {
+    "commit": "1a66c9a0353ae2a01a123d5862bbbe0dc88d5233",
+    "ci": 53355074562,
+    "job": 165238378962,
+    "artifact": 18489355340,
+    "artifact_sha256": "483e9bcf9ed0fc56eec103bfb7912329c9cb25ae41578d07dd3989d0cb135124",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Publisher official Loop Hero description describes placing cards for terrain, encounters/buildings on a loop and equipping rewards",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "conservação de estoque de terrenos",
+      "simulação de encontros por passo",
+      "voltas e recursos/equipamento",
+      "adjacência de habitats e distribuição equilibrada",
+      "desgaste rotativo condicionado a manutenção",
+      "controles de seleção e clique e replay"
+    ],
+    "initial_gate_fix": "Duplicate scene floor ID rejected by native validation; corrected without weakening tests."
+  },
+  "screens": [
+    {
+      "id": "circuito",
+      "win": {
+        "status": "won",
+        "actions": 35,
+        "path": [
+          -1,
+          1,
+          0,
+          3,
+          2,
+          1,
+          0,
+          3
+        ],
+        "stock": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "pos": 0,
+        "loop": 3,
+        "hp": 12,
+        "loot": 18,
+        "gear": 3,
+        "log": [
+          {
+            "pos": 1,
+            "loop": 0,
+            "hp": 10,
+            "loot": 2,
+            "gear": 0
+          },
+          {
+            "pos": 2,
+            "loop": 0,
+            "hp": 12,
+            "loot": 2,
+            "gear": 0
+          },
+          {
+            "pos": 3,
+            "loop": 0,
+            "hp": 12,
+            "loot": 4,
+            "gear": 0
+          },
+          {
+            "pos": 4,
+            "loop": 0,
+            "hp": 12,
+            "loot": 5,
+            "gear": 0
+          },
+          {
+            "pos": 5,
+            "loop": 0,
+            "hp": 11,
+            "loot": 4,
+            "gear": 1
+          },
+          {
+            "pos": 6,
+            "loop": 0,
+            "hp": 12,
+            "loot": 4,
+            "gear": 1
+          },
+          {
+            "pos": 7,
+            "loop": 0,
+            "hp": 12,
+            "loot": 6,
+            "gear": 1
+          },
+          {
+            "pos": 0,
+            "loop": 1,
+            "hp": 12,
+            "loot": 6,
+            "gear": 1
+          },
+          {
+            "pos": 1,
+            "loop": 1,
+            "hp": 11,
+            "loot": 5,
+            "gear": 2
+          },
+          {
+            "pos": 2,
+            "loop": 1,
+            "hp": 12,
+            "loot": 5,
+            "gear": 2
+          },
+          {
+            "pos": 3,
+            "loop": 1,
+            "hp": 12,
+            "loot": 7,
+            "gear": 2
+          },
+          {
+            "pos": 4,
+            "loop": 1,
+            "hp": 12,
+            "loot": 8,
+            "gear": 2
+          },
+          {
+            "pos": 5,
+            "loop": 1,
+            "hp": 11,
+            "loot": 10,
+            "gear": 2
+          },
+          {
+            "pos": 6,
+            "loop": 1,
+            "hp": 12,
+            "loot": 10,
+            "gear": 2
+          },
+          {
+            "pos": 7,
+            "loop": 1,
+            "hp": 12,
+            "loot": 12,
+            "gear": 2
+          },
+          {
+            "pos": 0,
+            "loop": 2,
+            "hp": 12,
+            "loot": 12,
+            "gear": 2
+          },
+          {
+            "pos": 1,
+            "loop": 2,
+            "hp": 11,
+            "loot": 11,
+            "gear": 3
+          },
+          {
+            "pos": 2,
+            "loop": 2,
+            "hp": 12,
+            "loot": 11,
+            "gear": 3
+          },
+          {
+            "pos": 3,
+            "loop": 2,
+            "hp": 12,
+            "loot": 13,
+            "gear": 3
+          },
+          {
+            "pos": 4,
+            "loop": 2,
+            "hp": 12,
+            "loot": 14,
+            "gear": 3
+          },
+          {
+            "pos": 5,
+            "loop": 2,
+            "hp": 11,
+            "loot": 16,
+            "gear": 3
+          },
+          {
+            "pos": 6,
+            "loop": 2,
+            "hp": 12,
+            "loot": 16,
+            "gear": 3
+          },
+          {
+            "pos": 7,
+            "loop": 2,
+            "hp": 12,
+            "loot": 18,
+            "gear": 3
+          },
+          {
+            "pos": 0,
+            "loop": 3,
+            "hp": 12,
+            "loot": 18,
+            "gear": 3
+          }
+        ],
+        "grid": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "budget": 9,
+        "links": 0,
+        "wear": [
+          0,
+          0,
+          0
+        ],
+        "priority": [
+          0,
+          0,
+          0
+        ],
+        "power": 8,
+        "cycle": 0,
+        "turn": 35
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 15,
+        "path": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "stock": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "pos": 7,
+        "loop": 1,
+        "hp": 0,
+        "loot": 0,
+        "gear": 0,
+        "log": [
+          {
+            "pos": 1,
+            "loop": 0,
+            "hp": 11,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 2,
+            "loop": 0,
+            "hp": 10,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 3,
+            "loop": 0,
+            "hp": 9,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 4,
+            "loop": 0,
+            "hp": 8,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 5,
+            "loop": 0,
+            "hp": 7,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 6,
+            "loop": 0,
+            "hp": 6,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 7,
+            "loop": 0,
+            "hp": 5,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 0,
+            "loop": 1,
+            "hp": 7,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 1,
+            "loop": 1,
+            "hp": 6,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 2,
+            "loop": 1,
+            "hp": 5,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 3,
+            "loop": 1,
+            "hp": 4,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 4,
+            "loop": 1,
+            "hp": 3,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 5,
+            "loop": 1,
+            "hp": 2,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 6,
+            "loop": 1,
+            "hp": 1,
+            "loot": 0,
+            "gear": 0
+          },
+          {
+            "pos": 7,
+            "loop": 1,
+            "hp": 0,
+            "loot": 0,
+            "gear": 0
+          }
+        ],
+        "grid": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "budget": 9,
+        "links": 0,
+        "wear": [
+          0,
+          0,
+          0
+        ],
+        "priority": [
+          0,
+          0,
+          0
+        ],
+        "power": 8,
+        "cycle": 0,
+        "turn": 15
+      },
+      "material": 69345,
+      "light": 352336,
+      "triangles": 12964,
+      "sha256": "3a6360aed1c3a721df7f9b9f374dee56cb7f80728dc1fd5bac74388c11b3237c"
+    },
+    {
+      "id": "bioma",
+      "win": {
+        "status": "won",
+        "actions": 10,
+        "path": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "stock": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "pos": 0,
+        "loop": 0,
+        "hp": 12,
+        "loot": 0,
+        "gear": 0,
+        "log": [],
+        "grid": [
+          0,
+          1,
+          2,
+          1,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        "budget": 0,
+        "links": 12,
+        "wear": [
+          0,
+          0,
+          0
+        ],
+        "priority": [
+          0,
+          0,
+          0
+        ],
+        "power": 8,
+        "cycle": 0,
+        "turn": 10
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 10,
+        "path": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "stock": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "pos": 0,
+        "loop": 0,
+        "hp": 12,
+        "loot": 0,
+        "gear": 0,
+        "log": [],
+        "grid": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "budget": 0,
+        "links": 0,
+        "wear": [
+          0,
+          0,
+          0
+        ],
+        "priority": [
+          0,
+          0,
+          0
+        ],
+        "power": 8,
+        "cycle": 0,
+        "turn": 10
+      },
+      "material": 111792,
+      "light": 352336,
+      "triangles": 15972,
+      "sha256": "bc23348c59078950fd3df662f2ffe1088d0ef3925c69ad5bba7bc90fff49166a"
+    },
+    {
+      "id": "revezamento",
+      "win": {
+        "status": "won",
+        "actions": 13,
+        "path": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "stock": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "pos": 0,
+        "loop": 0,
+        "hp": 12,
+        "loot": 0,
+        "gear": 0,
+        "log": [],
+        "grid": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "budget": 9,
+        "links": 0,
+        "wear": [
+          0,
+          0,
+          0
+        ],
+        "priority": [
+          2,
+          2,
+          2
+        ],
+        "power": 2,
+        "cycle": 6,
+        "turn": 13
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "path": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "stock": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "pos": 0,
+        "loop": 0,
+        "hp": 12,
+        "loot": 0,
+        "gear": 0,
+        "log": [],
+        "grid": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "budget": 9,
+        "links": 0,
+        "wear": [
+          5,
+          6,
+          5
+        ],
+        "priority": [
+          0,
+          0,
+          0
+        ],
+        "power": 8,
+        "cycle": 4,
+        "turn": 4
+      },
+      "material": 87428,
+      "light": 352336,
+      "triangles": 5376,
+      "sha256": "219f57d358ebfd36f9d2e888050e584480397042f28d464cd7aca0e7798011e6"
+    }
+  ],
+  "limits": [
+    "No commercial art, code, branding or music",
+    "No continuous traversal, procedural generation, commercial classes/bosses/campaign or commercial parity",
+    "Initial native captures; final integration clarifies habitat target and visual return conveyor",
+    "No human acceptance, production or weight updates"
+  ]
+}
