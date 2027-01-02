@@ -1,0 +1,2 @@
+/* NEW-008 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-008",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Duelo do Glaciar","Pista de Gelo Lúcido","Resgate na Serra Azul"],tripletesR70:true}};routes[id]=Object.freeze(["atlas_geleira_r70.html#glaciar","atlas_geleira_r70.html#deslize","atlas_geleira_r70.html#resgate"])}G.ATLAS_GELEIRA_R70=Object.freeze(routes)})(globalThis);

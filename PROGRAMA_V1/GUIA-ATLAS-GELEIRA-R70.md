@@ -1,2 +1,4 @@
 # Atlas Geleira R70 — NEW-008
 Fonte de mecânicas gerais: [Snowball.io — Geisha Tokyo](https://play.google.com/store/apps/details?id=com.geishatokyo.snowballio), descrição do próprio desenvolvedor. Crescimento de esfera de neve, deslocar rivais para fora da arena. Duelo do Glaciar: regras independentes de turno e três autômatos. Pista de Gelo Lúcido: deslize até batentes e balizas. Resgate na Serra Azul: limpeza limitada e resgate. Sem física contínua do original, gestos equivalentes, campanha, skins, online, código/arte/marca/música comercial. Jogos silenciosos de geometrias autorais; candidato.
+
+Recibo inicial CI 53350788877, commit 9cda5c49894a90ee234b39f5a61c0c6f00f6c014, três partidas Chromium: vitória/derrota, persistência, undo, A/B materiais/luz e 7 grupos Node. Recibo em experiencias/estudo_geleira_r70.json. Catálogo cumulativo candidato 167/98/58. Sem paridade comercial, instalação ou promoção.

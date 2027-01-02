@@ -1,0 +1,366 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "NEW008-geleira-r70",
+  "titulo": "Gelo, impulso e resgate",
+  "termos": [
+    "arena",
+    "esfera",
+    "crescimento",
+    "deslocamento",
+    "limite",
+    "deslize",
+    "baliza",
+    "neve",
+    "resgate",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.geishatokyo.snowballio"
+    }
+  ],
+  "proved": {
+    "commit": "9cda5c49894a90ee234b39f5a61c0c6f00f6c014",
+    "ci": 53350788877,
+    "job": 165224582800,
+    "artifact": 18486747650,
+    "artifact_sha256": "068c2e2848a5e60fbfdea6e47100f63a9e540478412765d2d4addc915e8f8941",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Developer Google Play listing describes growing and releasing snowball to displace opponents from field",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "crescimento limitado e impulso discretizado",
+      "colisões em grade e decisões rivais",
+      "eliminação por limites",
+      "deslize até obstáculos com balizas no percurso",
+      "capacidade de carga, estação e resgates",
+      "controles, persistência e replay determinístico"
+    ]
+  },
+  "screens": [
+    {
+      "id": "glaciar",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "pos": [
+          2,
+          3
+        ],
+        "power": 1,
+        "enemies": [
+          {
+            "p": [
+              3,
+              -1
+            ],
+            "alive": false
+          },
+          {
+            "p": [
+              7,
+              3
+            ],
+            "alive": false
+          },
+          {
+            "p": [
+              2,
+              7
+            ],
+            "alive": false
+          }
+        ],
+        "turn": 6,
+        "radius": 3,
+        "cleared": [],
+        "saved": [],
+        "cargo": 0,
+        "visited": [],
+        "trail": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 4,
+        "pos": [
+          -1,
+          3
+        ],
+        "power": 4,
+        "enemies": [
+          {
+            "p": [
+              2,
+              1
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              4,
+              3
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              1,
+              4
+            ],
+            "alive": true
+          }
+        ],
+        "turn": 4,
+        "radius": 3,
+        "cleared": [],
+        "saved": [],
+        "cargo": 0,
+        "visited": [],
+        "trail": []
+      },
+      "material": 53554,
+      "light": 389525,
+      "triangles": 6780,
+      "sha256": "5ca3be46e4684ce15eff578b4987029b7835bf6e3465c9d285f92119d3d57695"
+    },
+    {
+      "id": "deslize",
+      "win": {
+        "status": "won",
+        "actions": 6,
+        "pos": [
+          6,
+          6
+        ],
+        "power": 1,
+        "enemies": [
+          {
+            "p": [
+              3,
+              1
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              5,
+              3
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              1,
+              5
+            ],
+            "alive": true
+          }
+        ],
+        "turn": 6,
+        "radius": 3,
+        "cleared": [],
+        "saved": [],
+        "cargo": 0,
+        "visited": [
+          [
+            2,
+            6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "trail": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "pos": [
+          0,
+          6
+        ],
+        "power": 1,
+        "enemies": [
+          {
+            "p": [
+              3,
+              1
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              5,
+              3
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              1,
+              5
+            ],
+            "alive": true
+          }
+        ],
+        "turn": 2,
+        "radius": 3,
+        "cleared": [],
+        "saved": [],
+        "cargo": 0,
+        "visited": [],
+        "trail": []
+      },
+      "material": 53554,
+      "light": 389525,
+      "triangles": 7384,
+      "sha256": "4a8ea4ea5ba11910fac71fad0b3c7a98a65ac19d85a99c3beaa67ed9dd089b00"
+    },
+    {
+      "id": "resgate",
+      "win": {
+        "status": "won",
+        "actions": 19,
+        "pos": [
+          6,
+          4
+        ],
+        "power": 1,
+        "enemies": [
+          {
+            "p": [
+              3,
+              1
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              5,
+              3
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              1,
+              5
+            ],
+            "alive": true
+          }
+        ],
+        "turn": 19,
+        "radius": 3,
+        "cleared": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "saved": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "cargo": 3,
+        "visited": [],
+        "trail": []
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "pos": [
+          1,
+          0
+        ],
+        "power": 1,
+        "enemies": [
+          {
+            "p": [
+              3,
+              1
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              5,
+              3
+            ],
+            "alive": true
+          },
+          {
+            "p": [
+              1,
+              5
+            ],
+            "alive": true
+          }
+        ],
+        "turn": 2,
+        "radius": 3,
+        "cleared": [
+          [
+            1,
+            0
+          ]
+        ],
+        "saved": [],
+        "cargo": 1,
+        "visited": [],
+        "trail": []
+      },
+      "material": 53554,
+      "light": 389514,
+      "triangles": 8868,
+      "sha256": "6f9c80e6edac5a5fb5d81f2578b6469e8feef240090ec13e1031b901c92997b4"
+    }
+  ],
+  "limits": [
+    "No commercial art, code, branding or music",
+    "No continuous physics, gesture equivalence, campaign, skins or multiplayer",
+    "Initial native captures; final integration simplifies direct controls, adjusts labels and original robots",
+    "No human acceptance, production or weight updates"
+  ]
+}
