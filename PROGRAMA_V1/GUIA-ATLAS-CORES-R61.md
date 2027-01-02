@@ -1,0 +1,3 @@
+# PLAYER Atlas R61 — Cores
+CARD-008: UNO, instruções oficiais Mattel https://service.mattel.com/instruction_sheets/B0001-Eng.pdf .
+Recriação independente parcial das mecânicas de combinar cor ou número, comprar, alternar e esvaziar a mão. Duelo das Quatro Cores: baralho autoral de 18 cartas, rival determinístico, compra e passe. Trilha dos Espectros: corrente de seis peças alternando atributos. Balança dos Pigmentos: alocação de seis fragmentos em três bandejas de soma e cor distintas. Sem cartas de ação comerciais, baralho original, pontuação de várias rodadas, marca, código, áudio ou arte protegida. Candidato silencioso não instalado. CI pendente.
