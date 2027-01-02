@@ -1,0 +1,2 @@
+/* WEB-039 additive overlay, no replacement. */
+(function(G){"use strict";const id="WEB-039",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["O Arquivo do Farol","Relógio de Papel","Museu dos Ecos"],tripletesR57:true}};routes[id]=Object.freeze(["atlas_farol_r57.html#farol","atlas_farol_r57.html#cronologia","atlas_farol_r57.html#rotulos"])}G.ATLAS_FAROL_R57=Object.freeze(routes)})(globalThis);
