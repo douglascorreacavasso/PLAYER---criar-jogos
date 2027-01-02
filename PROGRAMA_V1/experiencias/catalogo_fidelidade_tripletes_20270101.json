@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 31,
+    "partialCoreTripletsWithTwoInspired": 32,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -5576,26 +5576,46 @@
         "HYB-014"
       ],
       "genre": "Automação + sandbox 3D + exploração",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Coffee Stain official publisher describes factory automation and conveyors; independent bounded discrete production game",
+      "sources": [
+        "https://store.steampowered.com/app/526870/Satisfactory/",
+        "https://coffeestain.com/news/satisfactory-1-0-launch/"
       ],
-      "implemented": [],
+      "target": [
+        "automação de extração, transporte, fabricação e fluxo de materiais"
+      ],
+      "implemented": [
+        "quatro estações, três capacidades ajustáveis, estoque e entradas, ciclo automático discreto, conservação de recursos, meta de 5 módulos em 8 ciclos e replay"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem mundo aberto, posicionamento livre, multiplayer, transportes comerciais, arte e código do original, paridade integral"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Linha de Cobre e Vidro",
+        "status": "partial_core_prototype",
+        "ci": 53328801181,
+        "commit": "a3c1a8b002254399ba7c841d99499f5b11d2e13e",
+        "evidence": "7 grupos Node; Chromium real com 5 módulos em 8 ciclos, 16 unidades extraídas; gargalo resulta em 2 módulos e derrota."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Docas do Horizonte",
+        "status": "native_ci_pass",
+        "distinct": "seis encomendas com peso, duas capacidades e três prazos",
+        "ci": 53328801181
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Central de Luz Boreal",
+        "status": "native_ci_pass",
+        "distinct": "distribuir seis unidades de energia para três perfis exatos",
+        "ci": 53328801181
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR91",
+        "name": "Linha de Cobre e Vidro",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "RimWorld",

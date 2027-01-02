@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 58,
+    "candidateUniqueProven": 59,
     "pendingR7": 0,
-    "unimplemented": 77,
+    "unimplemented": 76,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 79,
-    "effectiveAtlasCards": 148,
+    "totalUniqueCoveredCandidate": 80,
+    "effectiveAtlasCards": 149,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 31,
+    "partialCoreTripletsWithTwoInspired": 32,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -2385,7 +2385,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR91",
+        "name": "Linha de Cobre e Vidro",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Linha de Cobre e Vidro",
+          "status": "partial_core_prototype",
+          "ci": 53328801181
+        },
+        "inspiredA": {
+          "name": "Docas do Horizonte",
+          "ci": 53328801181
+        },
+        "inspiredB": {
+          "name": "Central de Luz Boreal",
+          "ci": 53328801181
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "RimWorld",

@@ -1,0 +1,283 @@
+{
+  "schema": "player.learning.mechanics/1",
+  "id": "HYB014-cobre-r52",
+  "titulo": "Fluxo, logística e energia",
+  "termos": [
+    "fábrica",
+    "extração",
+    "refino",
+    "montagem",
+    "esteiras",
+    "gargalo",
+    "estoques",
+    "prazo",
+    "potência",
+    "replay"
+  ],
+  "fontes": [
+    {
+      "url": "https://store.steampowered.com/app/526870/Satisfactory/"
+    },
+    {
+      "url": "https://coffeestain.com/news/satisfactory-1-0-launch/"
+    }
+  ],
+  "proved": {
+    "commit": "a3c1a8b002254399ba7c841d99499f5b11d2e13e",
+    "ci": 53328801181,
+    "job": 165154242883,
+    "artifact": 18478391168,
+    "artifact_sha256": "2e3850f7425995eb84080b7f15e67d2df7393120179b42d43e0fdc3571d474fd",
+    "native_test_groups": 7,
+    "interactive_games": 3,
+    "source_reference": "Coffee Stain publisher describes factory automation and conveyor networks; own discrete flow model",
+    "benchmarkGain": false,
+    "neuralWeightsUpdated": false,
+    "mechanicalLearning": [
+      "bounded conveyor flow and downstream-before-upstream scheduling",
+      "mass-balance conservation across intermediate buffers and two-to-one product conversion",
+      "throughput bottleneck under fixed horizon",
+      "vehicle weight limit and due-date scheduling",
+      "exact resource reallocation between successive demand profiles",
+      "native input and deterministic replay"
+    ],
+    "reuseCandidates": [
+      "FOTRIZ: discrete-cycle flow and bottleneck test concept",
+      "MOTRIZ: resource conservation, dispatch constraints, energy profiles; source study only, not integrated"
+    ]
+  },
+  "screens": [
+    {
+      "id": "linha",
+      "win": {
+        "status": "won",
+        "actions": 11,
+        "belts": [
+          2,
+          2,
+          1
+        ],
+        "cost": 5,
+        "ticks": 8,
+        "stock": [
+          2,
+          2,
+          1,
+          5
+        ],
+        "oreInput": 0,
+        "refinedInput": 0,
+        "generated": 16,
+        "assembled": 6,
+        "loads": [
+          [],
+          []
+        ],
+        "delivered": [],
+        "day": 1,
+        "allocation": [
+          0,
+          0,
+          0
+        ],
+        "phase": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 11,
+        "belts": [
+          1,
+          1,
+          1
+        ],
+        "cost": 3,
+        "ticks": 8,
+        "stock": [
+          9,
+          1,
+          1,
+          2
+        ],
+        "oreInput": 0,
+        "refinedInput": 0,
+        "generated": 16,
+        "assembled": 3,
+        "loads": [
+          [],
+          []
+        ],
+        "delivered": [],
+        "day": 1,
+        "allocation": [
+          0,
+          0,
+          0
+        ],
+        "phase": 0
+      },
+      "material": 172823,
+      "light": 374923,
+      "triangles": 5004,
+      "sha256": "59f48c855487dbc21eb9ca78d1e2b21cc86a936d83836cdd83fa45e3b3557296"
+    },
+    {
+      "id": "docas",
+      "win": {
+        "status": "won",
+        "actions": 9,
+        "belts": [
+          0,
+          0,
+          0
+        ],
+        "cost": 0,
+        "ticks": 0,
+        "stock": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oreInput": 0,
+        "refinedInput": 0,
+        "generated": 0,
+        "assembled": 0,
+        "loads": [
+          [],
+          []
+        ],
+        "delivered": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "day": 4,
+        "allocation": [
+          0,
+          0,
+          0
+        ],
+        "phase": 0
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 1,
+        "belts": [
+          0,
+          0,
+          0
+        ],
+        "cost": 0,
+        "ticks": 0,
+        "stock": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oreInput": 0,
+        "refinedInput": 0,
+        "generated": 0,
+        "assembled": 0,
+        "loads": [
+          [],
+          []
+        ],
+        "delivered": [],
+        "day": 1,
+        "allocation": [
+          0,
+          0,
+          0
+        ],
+        "phase": 0
+      },
+      "material": 174768,
+      "light": 374923,
+      "triangles": 4764,
+      "sha256": "db20352fc247b987b6197295d07989bd348194bd32ec0ff9d52d6f43275542cd"
+    },
+    {
+      "id": "energia",
+      "win": {
+        "status": "won",
+        "actions": 17,
+        "belts": [
+          0,
+          0,
+          0
+        ],
+        "cost": 0,
+        "ticks": 0,
+        "stock": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oreInput": 0,
+        "refinedInput": 0,
+        "generated": 0,
+        "assembled": 0,
+        "loads": [
+          [],
+          []
+        ],
+        "delivered": [],
+        "day": 1,
+        "allocation": [
+          3,
+          2,
+          1
+        ],
+        "phase": 3
+      },
+      "loss": {
+        "status": "lost",
+        "actions": 2,
+        "belts": [
+          0,
+          0,
+          0
+        ],
+        "cost": 0,
+        "ticks": 0,
+        "stock": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "oreInput": 0,
+        "refinedInput": 0,
+        "generated": 0,
+        "assembled": 0,
+        "loads": [
+          [],
+          []
+        ],
+        "delivered": [],
+        "day": 1,
+        "allocation": [
+          1,
+          0,
+          0
+        ],
+        "phase": 0
+      },
+      "material": 182234,
+      "light": 374923,
+      "triangles": 5484,
+      "sha256": "4621a1026ca40b39210b5e48146765abf8c378a12aa7e125bb371a165301b9bd"
+    }
+  ],
+  "limits": [
+    "No original code, art, brand, worlds, music or commercial parity",
+    "Fixed four-station discrete abstraction, no spatial freely constructed factory, no multiplayer",
+    "Initial native CI before vehicle weight HUD correction; integration revalidates all games",
+    "No human approval, production integration or neural weight update"
+  ]
+}
