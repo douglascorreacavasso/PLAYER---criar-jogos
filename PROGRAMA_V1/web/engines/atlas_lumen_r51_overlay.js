@@ -1,0 +1,2 @@
+/* WEB-019 additive overlay, no replacement. */
+(function(G){"use strict";const id="WEB-019",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Cavernas de Lúmen","Atlas dos Estratos","Pavilhão de Cristal"],tripletesR51:true}};routes[id]=Object.freeze(["atlas_lumen_r51.html#caverna","atlas_lumen_r51.html#estratos","atlas_lumen_r51.html#pavilhao"])}G.ATLAS_LUMEN_R51=Object.freeze(routes)})(globalThis);

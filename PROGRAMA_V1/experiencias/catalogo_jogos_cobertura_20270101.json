@@ -7,16 +7,16 @@
     "knownTitles": 156,
     "unconfirmed": 68,
     "mainUniqueCovered": 21,
-    "candidateUniqueProven": 57,
+    "candidateUniqueProven": 58,
     "pendingR7": 0,
-    "unimplemented": 78,
+    "unimplemented": 77,
     "artesao": 48,
     "artesaoCandidates": 1,
-    "totalUniqueCoveredCandidate": 78,
-    "effectiveAtlasCards": 147,
+    "totalUniqueCoveredCandidate": 79,
+    "effectiveAtlasCards": 148,
     "faithfulCoreTripletsVerified": 4,
     "faithfulCommercialParityVerified": 0,
-    "partialCoreTripletsWithTwoInspired": 30,
+    "partialCoreTripletsWithTwoInspired": 31,
     "coreTripletsWithDeclaredGap": 1
   },
   "atlas": [
@@ -442,7 +442,27 @@
       ],
       "current_main": false,
       "variants": [],
-      "candidate": null
+      "candidate": {
+        "lot": "PR90",
+        "name": "Cavernas de Lúmen",
+        "status": "native_ci_pass"
+      },
+      "triplete": {
+        "faithful": {
+          "name": "Cavernas de Lúmen",
+          "status": "partial_core_prototype",
+          "ci": 53327726775
+        },
+        "inspiredA": {
+          "name": "Atlas dos Estratos",
+          "ci": 53327726775
+        },
+        "inspiredB": {
+          "name": "Pavilhão de Cristal",
+          "ci": 53327726775
+        },
+        "commercialParity": "not_certified"
+      }
     },
     {
       "reference": "Baba Is You",
