@@ -1,0 +1,2 @@
+/* NEW-015 additive overlay, no replacement. */
+(function(G){"use strict";const id="NEW-015",p=G.ATLAS_INDEX[id],routes={};if(p&&!p.aprovados?.length&&Array.isArray(p.prototipos)&&p.prototipos.length===0){G.ATLAS_INDEX={...G.ATLAS_INDEX,[id]:{...p,prototipos:["Arena dos Guardiões Prismáticos","Constelação das Aptidões","Travessia dos Três Ecos"],tripletesR67:true}};routes[id]=Object.freeze(["atlas_prisma_r67.html#arena","atlas_prisma_r67.html#constelacao","atlas_prisma_r67.html#travesia"])}G.ATLAS_PRISMA_R67=Object.freeze(routes)})(globalThis);

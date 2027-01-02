@@ -11,7 +11,7 @@
     "priorResearchScenarioGroups": 10,
     "unknownTitleCards": 68,
     "artesaoSeparate": 48,
-    "partialCoreTripletsWithTwoInspired": 46,
+    "partialCoreTripletsWithTwoInspired": 47,
     "coreTripletsWithDeclaredGap": 1
   },
   "references": [
@@ -2855,26 +2855,45 @@
         "NEW-015"
       ],
       "genre": "RPG tático de equipe de monstros",
-      "sourceStatus": "exact-title source audit pending",
-      "sources": [],
-      "target": [
-        "Gênero de catálogo informado; mecanismos específicos precisam de verificação primária."
+      "sourceStatus": "primary Team17 official description verifies tactical 3v3, ordered combo, affinities and skill choices; independent deterministic challenge",
+      "sources": [
+        "https://www.team17.com/games/monster-sanctuary"
       ],
-      "implemented": [],
+      "target": [
+        "combate tático 3×3, ordem de ação, afinidades e combo"
+      ],
+      "implemented": [
+        "seis criaturas próprias, habilidades de atacar/proteger/curar, rival determinístico, limite de rodada, combo e vitória/derrota"
+      ],
       "gaps": [
-        "fonte mecânica e teste de paridade ainda pendentes"
+        "sem coleta/treino persistente de criaturas, campanha, metroidvania contínuo, PvP, marca, personagens, arte, áudio ou paridade comercial"
       ],
       "faithful": {
-        "status": "pending"
+        "title": "Arena dos Guardiões Prismáticos",
+        "status": "partial_core_prototype",
+        "ci": 53345863023,
+        "commit": "4e2d364002d3b4f9b3056067c9dee4f15e4bb442",
+        "evidence": "7 grupos Node; Chromium vitória em 4 rodadas, rivais zerados; derrota por limite de 6 rodadas."
       },
       "inspiredA": {
-        "status": "pending"
+        "title": "Constelação das Aptidões",
+        "status": "native_ci_pass",
+        "distinct": "árvore de aptidões com dependências, orçamento e sinergia",
+        "ci": 53345863023
       },
       "inspiredB": {
-        "status": "pending"
+        "title": "Travessia dos Três Ecos",
+        "status": "native_ci_pass",
+        "distinct": "três portões de habilidades e relicários em grade",
+        "ci": 53345863023
       },
       "legacyPrototypeLabels": [],
-      "legacyMainPresent": false
+      "legacyMainPresent": false,
+      "recoveredEvidence": {
+        "lot": "PR106",
+        "name": "Arena dos Guardiões Prismáticos",
+        "status": "native_ci_pass"
+      }
     },
     {
       "title": "Digimon World: Next Order",
